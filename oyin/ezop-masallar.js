@@ -1809,5 +1809,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 2,
     izoh: "It quyonning yo'nalishini ko'rmagani uchun taxminan yo'l tanladi va adashdi. Ma'lumot yetishmasa, eng tez yurgan ham g'alaba qozonmasligi mumkin."
+  },
+  {
+    id: "ez-221", mavzu: "ehtiyotkorlik", sarlavha: "Burgut va qarmoq",
+    matn: "Burgut baliqchining qayig'i ustidan uchib o'tayotib, suv yuzasida yaltillab turgan kumush baliqni ko'rib qoldi. U bir zum o'ylab ham o'tirmay, pastga sho'ng'idi va baliqni changallariga oldi. Ammo bu baliq aslida qarmoqqa bog'langan yem edi. Burgutning changallari ilgakka ilinib qoldi, u qanchalik qanot qoqmasin, qutula olmadi. Oxiri baliqchi qarmoq ipini sekin tortib, burgutni qayiqqa tushirib oldi.",
+    savol: "Burgut nima uchun qutula olmadi?",
+    variantlar: [
+      "Chunki u juda kuchsiz edi",
+      "Chunki u yemni tekshirmasdan shoshilib tashlandi",
+      "Chunki baliqchi uni oldindan ko'rib, tutib qo'ygan edi"
+    ],
+    javob: 1,
+    izoh: "Burgut ko'zga tashlangan narsaga shoshilib, uning ortidagi xavfni o'ylamadi. Tezkorlik foyda keltirishi mumkin, lekin vaziyatni tekshirmay harakat qilish o'zi xavf bo'lishi mumkin."
   }
 ];
