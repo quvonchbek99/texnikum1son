@@ -1845,5 +1845,29 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Tajribali kishining ogohlantirishiga quloq solish va har qadamni tekshirish xavfdan saqlaydi. Shoshilmasdan o'ylab harakat qilish ko'p xatolarning oldini oladi."
+  },
+  {
+    id: "ez-224", mavzu: "mantiq", sarlavha: "Bo'ri va xo'roz",
+    matn: "Bo'ri baland tomda o'tirgan xo'rozni ko'rib, uni tutmoqchi bo'ldi. Xo'roz qo'rqmadi va dedi: \"Yaqinlashma, hovlida ikki it bor, ular sening izingdan kelyapti.\" Bo'ri itlar haqiqatan bormi yo'qmi tekshirmay, orqasiga qaytib ketdi.",
+    savol: "Xo'roz bo'rini nima bilan qaytardi?",
+    variantlar: [
+      "Baland ovozda qichqirib, bo'rini qo'rqitdi",
+      "Tomdan sakrab tushib, bo'rining oldidan qochdi",
+      "Hovlida itlar borligini aytib, bo'rini chalg'itdi"
+    ],
+    javob: 2,
+    izoh: "Xo'roz kuch bilan emas, aql bilan o'zini himoya qildi. Bo'ri xavfni tekshirmay qochdi: ba'zan tajovuzkor ham gap bilan orqaga qaytadi."
+  },
+  {
+    id: "ez-225", mavzu: "hamkorlik", sarlavha: "Ayiq, bo'ri va tulki",
+    matn: "Ayiq bilan bo'ri bir odam tashlab ketgan go'shtni talashib qolishdi. Ular bir-birini yengolmay, kuchlarini sarflab, uzoq vaqt urushdi. Shu payt tulki kelib, go'shtni sekin olib ketdi.",
+    savol: "Tulki go'shtni nima uchun oson olib keta oldi?",
+    variantlar: [
+      "Chunki u ayiq va bo'ridan kuchliroq edi",
+      "Chunki ayiq va bo'ri urushib, charchab qolgan edi",
+      "Chunki ular go'shtni tulkiga o'zlari berishgan edi"
+    ],
+    javob: 1,
+    izoh: "Ichki nizo kuchni yeydi. Ayiq va bo'ri bir-biri bilan janjallashib, o'zlariga zarar yetkazdi va tulki uchun yo'l ochib berdi."
   }
 ];
