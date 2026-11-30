@@ -1,6 +1,6 @@
 window.OT1 = window.OT1 || [];
 OT1.push(
-{id:"m25",n:"33-mavzu",t:"Shaxs va narsa nomlari",b:6,
+{id:"m25",img:["g-m25"],n:"33-mavzu",t:"Shaxs va narsa nomlari",b:6,
  map:{c:"Nom bildiruvchi so‘zlar",br:[
   {t:"Shaxs",e:"🧒",k:["bola","ona","o‘qituvchi"],x:"Odam nomini bildirgan so‘z shaxs nomi."},
   {t:"Narsa",e:"✏️",k:["qalam","kitob","stol"],x:"Buyum, o‘simlik, hayvon nomi narsa nomi hisoblanadi."},
@@ -17,7 +17,7 @@ OT1.push(
  {t:"tf",q:"«Daraxt» so‘ziga «Kim?» so‘rog‘i beriladi.",a:false,e:"«Nima?» beriladi."},
  {t:"tf",q:"«Rassom» so‘zi shaxs nomini bildiradi.",a:true,e:"Rassom — odam."}]},
 
-{id:"m26",n:"34-mavzu",t:"Nima? Nimalar?",b:6,
+{id:"m26",img:["g-m26"],n:"34-mavzu",t:"Nima? Nimalar?",b:6,
  map:{c:"Birlik va ko‘plik",br:[
   {t:"Nima?",e:"📘",k:["bitta","kitob","narsa"],x:"Bitta narsa nomiga «Nima?» so‘rog‘i beriladi."},
   {t:"Nimalar?",e:"📚",k:["ko‘p","kitoblar","narsalar"],x:"Bittadan ortiq narsaga «Nimalar?» beriladi."},
@@ -34,7 +34,7 @@ OT1.push(
  {t:"tf",q:"Matnga ko‘ra, chumolixo‘rning tishlari yo‘q.",a:true,e:"Tishlari yo‘q."},
  {t:"tf",q:"«Qalam» so‘ziga «Nimalar?» so‘rog‘i beriladi.",a:false,e:"Bitta narsa — Nima?"}]},
 
-{id:"m27",n:"35-mavzu",t:"Kim? Kimlar?",b:6,
+{id:"m27",img:["g-m27"],n:"35-mavzu",t:"Kim? Kimlar?",b:6,
  map:{c:"Shaxs so‘roqlari",br:[
   {t:"Kim?",e:"🧒",k:["bitta","bola","shaxs"],x:"Bitta shaxs nomiga «Kim?» so‘rog‘i beriladi."},
   {t:"Kimlar?",e:"👨‍👩‍👧",k:["ko‘p","bolalar","shaxslar"],x:"Bir nechta shaxsga «Kimlar?» beriladi."},
@@ -51,7 +51,7 @@ OT1.push(
  {t:"tf",q:"Hayvon nomlariga «Kim?» so‘rog‘i beriladi.",a:false,e:"Hayvonlarga «Nima?» beriladi."},
  {t:"tf",q:"Bittadan ortiq shaxs nomiga «Kimlar?» beriladi.",a:true,e:"Darslik qoidasi."}]},
 
-{id:"m28",n:"36–37-mavzu",t:"Shaxs va narsa nomlarini aniqlash",b:6,
+{id:"m28",img:["g-m28"],n:"36–37-mavzu",t:"Shaxs va narsa nomlarini aniqlash",b:6,
  map:{c:"Aniqlaymiz",br:[
   {t:"Dastyor qiz",e:"🧹",k:["suv quyadi","yordam","uy ishi"],x:"Dastyor qiz uy ishlariga yordam beradi."},
   {t:"Sehrli qalam",e:"🖍️",k:["Sherzod","baliq","ertak"],x:"Sherzod chizgan baliqqa jon kiradi."},
@@ -68,7 +68,7 @@ OT1.push(
  {t:"tf",q:"«Doshqozon» — to‘y va marosimda taom tayyorlanadigan katta qozon.",a:true,e:"Darslik eslatmasi."},
  {t:"tf",q:"«Duradgor» narsa nomini bildiradi.",a:false,e:"Duradgor — usta, ya’ni shaxs."}]},
 
-{id:"m29",n:"38-mavzu",t:"Xushmuomalalik so‘zlari",b:6,
+{id:"m29",img:["g-m29"],n:"38-mavzu",t:"Xushmuomalalik so‘zlari",b:6,
  map:{c:"Shirin so‘z",br:[
   {t:"Salom",e:"👋",k:["uchrashuv","dastlabki","assalom"],x:"Uchrashganda avval «Assalomu alaykum» deymiz."},
   {t:"Iltimos",e:"🙏",k:["so‘rash","istak","murojaat"],x:"Istak bildirganda «iltimos» deymiz."},
@@ -85,7 +85,7 @@ OT1.push(
  {t:"tf",q:"Onasi nonushta tayyorlasa, Umar «rahmat» deyishi o‘rinli.",a:true,e:"Minnatdorlik bildiriladi."},
  {t:"tf",q:"«Iltimos» so‘zi faqat urishganda aytiladi.",a:false,e:"U xushmuomala murojaat so‘zi."}]},
 
-{id:"m30",n:"39–40-mavzu",t:"Ism, familiya va sharif",b:7,
+{id:"m30",img:["g-m30"],n:"39–40-mavzu",t:"Ism, familiya va sharif",b:7,
  map:{c:"Bosh harf",br:[
   {t:"Ism",e:"🪪",k:["Akmal","Aziza","bosh harf"],x:"Kishi ismi doim bosh harf bilan yoziladi."},
   {t:"Familiya",e:"👪",k:["-ov, -ova","-yev, -yeva","oila"],x:"Qizlar familiyasi -ova, -yeva; o‘g‘il bolalarniki -ov, -yev bilan tugaydi."},

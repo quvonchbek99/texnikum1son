@@ -1877,5 +1877,29 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki it o'z vazifasini bajarmadi", "Chunki it olmalarni yeb qo'ydi", "Chunki it o'g'rini topib, quvib yubordi"],
     javob: 0,
     izoh: "Qo'riqchining vazifasi xavfni vaqtida sezish va bog'ni himoya qilishdir. Uxlab qolgan it bu mas'uliyatni bajarmagan, shu sababli dehqon norozi bo'ldi."
+  },
+  {
+    id: "ez-227", mavzu: "hamkorlik", sarlavha: "Qayiq va eshkak",
+    matn: "Ikki do'st qayiqda daryo bo'ylab suzmoqchi bo'lib, eshkaklarni bo'lishib olishdi. Biri qayiqni o'ng tomonga, ikkinchisi chap tomonga tortdi, shu sabab qayiq bir joyda aylanib qoldi. Ular bir-birini ayblab, vaqtni behuda o'tkazishdi. Keyin ular bir tomonga qarab, birgalikda eshkak eshishga kelishib olishdi va qayiq tez oldinga siljidi.",
+    savol: "Qayiq nima uchun tez oldinga siljidi?",
+    variantlar: ["Chunki daryo oqimi kuchayib ketdi", "Chunki ikki do'st birgalikda bir tomonga eshkak eshdi", "Chunki qayiq yengil bo'lib qoldi"],
+    javob: 1,
+    izoh: "Kuchlar bir yo'nalishga yo'naltirilganda natija tez chiqadi. Har kim o'z tomoniga tortganda qayiq aylanib qolgan edi, birgalikda harakat esa uni oldinga olib bordi."
+  },
+  {
+    id: "ez-228", mavzu: "ehtiyotkorlik", sarlavha: "Ochko'z baliq",
+    matn: "Daryoda bir yosh baliq suzib yurardi. Bir kuni u suv yuzasida to'q rangli, yumshoq bir yem ko'rib qoldi. Yem ostida ingichka ip va uchida o'tkir ilmoq yashirinib turardi. Baliq yemni tekshirmasdan shoshilib yutdi va ilmoqqa ilinib qoldi.",
+    savol: "Baliq nima uchun qarmoqqa ilindi?",
+    variantlar: ["Chunki u yemni ko'rib, shoshilib yutdi", "Chunki daryo suvi juda sayoz edi", "Chunki baliq qarmoqni oldindan tanigan edi"],
+    javob: 0,
+    izoh: "Shoshqaloqlik va ehtiyotsizlik xavfli. Yemni ehtiyotkorlik bilan tekshirmagan baliq ilmoqqa ilindi."
+  },
+  {
+    id: "ez-229", mavzu: "hamkorlik", sarlavha: "Ikki ot va yuk",
+    matn: "Ikki ot savdogarning yukini shaharga olib borardi. Birinchi ot yengil yuk ko'tarardi va ikkinchi otga yordam berishdan bosh tortdi. Yo'lning yarmida ikkinchi ot og'ir yukdan toliqib yiqildi. Savdogar barcha yukni birinchi otning ustiga ortdi va u ham oxir-oqibat yo'lda qoldi.",
+    savol: "Nima uchun oxirida barcha yuk birinchi otning ustiga ortildi?",
+    variantlar: ["Chunki u ikkinchi otga yordam berishdan bosh tortgan edi va ikkinchi ot yiqilib qolgan edi", "Chunki savdogar uni eng kuchli ot deb hisobladi", "Chunki yo'l juda tekis va qisqa edi"],
+    javob: 0,
+    izoh: "Yordam berishdan bosh tortgan kishi, vaqt kelib o'zi ham yolg'iz qolishi mumkin. Og'irlik jamoada bo'lishilganda yengil bo'ladi."
   }
 ];
