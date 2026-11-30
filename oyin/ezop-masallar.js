@@ -1869,5 +1869,13 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Ichki nizo kuchni yeydi. Ayiq va bo'ri bir-biri bilan janjallashib, o'zlariga zarar yetkazdi va tulki uchun yo'l ochib berdi."
+  },
+  {
+    id: "ez-226", mavzu: "mas'uliyat", sarlavha: "Qo'riqchi it",
+    matn: "Dehqon bog'ini o'g'rilardan saqlash uchun itini bog'ga qo'yib, kechasi qo'riqlashni buyurdi. Tun yarmida bog'dan bir necha savat olma o'g'irlanib ketdi. Ertalab dehqon itni uxlab yotgan holda topdi, it esa unga dumini chayqab qarab qo'ydi. Dehqon: \"Sen qo'riqlashing kerak edi-ku!\" dedi.",
+    savol: "Dehqon itdan nima uchun norozi bo'ldi?",
+    variantlar: ["Chunki it o'z vazifasini bajarmadi", "Chunki it olmalarni yeb qo'ydi", "Chunki it o'g'rini topib, quvib yubordi"],
+    javob: 0,
+    izoh: "Qo'riqchining vazifasi xavfni vaqtida sezish va bog'ni himoya qilishdir. Uxlab qolgan it bu mas'uliyatni bajarmagan, shu sababli dehqon norozi bo'ldi."
   }
 ];
