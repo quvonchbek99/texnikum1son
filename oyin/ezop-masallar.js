@@ -1901,5 +1901,37 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u ikkinchi otga yordam berishdan bosh tortgan edi va ikkinchi ot yiqilib qolgan edi", "Chunki savdogar uni eng kuchli ot deb hisobladi", "Chunki yo'l juda tekis va qisqa edi"],
     javob: 0,
     izoh: "Yordam berishdan bosh tortgan kishi, vaqt kelib o'zi ham yolg'iz qolishi mumkin. Og'irlik jamoada bo'lishilganda yengil bo'ladi."
+  },
+  {
+    id: "ez-230", mavzu: "ahloq", sarlavha: "Quyon va tulki",
+    matn: "Tulki quyonni tutmoqchi bo'lib, unga yaqinlashdi va mehr bilan dedi: \"Men sening eng yaxshi do'stingman, ertaga birga bog'ga boramiz.\" Quyon esa bu gapga darhol ishonmadi. U o'tgan oy tulki ham bir necha qushni xuddi shunday va'da bilan aldab, tutib olganini eshitgan edi. Shuning uchun quyon jilmaygancha orqaga chekindi va uzoqlashib ketdi.",
+    savol: "Quyon nima uchun tulkining va'dasiga ishonmadi?",
+    variantlar: ["Chunki tulki ilgari shunday va'da bilan boshqalarni aldagan edi", "Chunki quyon bog'ga borishni xohlamasdi", "Chunki tulki juda kichik va zaif edi"],
+    javob: 0,
+    izoh: "Kishi o'tmishda boshqalarni aldagan bo'lsa, uning yangi va'dalariga ehtiyot bo'lish kerak. Ishonch oldingi xatti-harakatlarga qarab quriladi."
+  },
+  {
+    id: "ez-231", mavzu: "mehnat", sarlavha: "Chol va daraxt",
+    matn: "Qari chol bog'da yangi ko'chat ekayotgan edi. Yonidan o'tayotgan yigit hayron bo'lib so'radi: \"Bu daraxt meva berguncha yillar o'tadi, sen esa umringning oxiriga yaqinlashding-ku, nega ekyapsan?\" Chol boshini ko'tarib javob berdi: \"Mening bobolarim ekkan daraxtlarning mevasini men yedim. Men ham shuni kelajak avlodlar uchun qilyapman.\" Yigit o'ylanib qoldi va o'sha kuni o'z hovlisiga ham ko'chat ekdi.",
+    savol: "Chol nima uchun daraxt ekdi?",
+    variantlar: ["Kelajakdagi avlodlar ham undan foyda olishi uchun", "Shu kunning o'zida meva yeb, dam olish uchun", "Yigitni xafa qilish va ishidan to'xtatish uchun"],
+    javob: 0,
+    izoh: "Chol o'z foydasini emas, keyingi avlodlar foydasini o'yladi. Yaxshi ish ko'pincha uzoq kelajak uchun qilinadi."
+  },
+  {
+    id: "ez-232", mavzu: "mehnat", sarlavha: "Omad va sayohatchi",
+    matn: "Yo'l bo'yidagi soya daraxt tagida bir sayohatchi charchab uxlab qolgan edi. Shu payt uning yonidan Omad o'tib borardi va uni uyg'otib, yaqin atrofda tilla to'la sandiq ko'milganini aytdi. Sayohatchi ko'zini ham ochmay: \"Hali bir oz dam olay, keyin o'zim topaman\", dedi va uxlashda davom etdi. Omad jim qolib, o'z yo'lida davom etdi.",
+    savol: "Sayohatchi nega tilla sandiqni topa olmadi?",
+    variantlar: ["Chunki u izlashni boshlamay, dam olishni davom ettirdi", "Chunki tilla sandiq yo'q edi", "Chunki Omad uni ataylab aldagan edi"],
+    javob: 0,
+    izoh: "Xazinani faqat harakat qilib izlaganlar topishi mumkin. Dam olib kutish esa boylikka olib kelmaydi."
+  },
+  {
+    id: "ez-233", mavzu: "moslashuvchanlik", sarlavha: "Daryo va qattiq tosh",
+    matn: "Tog' etagidan tez oqib tushgan daryo yo'lida katta, qattiq tosh turardi. Tosh o'zining bardoshliligiga maqtanib, daryoni to'xtatishga qat'iy bel bog'ladi. Daryo esa tezligini pasaytirmay, toshga to'qnashgach, uning atrofidan egilib o'tib ketaverdi. Yillar o'tib, tosh shu oqimda ishqalanib, shakli o'zgarib, silliqlanib ketdi.",
+    savol: "Daryo nima uchun toshni yengib o'tdi?",
+    variantlar: ["Chunki egiluvchan bo'lib, qarshilik bilan kurashmasdan yo'l topdi", "Chunki tosh daryodan qo'rqib, yo'lidan chekindi", "Chunki tosh daryoni o'zi xohlagandek oqishga ruxsat berdi"],
+    javob: 0,
+    izoh: "Daryo to'siqqa qarshi bosh urmadi, balki egilib o'z yo'lini topdi. Egiluvchanlik ko'pincha qattiqlikdan kuchliroq bo'ladi."
   }
 ];

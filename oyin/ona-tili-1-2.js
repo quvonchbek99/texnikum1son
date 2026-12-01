@@ -102,7 +102,7 @@ OT1.push(
  {t:"tf",q:"«Lola» ism bo‘lsa bosh harf bilan, gul bo‘lsa kichik harf bilan yoziladi.",a:true,e:"Ism — atoqli nom."},
  {t:"tf",q:"Familiya kichik harf bilan yoziladi.",a:false,e:"Familiya bosh harf bilan."}]},
 
-{id:"m31",n:"41-mavzu",t:"Joy nomlarining yozilishi",b:7,
+{id:"m31",img:["g-m31"],n:"41-mavzu",t:"Joy nomlarining yozilishi",b:7,
  map:{c:"Joy nomlari",br:[
   {t:"Bosh harf",e:"🔠",k:["gap boshi","o‘rtasi","oxiri"],x:"Joy nomlari gapning istalgan joyida bosh harf bilan yoziladi."},
   {t:"Shahar va qishloq",e:"🏙️",k:["Toshkent","Xumson","ko‘cha"],x:"Toshkent shahri, Xumson qishlog‘i."},
@@ -119,7 +119,7 @@ OT1.push(
  {t:"tf",q:"Daryo nomi gap o‘rtasida kichik harf bilan yoziladi.",a:false,e:"Har doim bosh harf bilan."},
  {t:"tf",q:"«Chorvoq» — suv omborining nomi.",a:true,e:"Chorvoq suv ombori."}]},
 
-{id:"m32",n:"42-mavzu",t:"Yurtimizdagi joy nomlari",b:7,
+{id:"m32",img:["g-m32"],n:"42-mavzu",t:"Yurtimizdagi joy nomlari",b:7,
  map:{c:"Yurtim nomlari",br:[
   {t:"Qo‘shnilar",e:"🗺️",k:["Qozog‘iston","Tojikiston","beshta"],x:"O‘zbekiston beshta davlat bilan chegaradosh."},
   {t:"Beruniy",e:"🔭",k:["olim","shahar","metro bekati"],x:"Abu Rayhon Beruniy nomida shahar va bekat bor."},
@@ -136,7 +136,7 @@ OT1.push(
  {t:"tf",q:"Joy nomlari buyuk kishilar nomi bilan ham atalishi mumkin.",a:true,e:"Masalan: Navoiy viloyati."},
  {t:"tf",q:"Misr O‘zbekiston bilan chegaradosh.",a:false,e:"Misr uzoqda joylashgan."}]},
 
-{id:"m33",n:"43–44-mavzu",t:"Hayvonlarga qo‘yilgan nomlar",b:7,
+{id:"m33",img:["g-m33"],n:"43–44-mavzu",t:"Hayvonlarga qo‘yilgan nomlar",b:7,
  map:{c:"Laqab",br:[
   {t:"Laqab",e:"🏷️",k:["atab qo‘yilgan","bosh harf","jonivor"],x:"Jonivorlarga atab qo‘yilgan nom bosh harf bilan yoziladi."},
   {t:"Hayvon nomi",e:"🐈",k:["mushuk","it","kichik harf"],x:"Hayvon nomi kichik harf bilan: mushuk. Laqabi: Malla."},
@@ -153,7 +153,7 @@ OT1.push(
  {t:"tf",q:"«Malla» mushukning nomi bo‘lsa, bosh harf bilan yoziladi.",a:true,e:"Laqab."},
  {t:"tf",q:"«It» so‘zi gap o‘rtasida doim bosh harf bilan yoziladi.",a:false,e:"Hayvon turi kichik harfda."}]},
 
-{id:"m34",n:"45-mavzu",t:"Bosh harfni takrorlaymiz",b:7,
+{id:"m34",img:["g-m34"],n:"45-mavzu",t:"Bosh harfni takrorlaymiz",b:7,
  map:{c:"Takrorlash",br:[
   {t:"Ismlar",e:"🧒",k:["Ayub","Erkin","Gulbahor"],x:"Ismlar bosh harf bilan."},
   {t:"Joylar",e:"🗺️",k:["Olmazor","Bo‘rijar","Kattabog‘"],x:"Tuman, kanal, qishloq nomlari bosh harf bilan."},
@@ -170,7 +170,7 @@ OT1.push(
  {t:"tf",q:"Gapning birinchi so‘zi bosh harf bilan yoziladi.",a:true,e:"Qoida."},
  {t:"tf",q:"Shahar nomi faqat gap boshida bosh harf bilan yoziladi.",a:false,e:"Har joyda bosh harf bilan."}]},
 
-{id:"m35",n:"46-mavzu",t:"Harakat bildiruvchi so‘zlar",b:8,
+{id:"m35",img:["g-m35"],n:"46-mavzu",t:"Harakat bildiruvchi so‘zlar",b:8,
  map:{c:"Harakat",br:[
   {t:"Nima qildi?",e:"⏪",k:["o‘tgan","chaldi","pishirdi"],x:"«Chaldi» — Nima qildi?"},
   {t:"Nima qilyapti?",e:"▶️",k:["hozir","o‘qiyapti","suzyapti"],x:"«O‘qiyapti» — Nima qilyapti?"},
@@ -187,7 +187,7 @@ OT1.push(
  {t:"tf",q:"«O‘qiyapti» so‘zi narsaning rangini bildiradi.",a:false,e:"Harakatni bildiradi."},
  {t:"tf",q:"Harakat so‘zlari «Nima qildi?» kabi so‘roqlarga javob bo‘ladi.",a:true,e:"Qoida."}]},
 
-{id:"m36",n:"47-mavzu",t:"Harakat so‘zlarini aniqlash",b:8,
+{id:"m36",img:["g-m36"],n:"47-mavzu",t:"Harakat so‘zlarini aniqlash",b:8,
  map:{c:"Kim nima qiladi?",br:[
   {t:"Ovoz",e:"🔊",k:["chirillaydi","vizillaydi","gumburlaydi"],x:"Ovozga oid harakatdan kim yoki nimaligini bilsa bo‘ladi."},
   {t:"Gapirish",e:"🗣️",k:["pichirlaydi","gapiradi","qichqiradi"],x:"Bu so‘zlarda ovoz kuchi har xil."},
@@ -204,7 +204,7 @@ OT1.push(
  {t:"tf",q:"Ba’zan harakat so‘zidan uni kim yoki nima bajarayotganini bilib olish mumkin.",a:true,e:"Masalan: chirqillaydi."},
  {t:"tf",q:"«Pichirlaydi» juda baland ovozda gapirishni bildiradi.",a:false,e:"Juda past ovozda."}]},
 
-{id:"m37",n:"48-mavzu",t:"Nima qildi? Nima qiladi? Nima qilyapti?",b:8,
+{id:"m37",img:["g-m37"],n:"48-mavzu",t:"Nima qildi? Nima qiladi? Nima qilyapti?",b:8,
  map:{c:"Harakat so‘roqlari",br:[
   {t:"Hayvon ovozi",e:"🐄",k:["ma’raydi","vovullaydi","sayraydi"],x:"Har bir jonivorning o‘ziga xos ovozi bor."},
   {t:"Qushlar",e:"🐦",k:["uchadi","sakraydi","chirqillaydi"],x:"Chumchuq uchadi, sakraydi, chirqillaydi."},
@@ -221,7 +221,7 @@ OT1.push(
  {t:"tf",q:"«Yozdi» so‘ziga «Nima qildi?» so‘rog‘i beriladi.",a:true,e:"O‘tgan harakat."},
  {t:"tf",q:"Toshbaqa uchadi.",a:false,e:"Toshbaqa sudraladi."}]},
 
-{id:"m38",n:"49-mavzu",t:"Belgi bildiruvchi so‘zlar",b:8,
+{id:"m38",img:["g-m38"],n:"49-mavzu",t:"Belgi bildiruvchi so‘zlar",b:8,
  map:{c:"Belgi",br:[
   {t:"O‘lcham",e:"📏",k:["uzun","qisqa","katta"],x:"Uzun, qisqa, katta — belgi so‘zlari."},
   {t:"Qarama-qarshi",e:"↔️",k:["oq-qora","baland-past","issiq-sovuq"],x:"Belgi so‘zlari orasida qarama-qarshi ma’nolilari bor."},
@@ -238,7 +238,7 @@ OT1.push(
  {t:"tf",q:"«Oq» va «qora» qarama-qarshi ma’noli so‘zlar.",a:true,e:"Darslik misoli."},
  {t:"tf",q:"«Yugurdi» belgi bildiruvchi so‘z.",a:false,e:"U harakat so‘zi."}]},
 
-{id:"m39",n:"50–52-mavzu",t:"Rang, ta’m, hajm va xususiyat",b:8,
+{id:"m39",img:["g-m39"],n:"50–52-mavzu",t:"Rang, ta’m, hajm va xususiyat",b:8,
  map:{c:"Qanday? Qanaqa?",br:[
   {t:"Rang",e:"🎨",k:["yashil","moviy","oppoq"],x:"Belgi so‘zi rang-tusni bildiradi."},
   {t:"Ta’m",e:"🍋",k:["shirin","nordon","achchiq"],x:"Belgi so‘zi ta’m-mazani bildiradi."},
@@ -255,7 +255,7 @@ OT1.push(
  {t:"tf",q:"Narsaning belgisini aytsak, uni tanib olish osonlashadi.",a:true,e:"Darslik qoidasi."},
  {t:"tf",q:"«Katta» so‘zi sanoqni bildiradi.",a:false,e:"Hajm belgisini bildiradi."}]},
 
-{id:"m40",n:"53-mavzu",t:"Sanoq, miqdor va tartib",b:9,
+{id:"m40",img:["g-m40"],n:"53-mavzu",t:"Sanoq, miqdor va tartib",b:9,
  map:{c:"Sonlar",br:[
   {t:"Necha?",e:"5️⃣",k:["sanoq","besh","baho"],x:"Sanoq so‘zi «Necha?» so‘rog‘iga javob bo‘ladi."},
   {t:"Nechta?",e:"📚",k:["miqdor","sakkizta","qancha?"],x:"Miqdor so‘zi «Nechta? Qancha?» so‘rog‘iga javob bo‘ladi."},
@@ -272,7 +272,7 @@ OT1.push(
  {t:"tf",q:"«Birinchi» so‘zi tartibni bildiradi.",a:true,e:"Nechanchi?"},
  {t:"tf",q:"«O‘ttiz» so‘zi narsaning rangini bildiradi.",a:false,e:"Sanoqni bildiradi."}]},
 
-{id:"m41",n:"54-mavzu",t:"-ta qo‘shimchasi va «nafar»",b:9,
+{id:"m41",img:["g-m41"],n:"54-mavzu",t:"-ta qo‘shimchasi va «nafar»",b:9,
  map:{c:"Miqdor",br:[
   {t:"-ta",e:"➕",k:["to‘rtta","o‘nta","miqdor"],x:"Sanoq so‘ziga -ta qo‘shilsa, narsa miqdori bildiriladi."},
   {t:"Narsalar",e:"🍎",k:["uchta olma","o‘nta nok","nechta?"],x:"Narsalar uchun -ta ishlatiladi."},
@@ -289,7 +289,7 @@ OT1.push(
  {t:"tf",q:"Shaxslarni sanaganda «nafar» so‘zi ishlatiladi.",a:true,e:"Darslik qoidasi."},
  {t:"tf",q:"«Uchta olma» noto‘g‘ri birikma.",a:false,e:"Narsalarga -ta to‘g‘ri."}]},
 
-{id:"m42",n:"55–56-mavzu",t:"Tartib bildiruvchi so‘zlar",b:9,
+{id:"m42",img:["g-m42"],n:"55–56-mavzu",t:"Tartib bildiruvchi so‘zlar",b:9,
  map:{c:"Tartib",br:[
   {t:"-inchi, -nchi",e:"🔢",k:["beshinchi","ikkinchi","qo‘shimcha"],x:"Sanoq so‘ziga -inchi, -nchi qo‘shilsa, tartib hosil bo‘ladi."},
   {t:"Joy tartibi",e:"🪑",k:["qator","parta","uchinchi sinf"],x:"Nechanchi qator, nechanchi parta."},
