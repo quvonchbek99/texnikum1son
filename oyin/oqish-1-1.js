@@ -1,6 +1,6 @@
 window.OQ1 = window.OQ1 || [];
 OQ1.push(
-{id:"m1",n:"Kirish",t:"O‘qishni bilsang o‘zing",b:1,
+{id:"m1",img:["../xarita-img/oqish-1-m1"],n:"Kirish",t:"O‘qishni bilsang o‘zing",b:1,
  map:{c:"O‘qish",br:[
   {t:"Mustaqillik",e:"📖",k:["o‘zim o‘qiyman","yordamsiz","quvonch"],x:"O‘qishni bilsak, birovdan yordam kutmaymiz."},
   {t:"Yaqinlar",e:"👵",k:["oyi","buvi","opa"],x:"O‘qishni bilmagan bola yaqinlaridan o‘qib berishni so‘raydi."},
@@ -17,7 +17,7 @@ OQ1.push(
  {t:"tf",q:"O‘qishni bilgan bola kitobni o‘zi o‘qiy oladi.",a:true,e:"Yordam kutmaydi."},
  {t:"tf",q:"She’rda o‘qishni bilish keraksiz deyilgan.",a:false,e:"«Qanday yaxshi, qanday soz»."}]},
 
-{id:"m2",n:"2-dars",t:"Siz sevgan odamlar makoni",b:1,
+{id:"m2",img:["../xarita-img/oqish-1-m2"],n:"2-dars",t:"Siz sevgan odamlar makoni",b:1,
  map:{c:"Vatan",br:[
   {t:"Tug‘ilgan joy",e:"🏡",k:["o‘sgan joy","ota-bobolar","diyor"],x:"Vatan — inson tug‘ilib o‘sgan joy."},
   {t:"Kichik Vatan",e:"🏘️",k:["xonadon","mahalla","qishloq"],x:"Uy, mahalla, qishloq, shahar — kichik Vatan."},
@@ -34,7 +34,7 @@ OQ1.push(
  {t:"tf",q:"Matnga ko‘ra, Vatanning har qarich yeri muqaddas.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Insonning Vatani juda ko‘p bo‘ladi.",a:false,e:"Vatan yagona."}]},
 
-{id:"m3",n:"3-dars",t:"O‘zbekiston — ozod diyor",b:1,
+{id:"m3",img:["../xarita-img/oqish-1-m3"],n:"3-dars",t:"O‘zbekiston — ozod diyor",b:1,
  map:{c:"Ozod Vatan",br:[
   {t:"Ozod diyor",e:"🇺🇿",k:["O‘zbekiston","buyuk","ko‘rkam"],x:"She’rda O‘zbekiston ko‘rkam va buyuk Vatan deb ta’riflanadi."},
   {t:"Zar tuproq",e:"🌾",k:["hosildor","oltin","yer"],x:"Tuprog‘i oltindek, juda hosildor."},
@@ -51,7 +51,7 @@ OQ1.push(
  {t:"tf",q:"She’rda O‘zbekiston ozod diyor deb atalgan.",a:true,e:"«O‘zbekiston — ozod diyor»."},
  {t:"tf",q:"«Bog‘» so‘zida birinchi harfni t ga almashtirsak, «tog‘» chiqadi.",a:true,e:"bog‘ — tog‘."}]},
 
-{id:"m4",n:"4-dars",t:"Vatan himoyachilari",b:1,
+{id:"m4",img:["../xarita-img/oqish-1-m4"],n:"4-dars",t:"Vatan himoyachilari",b:1,
  map:{c:"14-yanvar",br:[
   {t:"Bayram",e:"🎉",k:["14-yanvar","muhim sana","nishonlash"],x:"14-yanvar — Vatan himoyachilari kuni."},
   {t:"Qurolli Kuchlar",e:"🪖",k:["tashkil etilgan","armiya","askar"],x:"Shu kuni O‘zbekiston Qurolli Kuchlari tashkil etilgan."},
@@ -68,7 +68,7 @@ OQ1.push(
  {t:"tf",q:"14-yanvar askarlar bayrami hisoblanadi.",a:true,e:"Vatan himoyachilari kuni."},
  {t:"tf",q:"Matnga ko‘ra, yigit-qizlarning yurtga aloqasi yo‘q.",a:false,e:"Ular yurt tayanchi."}]},
 
-{id:"m5",n:"5-dars",t:"Yurt qalqonlari",b:1,
+{id:"m5",img:["../xarita-img/oqish-1-m5"],n:"5-dars",t:"Yurt qalqonlari",b:1,
  map:{c:"Biz askarmiz",br:[
   {t:"Yosh askar",e:"🪖",k:["mard","maydon","jasur"],x:"«Bizlar yosh askar, mard-u maydonmiz»."},
   {t:"Qalqon",e:"🛡️",k:["himoyachi","ko‘ks","qo‘riqchi"],x:"Ona Vatanga ko‘ksimiz qalqon."},
@@ -85,7 +85,7 @@ OQ1.push(
  {t:"tf",q:"She’rda Vatanni asrash oliy burch deyilgan.",a:true,e:"She’r misrasi."},
  {t:"tf",q:"O‘qituvchi yosh avlodga bilim berib, yurtga xizmat qilmaydi.",a:false,e:"U ham yurtga xizmat qiladi."}]},
 
-{id:"m6",n:"6-dars",t:"O‘zbekiston — jonajon yurtim",b:1,
+{id:"m6",img:["../xarita-img/oqish-1-m6"],n:"6-dars",t:"O‘zbekiston — jonajon yurtim",b:1,
  map:{c:"Shaharlarimiz",br:[
   {t:"Toshkent",e:"🏙️",k:["poytaxt","binolar","xiyobon"],x:"Toshkent — poytaxt, chiroyli bino va bog‘lari ko‘p."},
   {t:"Samarqand",e:"🕌",k:["Registon","uch madrasa","Sharq mo‘jizasi"],x:"Registonni Tillakori, Ulug‘bek va Sherdor madrasalari qurshaydi."},
@@ -102,7 +102,7 @@ OQ1.push(
  {t:"tf",q:"Buxoroda qadimiy me’moriy yodgorliklar saqlangan.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Xiva Vatanimiz poytaxtidir.",a:false,e:"Poytaxt — Toshkent."}]},
 
-{id:"m7",n:"7-dars",t:"Men — shu yurtning bo‘lagi",b:1,
+{id:"m7",img:["../xarita-img/oqish-1-m7"],n:"7-dars",t:"Men — shu yurtning bo‘lagi",b:1,
  map:{c:"Vatanim bor",br:[
   {t:"Baxt",e:"😊",k:["Vatan","shodlik","faxr"],x:"«Vatanim bor — baxtim bor»."},
   {t:"Xizmat",e:"🤲",k:["el","yordam","quvvat"],x:"Elga xizmat qilib, diliga quvvat bo‘laman."},

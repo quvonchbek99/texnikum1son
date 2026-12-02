@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arqon tortish — har bir mavzu bo'yicha 1–10 jamoa · Texnikum e-bazasi</title>
-<meta name="description" content="Arqon tortish o'yini: matematika (110 ta mavzu), boshqa fanlar va avtotest savollari, 1 dan 10 tagacha jamoa (yoki robotga qarshi), 3 daraja va o'sib boruvchi rejim. Savollar generatordan har safar yangi; xato javobda yechim ko'rsatiladi. Proyektor va aqlli doska uchun eng katta shrift.">
+<meta name="description" content="Arqon tortish o'yini: mantiq, tillar, tabiiy va ijtimoiy fanlar, avtotest savollari, 1 dan 10 tagacha jamoa (yoki robotga qarshi), 3 daraja va o'sib boruvchi rejim. Savollar generatordan har safar yangi; xato javobda yechim ko'rsatiladi. Proyektor va aqlli doska uchun eng katta shrift.">
 <link rel="canonical" href="https://kuvonch.uz/arqon.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kuvonch Academy">
-<meta property="og:title" content="Arqon tortish — matematik jamoaviy o'yin">
-<meta property="og:description" content="110 ta mavzu, 1–10 jamoa, 3 daraja. To'g'ri javob — arqon sizga tortiladi, xato — yechim ko'rsatiladi.">
+<meta property="og:title" content="Arqon tortish — jamoaviy sinf o'yini">
+<meta property="og:description" content="1–10 jamoa, 3 daraja. To'g'ri javob — arqon sizga tortiladi, xato — yechim ko'rsatiladi.">
 <meta property="og:url" content="https://kuvonch.uz/arqon.html">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <meta name="theme-color" content="#0b1220">
@@ -228,9 +228,9 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
 <main id="setup">
 <section class="card" id="cTopic">
 <h2><span class="num">1</span>Mavzu</h2>
-<p class="sub">Matematika, boshqa fanlar (mantiq, ingliz va rus tili, fizika, kimyo, biologiya, geografiya, tarix, informatika, ona tili) yoki avtotest — bitta yoki bir nechta mavzu tanlang. Savollar har safar yangi chiqadi.</p>
+<p class="sub" id="tSub">Fanlar (mantiq, ingliz va rus tili, fizika, kimyo, biologiya, geografiya, tarix, informatika, ona tili) yoki avtotest — bitta yoki bir nechta mavzu tanlang. Savollar har safar yangi chiqadi.</p>
 <div class="selbar"><div id="selChips" class="chips"></div><button type="button" id="selClear" class="btn small">Tozalash</button></div>
-<input id="tSearch" class="field" type="search" placeholder="🔎 Mavzu qidirish: logarifm, kasr, lug'at, fizika, yo'l belgilari…" aria-label="Mavzu qidirish" autocomplete="off">
+<input id="tSearch" class="field" type="search" placeholder="🔎 Mavzu qidirish: lug'at, fizika, yo'l belgilari…" aria-label="Mavzu qidirish" autocomplete="off">
 <div id="tList" class="tlist" role="list"></div>
 </section>
 
@@ -316,8 +316,8 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
 <div class="toast" id="toast"></div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261125a"></script>
-<script src="ka-mavzular.js?v=20261125a"></script>
+<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-mavzular.js?v=20261202m"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script src="ka-savollar-2.js"></script>
@@ -337,6 +337,7 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
   "use strict";
   // Mavzular katalogi barcha sinf o'yinlari bilan umumiy (ka-mavzular.js): 258 mavzu, 20 fan + o'qituvchining o'z savollari
   var MV = window.KA_MAVZU;
+  if (MV.REJIM === "mat") { document.getElementById("tSub").textContent = "Matematika mavzularidan bitta yoki bir nechtasini tanlang. Savollar har safar yangi chiqadi."; document.getElementById("tSearch").placeholder = "🔎 Mavzu qidirish: logarifm, kasr, foiz…"; }
   // 📗 test bazasi savollarida javob varianti yo'q — Arqon tortishda (variantli o'yin) ko'rsatilmaydi
   var TOPICS = MV.TOPICS.filter(function (t) { return !MV.isOpen(t[0]); }), GROUPS = MV.GROUPS;
   function needGen(id) { return !(window.kaSavol && window.kaSavol.has(id)); }
@@ -348,7 +349,7 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
   var KEYS = [["1", "2", "3", "4"], ["7", "8", "9", "0"], ["q", "w", "e", "r"], ["u", "i", "o", "p"]];
   var ROBOT_MS = { 1: 9500, 2: 7500, 3: 5800 };
   var LS = "ka.arqon.v1";
-  var TITLE = {}; TOPICS.forEach(function (t) { TITLE[t[0]] = t[1]; });
+  var TITLE = {}; Object.keys(MV.TITLE).forEach(function (id) { if (!MV.isOpen(id)) TITLE[id] = MV.TITLE[id]; });
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -369,11 +370,12 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
   /* ---------------- sozlamalar ---------------- */
   var cfg = { topics: [], n: 2, lvl: "2", mode: "race", qn: 10, min: 5, steps: 5, qsec: 30, exp: 0, combo: true, sound: true, full: true, names: [], kr: "", kn: 30 };
   try { var sv = JSON.parse(localStorage.getItem(LS) || "null"); if (sv) for (var k in sv) if (k in cfg) cfg[k] = sv[k]; } catch (e) {}
+  if (MV.yukla) cfg.topics = MV.yukla(LS, cfg.topics); // matematika va umumiy tanlov alohida
   var qp = /[?&]mavzu=([a-z0-9,]+)/i.exec(location.search);
   if (qp) cfg.topics = qp[1].split(",").filter(function (id) { return TITLE[id]; });
   cfg.topics = cfg.topics.filter(function (id) { return TITLE[id]; });
   var np = /[?&]n=(\d+)/.exec(location.search); if (np) cfg.n = Math.max(1, Math.min(10, +np[1]));
-  function saveCfg() { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) {} }
+  function saveCfg() { if (MV.saqla) return MV.saqla(LS, cfg); try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) {} }
 
   function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 2200); }
 
@@ -382,6 +384,7 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
     var box = $("#tList"), html = "";
     GROUPS.forEach(function (gn, gi) {
       var rows = TOPICS.filter(function (t) { return t[2] === gi; });
+      if (!rows.length) return;
       html += '<details class="tg" data-g="' + gi + '"' + (rows.some(function (t) { return cfg.topics.indexOf(t[0]) > -1; }) ? " open" : "") + '><summary><span>' + esc(gn) + '</span><span class="cnt"></span><button type="button" class="all">Hammasi</button></summary><div class="trows">' +
         rows.map(function (t) { return '<label class="trow" data-id="' + t[0] + '" data-s="' + esc(t[1].toLowerCase()) + '"><input type="checkbox" value="' + t[0] + '"><span>' + esc(t[1]) + "</span></label>"; }).join("") + "</div></details>";
     });
@@ -574,7 +577,7 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
     if (cfg.kr && !rs.some(function (r) { return r.key === cfg.kr; })) cfg.kr = "";
     box.innerHTML = '<div class="sets"><label>📋 Guruh ro\'yxati<select id="kR"><option value="">Ro\'yxatsiz — karta raqamlari bo\'yicha</option>' + rs.map(function (r) { return '<option value="' + esc(r.key) + '"' + (r.key === cfg.kr ? " selected" : "") + ">" + esc(r.name) + " · " + r.list.length + "</option>"; }).join("") + "</select></label>" +
       (cfg.kr ? "" : '<label>👥 Sinfda nechta o\'quvchi<input id="kN" type="number" min="2" max="40" value="' + (cfg.kn || 30) + '"></label>') + "</div>" +
-      '<p class="sub" style="margin:6px 0 0">Jamoalar karta raqamlari bo\'yicha ketma-ket bo\'linadi (masalan 1–15 va 16–30). Kartalarni <a href="https://kuvonch.uz/kartalar.html" target="_blank" rel="noopener">🃏 Kuvonch kartalar</a> sahifasidan chop eting. Kamera — shu kompyuterniki yoki o\'qituvchi telefoni.</p>';
+      '<p class="sub" style="margin:6px 0 0">Jamoalar karta raqamlari bo\'yicha ketma-ket bo\'linadi (masalan 1–15 va 16–30). Kartalarni <a href="kartalar.html' + (MV.REJIM === "mat" ? "?fan=mat" : "") + '" target="_blank" rel="noopener">🃏 Kuvonch kartalar</a> sahifasidan chop eting. Kamera — shu kompyuterniki yoki o\'qituvchi telefoni.</p>';
     $("#kR").onchange = function () { cfg.kr = this.value; saveCfg(); kartBox(); };
     var kn = $("#kN"); if (kn) kn.oninput = function () { cfg.kn = Math.max(2, Math.min(40, +kn.value || 30)); saveCfg(); };
   }
@@ -1003,7 +1006,7 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
             (m.steps.length ? "<ol>" + m.steps.map(function (s) { return "<li>" + safe(s) + "</li>"; }).join("") + "</ol>" : "") + "</div>";
         }).join("") + "</details>" : "") +
       '<div class="row"><button type="button" class="go" data-x="again">🔄 Yana o\'ynash</button><button type="button" class="btn" data-x="setup">⚙️ Sozlamalar</button>' +
-      (G.topics.length === 1 ? '<a class="btn" href="https://kuvonch.uz/mashqlar.html#' + G.topics[0] + '">📘 Mavzuga qaytish</a>' : "") + "</div></div>";
+      (G.topics.length === 1 && /^[at]\d+$/.test(G.topics[0]) ? '<a class="btn" href="https://kuvonch.uz/mashqlar.html#' + G.topics[0] + '">📘 Mavzuga qaytish</a>' : "") + "</div></div>";
     ov.classList.add("on");
     $('[data-x="again"]', ov).onclick = function () { ov.classList.remove("on"); start(); };
     $('[data-x="setup"]', ov).onclick = function () { stop(); };

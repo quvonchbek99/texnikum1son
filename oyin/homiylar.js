@@ -1,7 +1,7 @@
 /*!
  * Kuvonch Academy — ☕ Buy me a coffee band + HOMIYLAR REYTINGI
  *  - Har sahifaning oxirida (footer oldidan) doimiy "Buy me a coffee" bandi
- *  - Havola/pul bilan qo'llab-quvvatlaganlar reytingi (donat.html va bosh sahifada)
+ *  - Havola/pul bilan qo'llab-quvvatlaganlar reytingi (faqat donat.html da); bandda karta raqamlari — donat-karta.js
  *  Ulash: <script src="homiylar.js"></script>  (ka-effektlar.js yuklanadigan sahifalarda avtomatik)
  *
  *  ======================= HOMIYLARNI SHU YERGA YOZING =======================
@@ -115,19 +115,20 @@ window.HOMIYLAR = [
 
   function init() { cloudList(render); }
   function render() {
-    // 1) Reyting konteyneri bo'lsa (donat.html, index.html)
+    // 1) Reyting konteyneri bo'lsa (donat.html)
     var host = document.getElementById("homiylar");
     if (host) host.innerHTML = '<div class="hm-wrap"><div class="hm-head"><h3>🏆 Homiylar reytingi</h3><small>Pul yoki havola bilan qo\'llab-quvvatlaganlar</small></div>' + statsHTML() + listHTML(host.getAttribute("data-limit") ? +host.getAttribute("data-limit") : 50) + "</div>";
     // 2) Doimiy "Buy me a coffee" bandi — footer oldidan (donat.html da shart emas)
     if (/donat\.html$/.test(location.pathname) || document.querySelector(".bmc-band") || document.getElementById("qollab")) return;
     var foot = document.querySelector("footer");
-    var top3 = rank().slice(0, 3);
     var band = document.createElement("section"); band.className = "bmc-band";
     band.innerHTML = '<div class="bmc-card"><div class="bmc-cup">☕</div><div class="bmc-txt"><b>Buy me a coffee</b><span>Kuvonch Academy bepul va reklamasiz. Bir piyola kofe narxidagi hissa — yangi o\'yin, mashq va darslarga aylanadi. 💛</span>' +
-      (top3.length ? '<div class="bmc-top">Top homiylar: ' + top3.map(function (h, i) { return "<i>" + ["🥇", "🥈", "🥉"][i] + " " + esc(h.ism) + "</i>"; }).join("") + ' <a href="donat.html#homiylar" style="color:#ffd479">reyting →</a></div>' : "") +
+      '<div data-donat-karta="ixcham"></div>' + // reyting faqat donat.html da, bu yerda karta raqamlari
       '<div class="bmc-sub"><a href="https://t.me/miir1999" target="_blank" rel="noopener">✈ Chek yuborish</a><a href="premium.html">💎 Pro obuna</a><a href="donat.html#homiylar">🏆 Homiylar reytingi</a></div></div>' +
       '<a class="bmc-btn" href="donat.html">☕ Kofe uchun qo\'llab-quvvatlash</a></div>';
     if (foot && foot.parentNode) foot.parentNode.insertBefore(band, foot); else document.body.appendChild(band);
+    if (window.kaDonatKarta) window.kaDonatKarta.chiz();
+    else { var dk = document.createElement("script"); dk.src = "donat-karta.js"; document.head.appendChild(dk); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

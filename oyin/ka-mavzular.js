@@ -85,6 +85,47 @@
   BZ.forEach(function (b) { TOPICS.push(["bz" + b[0], "📗 " + b[1], BZ_G]); });
   var bank = {}, bankP = {};
   function isOpen(id) { return /^bz/.test(id); }
+
+  /* ---------------- rejim: matematika alohida, boshqa fanlar alohida ----------------
+   * "mat" — ?fan=mat (yoki matematika bo'limi kaliti) yoki ?mavzu= faqat matematika; "all" — ?kod= (filtrsiz); qolgani (aralash ?mavzu= ham) "umumiy".
+   * Faqat tanlash ro'yxati (TOPICS, FANS) filtrlanadi: TITLE, GROUPS, prep, generatorlar to'liq qoladi. */
+  function bolimMat(k) { return !!(window.KA_BOLIM && window.KA_BOLIM.mat && window.KA_BOLIM.mat(k)); }
+  function matmi(id) { return /^(a|t)\d+$|^s\d+(m\d+)?$|^bz/.test(id) || !!(window.KA_BOLIM && window.KA_BOLIM.matId && window.KA_BOLIM.matId(id)); }
+  var REJIM = (function () {
+    var s = location.search; if (/[?&]kod=/.test(s)) return "all";
+    var f = ((/[?&]fan=([a-z]+)/i.exec(s) || [])[1] || "").toLowerCase();
+    if (f === "mat" || f === "bz" || bolimMat(f)) return "mat";
+    var bor = {}; TOPICS.forEach(function (t) { bor[t[0]] = 1; });
+    var m = /[?&]mavzu=([a-z0-9,]+)/i.exec(s), ids = m ? m[1].split(",").filter(function (id) { return bor[id] === 1; }) : [];
+    if (!ids.length) return "umumiy";
+    var n = ids.filter(matmi).length; return n === ids.length ? "mat" : "umumiy";
+  })();
+  function korinadi(id) { return (/^oz/.test(id) && !(window.KA_BOLIM && window.KA_BOLIM.has(id))) || REJIM === "all" || (REJIM === "mat") === matmi(id); }
+  function rejim() {
+    if (REJIM === "all") return;
+    var g = {}, i;
+    TOPICS.forEach(function (t) { if (matmi(t[0])) g[t[2]] = 1; });
+    for (i = TOPICS.length - 1; i >= 0; i--) if (!korinadi(TOPICS[i][0])) TOPICS.splice(i, 1);
+    for (i = FANS.length - 1; i >= 0; i--) {
+      var f = FANS[i]; if (f[0] === "all" || f[0] === "oz") continue;
+      if ((f[0] === "mat" || f[0] === "bz" || bolimMat(f[0])) !== (REJIM === "mat")) FANS.splice(i, 1);
+      else if (f[0] === "mat") f[2] = Object.keys(g).map(Number);
+    }
+  }
+  // saqlangan tanlov: umumiy — <kalit>.topics, matematika — <kalit>.mat (bir-birini o'chirmaydi)
+  function yukla(key, ids) {
+    if (REJIM === "all") return ids;
+    var mt = lsGet(key + ".mat", null), src = REJIM === "mat" && mt ? mt : ids, out = src.filter(korinadi);
+    if (REJIM === "umumiy" && !mt && out.length < src.length) try { localStorage.setItem(key + ".mat", JSON.stringify(src)); } catch (e) {}
+    return out;
+  }
+  function saqla(key, o) {
+    var c = {}, b = lsGet(key, {}), k;
+    for (k in o) c[k] = o[k];
+    if (REJIM === "mat") { try { localStorage.setItem(key + ".mat", JSON.stringify(o.topics)); } catch (e) {} c.topics = b.topics || []; }
+    else if (REJIM === "umumiy") c.topics = o.topics.filter(korinadi); // aralash havoladagi matematika umumiy tanlovda qolmasin
+    try { localStorage.setItem(key, JSON.stringify(c)); } catch (e) {}
+  }
   function bankLoad(id) {
     var k = id.slice(2);
     if (bankP[k]) return bankP[k];
@@ -176,8 +217,16 @@
   }
 
   window.KA_MAVZU = { TOPICS: TOPICS, GROUPS: GROUPS, FANS: FANS, TITLE: TITLE, OZ_G: OZ_G, BZ_G: BZ_G, files: files, prep: prep, img: img, refreshOwn: refreshOwn, register: register,
-    isOpen: isOpen, bankQ: bankQ, math: math };
+    isOpen: isOpen, matmi: matmi, REJIM: REJIM, korinadi: korinadi, yukla: yukla, saqla: saqla, bankQ: bankQ, math: math };
   refreshOwn();
+  rejim();
   // boshqa varaqda (viktorinada) savol qo'shilsa — darhol shu yerda ham
   window.addEventListener("storage", function (e) { if (e.key === LS_OWN || e.key === LS_TESTS) refreshOwn(); });
+  // matematika rejimida o'yinlar orasidagi havolalar ham matematikada qoladi (umumiy «Fanlar» menyusiga tegilmaydi)
+  if (REJIM === "mat" && document.addEventListener) document.addEventListener("DOMContentLoaded", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+      var h = a.getAttribute("href");
+      if (/^(sinf-oyinlari|viktorina|arqon|kartalar|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir|omad-gildiragi)\.html$/.test(h) && !(a.closest && a.closest(".kdd"))) a.setAttribute("href", h + "?fan=mat");
+    });
+  });
 })();

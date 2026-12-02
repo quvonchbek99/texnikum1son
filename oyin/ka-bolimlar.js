@@ -234,7 +234,8 @@
     {"k": "satrw", "nom": "📖 SAT Reading & Writing", "guruh": "📖 SAT Reading & Writing — matnli savollar", "p": "satrw", "g": "SAT_RW", "f": ["sat-rw-data.js"], "sahifa": "sat-english.html", "fmt": "sat", "uzun": 1},
     {"k": "sherlok", "nom": "🔍 Sherlok ishlari", "guruh": "🔍 Sherlok ishlari — detektiv mantiq", "p": "shlk", "g": "SHERLOCK_ISHLAR", "f": ["sherlock-ishlar.js"], "sahifa": "sherlock.html", "fmt": "sherlok", "uzun": 1},
     {"k": "ezop", "nom": "🦊 Ezop masallari", "guruh": "🦊 Ezop masallari — mantiqiy savollar", "p": "ezp", "g": "EZOP_MASALLAR", "f": ["ezop-masallar.js"], "sahifa": "ezop-oyin.html", "fmt": "ezop", "uzun": 1},
-    {"k": "iq", "nom": "🧠 IQ va mantiq", "guruh": "🧠 IQ va mantiq — IQ markazi, Army Alpha (1917), Dyudeni jumboqlari", "p": "iq", "g": "IQ_DATA", "f": ["iq-savollar.js"], "sahifa": "iq.html"}
+    {"k": "iq", "nom": "🧠 IQ va mantiq", "guruh": "🧠 IQ va mantiq — IQ markazi, Army Alpha (1917), Dyudeni jumboqlari", "p": "iq", "g": "IQ_DATA", "f": ["iq-savollar.js"], "sahifa": "iq.html"},
+    {"k": "gipertarix", "nom": "🔥 Gipertarix", "guruh": "🔥 Gipertarix — attestatsiya namunalari (6, 7-sinf) va 9-sinf atamalari", "p": "gp", "g": "GPT_DATA", "f": ["gipertarix-1.js", "gipertarix-2.js", "gipertarix-3.js", "gipertarix-4.js", "gipertarix-5.js"], "uzun": 1, "sahifa": "gipertarix.html"}
   ]/*MANIFEST-END*/;
 
   // AVTOMATIK — tools/bolimlar.js yozadi (qo'lda tahrirlamang): {k: [[mavzuId, nom, savollarSoni], …]}
@@ -4344,7 +4345,7 @@
       ["ezpb9","Ezop masallari · 161–180-masallar",20],
       ["ezpb10","Ezop masallari · 181–200-masallar",20],
       ["ezpb11","Ezop masallari · 201–220-masallar",20],
-      ["ezpb12","Ezop masallari · 221–240-masallar",13]
+      ["ezpb12","Ezop masallari · 221–240-masallar",17]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],
@@ -4359,6 +4360,17 @@
       ["iqsy","IQ va mantiq · 10 Army Alpha (1917) · ma'nodosh va zid so'zlar",39],
       ["iqar","IQ va mantiq · 11 Army Alpha (1917) · arifmetik masalalar",17],
       ["iqdu","IQ va mantiq · 12 Dyudeni jumboqlari (1917)",37]
+    ],
+    "gipertarix": [
+      ["gpa6","Gipertarix · 📝 6-sinf Qadimgi dunyo tarixi — attestatsiya namunasi",35],
+      ["gpa7j","Gipertarix · 📝 7-sinf Jahon tarixi — attestatsiya namunasi",35],
+      ["gpa7u","Gipertarix · 📝 7-sinf O‘zbekiston tarixi — attestatsiya namunasi",35],
+      ["gpat9","Gipertarix · 📚 Kerakli atamalar (9-sinf)",111],
+      ["gpv4","Gipertarix · 🧩 TMS 4-variant — Tarix namunaviy test (25 ta savol)",25],
+      ["gpv6","Gipertarix · 🧩 TMS 6-variant — Tarix namunaviy test (25 ta savol)",25],
+      ["gpv7","Gipertarix · 🧩 TMS 7-variant — Tarix namunaviy test (22 ta savol)",22],
+      ["gpms1","Gipertarix · 🧩 Milliy sertifikat namunaviy test (1) (24 ta savol)",24],
+      ["gpms3","Gipertarix · 🧩 Milliy sertifikat namunaviy test (3) (21 ta savol)",21]
     ]
   }/*INDEX-END*/;
 
@@ -4505,6 +4517,9 @@
   }
   function done() { return MANIFEST.every(function (m) { return !(INDEX[m.k] || []).length || regd[m.k]; }); }
   function has(id) { return !!BY_ID[id]; }
+  // matematika bo'limlari (1–11-sinf): matematika/algebra/geometriya + bitta harf
+  function mat(k) { return /^(matematika|algebra|geometriya)[a-z]$/.test(k); }
+  function matId(id) { return mat(BY_ID[id] || ""); }
   // savol rasmi: faqat saytdagi rasm papkalari va bayroqlar (flagcdn)
   function okImg(r) { return typeof r === "string" && /^(https:\/\/flagcdn\.com\/|[a-z0-9-]+-img\/)[\w\/.-]+\.(png|jpe?g|webp|svg)$/i.test(r); }
   function img(r, cls) { return okImg(r) ? '<img class="' + (cls || "qimg") + '" src="' + (/^https:/.test(r) ? r : BASE + r) + '" alt="Savol rasmi" loading="lazy">' : ""; }
@@ -4513,6 +4528,7 @@
   function tugmalar() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-bolim-fanlar]"), function (box) {
       MANIFEST.forEach(function (m) {
+        if (mat(m.k) !== (box.getAttribute("data-bolim-fanlar") === "mat")) return; // ="mat" — faqat matematika, aks holda matematikasiz
         var href = "viktorina.html?fan=" + m.k;
         if (!(INDEX[m.k] || []).length || box.querySelector('a[href="' + href + '"]')) return;
         var a = document.createElement("a"); a.className = "btn vk"; a.href = href; a.textContent = m.nom; box.appendChild(a);
@@ -4523,5 +4539,5 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tugmalar); else tugmalar();
   }
 
-  window.KA_BOLIM = { norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, img: img, okImg: okImg, conv: conv, count: count };
+  window.KA_BOLIM = { norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, mat: mat, matId: matId, img: img, okImg: okImg, conv: conv, count: count };
 })();

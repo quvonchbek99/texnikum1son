@@ -1933,5 +1933,37 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki egiluvchan bo'lib, qarshilik bilan kurashmasdan yo'l topdi", "Chunki tosh daryodan qo'rqib, yo'lidan chekindi", "Chunki tosh daryoni o'zi xohlagandek oqishga ruxsat berdi"],
     javob: 0,
     izoh: "Daryo to'siqqa qarshi bosh urmadi, balki egilib o'z yo'lini topdi. Egiluvchanlik ko'pincha qattiqlikdan kuchliroq bo'ladi."
+  },
+  {
+    id: "ez-234", mavzu: "mantiq", sarlavha: "Lochin va tovuq",
+    matn: "Lochin baland osmondan tovuqqa hujum qilmoqchi bo'ldi. Tovuq esa qo'rqib qolmay, bolalarini qanotlari ostiga yashirdi-da, qo'ra yonidagi qalin tikanzor ichiga sakrab kirdi. Lochin qanotlarini yig'ib, tikanlar orasiga kirishga urindi, ammo qanotlari ilinib, zo'rg'a orqaga qaytdi. Tovuq esa xotirjam tikanlar ichidan uni kuzatib turdi.",
+    savol: "Tovuq nima uchun lochindan qutulib qoldi?",
+    variantlar: ["Chunki u lochin kira olmaydigan qalin tikanzorga yashirindi", "Chunki lochin tovuqni yeyishdan voz kechdi", "Chunki tovuq lochinni osmonga uchirib yubordi"],
+    javob: 0,
+    izoh: "Tovuq ochiq joyda qolmasdan, dushman yeta olmaydigan joyni tanladi. Xavfdan qochishda kuch emas, to'g'ri joy tanlash muhim."
+  },
+  {
+    id: "ez-235", mavzu: "ahloq", sarlavha: "Qo'chqor va bo'ri",
+    matn: "Bo'ri daryo bo'yida qo'chqorni ko'rib, uni yeyish uchun bahona izladi. \"Sen suvni loyqalab ichding\", dedi u. Qo'chqor suv oqimi pastda ekanini, bo'ri esa yuqorida turganini tushuntirdi. Bo'ri baribir: \"Bo'lmasa o'tgan yili sen meni haqorat qilgansan\", deb qo'chqorni yedi.",
+    savol: "Bo'ri qo'chqorni nima uchun yedi?",
+    variantlar: ["Chunki qo'chqor suvni haqiqatan loyqalagan edi", "Chunki bo'ri yeyish niyatida edi va dalil uni to'xtatmadi", "Chunki qo'chqor bo'riga yomonlik qilgan edi"],
+    javob: 1,
+    izoh: "Bo'rining bahonalari haqiqatga zid edi, u esa shunchaki yeyish uchun sabab qidirardi. Dalil va haqiqat zo'ravonni to'xtatmasa, adolat yo'qoladi."
+  },
+  {
+    id: "ez-236", mavzu: "topqirlik", sarlavha: "Chumoli va ariq",
+    matn: "Issiq kunda chumoli dalaga ketayotib, keng ariqqa duch keldi. Suv tez oqardi va uni kechib o'tishga kuchi yetmasdi. Shunda u ariq bo'yidagi bargli shoxga chiqib, shamol barg bilan birga uni suv ustidan olib o'tishini kutdi. Shamol esgach, barg chumoli bilan birga narigi qirg'oqqa yetib bordi.",
+    savol: "Chumoli ariqdan nima uchun quruq o'tdi?",
+    variantlar: ["Chunki u suvni kechib o'tish uchun kuchi yetarli edi", "Chunki u atrofdagi barg va shamoldan foydalanib, suv ustidan o'tdi", "Chunki ariq juda tor edi va u sakrab o'tdi"],
+    javob: 1,
+    izoh: "Chumoli o'z kuchiga ishonmay, atrofdagi imkoniyatni ko'rdi va undan foydalandi. Qiyin vaziyatda eng oddiy vositani aqlli ishlatish ham yechim bo'ladi."
+  },
+  {
+    id: "ez-237", mavzu: "hamkorlik", sarlavha: "A'zolar va oshqozon",
+    matn: "Tanadagi a'zolar bir kuni oshqozon hech narsa qilmay, faqat yeb yotadi, deb norozi bo'lishdi. Shu sababli qo'l ovqat olib berishni, og'iz esa uni chaynashni to'xtatdi. Bir necha kundan keyin hammasi holsizlanib, kuchdan qolishdi.",
+    savol: "Nega a'zolar bir necha kundan keyin kuchdan qolishdi?",
+    variantlar: ["Chunki ular bir-biriga muhtoj edi: oshqozon ovqatdan kuch olib, butun tanaga yetkazar edi", "Chunki ular oshqozonga yetarli ish qilmagani uchun jazolandi", "Chunki ular yetarli dam olmagani uchun kasal bo'lishdi"],
+    javob: 0,
+    izoh: "Tana a'zolari bir-biriga bog'liq: har biri o'z vazifasini bajarib, butunning yashashiga hissa qo'shadi. Birgalikda ishlashni unutgan jamoa esa kuchdan qoladi."
   }
 ];
