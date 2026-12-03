@@ -1965,5 +1965,45 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular bir-biriga muhtoj edi: oshqozon ovqatdan kuch olib, butun tanaga yetkazar edi", "Chunki ular oshqozonga yetarli ish qilmagani uchun jazolandi", "Chunki ular yetarli dam olmagani uchun kasal bo'lishdi"],
     javob: 0,
     izoh: "Tana a'zolari bir-biriga bog'liq: har biri o'z vazifasini bajarib, butunning yashashiga hissa qo'shadi. Birgalikda ishlashni unutgan jamoa esa kuchdan qoladi."
+  },
+  {
+    id: "ez-238", mavzu: "topqirlik", sarlavha: "Burgut va chumchuq",
+    matn: "Burgut va chumchuq daraxt shoxida o'tirib, kim balandroq uchishini bahslashishdi. Burgut: \"Men osmonning eng yuqorisigacha ko'tarilaman\", dedi. Chumchuq jim turdi-yu, burgutning patlari orasiga yashirinib oldi. Burgut eng baland nuqtaga yetganda, chumchuq boshini ko'tarib: \"Mana, men sendan ham balandman!\" dedi.",
+    savol: "Chumchuq burgutdan baland qanday uchdi?",
+    variantlar: ["U burgutdan tezroq va kuchliroq uchdi", "U burgut ko'tarilishini kutib, o'z kuchi bilan yuqoriga chiqdi", "U burgutning patlariga yashirinib, uning yuqorisiga chiqib oldi"],
+    javob: 2,
+    izoh: "Chumchuq o'z kuchi bilan emas, burgutning kuchidan foydalanib yuqoriga chiqdi. Vaziyatni to'g'ri ko'rib, boshqa imkoniyatdan aqlli foydalanish ham g'alabaga olib boradi."
+  },
+  {
+    id: "ez-239", mavzu: "mantiq", sarlavha: "Chivinlar va kirpi",
+    matn: "Yozning jaziramasida bir kirpi o'tloq bo'ylab sekin sudralardi. Tikanlariga ko'plab chivinlar yopishib olgan, ular uning qonidan to'yib, tinchgina yotishar edi. Shu payt yo'lovchi kirpiga yaqinlashib, chivinlarni haydab yuborishni taklif qildi. Kirpi bosh chayqab: \"Yo'q, bular to'yib olgan, shuning uchun tinch yotibdi. Haydasang, ochko'z yangi chivinlar kelib, meni battarroq qiynaydi\", dedi.",
+    savol: "Nega kirpi chivinlarni haydashga rozi bo'lmadi?",
+    variantlar: ["Chunki chivinlar unga yoqar edi va u ularni yo'qotishni istamasdi", "Chunki to'yib olgan chivinlar tinch yotadi, ochlari kelsa esa zarar ko'proq bo'ladi", "Chunki yo'lovchi chivinlardan ko'ra ko'proq zarar yetkazardi"],
+    javob: 1,
+    izoh: "Mavjud muammoni yo'qotish har doim foyda bermaydi: ba'zan u o'rniga yangi, battarroq muammo kelishi mumkin. Harakat qilishdan oldin oqibatni o'ylab ko'rish kerak."
+  },
+  {
+    id: "ez-240", mavzu: "hamkorlik", sarlavha: "G'ozlar va dehqon",
+    matn: "Ko'l qirg'og'ida bir to'da g'oz o'tlarni cho'qib yurardi. Bir kuni dehqon ularni tutmoqchi bo'lib, sekin-sekin ko'l tomon yaqinlasha boshladi. G'ozlardan biri uni birinchi bo'lib payqadi va baland ovoz bilan qichqirdi. Shu zahoti butun to'da qanot qoqib, dehqon yetib kelguncha uchib ketdi.",
+    savol: "G'ozlar nima uchun dehqon yetib kelmasdan uchib ketishdi?",
+    variantlar: ["Chunki bir g'oz xavfni payqab, qolganlarni ogohlantirdi", "Chunki ko'lning suvi birdan isib ketdi", "Chunki ular o'tlarni yeb bo'lib, uyga qaytish vaqti kelgan edi"],
+    javob: 0,
+    izoh: "Xavfni birinchi bo'lib sezgan g'oz boshqalarni ogohlantirdi va butun to'da omon qoldi. Hamkorlikda bir-birini kuzatib, xabar berish hammaning foydasiga ishlaydi."
+  },
+  {
+    id: "ez-241", mavzu: "sabr", sarlavha: "Ikki qurbaqa va quduq",
+    matn: "Yomg'irdan keyin ikki qurbaqa yo'lda ketayotib, chuqur quduqqa tushib qolishdi. Quduqning devorlari silliq edi va chiqadigan joy ko'rinmasdi. Birinchi qurbaqa darhol: \"Bu yerdan chiqib bo'lmaydi, baribir cho'kib o'lamiz\", deb suzishdan to'xtadi va tez orada suv tagiga cho'kib ketdi. Ikkinchi qurbaqa esa umidini uzmay, tinmay oyoqlarini qimirlatib suzdi. Tong otguncha shu holda davom etdi, va ertalab quduq og'ziga yetib, chiqib ketdi.",
+    savol: "Ikkinchi qurbaqa nima uchun omon qoldi?",
+    variantlar: ["Chunki u quduqdan chiqish uchun harakatni to'xtatmadi", "Chunki quduqning suvi juda sayoz edi", "Chunki birinchi qurbaqa uni quduqdan olib chiqdi"],
+    javob: 0,
+    izoh: "Vaziyat qiyin bo'lsa ham, harakat qilishni davom ettirgan qurbaqa imkoniyatni saqlab qoldi. Birinchi qurbaqa esa urinishdan oldin taslim bo'lib, o'z taqdirini o'zi hal qildi."
+  },
+  {
+    id: "ez-242", mavzu: "tayyorgarlik", sarlavha: "Qaldirg'och va chumchuq",
+    matn: "Bahor kelishi bilan qaldirg'och loy va somon tashib, kelgusi yil uchun uya qura boshladi. Chumchuq esa uni ko'rib kulib qo'ydi: \"Hali issiq kunlar ko'p, shoshmasam ham bo'ladi\", deb kun bo'yi dam olib yurdi. Kuz oxirida birdan sovuq tushib, yomg'irli kunlar boshlanganda qaldirg'och o'z uyasida bolalarini iliq saqlab qoldi. Chumchuqning esa sovuqdan panalaydigan joyi yo'q edi.",
+    savol: "Qaldirg'och nima uchun sovuq va yomg'irli kunlarda bolalarini asrab qoldi?",
+    variantlar: ["Chunki u uyasini oldindan, ob-havo yomonlashmasdan tayyorlab qo'ygan edi", "Chunki ob-havo kutilganidek yomonlashmadi", "Chunki chumchuq unga o'z uyasini bergan edi"],
+    javob: 0,
+    izoh: "Qaldirg'och tayyorgarlikni vaqtida boshlagani uchun uyasi panoh bo'ldi. Kelajakdagi xavfni oldindan o'ylab ish tutish omon qolishga yordam beradi."
   }
 ];

@@ -9,6 +9,8 @@
   if (window.kaFasl) return;
 
   // [fasl, rang A, rang B, rang C, belgi, zarra]
+  var meSrc = document.currentScript && document.currentScript.src;
+
   var OY = [
     ["qish",  "#7fd3ff", "#a9b8ff", "#eaf6ff", "⛄", "❄"],   // yanvar — muzday havorang
     ["qish",  "#9fb4ff", "#d6a8ff", "#ffe3f3", "❄️", "❄"],   // fevral — qirovli binafsha
@@ -151,6 +153,13 @@
     try { new MutationObserver(function () { chips.forEach(yoz); }).observe(root, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bezat); else bezat();
+
+  // qishda butun sahifaga qishki manzara (ka-qish.js)
+  if (FASL === "qish" && !window.kaQish) {
+    var qs = document.createElement("script");
+    qs.src = (meSrc ? meSrc.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-qish.js"; qs.async = true;
+    (document.head || root).appendChild(qs);
+  }
 
   window.kaFasl = { oy: oy, kun: kun, fasl: FASL, bayram: B ? B[1] : null, ranglar: O.slice(1, 4) };
 })();

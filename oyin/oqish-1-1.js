@@ -119,7 +119,7 @@ OQ1.push(
  {t:"tf",q:"She’r qahramoni har kuni reja tuzadi.",a:true,e:"«Har kun reja tuzaman»."},
  {t:"tf",q:"She’rda bola Vatanga keragi yo‘q deb o‘ylaydi.",a:false,e:"«Bordir unga keragim»."}]},
 
-{id:"m8",n:"1-dars",t:"O‘lkamda qish",b:2,
+{id:"m8",img:["../xarita-img/oqish-1-m8"],n:"1-dars",t:"O‘lkamda qish",b:2,
  map:{c:"Qishning ishi",br:[
   {t:"Muz",e:"🧊",k:["anhor","yaxmalak","sirpanish"],x:"Qish anhorni muzlatib, yaxmalak qildi."},
   {t:"Oq libos",e:"❄️",k:["qor","olam","oq nur"],x:"Qish olamga oq kiyim yopdi."},
@@ -136,7 +136,7 @@ OQ1.push(
  {t:"tf",q:"Ayiq qishda uyquga ketadi.",a:true,e:"Ayiq qishda uxlaydi."},
  {t:"tf",q:"Yaxmalak — issiq ovqat nomi.",a:false,e:"Yaxmalak — sirpanchiq."}]},
 
-{id:"m9",n:"2-dars",t:"Kumush qish",b:2,
+{id:"m9",img:["../xarita-img/oqish-1-m9"],n:"2-dars",t:"Kumush qish",b:2,
  map:{c:"Kumush qish",br:[
   {t:"Qish oylari",e:"📅",k:["dekabr","yanvar","fevral"],x:"Qish dekabr, yanvar, fevraldan iborat."},
   {t:"Yaltirash",e:"✨",k:["zarra","rang","kumush"],x:"Qor yaltiragani uchun «kumush qish» deyiladi."},
@@ -153,7 +153,7 @@ OQ1.push(
  {t:"tf",q:"Matnga ko‘ra, ikkita bir xil qor parchasi bo‘lmaydi.",a:true,e:"Ular farq qiladi."},
  {t:"tf",q:"Qish fasli to‘rt oydan iborat.",a:false,e:"Uch oy."}]},
 
-{id:"m10",n:"3-dars",t:"Rahmdil qizcha",b:2,
+{id:"m10",img:["../xarita-img/oqish-1-m10"],n:"3-dars",t:"Rahmdil qizcha",b:2,
  map:{c:"Mehribonlik",br:[
   {t:"Qahraton",e:"🥶",k:["sovuq","qor","qiyinchilik"],x:"Qahraton qishda hamma yoq qor edi."},
   {t:"Chumchuqlar",e:"🐦",k:["och","chug‘urlash","yemish"],x:"Chumchuqlar yemish topa olmasdi."},
@@ -170,7 +170,7 @@ OQ1.push(
  {t:"tf",q:"Qizcha chumchuqlarga rahmi kelmadi.",a:false,e:"Rahmi keldi va don sepdi."},
  {t:"tf",q:"Chumchuqlar tez orada qizchaga o‘rganib qoldi.",a:true,e:"Hikoyada shunday."}]},
 
-{id:"m11",n:"4-dars",t:"Qish faslining erkasi",b:2,
+{id:"m11",img:["../xarita-img/oqish-1-m11"],n:"4-dars",t:"Qish faslining erkasi",b:2,
  map:{c:"Laylak qor",br:[
   {t:"Erka qor",e:"❄️",k:["laylak qor","shodlik","yog‘ish"],x:"«Laylak qorda shodlik bor»."},
   {t:"Dala ko‘rpasi",e:"🛏️",k:["qir","uyqu","yumshash"],x:"Qor dalalarning ko‘rpasi, ular maza qilib uxlaydi."},
@@ -187,7 +187,7 @@ OQ1.push(
  {t:"tf",q:"Matnga ko‘ra, dunyo aholisining yarmidan ko‘pi haqiqiy qorni ko‘rmagan.",a:true,e:"Darslik fakti."},
  {t:"tf",q:"She’rda qor dalalarga zarar qiladi deyilgan.",a:false,e:"Dalalar uxlab, kuch to‘playdi."}]},
 
-{id:"m12",n:"5–6-dars",t:"Qishda bo‘lgan voqealar",b:2,
+{id:"m12",img:["../xarita-img/oqish-1-m12"],n:"5–6-dars",t:"Qishda bo‘lgan voqealar",b:2,
  map:{c:"Irisvoy va Azizvoy",br:[
   {t:"Chalish",e:"🤸",k:["yiqitish","qor","kulgi"],x:"Azizvoy Irisvoyni hammaning oldida chalib yiqitdi."},
   {t:"Alam",e:"😠",k:["o‘ch olish","izza","reja"],x:"Irisvoy o‘rtog‘ini uyaltirmoqchi bo‘ldi."},
@@ -204,7 +204,7 @@ OQ1.push(
  {t:"tf",q:"Do‘stdan o‘ch olish uchun yelim quyish yaxshi ish.",a:false,e:"Bu noto‘g‘ri xatti-harakat."},
  {t:"tf",q:"Voqea qish faslida boshlangan.",a:true,e:"Bolalar qorga yiqilgan."}]},
 
-{id:"m13",n:"1-dars",t:"Kitob — hammabop",b:3,
+{id:"m13",img:["../xarita-img/oqish-1-m13"],n:"1-dars",t:"Kitob — hammabop",b:3,
  map:{c:"Kitob",br:[
   {t:"Hayot oynasi",e:"🪞",k:["hayot","bilim","durdona"],x:"Kitob — hayot oynasi, bilimlar onasi."},
   {t:"Odob",e:"🙂",k:["o‘rgatadi","tarbiya","yaxshilik"],x:"Kitob odob o‘rgatadi."},
