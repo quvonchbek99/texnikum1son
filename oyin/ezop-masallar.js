@@ -2005,5 +2005,45 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u uyasini oldindan, ob-havo yomonlashmasdan tayyorlab qo'ygan edi", "Chunki ob-havo kutilganidek yomonlashmadi", "Chunki chumchuq unga o'z uyasini bergan edi"],
     javob: 0,
     izoh: "Qaldirg'och tayyorgarlikni vaqtida boshlagani uchun uyasi panoh bo'ldi. Kelajakdagi xavfni oldindan o'ylab ish tutish omon qolishga yordam beradi."
+  },
+  {
+    id: "ez-243", mavzu: "tayyorgarlik", sarlavha: "Ilon va sichqon",
+    matn: "Ilon bir kuni sichqonning inini topib, uning og'zi oldida poylab yotdi. Sichqon ichkarida o'tirib, chiqishga jur'at qila olmadi. Ilon sabrli edi, ammo sichqon ham beparvo emas edi: u inning orqa tomonida ikkinchi, yashirin chiqish yo'lini oldindan qazib qo'ygan edi. Ilon kutib-kutib charchagach, ketishga majbur bo'ldi. Sichqon esa orqa yo'ldan sekin chiqib, dala tomon xavfsiz qochib ketdi.",
+    savol: "Sichqon nima uchun ilondan omon qoldi?",
+    variantlar: ["Chunki u inning ikkinchi chiqish yo'lini oldindan tayyorlab qo'ygan edi", "Chunki ilon inga kirishdan qo'rqib, ketib qoldi", "Chunki sichqon ilonni qo'rqitib, uni haydab yubordi"],
+    javob: 0,
+    izoh: "Sichqon xavf tug'ilishini kutib o'tirmasdan, oldindan qochish yo'lini tayyorlagan edi. Shu tufayli ilon uni kutib charchadi va sichqon xavfsiz chiqib ketdi. Oldindan qilingan tayyorgarlik ko'pincha hal qiluvchi bo'ladi."
+  },
+  {
+    id: "ez-244", mavzu: "ehtiyotkorlik", sarlavha: "Kaptar va tulki",
+    matn: "Tulki bir kaptarni tutmoqchi bo'ldi. U baland daraxt tagiga kelib, mehr bilan dedi: \"Sen juda go'zal qushsan, pastga tushib, sayrab ber-chi!\" Kaptar esa shoxda o'tirgancha javob berdi. U daraxt ostiga nazar tashladi: u yerda qushlar patlari va yirtilgan uya qoldiqlari sochilib yotardi. Kaptar tulkining shirin so'zlariga emas, o'sha qoldiqlarga qarab, xavfni oldindan angladi va pastga tushmadi.",
+    savol: "Kaptar nima uchun tulkining chaqirig'iga uchib tushmadi?",
+    variantlar: ["Chunki u tulkining shirin so'zlariga ishonmadi va daraxt tagidagi belgilardan xavfni angladi", "Chunki u sayrashni yoqtirmasdi", "Chunki tulki unga yomg'ir yog'ishini aytgan edi"],
+    javob: 0,
+    izoh: "Kaptar gapga emas, ko'rgan belgilarga qarab xulosa chiqardi. Maqtov yoki shirin gap ko'pincha aldash uchun ishlatilishi mumkin, shuning uchun vaziyatni dalillar bilan tekshirish kerak."
+  },
+  {
+    id: "ez-245", mavzu: "idrok", sarlavha: "Burgut va cho'pon",
+    matn: "Baland qoyada yashaydigan burgut bir kuni o'tloqda o'ynab yurgan kichkina qo'y bolasini ko'rib qoldi. U qanotlarini yoyib pastga sho'ng'idi va bolani changallariga ilmoqchi bo'ldi. Ammo qo'y bolasi burgut o'ylagandan ancha og'ir ekan, qush uni ko'tarolmay, jun ichiga ilinib qoldi. Shu payt yetib kelgan cho'pon burgutni qo'lga oldi.",
+    savol: "Burgut nima uchun qo'y bolasini ko'tarib keta olmadi?",
+    variantlar: ["Chunki qo'y bolasi juda kichik edi va u uni ko'rmadi", "Chunki u qo'y bolasini yeyishni istamagan edi", "Chunki u o'z kuchini va o'ljaning og'irligini to'g'ri baholamagan edi"],
+    javob: 2,
+    izoh: "Burgut o'z kuchini ortiqcha baholadi va o'ljaning og'irligini hisobga olmadi. Har qanday harakatdan oldin imkoniyatimizni to'g'ri baholash kerak, aks holda shoshqaloqlik o'zimizga zarar keltiradi."
+  },
+  {
+    id: "ez-246", mavzu: "mantiq", sarlavha: "Chumchuq va bo'ri",
+    matn: "Ochko'z bo'ri bir chumchuqni tutmoqchi bo'ldi. Chumchuq qalin tikanzor ichiga uchib kirib, eng ichkari shoxga o'tirib oldi. Bo'ri tikanlar orasiga bosh suqdi, ammo tanasi katta bo'lgani uchun ichkariga sig'madi va junlari tikanlarga ilinib qoldi. Chumchuq esa tikanlar orasidan osongina chiqib, uchib ketdi.",
+    savol: "Nima uchun bo'ri chumchuqqa yeta olmadi?",
+    variantlar: ["Chunki chumchuq juda tez uchar edi va bo'ri uni ko'ra olmadi", "Chunki o'zining katta tanasi bilan tor tikanlar orasiga sig'a olmadi", "Chunki bo'ri chumchuqqa achinib, uni tutishdan voz kechdi"],
+    javob: 1,
+    izoh: "Bo'ri kuchiga tayanib tor joyga kirmoqchi bo'ldi, ammo joyning sharoitini hisobga olmadi. Maqsadga erishishda kuchdan ko'ra joyni va o'z imkoniyatlarimizni to'g'ri tanlash muhimroq."
+  },
+  {
+    id: "ez-247", mavzu: "sabab", sarlavha: "Ayiq va tor eshik",
+    matn: "Ayiq asal omboriga kirish uchun tor eshikdan sudralib o'tdi. Ichkarida topgan asalni to'yguncha yeb, qorni ancha kattalashib ketdi. Chiqishga uringanda esa qorni tor eshikdan o'tmadi. Ayiq g'azablanib: \"Bu eshik juda tor qilib yasalgan!\", dedi.",
+    savol: "Ayiq nima uchun eshikdan chiqa olmadi?",
+    variantlar: ["Chunki ichkarida ko'p asal yeb, qorni kattalashib qolgan edi", "Chunki eshik kirgandan keyin torayib qolgan edi", "Chunki qo'riqchi uni ko'rib qolib, eshikni yopgan edi"],
+    javob: 0,
+    izoh: "Ayiq sababni eshikdan izladi, lekin qorni katta bo'lishiga o'zi sabab bo'lgan edi. Muammoning haqiqiy sababini avval o'zimizdan izlash kerak."
   }
 ];

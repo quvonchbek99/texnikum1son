@@ -12,6 +12,12 @@
 (function () {
   "use strict";
   if (window.kaYuz) return;
+  // 🗂 Kuvi so'zlari (kuvi-ai/sozlar.js) — maqtov, erkalash, tegajoq va TAQIQ so'zlar bitta ro'yxatda
+  var KSRC = (document.currentScript && document.currentScript.src) || "";
+  function sozYukla() {
+    if (window.KuviSoz) { sozOl(); return; }
+    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261203"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
+  }
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function poly(cx, cy, R, r, n, rot) {
@@ -276,7 +282,7 @@
     timeout: ["Savol seni kutdi, kutdi... oxiri xafa bo'lib ketdi.", "Vaqt tugadi. Soat sendan xafa emas, u shunchaki aylanaveradi.", "Uxlab qolganingni sezmadim desam, yolg'on bo'ladi, {p}.",
       "Sen o'ylayotganingda men choy ichib, bir uxlab ham oldim."],
     cls: ["Butun sinf bir xil xato qildi — hech bo'lmasa jamoaviy ruh zo'r!", "Hammangiz bir xil javob berdingiz. Do'stlik — zo'r, javob — yo'q.", "Bugun sinfda mantiq ta'tilga chiqibdi shekilli!",
-      "Bu savol sizni yengdi... hozircha! Keyingisida qasos olamiz."]
+      "Bu savol sizni yengdi... hozircha! Keyingisida albatta yutamiz."]
   };
   /* 🗂 SO'ZLAR — Kuvi ishlatadigan so'zlar ro'yxati (AI ustoz, Kuvi AI va viktorina uchun bitta joyda) */
   var SOZ = {
@@ -286,13 +292,21 @@
     dalda: ["xafa bo'lma", "hech qisi yo'q", "qo'rqma", "keyingisini topasan", "birga topamiz", "yana bir urin", "sen uddalaysan", "xato — bilimning birinchi qadami"],
     undov: ["Voy!", "Voy-bo'y!", "Ha-ha!", "Hay-hay!", "Ey!", "Uhu-uhu!", "Ana!", "Qarang-a!", "Ie!", "Oho!"]
   };
+  function sozOl() { if (!window.KuviSoz) return; var r = KuviSoz.royxat(); for (var k in SOZ) if (r[k] && r[k].length) SOZ[k] = r[k]; SOZ.taqiq = r.taqiq; SOZ.gaplar = r.gaplar; }
+  sozYukla();
   // xato/vaqt tugaganda — faqat o'qish, sabr, mehnat, diqqat haqidagi maqollar (mavzudan tashqarisi chiqmasin)
   var MAQOL_R = MAQOL.filter(function (m) { return /ilm|bilim|o'q|sabr|shosh|o'yla|o'lchab|qatra|tomchi|mehnat|harakat|qo'rq|dangasa|ertaga|aql|mard|yiqil|ishon|hunar|kitob|ko'rgan|olim/i.test(m); });
   function maqol(n) { if (!n) return pick(MAQOL_R); var a = MAQOL.slice(), o = []; while (o.length < n && a.length) o.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return o; }
   function kinoya(k, n) { var a = KIN[k] || KIN.bad; if (!n) return pick(a); return a.slice().sort(function () { return Math.random() - .5; }).slice(0, n); }
   function tease() { try { var c = JSON.parse(localStorage.getItem("ka.ustoz.cfg") || "{}"); return c.tease !== false; } catch (e) { return true; } }
   var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+  // taqiqlangan so'z chiqib qolsa — boshqa gap tanlanadi
   function react(kind, o) {
+    var r, i;
+    for (i = 0; i < 8; i++) { r = react0(kind, o); if (!window.KuviSoz || !KuviSoz.taqiqmi(r.text)) return r; }
+    return react0("cMid", { tz: false, sg: o && o.sg, outfit: o && o.outfit });
+  }
+  function react0(kind, o) {
     o = o || {}; var tz = o.tz == null ? tease() : !!o.tz, n = o.n | 0, t, mood, G = LG[o.sg] || null;
     if (kind === "ok") {
       if (n >= 5 && Math.random() < .5) { t = L.streak[3]; mood = "laugh"; }

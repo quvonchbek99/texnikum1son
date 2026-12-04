@@ -221,7 +221,7 @@ OQ1.push(
  {t:"tf",q:"Kitob har xil savollarga javob topishga yordam beradi.",a:true,e:"«Har savolga bor javob»."},
  {t:"tf",q:"Barcha kitoblarning mazmuni bir xil.",a:false,e:"Xilma-xil."}]},
 
-{id:"m14",n:"2-dars",t:"Qiziqarli mashg‘ulot",b:3,
+{id:"m14",img:["../xarita-img/oqish-1-m14"],n:"2-dars",t:"Qiziqarli mashg‘ulot",b:3,
  map:{c:"Mutolaa olami",br:[
   {t:"Oyi",e:"👩‍🍳",k:["pazandalik","taom","kitob"],x:"Oyi pazandalik kitoblarini yaxshi ko‘radi."},
   {t:"Dada",e:"🚗",k:["avtomobil","jurnal","qiziqish"],x:"Dada avtomobil haqidagi jurnallarni yoqtiradi."},
@@ -238,7 +238,7 @@ OQ1.push(
  {t:"tf",q:"Kitob tanlashda kattalar bilan maslahatlashish foydali.",a:true,e:"Darslik maslahati."},
  {t:"tf",q:"Mutolaa faqat kattalar mashg‘uloti.",a:false,e:"Butun oila o‘qiydi."}]},
 
-{id:"m15",n:"3-dars",t:"Boshing to‘lsin aqlga",b:3,
+{id:"m15",img:["../xarita-img/oqish-1-m15"],n:"3-dars",t:"Boshing to‘lsin aqlga",b:3,
  map:{c:"Aql",br:[
   {t:"Yosh va aql",e:"🧠",k:["boshda","yoshda emas","dono"],x:"«Bo‘lsang ham necha yoshda, deydilar: aql boshda»."},
   {t:"Yaxshi ish",e:"👍",k:["aqlli bosh","boshlaydi","foyda"],x:"Aqlli boshlar yaxshi ishlarga boshlaydi."},
@@ -255,7 +255,7 @@ OQ1.push(
  {t:"tf",q:"She’rga ko‘ra, aqlli boshlar yaxshi ishlarga boshlaydi.",a:true,e:"She’r misrasi."},
  {t:"tf",q:"She’rda aql faqat yoshga bog‘liq deyilgan.",a:false,e:"«Aql yoshda emas»."}]},
 
-{id:"m16",n:"4-dars",t:"Eng yaxshi sovg‘a",b:3,
+{id:"m16",img:["../xarita-img/oqish-1-m16"],n:"4-dars",t:"Eng yaxshi sovg‘a",b:3,
  map:{c:"Sovg‘a",br:[
   {t:"Tug‘ilgan kun",e:"🎂",k:["Doniyor","mehmonlar","tabrik"],x:"Doniyorga mehmonlar sovg‘alar olib keldi."},
   {t:"O‘yinchoqlar",e:"🧸",k:["yuradigan","gapiradigan","zerikish"],x:"Bolalar o‘ynab-o‘ynab zerikishdi."},
@@ -272,7 +272,7 @@ OQ1.push(
  {t:"tf",q:"Sovg‘alar orasida kitobchalar juda ko‘p edi.",a:false,e:"Bor-yo‘g‘i bitta."},
  {t:"tf",q:"Kitob o‘qish nutqni ravon qiladi.",a:true,e:"Matnda shunday."}]},
 
-{id:"m17",n:"5-dars",t:"Kitobsevar bobom",b:3,
+{id:"m17",img:["../xarita-img/oqish-1-m17"],n:"5-dars",t:"Kitobsevar bobom",b:3,
  map:{c:"Alisher Navoiy",br:[
   {t:"Buyuk inson",e:"⭐",k:["shoir","olim","davlat arbobi"],x:"Navoiy buyuk shoir, olim va davlat arbobi bo‘lgan."},
   {t:"Bolaligi",e:"👦",k:["5–6 yosh","yod olish","she’rlar"],x:"U besh-olti yoshida ko‘p she’rlarni yod bilgan."},
@@ -289,7 +289,7 @@ OQ1.push(
  {t:"tf",q:"Navoiy kitob o‘qishni yoqtirmagan.",a:false,e:"Juda yaxshi ko‘rgan."},
  {t:"tf",q:"«Dong taratdi» — mashhur bo‘ldi degani.",a:true,e:"Lug‘atda shunday."}]},
 
-{id:"m18",n:"6-dars",t:"Kitob — buyuk donishmand",b:3,
+{id:"m18",img:["../xarita-img/oqish-1-m18"],n:"6-dars",t:"Kitob — buyuk donishmand",b:3,
  map:{c:"Rivoyat",br:[
   {t:"Podsho savoli",e:"👑",k:["eng kerakli","xabardor","vazirlar"],x:"Podsho dunyodagi eng zo‘r va kerakli narsa nimaligini so‘radi."},
   {t:"Javobsizlik",e:"😠",k:["yoqmadi","g‘azab","izlash"],x:"Vazirlar javobi podshoga yoqmadi."},
@@ -306,7 +306,7 @@ OQ1.push(
  {t:"tf",q:"Donishmand javob berishdan oldin uzoq ikkilandi.",a:false,e:"Hech ikkilanmay javob berdi."},
  {t:"tf",q:"Kitob bilim beradi.",a:true,e:"Rivoyat xulosasi."}]},
 
-{id:"m19",n:"7-dars",t:"Kutubxona — nurxona",b:3,
+{id:"m19",img:["../xarita-img/oqish-1-m19"],n:"7-dars",t:"Kutubxona — nurxona",b:3,
  map:{c:"Kutubxona",br:[
   {t:"Nurxona",e:"💡",k:["kitoblar","nur","bilim"],x:"Kitob ko‘p bo‘lgani uchun kutubxona — nurxona."},
   {t:"Xotira",e:"🧠",k:["mustahkam","so‘z boyligi","aql"],x:"O‘qish xotirani mustahkamlaydi, so‘z boyligini oshiradi."},
@@ -323,7 +323,7 @@ OQ1.push(
  {t:"tf",q:"Kitoblar tasavvurni kengaytiradi.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Matnda maktab kutubxonasiga a’zo bo‘lmaslik maslahat berilgan.",a:false,e:"A’zo bo‘ling deyilgan."}]},
 
-{id:"m20",n:"8-dars",t:"Kitobni toza saqlang",b:3,
+{id:"m20",img:["../xarita-img/oqish-1-m20"],n:"8-dars",t:"Kitobni toza saqlang",b:3,
  map:{c:"Kitobni asra",br:[
   {t:"Yirtma",e:"🚫",k:["buklamaslik","chizmaslik","ehtiyot"],x:"Kitobni yirtmaymiz, buklamaymiz, chizmaymiz."},
   {t:"Keyingi o‘quvchi",e:"🔄",k:["uka","qo‘ldan qo‘lga","toza"],x:"Darslik keyin boshqa bolaga o‘tadi."},
@@ -340,7 +340,7 @@ OQ1.push(
  {t:"tf",q:"Kitobni ko‘zga juda yaqin tutib o‘qish foydali.",a:false,e:"Ko‘z toliqadi."},
  {t:"tf",q:"Asralgan darslik boshqa o‘quvchiga ham xizmat qiladi.",a:true,e:"She’r mazmuni."}]},
 
-{id:"m21",n:"1-dars",t:"Salom senga, gulbahor",b:4,
+{id:"m21",img:["../xarita-img/oqish-1-m21"],n:"1-dars",t:"Salom senga, gulbahor",b:4,
  map:{c:"Bahor keldi",br:[
   {t:"Chaqqon fasl",e:"🌱",k:["chechan","shaxdam","kelish"],x:"Bahor fasllarning chaqqoni."},
   {t:"Tenglik",e:"⚖️",k:["kun","tun","tenglashish"],x:"Bahorda kun va tun tenglashadi."},
