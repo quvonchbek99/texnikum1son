@@ -357,7 +357,7 @@ OQ1.push(
  {t:"tf",q:"Bahorda butun tabiat uyg‘onadi.",a:true,e:"She’r mazmuni."},
  {t:"tf",q:"Bahor she’rida dalalar muzlaydi.",a:false,e:"Dalalarda ekin ekiladi."}]},
 
-{id:"m22",n:"2-dars",t:"Bahor ta’rifi",b:4,
+{id:"m22",img:["../xarita-img/oqish-1-m22"],n:"2-dars",t:"Bahor ta’rifi",b:4,
  map:{c:"Zumrad bahor",br:[
   {t:"Nomlari",e:"👰",k:["fasllar kelinchagi","zumrad","ko‘rkam"],x:"Bahorni «Fasllar kelinchagi», «Zumrad bahor» deyishadi."},
   {t:"Ob-havo",e:"🌦️",k:["iliq nur","yomg‘ir","momaqaldiroq"],x:"Bahorda yomg‘ir va momaqaldiroq tez-tez bo‘ladi."},
@@ -374,7 +374,7 @@ OQ1.push(
  {t:"tf",q:"Bahorda momaqaldiroq bo‘lishi mumkin.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Bahorda daraxtlar barglarini to‘kadi.",a:false,e:"Barg yozadi."}]},
 
-{id:"m23",n:"3-dars",t:"Onajonim qo‘llari",b:4,
+{id:"m23",img:["../xarita-img/oqish-1-m23"],n:"3-dars",t:"Onajonim qo‘llari",b:4,
  map:{c:"Onajonim",br:[
   {t:"Non",e:"🫓",k:["tandir","pishirish","sir"],x:"Bola tandirda non pishishini kuzatadi."},
   {t:"Issiq cho‘g‘",e:"🔥",k:["yuz","qizish","orqaga qaytish"],x:"Tandir juda issiq, bola ortga qaytadi."},
@@ -391,7 +391,7 @@ OQ1.push(
  {t:"tf",q:"Tandir issig‘idan bola ortga qaytadi.",a:true,e:"«Darrov ortga qaytaman»."},
  {t:"tf",q:"She’r otaning ishi haqida.",a:false,e:"Ona qo‘llari haqida."}]},
 
-{id:"m24",n:"4-dars",t:"Uchib keladi qushlar",b:4,
+{id:"m24",img:["../xarita-img/oqish-1-m24"],n:"4-dars",t:"Uchib keladi qushlar",b:4,
  map:{c:"Bahor darakchilari",br:[
   {t:"Turnalar",e:"🦩",k:["qur-qurey","osmon","bahor"],x:"Turnalar bahorni olib keladi."},
   {t:"Maftuna",e:"👧",k:["tong","deraza","savol"],x:"Maftuna qush ovozidan uyg‘ondi."},
