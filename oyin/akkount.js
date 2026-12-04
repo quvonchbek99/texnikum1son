@@ -193,6 +193,7 @@
   .acc-bar{height:10px;border-radius:99px;background:#0b1220;border:1px solid #243252;overflow:hidden}
   .acc-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd479,#ff9f43)}
   .acc-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .acc-alt{margin-top:12px;padding-top:10px;border-top:1px dashed #243252}.acc-alt .dim{font-size:13px}
   .acc-tab{background:#111a2e;border:1px solid #243252;color:#9fb0d0;border-radius:999px;padding:7px 12px;font:600 13px/1 inherit;cursor:pointer}
   .acc-tab[aria-selected=true]{background:#7c9bff;color:#0b1220;border-color:transparent}
   .acc-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto}
@@ -325,6 +326,7 @@
       (o.gen ? '<button type="button" class="acc-ic" data-pw="gen" title="Parol o\'ylab berish" aria-label="Parol o\'ylab berish">🎲</button>' : "") + "</span>";
   }
   function userHidden(v) { return '<input class="acc-sr" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" value="' + esc(v || "") + '">'; }
+  function consentHTML() { return '<label class="acc-chk"><input type="checkbox" name="rozi" required><span>✅ <a href="/maxfiylik.html" target="_blank" rel="noopener">Maxfiylik siyosati</a> bilan tanishdim<small>16 yoshga to\'lmagan bo\'lsam — ota-onam (yoki o\'qituvchim) roziligi bor</small></span></label>'; }
   function saveChk(on) { return '<label class="acc-chk"><input type="checkbox" name="keep"' + (on === false ? "" : " checked") + '><span>💾 Parolni shu qurilmada saqlash<small>Umumiy (maktab) kompyuterida belgini olib tashlang</small></span></label>'; }
   function credText(name, group, pw) { return "Kuvonch Academy — kirish ma'lumotlari\nSayt: https://kuvonch.uz\nIsm va familiya: " + name + "\nGuruh: " + (group || "(bo'sh)") + "\nParol: " + pw + "\n\nBoshqa qurilmada: «Kirish» → «Boshqa qurilmadan kirish».\nGmail ulangan bo'lsa: «Gmail bilan kirish»."; }
   function download(fn, text) { try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { return false; } }
@@ -384,16 +386,21 @@
       (ids.length ? '<div class="acc-users">' + ids.map(function (id) { var u = DB[id]; return '<button class="acc-user" type="button" data-id="' + id + '">' + avatarHTML(u, 56) + "<span>" + esc(u.name) + "</span><small>🪙 " + (u.coins || 0) + "</small></button>"; }).join("") + "</div>"
         : '<div class="acc-empty">Bu qurilmada hali akkount yo\'q.</div>') +
       '<div class="acc-btns"><button class="acc-btn primary" type="button" data-a="new">➕ Yangi akkount ochish</button>' +
-      '<button class="acc-btn" type="button" data-a="cloud">☁️ Boshqa qurilmadan kirish</button>' +
-      '<button class="acc-btn" type="button" data-a="google">🔵 Gmail bilan kirish</button>' +
-      (gate ? '<button class="acc-btn" type="button" data-a="skip">Akkountsiz davom etish</button>' : "") + "</div>" +
+      '<button class="acc-btn" type="button" data-a="cloud">🔑 Login va parol bilan kirish</button></div>' +
+      '<div class="acc-alt"><span class="dim">yoki tez kirish:</span><div class="acc-btns">' +
+      '<button class="acc-btn" type="button" data-a="google">🔵 Gmail</button>' +
+      '<button class="acc-btn" type="button" data-a="email">✉️ Email</button>' +
+      '<button class="acc-btn" type="button" data-a="tg">✈️ Telegram</button></div></div>' +
+      '<div class="acc-btns"><button class="acc-btn" type="button" data-a="skip">👤 Loginsiz davom etish</button></div>' +
       '<div class="acc-btns"><button type="button" class="acc-link" data-a="forgot">🔑 Parolni unutdingizmi? Tiklash</button></div>' +
       (memOnly ? '<div class="acc-banner">Brauzer ma\'lumot saqlashga ruxsat bermayapti (maxfiy oyna?). Akkount sahifa yopilguncha ishlaydi.</div>' : "") +
       "</div>";
     $(".acc-x", card).onclick = function () { gate ? skipGate() : close(); };
     $('[data-a="new"]', card).onclick = function () { showForm(); };
     $('[data-a="cloud"]', card).onclick = function () { showCloudLogin(); };
-    var sk = $('[data-a="skip"]', card); if (sk) sk.onclick = skipGate;
+    var sk = $('[data-a="skip"]', card); if (sk) sk.onclick = function () { if (gate) skipGate(); else { close(); toast("👤 Loginsiz rejim: natijalar faqat shu qurilmada saqlanadi"); } };
+    $('[data-a="email"]', card).onclick = function () { showEmail(); };
+    $('[data-a="tg"]', card).onclick = function () { showTelegram(); };
     $('[data-a="google"]', card).onclick = function () { googleFlow(this, "login", function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; }); };
     $('[data-a="forgot"]', card).onclick = function () { showRecover(); };
     $$(".acc-user", card).forEach(function (b) { b.onclick = function () { askPin(b.getAttribute("data-id")); }; });
@@ -591,7 +598,79 @@
   }
 
   // Gmail hech bir akkountga ulanmagan: yangi akkount yoki mavjudiga ulash
+  // ✉️ Haqiqiy email + parol: kirish, ro'yxatdan o'tish, parolni tiklash
+  function showEmail(mode, pre) {
+    mode = mode || "in"; pre = pre || {};
+    var reg = mode === "new", rst = mode === "reset";
+    card.innerHTML = COVER +
+      '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:22px">✉️ Email bilan ' + (reg ? "ro'yxatdan o'tish" : rst ? "parolni tiklash" : "kirish") + "</h3>" +
+      '<div class="acc-tabs" style="margin-top:10px"><button class="acc-tab" type="button" data-m="in" aria-selected="' + (mode === "in") + '">Kirish</button><button class="acc-tab" type="button" data-m="new" aria-selected="' + reg + '">Ro\'yxatdan o\'tish</button></div>' +
+      (rst ? '<div class="acc-banner">Emailingizni yozing — parolni yangilash havolasini yuboramiz (Spam papkasini ham tekshiring).</div>' : reg ? '<div class="acc-banner">Istalgan pochta bo\'ladi: Gmail, Mail.ru, Yandex, Outlook… Tasdiqlash xati yuboriladi.</div>' : "") +
+      '<form class="acc-form"><label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="ism@pochta.uz"></label>' +
+      (rst ? "" : '<label>Parol' + pwHTML("pw", { req: 1, min: 6, ac: reg ? "new-password" : "current-password", gen: reg ? 1 : 0 }) + "</label>") +
+      (reg ? consentHTML() : "") +
+      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">' + (reg ? "Akkount ochish" : rst ? "Havola yuborish" : "Kirish") + '</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div>' +
+      (mode === "in" ? '<div class="acc-btns"><button type="button" class="acc-link" data-a="forgot">🔑 Parolni unutdingizmi?</button></div>' : "") + "</form></div>";
+    var f = $("form", card), msg = $(".acc-msg", f);
+    f.email.value = pre.email || "";
+    bindX();
+    $$("[data-m]", card).forEach(function (b) { b.onclick = function () { showEmail(b.getAttribute("data-m"), { email: f.email.value }); }; });
+    $('[data-a="back"]', card).onclick = function () { rst ? showEmail("in", { email: f.email.value }) : showLogin(); };
+    var fg = $('[data-a="forgot"]', card); if (fg) fg.onclick = function () { showEmail("reset", { email: f.email.value }); };
+    f.onsubmit = async function (e) {
+      e.preventDefault(); msg.className = "acc-msg ok"; msg.textContent = "Tekshirilmoqda…";
+      try {
+        var K = await cloud(); if (!K) throw { code: "auth/network-request-failed" };
+        if (rst) { await K.emailReset(f.email.value); msg.textContent = "✅ Havola yuborildi. Pochtangizni oching."; return; }
+        if (reg && f.pw.value.length < 6) { msg.className = "acc-msg"; msg.textContent = "Parol kamida 6 ta belgidan iborat bo'lsin."; return; }
+        var info = await K.emailStart(f.email.value, f.pw.value, reg);
+        if (info.data) { var id = adoptCloud(info.uid, info.data.name, info.data.group, info.data); return login(id); }
+        showGoogleNew(info);
+      } catch (er) {
+        msg.className = "acc-msg"; msg.innerHTML = errHTML(er);
+        if (er && er.code === "email-band") { var b = el("button", { type: "button", class: "acc-link" }); b.textContent = " Kirish →"; b.onclick = function () { showEmail("in", { email: f.email.value }); }; msg.appendChild(b); }
+      }
+    };
+    setTimeout(function () { (pre.email && f.pw ? f.pw : f.email).focus(); }, 50);
+    open();
+  }
+
+  // ✈️ Telegram orqali kirish (rasmiy Telegram Login Widget)
+  function showTelegram(again) {
+    if (!window.kaCloud && !again) return cloud().then(function () { showTelegram(1); }, function () { showTelegram(1); });
+    var K0 = window.kaCloud, T = (K0 && K0.TG) || {};
+    card.innerHTML = COVER +
+      '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:22px">✈️ Telegram orqali kirish</h3>' +
+      '<div class="acc-banner">Telegram tugmasini bosing va Telegram\'dagi so\'rovni tasdiqlang. Parol kerak emas. Telefon raqamingiz saytga berilmaydi.</div>' +
+      '<div class="acc-tg" style="min-height:48px;display:flex;justify-content:center;margin:14px 0"></div>' +
+      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div></div>';
+    var box = $(".acc-tg", card), msg = $(".acc-msg", card);
+    bindX();
+    $('[data-a="back"]', card).onclick = function () { showLogin(); };
+    if (!T.bot || !T.api) { msg.className = "acc-msg"; msg.textContent = window.kaCloud ? window.kaCloud.uzError({ code: "tg-off" }) : "Tez orada."; open(); return; }
+    window.kaTgAuth = async function (tg) {
+      msg.className = "acc-msg ok"; msg.textContent = "Tekshirilmoqda…";
+      try {
+        var K = await cloud(); if (!K) throw { code: "auth/network-request-failed" };
+        var info = await K.telegramStart(tg);
+        if (info.data) { var id = adoptCloud(info.uid, info.data.name, info.data.group, info.data); return login(id); }
+        showGoogleNew(info);
+      } catch (er) { msg.className = "acc-msg"; msg.innerHTML = errHTML(er); }
+    };
+    var sc = document.createElement("script");
+    sc.async = true; sc.src = "https://telegram.org/js/telegram-widget.js?22";
+    sc.setAttribute("data-telegram-login", T.bot); sc.setAttribute("data-size", "large");
+    sc.setAttribute("data-radius", "12"); sc.setAttribute("data-request-access", "write"); sc.setAttribute("data-lang", "uz");
+    sc.setAttribute("data-onauth", "kaTgAuth(user)");
+    sc.onerror = function () { msg.className = "acc-msg"; msg.textContent = "Telegram bilan aloqa yo'q (internet yoki Telegram bloklangan)."; };
+    box.appendChild(sc);
+    open();
+  }
+
+  function provL(info) { return info && info.prov === "email" ? "✉️ Email" : info && info.prov === "telegram" ? "✈️ Telegram" : "🔵 Gmail"; }
+  function provN(info) { return info && info.prov === "email" ? "email" : info && info.prov === "telegram" ? "Telegram" : "Gmail"; }
   function showGoogleChoice(info, note) {
+    if (info && info.prov && info.prov !== "google") return showGoogleNew(info);
     card.innerHTML = COVER +
       '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:20px">🔵 ' + esc(info.email || "Gmail") + "</h3>" +
       '<div class="acc-banner">' + esc(note || "Bu Gmail hali hech bir akkountga ulanmagan. Nima qilamiz?") + "</div>" +
@@ -641,18 +720,19 @@
     pre = pre || {};
     var av = Math.floor(Math.random() * AVATARS.length);
     card.innerHTML = COVER +
-      '<div class="acc-top">' + avatarHTML({ av: av }, 96) + '<div class="acc-name"><h3>➕ Gmail bilan yangi akkount</h3><div class="sub">' + esc(info.email || "") + "</div></div></div>" +
+      '<div class="acc-top">' + avatarHTML({ av: av }, 96) + '<div class="acc-name"><h3>➕ ' + provN(info) + ' bilan yangi akkount</h3><div class="sub">' + esc(provL(info) + ": " + (info.email || "")) + "</div></div></div>" +
       '<div class="acc-body"><form class="acc-form">' + userHidden("") +
       '<div class="acc-grid2"><label>Ism va familiya<input name="name" maxlength="40" required placeholder="Masalan: Aziza Karimova"></label><label>Guruh<input name="group" maxlength="20" placeholder="Masalan: 05-25"></label></div>' +
       rolHTML(pre.rol) +
-      '<label>Parol (ixtiyoriy — Gmail\'siz qurilmada ism va guruh bilan kirish uchun)' + pwHTML("pw", { ac: "new-password", min: 6, gen: 1, ph: "bo'sh qoldirsangiz — faqat Gmail bilan kirasiz" }) + "</label>" + saveChk(true) +
+      consentHTML() +
+      (info.prov === "email" ? '<input type="hidden" name="pw" value=""><input type="hidden" name="keep">' : '<label>Parol (ixtiyoriy — ' + provN(info) + '\'siz qurilmada ism va guruh bilan kirish uchun)' + pwHTML("pw", { ac: "new-password", min: 6, gen: 1, ph: "bo'sh qoldirsangiz — faqat " + provN(info) + " bilan kirasiz" }) + "</label>" + saveChk(true)) +
       '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">Akkount ochish</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div></form></div>';
     var f = $("form", card), msg = $(".acc-msg", f);
     function syncUser() { f.username.value = credId(f.name.value.trim(), f.group.value.trim()); }
     f.name.value = pre.name || info.gname || ""; f.group.value = pre.group || ""; syncUser();
     f.name.oninput = f.group.oninput = syncUser;
     bindX();
-    $('[data-a="back"]', card).onclick = function () { showGoogleChoice(info); };
+    $('[data-a="back"]', card).onclick = function () { if (info.prov && info.prov !== "google") { cloud().then(function (K) { if (K) K.signOut(); }); showLogin(); } else showGoogleChoice(info); };
     f.onsubmit = async function (e) {
       e.preventDefault();
       var name = f.name.value.trim().replace(/\s+/g, " "), group = f.group.value.trim(), pw = f.pw.value;
@@ -799,6 +879,7 @@
       rolHTML(u.rol || (stOf(u).teacher ? "oqituvchi" : "")) +
       (cloudAcc ? '<div class="acc-banner">☁️ Akkaunt bulutda. Ism va guruhni o\'zgartirib bo\'lmaydi (kirish shularga bog\'langan). Parolni profildagi «🔑 Parolni o\'zgartirish» orqali almashtiring.</div>' :
         '<label>' + (editId ? "Bulutga ulash uchun parol (kamida 6 ta belgi)" : "Parol (kamida 6 ta belgi)") + pwHTML("pw", { ac: "new-password", min: 6, req: !editId, gen: 1, ph: editId ? "bo'sh qoldirsangiz akkaunt faqat shu qurilmada qoladi" : "🎲 bosing — parol o'ylab beradi" }) + "</label>" + saveChk(true)) +
+      (editId ? "" : consentHTML()) +
       '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">' + (editId ? "Saqlash" : "Akkount ochish") + '</button>' +
       (editId ? "" : '<button class="acc-btn" type="button" data-a="gnew">🔵 Gmail bilan ochish</button>') + '<button class="acc-btn" type="button" data-a="back">← Orqaga</button></div>' +
       "</form></div>";

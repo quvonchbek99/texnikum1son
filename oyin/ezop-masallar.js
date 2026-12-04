@@ -2061,7 +2061,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki burgut ilonni ko'rmadi va boshqa tomonga uchib ketdi", "Chunki ilon tor teshikka kirib ketdi, burgut esa katta tanasi bilan unga yeta olmadi", "Chunki ilon burgutga achinib, o'zini yashirgan edi"],
     javob: 1,
     izoh: "Burgut kuchli bo'lsa ham, ilon tor teshikka kirib ketganda uning katta tanasi ichkariga sig'madi. Bu masal har bir vaziyatda faqat kuch emas, sharoitni ham hisobga olish kerakligini ko'rsatadi."
+  },
+  {
+    id: "ez-250", mavzu: "ehtiyotkorlik", sarlavha: "Ogohlantirishga quloq solmagan baliq",
+    matn: "Daryoda bir yosh baliqcha erkin suzib yurardi. Qirg'oqda o'tirgan keksa baliqchi unga bir necha bor yaqinlashib: \"Bu suv ostida ingichka qarmoq yashiringan, yem tashlangan joyga ehtiyot bo'l\", deb ogohlantirdi. Baliqcha kulib javob berdi: \"Men bu daryoni sendan yaxshiroq bilaman, hech kim meni tutolmaydi\". U ogohlantirishni e'tiborsiz qoldirib, ko'zi tushgan yemga tezda tashlandi. Shu zahoti ilmoqqa ilinib, qirg'oqqa tortib chiqarildi.",
+    savol: "Baliqcha nega qarmoqqa ilindi?",
+    variantlar: ["Chunki u ogohlantirishga quloq solmay, xavfli yemga shoshilib tashlandi", "Chunki baliqchi uni ataylab yem bilan chaqirgan edi", "Chunki daryoda suv juda sayoz bo'lib qolgan edi"],
+    javob: 0,
+    izoh: "Baliqcha tajribali odamning ogohlantirishini e'tiborsiz qoldirib, ehtiyotsizlik bilan yemga tashlandi. Mantiqiy xulosa: o'zidan tajribaliroq kishining ogohlantirishini jiddiy qabul qilish ko'pincha xatoning oldini oladi."
+  },
+  {
+    id: "ez-251", mavzu: "mantiq", sarlavha: "Qarg'a va suv kosasi",
+    matn: "Issiq kunda qarg'a qattiq chanqab, uzoq uchib yurdi. Nihoyat u bog' chetida bir kosa suv ko'rdi, ammo kosaning tubida suv shunchalik kam ediki, qarg'aning tumshug'i yetmasdi. Qarg'a o'ylanib, atrofdan mayda toshchalarni tera boshladi. Har bir toshchani kosaga bir-bir tashlagach, suv asta-sekin ko'tarildi. Oxiri suv tepaga chiqdi va qarg'a chanqog'ini qondirdi.",
+    savol: "Qarg'a suv kosasiga nega toshchalarni tashladi?",
+    variantlar: ["Chunki u kosani sindirmoqchi bo'lgan edi", "Chunki suv sathini ko'tarib, tumshug'iga yetadigan qilmoqchi bo'ldi", "Chunki toshchalar kosadagi suvni iliq qilishi kerak edi"],
+    javob: 1,
+    izoh: "Qarg'a muammoni tahlil qilib, suv sathini ko'tarish yo'lini topdi. Bu masal qiyinchilikka duch kelganda sabr bilan o'ylab, mavjud vositalardan oqilona foydalanish kerakligini ko'rsatadi."
   }
 ];
-
-

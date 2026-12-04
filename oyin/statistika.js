@@ -81,7 +81,7 @@
   }
   window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
   window.ym.l = 1 * new Date();
-  ym(YM_ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true, trackHash: true });
+  ym(YM_ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false, trackHash: true });
   function go() {
     yashir();
     try { new MutationObserver(yashir).observe(document.body, { childList: true, subtree: true }); } catch (e) {}

@@ -60,6 +60,12 @@
     if (c === "auth/credential-already-in-use" || c === "auth/email-already-in-use-google") return "Bu Gmail boshqa akkountga allaqachon ulangan.";
     if (c === "auth/provider-already-linked") return "Gmail allaqachon ulangan.";
     if (c === "no-profile") return "Bu Gmail hali hech bir akkountga ulanmagan. Avval parol bilan kiring va profilda «Gmail ulash» ni bosing.";
+    if (c === "email-band") return "Bu email bilan akkount allaqachon bor. «Kirish»ni tanlang yoki «Parolni unutdim» bosing.";
+    if (c === "email-xato") return "Email yoki parol noto'g'ri.";
+    if (c === "auth/invalid-email") return "Email manzili noto'g'ri yozilgan.";
+    if (c === "tg-off") return "Telegram orqali kirish tez orada ishga tushadi. Hozircha boshqa usulni tanlang.";
+    if (c === "tg-eski") return "Telegram tasdig'i eskirgan — qayta bosing.";
+    if (c === "tg-fail") return "Telegram orqali kirib bo'lmadi. Qayta urinib ko'ring.";
     if (c === "permission-denied") return "Ruxsat yo'q.";
     if (c === "oqituvchi-pro") return "Sizda 🎓 O'qituvchi Pro faol — Bilimcoin bilan O'quvchi Pro olish shart emas.";
     if (c === "kam-tanga") return "Bilimcoin yetmaydi" + (e.need ? " — yana " + e.need + " ₿ kerak." : ".");
@@ -295,7 +301,51 @@
       var snap = await c.F.getDoc(c.F.doc(c.db, "users", r.user.uid)), g = gInfo(r.user) || {};
       var info = { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: g.email || r.user.email || "", gname: g.displayName || r.user.displayName || "", hasPw: !!pwEmail(r.user) };
       pendingG = info.data ? null : { cred: c.A.GoogleAuthProvider.credentialFromResult(r), uid: r.user.uid };
+      info.prov = "google";
       return info;
+    },
+    // ---- Haqiqiy email + parol (Gmail bo'lishi shart emas) ----
+    emailStart: async function (email, pw, create) {
+      var c = await load(); email = String(email || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || /@kuvonch\.academy$/.test(email)) throw { code: "auth/invalid-email" };
+      var r;
+      try {
+        if (create) {
+          r = await c.A.createUserWithEmailAndPassword(c.auth, email, pw);
+          try { c.A.useDeviceLanguage(c.auth); await c.A.sendEmailVerification(r.user); } catch (e0) {}
+        } else r = await c.A.signInWithEmailAndPassword(c.auth, email, pw);
+      } catch (e) {
+        var k = e && e.code;
+        if (k === "auth/email-already-in-use") throw { code: "email-band" };
+        if (k === "auth/invalid-credential" || k === "auth/wrong-password" || k === "auth/user-not-found" || k === "auth/invalid-login-credentials") throw { code: "email-xato" };
+        throw e;
+      }
+      window.__kaCloudAuth = c.auth; cloudState = null; pendingG = null;
+      var snap = await c.F.getDoc(c.F.doc(c.db, "users", r.user.uid));
+      return { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: email, gname: "", hasPw: true, prov: "email" };
+    },
+    emailReset: async function (email) {
+      var c = await load(); try { c.A.useDeviceLanguage(c.auth); } catch (e) {}
+      email = String(email || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw { code: "auth/invalid-email" };
+      await c.A.sendPasswordResetEmail(c.auth, email);
+    },
+    // ---- Telegram orqali kirish (Telegram Login Widget → Apps Script tekshiradi → Firebase custom token) ----
+    // bot: @BotFather'dagi bot nomi (@siz), api: telegram-kirish.gs veb-ilova manzili. Ikkalasi bo'sh bo'lsa — tugma «tez orada».
+    TG: { bot: "", api: "" },
+    telegramStart: async function (tg) {
+      var T = window.kaCloud.TG; if (!T.bot || !T.api) throw { code: "tg-off" };
+      var c = await load(), j;
+      try {
+        var res = await fetch(T.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ amal: "tg", tg: tg }) });
+        j = await res.json();
+      } catch (e) { throw { code: "auth/network-request-failed" }; }
+      if (!j || !j.token) throw { code: (j && j.code) || "tg-fail" };
+      var r = await c.A.signInWithCustomToken(c.auth, j.token);
+      window.__kaCloudAuth = c.auth; cloudState = null; pendingG = null;
+      var snap = await c.F.getDoc(c.F.doc(c.db, "users", r.user.uid));
+      var nm = [tg.first_name, tg.last_name].filter(Boolean).join(" ").trim();
+      return { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: tg.username ? "@" + tg.username : nm || "Telegram", gname: nm, hasPw: !!pwEmail(r.user), prov: "telegram" };
     },
     // Gmail bilan kirgan, profili yo'q foydalanuvchi uchun yangi akkount (+ ixtiyoriy parol: ism+guruh bilan ham kirish)
     googleCreate: async function (p, password) {
