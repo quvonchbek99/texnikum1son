@@ -2093,6 +2093,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u olovdan qo'rqmaydi deb o'ylardi", "Chunki shamol olovni to'xtatib qo'ydi", "Chunki xavf yaqinlashganda darhol xavfsiz joyga qochmadi"],
     javob: 2,
     izoh: "Quyon olov uzoqda ekan deb kutib turdi va xavf kuchayguncha qochishni kechiktirdi. Xavf paydo bo'lganda vaqtida harakat qilish, uni kutib turishdan ko'ra ancha xavfsizroq."
+  },
+  {
+    id: "ez-254", mavzu: "ehtiyotkorlik", sarlavha: "Ochiq deraza",
+    matn: "Dehqon uyidan chiqib ketayotib, eshigini mahkam qulfladi, ammo derazasini ochiq qoldirdi. Ko'chadan o'tayotgan o'g'ri qulfga qarab, uni ochishga urinmadi. Lekin deraza ochiq ekanini ko'rib, hech qiynalmay ichkariga kirdi va uyni talon-taroj qildi. Dehqon qaytib kelganda, eshik qulfi butligini ko'rib xotirjam bo'ldi, ammo uyida hech narsa qolmagan edi.",
+    savol: "O'g'ri uyga qanday kirdi?",
+    variantlar: ["Eshikning qulfini buzib", "Ochiq derazadan", "Dehqonning o'zi ichkariga taklif qildi"],
+    javob: 1,
+    izoh: "Dehqon eshikka ishonib, derazani e'tiborsiz qoldirgan. Bitta himoyani mustahkamlab, ikkinchi zaif joyni unutish ham xavfni ochiq qoldiradi."
+  },
+  {
+    id: "ez-255", mavzu: "ehtiyot", sarlavha: "Bo'ri va kaptar",
+    matn: "Daraxt shoxida bir kaptar uya qurgan edi, uyasida ikki bolasi bor edi. Bir kuni pastda bo'ri aylanib yurganini ko'rdi. Kaptar bolalarini darhol uyaning chuqurroq joyiga, shoxlar orasiga yashirdi va o'zi ham jim o'tirdi. Bo'ri daraxtga chiqishga urindi, ammo uzun shoxlardan o'tolmadi va hech narsa olmay ketdi.",
+    savol: "Kaptar bolalarini nima uchun saqlab qoldi?",
+    variantlar: ["Ularni bo'ri bilan do'stlashtirgani uchun", "Ularni bo'ri yeta olmaydigan joyga yashirgani uchun", "Bo'ri uxlab qolgani uchun"],
+    javob: 1,
+    izoh: "Kaptar xavfni oldindan sezib, bolalarini bo'ri yeta olmaydigan joyga yashirdi. Xavf yaqinlashmasdan oldin tayyorgarlik ko'rish eng ishonchli himoya bo'ladi."
   }
 ];
-
