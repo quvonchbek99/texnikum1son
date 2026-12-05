@@ -408,7 +408,7 @@ OQ1.push(
  {t:"tf",q:"Qushlarga g‘amxo‘rlik qilishimiz kerak.",a:true,e:"Ular do‘stlarimiz."},
  {t:"tf",q:"Maftunaga bahor yoqmadi.",a:false,e:"«Bahor unda yaxshi ekan-da» dedi."}]},
 
-{id:"m25",n:"5-dars",t:"Ko‘klamni boshlab kelding",b:4,
+{id:"m25",img:["../xarita-img/oqish-1-m25"],n:"5-dars",t:"Ko‘klamni boshlab kelding",b:4,
  map:{c:"Boychechak",br:[
   {t:"Ilk gul",e:"🌼",k:["erta","bahor","birinchi"],x:"Boychechak — bahorning ilk guli."},
   {t:"Binafsha",e:"💜",k:["gunafsha","o‘zish","oldin"],x:"Boychechak binafshadan oldin chiqadi."},
@@ -425,7 +425,7 @@ OQ1.push(
  {t:"tf",q:"Qizil kitobdagi gullarni xohlagancha yulish mumkin.",a:false,e:"Ularni asraymiz."},
  {t:"tf",q:"Boychechak iliq quyosh nurini yoqtiradi.",a:true,e:"Darslikda shunday."}]},
 
-{id:"m26",n:"6–7-dars",t:"Bahorning taomi — sumalak",b:4,
+{id:"m26",img:["../xarita-img/oqish-1-m26"],n:"6–7-dars",t:"Bahorning taomi — sumalak",b:4,
  map:{c:"Sumalak ertagi",br:[
   {t:"Samolyotjon",e:"✈️",k:["armon","sayyohlar","tatib ko‘rish"],x:"Samolyotjon sumalakdan tatib ko‘rmoqchi bo‘ldi."},
   {t:"Quyosh bobo",e:"☀️",k:["shart","yordam","kichraytirish"],x:"Quyosh bobo bir piyola sumalak keltirishni shart qildi."},
@@ -442,7 +442,7 @@ OQ1.push(
  {t:"tf",q:"Samolyotjon va’dasini bajarmadi.",a:false,e:"U va’dasini unutmadi."},
  {t:"tf",q:"Sumalak — bahor taomi.",a:true,e:"Bahorda pishiriladi."}]},
 
-{id:"m27",n:"8-dars",t:"Butun borliq seni der",b:4,
+{id:"m27",img:["../xarita-img/oqish-1-m27"],n:"8-dars",t:"Butun borliq seni der",b:4,
  map:{c:"Tabiat mehri",br:[
   {t:"Gulzor",e:"🌺",k:["chaman","ko‘z","quvonch"],x:"Gullar ko‘zni quvontiradi."},
   {t:"Buloq",e:"💧",k:["tog‘ qori","chanqoq","suv"],x:"Erigan suv chanqoqni qondiradi."},

@@ -19,6 +19,7 @@
   var active = false, title = "Test", fab = null, root = null, cv = null, ctx = null, dpr = 1;
   var tool = "pen", color = COLORS[1], size = 4, pass = false;
   var pages = [], pi = 0, cur = null;
+  var base = null, bctx = null, raf = 0, calc = null; // base — tayyor yozuvlar qatlami (har harakatda hammasini qayta chizmaslik uchun)
 
   function newPage(bg) { return { bg: bg || "shaffof", strokes: [], redo: [], snap: null, snapP: null, saved: true }; }
   function P() { return pages[pi]; }
@@ -53,6 +54,9 @@
     ".kdz-msg{position:absolute;left:50%;top:auto;right:auto;width:auto;height:auto;min-height:0;bottom:64px;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:700 14px/1.3 system-ui,sans-serif;box-sizing:border-box;background:#0e1628;color:#fff;border:1px solid #7c9bff;" +
     "padding:9px 14px;border-radius:12px;font-weight:700;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .4s}" +
     "@media (max-width:560px){.kd-bar button{min-width:32px;height:32px;font-size:15px;padding:0 5px}.kd-bar .kd-c{width:22px;min-width:22px;height:22px}.kd-bar .kd-hide-m{display:none}}" +
+    "#kd-calc{position:absolute;right:10px;top:64px;width:300px;height:500px;max-width:calc(100vw - 20px);max-height:calc(100vh - 140px);background:#0e1628;border:1px solid #3b4a6b;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.5);overflow:hidden;pointer-events:auto;display:flex;flex-direction:column}" +
+    "#kd-calc[hidden]{display:none!important}#kd-calc .kdc-h{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#1b2540;color:#eef2ff;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;font:700 13px/1 system-ui,sans-serif}" +
+    "#kd-calc .kdc-h button{background:#8e2430;border:0;color:#fff;border-radius:8px;width:28px;height:26px;font-size:14px;cursor:pointer}#kd-calc iframe{flex:1;border:0;width:100%;background:#0e1628}" +
     "@media print{#kd-fab,#kd-root{display:none!important}}";
 
   function addCss() {
@@ -111,6 +115,7 @@
       '<span class="kd-sep"></span>' +
       SIZES.map(function (s, i) { return '<button class="kd-s" data-s="' + s + '" title="Qalinlik">' + ["•", "●", "⬤"][i] + "</button>"; }).join("") +
       '<span class="kd-sep"></span>' +
+      '<button data-a="calc" title="Kalkulyator">🧮</button><span class="kd-sep"></span>' +
       '<button data-a="undo" title="Orqaga">↶</button><button data-a="redo" title="Qaytarish">↷</button><button data-a="clear" title="Varaqni tozalash">🗑️</button>' +
       "</div>" +
       '<div class="kd-bar bot">' +
@@ -124,31 +129,33 @@
     document.body.appendChild(root);
     cv = root.querySelector("canvas"); ctx = cv.getContext("2d");
 
-    root.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { tool = b.dataset.t; paintUi(); }; });
+    root.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { tool = b.dataset.t; if (pass) setPass(false); else paintUi(); }; });
     root.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { color = b.dataset.c; if (tool === "eraser") tool = "pen"; paintUi(); }; });
     root.querySelectorAll("[data-s]").forEach(function (b) { b.onclick = function () { size = +b.dataset.s; paintUi(); }; });
-    act("undo", function () { var p = P(); if (p.strokes.length) { p.redo.push(p.strokes.pop()); p.saved = false; redraw(); } });
-    act("redo", function () { var p = P(); if (p.redo.length) { p.strokes.push(p.redo.pop()); p.saved = false; redraw(); } });
-    act("clear", function () { var p = P(); if (p.strokes.length && confirm("Shu varaqdagi yozuvlar o'chirilsinmi?")) { p.strokes = []; p.redo = []; p.snap = null; p.snapP = null; p.saved = true; redraw(); } });
-    act("prev", function () { if (pi > 0) { pi--; redraw(); } });
-    act("next", function () { if (pi < pages.length - 1) { pi++; redraw(); } });
-    act("add", function () { pages.push(newPage(P().bg === "shaffof" ? "katak" : P().bg)); pi = pages.length - 1; redraw(); });
-    act("pass", function () { setPass(!pass); });
+    act("undo", function () { var p = P(); if (p.strokes.length) { p.redo.push(p.strokes.pop()); p.saved = false; rebuild(); } });
+    act("redo", function () { var p = P(); if (p.redo.length) { var s = p.redo.pop(); p.strokes.push(s); p.saved = false; drawStroke(bctx, s, dpr); redraw(); paintUi(); } });
+    act("clear", function () { var p = P(); if (p.strokes.length && confirm("Shu varaqdagi yozuvlar o'chirilsinmi?")) { p.strokes = []; p.redo = []; p.snap = null; p.snapP = null; p.saved = true; rebuild(); } });
+    act("prev", function () { if (pi > 0) { pi--; rebuild(); } });
+    act("next", function () { if (pi < pages.length - 1) { pi++; rebuild(); } });
+    act("add", function () { pages.push(newPage(P().bg === "shaffof" ? "katak" : P().bg)); pi = pages.length - 1; rebuild(); });
+    act("pass", function () { if (!pass) snapNow(); setPass(!pass); });
+    act("calc", toggleCalc);
     act("save", function () { saveAll(false); });
     act("close", closeBoard);
-    root.querySelector('[data-a="bg"]').onchange = function () { P().bg = this.value; P().saved = false; redraw(); };
+    root.querySelector('[data-a="bg"]').onchange = function () { P().bg = this.value; P().saved = false; paintUi(); };
 
     bindDraw();
-    addEventListener("resize", fit);
+    var rt = 0; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
     fit();
-    loadH2C();
+    // html2canvas'ni oldindan, brauzer bo'sh paytda yuklab qo'yamiz (chizishga xalaqit bermasin)
+    (window.requestIdleCallback || function (f) { return setTimeout(f, 800); })(function () { loadH2C().catch(function () {}); });
   }
   function act(a, fn) { var b = root.querySelector('[data-a="' + a + '"]'); if (b) b.onclick = fn; }
   function setPass(v) { pass = v; root.classList.toggle("pass", v); paintUi(); toast(v ? "👆 Endi sahifani bosishingiz mumkin. Yozish uchun ✏️ ni bosing" : ""); }
 
   function paintUi() {
     if (!root) return;
-    root.querySelectorAll("[data-t]").forEach(function (b) { b.classList.toggle("on", !pass && b.dataset.t === tool); b.onclick = function () { tool = b.dataset.t; if (pass) setPass(false); else paintUi(); }; });
+    root.querySelectorAll("[data-t]").forEach(function (b) { b.classList.toggle("on", !pass && b.dataset.t === tool); });
     root.querySelectorAll("[data-c]").forEach(function (b) { b.classList.toggle("on", b.dataset.c === color && tool !== "eraser"); });
     root.querySelectorAll("[data-s]").forEach(function (b) { b.classList.toggle("on", +b.dataset.s === size); });
     var p = P();
@@ -165,8 +172,12 @@
   function fit() {
     if (!cv) return;
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
-    redraw();
+    var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+    if (cv.width === w && cv.height === h && base) { redraw(); return; }
+    cv.width = w; cv.height = h;
+    if (!base) { base = document.createElement("canvas"); bctx = base.getContext("2d"); }
+    base.width = w; base.height = h;
+    rebuild();
   }
 
   /* ---------- Chizish ---------- */
@@ -181,20 +192,24 @@
       cur = { t: tool, c: color, w: w, pts: [[e.clientX, e.clientY, pr(e)]] };
       if (tool === "line") cur.pts.push([e.clientX, e.clientY, 0.5]);
       e.preventDefault();
-      wantSnap();
+      schedule();
     });
     cv.addEventListener("pointermove", function (e) {
       if (!drawing || e.pointerId !== pid || !cur) return;
       var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       if (cur.t === "line") cur.pts[1] = [e.clientX, e.clientY, 0.5];
-      else for (var i = 0; i < evs.length; i++) cur.pts.push([evs[i].clientX, evs[i].clientY, pr(evs[i])]);
-      redraw();
+      else for (var i = 0; i < evs.length; i++) {
+        var q = cur.pts[cur.pts.length - 1], x = evs[i].clientX, y = evs[i].clientY;
+        if (Math.abs(x - q[0]) + Math.abs(y - q[1]) < 1.5) continue; // juda zich nuqtalar keraksiz
+        cur.pts.push([x, y, pr(evs[i])]);
+      }
+      schedule(); // kadrga bir marta chizamiz (har hodisada emas)
       e.preventDefault();
     });
     function end(e) {
       if (!drawing || (e && e.pointerId !== pid)) return;
       drawing = false;
-      if (cur) { var p = P(); p.strokes.push(cur); p.redo = []; p.saved = false; cur = null; redraw(); }
+      if (cur) { var p = P(), s = cur; cur = null; p.strokes.push(s); p.redo = []; p.saved = false; drawStroke(bctx, s, dpr); redraw(); paintUi(); }
     }
     cv.addEventListener("pointerup", end);
     cv.addEventListener("pointercancel", end);
@@ -233,12 +248,21 @@
     page.strokes.forEach(function (s) { drawStroke(g, s, k); });
     if (extra) drawStroke(g, extra, k);
   }
+  // Tayyor yozuvlar «base» qatlamida turadi — ekranga faqat u + hozir chizilayotgan chiziq chiqadi
+  function rebuild() {
+    if (!bctx) return;
+    bctx.clearRect(0, 0, base.width, base.height);
+    paintStrokes(bctx, P(), dpr);
+    redraw(); paintUi();
+  }
   function redraw() {
     if (!ctx) return;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
     ctx.clearRect(0, 0, cv.width, cv.height);
-    paintStrokes(ctx, P(), dpr, cur);
-    paintUi();
+    if (base) ctx.drawImage(base, 0, 0);
+    if (cur) drawStroke(ctx, cur, dpr);
   }
+  function schedule() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; redraw(); }); }
 
   /* ---------- Sahifa surati (PDF kabi) ---------- */
   var h2cP = null;
@@ -255,21 +279,56 @@
     }
     return h2cP;
   }
-  // Shaffof varaqqa birinchi marta yozilganda — tagidagi savolni suratga olib qo'yamiz
-  function wantSnap() {
-    var p = P();
-    if (p.bg !== "shaffof" || p.snap || p.snapP) return;
-    p.snapP = shot().then(function (c) { p.snap = c; return c; }, function () { return null; });
+  // Tagidagi savol suratini chizish paytida OLMAYMIZ (katta sahifada bir necha soniya qotirardi).
+  // Surat faqat kerak bo'lganda olinadi: saqlashda yoki «👆 Sahifa» bosilib savol o'zgarishidan oldin.
+  function snapNow() {
+    pages.forEach(function (p) {
+      if (p.bg !== "shaffof" || !p.strokes.length || p.snap || p.snapP) return;
+      p.snapP = shot().then(function (c) { p.snap = c; return c; }, function () { return null; });
+    });
   }
+  // Ekranni to'liq yopib turgan qatlam (test/viktorina oynasi) bo'lsa — faqat o'shani suratga olamiz:
+  // butun katta sahifani chizishdan bir necha barobar tez
+  function coverEl() {
+    try {
+      var els = document.elementsFromPoint(innerWidth / 2, innerHeight / 2);
+      for (var i = 0; i < els.length; i++) {
+        var n = els[i];
+        if (root && root.contains(n) || fab && fab.contains(n)) continue;
+        for (; n && n !== document.body; n = n.parentElement) {
+          var cs = getComputedStyle(n);
+          if (cs.position !== "fixed") continue;
+          var r = n.getBoundingClientRect();
+          var bg = cs.backgroundColor, opaque = cs.backgroundImage !== "none" || /^rgb\(/.test(bg) || /rgba\(.*,\s*1\)$/.test(bg);
+          if (r.width >= innerWidth * 0.9 && r.height >= innerHeight * 0.9 && opaque) return n;
+        }
+        return null;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function noAnim(d) { var st = d.createElement("style"); st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; d.head.appendChild(st); }
   function shot() {
     return loadH2C().then(function (h2c) {
+      var ign = function (n) { return n.id === "kd-root" || n.id === "kd-fab"; };
+      var top = coverEl();
+      if (top) return h2c(top, { scale: 1, useCORS: true, logging: false, backgroundColor: getBg(), ignoreElements: ign, onclone: noAnim });
+      var sy = window.scrollY, vh = innerHeight;
       return h2c(document.body, {
-        x: window.scrollX, y: window.scrollY, width: innerWidth, height: innerHeight,
-        windowWidth: document.documentElement.clientWidth, windowHeight: innerHeight,
+        x: window.scrollX, y: sy, width: innerWidth, height: vh,
+        windowWidth: document.documentElement.clientWidth, windowHeight: vh,
         scale: 1, useCORS: true, logging: false, backgroundColor: getBg(),
-        ignoreElements: function (n) { return n.id === "kd-root" || n.id === "kd-fab"; },
-        // nusxada animatsiyalar boshidan boshlanib qolmasin — elementlar joyida tursin
-        onclone: function (d) { var st = d.createElement("style"); st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; d.head.appendChild(st); }
+        ignoreElements: ign,
+        onclone: function (d) {
+          noAnim(d);
+          // ekrandan tashqaridagi mavzu bloklarini chizmaymiz (mashqlar sahifasida 100+ bo'lim bor)
+          try {
+            Array.prototype.forEach.call(d.querySelectorAll("section.topic, article.mavzu"), function (n) {
+              var r = n.getBoundingClientRect(); // klon ham shu joyga aylantirilgan
+              if (r.height > 0 && (r.bottom < -50 || r.top > vh + 50)) n.style.visibility = "hidden";
+            });
+          } catch (e) {}
+        }
       });
     });
   }
@@ -365,6 +424,8 @@
   function closeBoard() {
     if (!root) return;
     var dirty = pages.some(function (p) { return p.strokes.length && !p.saved; });
+    if (dirty) snapNow();
+    if (calc) calc.hidden = true;
     root.hidden = true;
     if (fab && active) fab.hidden = false;
     if (dirty) { saveAll(true).then(function (ok) { if (ok) flash("✅ Yozuvlar Drive'ga saqlandi"); }); }
@@ -384,6 +445,21 @@
     t.textContent = m; t.style.opacity = "1";
     clearTimeout(tT); tT = setTimeout(function () { t.style.opacity = "0"; }, ms || 2600);
   }
+
+  /* ---------- Kalkulyator (doska ichida, suriladigan oyna) ---------- */
+  function toggleCalc() {
+    if (calc) { calc.hidden = !calc.hidden; paintCalc(); return; }
+    calc = el("div", { id: "kd-calc" }, '<div class="kdc-h"><span>🧮 Kalkulyator</span><button type="button" title="Yopish">✕</button></div><iframe src="kalkulyator.html?mini=1" title="Kalkulyator" loading="lazy"></iframe>');
+    root.appendChild(calc);
+    calc.querySelector("button").onclick = function () { calc.hidden = true; paintCalc(); };
+    var h = calc.querySelector(".kdc-h"), sx, sy, ox, oy, dn = false;
+    try { var ps = JSON.parse(localStorage.getItem("ka.doska.calc") || "null"); if (ps) { calc.style.left = Math.max(0, Math.min(innerWidth - 120, ps.x)) + "px"; calc.style.top = Math.max(0, Math.min(innerHeight - 60, ps.y)) + "px"; calc.style.right = "auto"; } } catch (e) {}
+    h.addEventListener("pointerdown", function (e) { if (e.target.tagName === "BUTTON") return; dn = true; sx = e.clientX; sy = e.clientY; var r = calc.getBoundingClientRect(); ox = r.left; oy = r.top; try { h.setPointerCapture(e.pointerId); } catch (er) {} });
+    h.addEventListener("pointermove", function (e) { if (!dn) return; calc.style.right = "auto"; calc.style.left = Math.max(0, Math.min(innerWidth - 120, ox + e.clientX - sx)) + "px"; calc.style.top = Math.max(0, Math.min(innerHeight - 60, oy + e.clientY - sy)) + "px"; });
+    h.addEventListener("pointerup", function () { if (!dn) return; dn = false; try { localStorage.setItem("ka.doska.calc", JSON.stringify({ x: parseInt(calc.style.left, 10) || 0, y: parseInt(calc.style.top, 10) || 0 })); } catch (e) {} });
+    paintCalc();
+  }
+  function paintCalc() { var b = root && root.querySelector('[data-a="calc"]'); if (b) b.classList.toggle("on", !!(calc && !calc.hidden)); }
 
   /* ---------- Tashqi API ---------- */
   window.kaDoska = {
