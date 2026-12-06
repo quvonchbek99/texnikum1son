@@ -2109,5 +2109,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Ularni bo'ri bilan do'stlashtirgani uchun", "Ularni bo'ri yeta olmaydigan joyga yashirgani uchun", "Bo'ri uxlab qolgani uchun"],
     javob: 1,
     izoh: "Kaptar xavfni oldindan sezib, bolalarini bo'ri yeta olmaydigan joyga yashirdi. Xavf yaqinlashmasdan oldin tayyorgarlik ko'rish eng ishonchli himoya bo'ladi."
+  },
+  {
+    id: "ez-256", mavzu: "adolat", sarlavha: "Uch aka-uka va asal",
+    matn: "Uch aka-uka otalaridan qolgan bir idish asalni teng bo'lishmoqchi bo'ldi. Ammo ular hech kelisha olmadi: biri ko'proq olaman deb tortishdi, biri esa kamroq bo'lib qolmaslikni o'ylab bahslashdi. Shunda ularning donishmand qarindoshi kelib, oddiy bir qoida aytdi: asalni bo'lib bergan kishi bo'laklardan eng oxirgisini oladi. Aka-ukalar bu gapni eshitib, asalni ehtiyotkorlik bilan tarozida o'lchab, uch teng bo'lakka ajratdi.",
+    savol: "Nima uchun aka-ukalar asalni teng bo'lishdi?",
+    variantlar: ["Chunki ular bir-birini yaxshi ko'rmasdi", "Chunki bo'lib beruvchi oxirgi bo'lakni olishini bilardi", "Chunki asal juda kam edi va hech kim olmadi"],
+    javob: 1,
+    izoh: "Bo'lib beruvchi oxirgi tanlaydi, shuning uchun u bo'laklarni iloji boricha teng qilishga harakat qiladi. Adolatli qoida odamlar orasida ishonch va hamkorlikni mustahkamlaydi."
   }
 ];
