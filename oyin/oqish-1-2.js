@@ -17,7 +17,7 @@ OQ1.push(
  {t:"tf",q:"Yurtimizdan buyuk allomalar va sarkardalar yetishib chiqqan.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Al-Xorazmiy sportchi sifatida mashhur.",a:false,e:"U matematik olim."}]},
 
-{id:"m30",n:"2-dars",t:"Sohibqiron Amir Temur",b:5,
+{id:"m30",img:["../xarita-img/oqish-1-m30"],n:"2-dars",t:"Sohibqiron Amir Temur",b:5,
  map:{c:"Temur bobom",br:[
   {t:"Sarkarda",e:"⚔️",k:["lashkarboshi","shoh","arbob"],x:"Amir Temur sarkarda va davlat arbobi bo‘lgan."},
   {t:"Adolat",e:"⚖️",k:["adolatli","kuch","haqiqat"],x:"«Kuch — adolatda»."},
@@ -34,7 +34,7 @@ OQ1.push(
  {t:"tf",q:"Amir Temur buyuk davlatga asos solgan.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"She’rda Temur bobo unutilib ketgan deyiladi.",a:false,e:"U barhayot."}]},
 
-{id:"m31",n:"3-dars",t:"Xabarni qanday jo‘natamiz?",b:5,
+{id:"m31",img:["../xarita-img/oqish-1-m31"],n:"3-dars",t:"Xabarni qanday jo‘natamiz?",b:5,
  map:{c:"Aloqa",br:[
   {t:"Kabutar",e:"🕊️",k:["xat tashuvchi","yo‘nalish","uzoq"],x:"O‘rgatilgan kabutarlar xabar yetkazgan."},
   {t:"Chopar",e:"🐎",k:["otliq","shoshilinch","xabarchi"],x:"Shoshilinch xabarni otliq choparlar eltgan."},
@@ -51,7 +51,7 @@ OQ1.push(
  {t:"tf",q:"Mobil telefon bo‘lmagan davrda odamlar umuman xabarlashmagan.",a:false,e:"Kabutar, chopar, pochta bo‘lgan."},
  {t:"tf",q:"Hozir uyali aloqa bilan dunyoning istalgan joyiga xabar yuborish mumkin.",a:true,e:"Matnda shunday."}]},
 
-{id:"m32",n:"4-dars",t:"Yulduzlar siri",b:5,
+{id:"m32",img:["../xarita-img/oqish-1-m32"],n:"4-dars",t:"Yulduzlar siri",b:5,
  map:{c:"Yulduzlar",br:[
   {t:"Ulkan olov",e:"🔥",k:["shar","issiq","koinot"],x:"Yulduzlar — shar shaklidagi ulkan olov."},
   {t:"Ranglar",e:"🎨",k:["qizil","sariq","ko‘kimtir"],x:"Eng issiq yulduzlar oqish va ko‘kimtir."},

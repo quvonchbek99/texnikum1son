@@ -2133,5 +2133,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki it kun bo'yi hech qanday ish qilmagan edi", "Chunki it juda semirib ketgan edi", "Chunki ustaxonada ovqat qolmagan edi"],
     javob: 0,
     izoh: "Ovqat mehnatga qarab beriladi. It kun bo'yi qo'riqlash o'rniga uxlab yotgani uchun ulush olmadi. Har kim o'z mehnati bilan o'z ulushini topadi."
+  },
+  {
+    id: "ez-259", mavzu: "mehnat", sarlavha: "Cho'milayotgan bola",
+    matn: "Bir kuni yo'l bo'yida arava botqoqqa botib, g'ildiragi loyga qadalib qolgan edi. Bola qo'rqib ketib, o'tib borayotgan Gerkulesga yordam so'rab qichqirdi. Gerkules unga qarab: \"O'zing harakat qil, yelkangni g'ildirakka tirab ko'r, keyin menga yordam so'raysan\" dedi. Bola o'zi kuchanib, aravani loydan chiqardi.",
+    savol: "Gerkules bolaga nima uchun darhol yordam bermadi?",
+    variantlar: ["Chunki Gerkules aravani ko'rmagan edi", "Chunki bola avval o'zi harakat qilishi kerak edi", "Chunki u bolani yaxshi ko'rmasdi"],
+    javob: 1,
+    izoh: "Gerkules bolaga avval o'z kuchini ishga solishni o'rgatdi. Har kim o'z harakatini qilgach, boshqalarning yordami ham samarali bo'ladi."
+  },
+  {
+    id: "ez-260", mavzu: "mehnat", sarlavha: "Ikki xizmatkor",
+    matn: "Boy odam ikki xizmatkoriga bir xil miqdorda urug' berib, bahorda ekishni buyurdi. Birinchisi har kuni dalaga borib, ekinni sug'orib, begona o'tlarini yulib turdi. Ikkinchisi esa urug'ni ekib qo'ydi-yu, qolgan vaqtida dam olib, dalaga umuman qaramadi. Kuz kelib, boy dalalarni ko'rgani chiqqanda, birinchi dalada boshoq to'lib pishgan, ikkinchisida esa faqat begona o'tlar o'sib yotgan edi.",
+    savol: "Ikkinchi xizmatkorning dalasida nega hosil bo'lmadi?",
+    variantlar: ["Chunki u urug'ni yerga ekmagan edi", "Chunki ekinga parvarish qilmadi va begona o'tlarni tozalamadi", "Chunki u urug'ni boshqa dalaga sochib yuborgan edi"],
+    javob: 1,
+    izoh: "Urug'ni ekish o'zi yetarli emas, ekinga muntazam parvarish kerak. Natija ekishdagi emas, keyingi mehnat va e'tiborga bog'liq."
   }
 ];
