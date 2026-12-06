@@ -459,7 +459,7 @@ OQ1.push(
  {t:"tf",q:"She’r tabiat inson uchun xizmat qilishini aytadi.",a:true,e:"«Butun borliq seni der»."},
  {t:"tf",q:"Tabiatga befarq bo‘lish to‘g‘ri.",a:false,e:"Uni asrash kerak."}]},
 
-{id:"m28",n:"9-dars",t:"Xush kelibsan, Navro‘z",b:4,
+{id:"m28",img:["../xarita-img/oqish-1-m28"],n:"9-dars",t:"Xush kelibsan, Navro‘z",b:4,
  map:{c:"Navro‘z",br:[
   {t:"Sana",e:"📅",k:["21-mart","kun-tun","tenglik"],x:"Navro‘z kun va tun tenglashgan 21-martda nishonlanadi."},
   {t:"Ma’nosi",e:"🌅",k:["yangi kun","qadimiy","bayram"],x:"«Navro‘z» — yangi kun."},

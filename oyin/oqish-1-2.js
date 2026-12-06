@@ -1,6 +1,6 @@
 window.OQ1 = window.OQ1 || [];
 OQ1.push(
-{id:"m29",n:"1-dars",t:"Ajdodlar — bizning faxrimiz",b:5,
+{id:"m29",img:["../xarita-img/oqish-1-m29"],n:"1-dars",t:"Ajdodlar — bizning faxrimiz",b:5,
  map:{c:"Buyuk ajdodlar",br:[
   {t:"Al-Xorazmiy",e:"➗",k:["matematika","asoslar","olim"],x:"Al-Xorazmiy matematika fani asoslariga hissa qo‘shgan."},
   {t:"Beruniy",e:"🌍",k:["globus","Sharq","kashfiyot"],x:"Beruniy Sharqda dastlabki globuslardan birini yaratgan."},

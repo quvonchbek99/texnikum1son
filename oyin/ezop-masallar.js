@@ -2117,5 +2117,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular bir-birini yaxshi ko'rmasdi", "Chunki bo'lib beruvchi oxirgi bo'lakni olishini bilardi", "Chunki asal juda kam edi va hech kim olmadi"],
     javob: 1,
     izoh: "Bo'lib beruvchi oxirgi tanlaydi, shuning uchun u bo'laklarni iloji boricha teng qilishga harakat qiladi. Adolatli qoida odamlar orasida ishonch va hamkorlikni mustahkamlaydi."
+  },
+  {
+    id: "ez-257", mavzu: "mantiq", sarlavha: "Qarg'a va burgut",
+    matn: "Bir qarg'a burgutning qo'yni changalida baland ko'tarib ketayotganini ko'rdi. U ham xuddi shunday qilmoqchi bo'lib, katta bir qo'chqorning ustiga shiddat bilan tushdi. Ammo oyoqlari qalin junga ilinib qoldi va qarg'a qochib keta olmadi. Cho'pon kelib, uni tutib oldi va bolalariga o'yinchoq qilib berdi.",
+    savol: "Qarg'a nima uchun tutib olindi?",
+    variantlar: ["Chunki u o'zining kuchi yetmaydigan ishni burgutga taqlid qilib qildi", "Chunki u qo'yni juda yaxshi ko'rardi", "Chunki cho'pon burgutni tutmoqchi edi"],
+    javob: 0,
+    izoh: "Qarg'a burgutning kuchiga ega emasligini hisobga olmadi va uni taqlid qilmoqchi bo'ldi. Shuning uchun oyoqlari junga ilinib qoldi. Har kim o'z imkoniyatini bilib ish qilishi kerak."
+  },
+  {
+    id: "ez-258", mavzu: "mehnat", sarlavha: "Temirchi va iti",
+    matn: "Temirchining sadoqatli iti bor edi. U ustaxona oldida yotib, temirchi qizdirilgan po'latni urganda yonida turardi. Bir kuni it ochlikdan zerikib, ustaxona eshigi oldida kun bo'yi hech narsa qilmay uxlab yotdi. Kechqurun temirchi ishini tugatib, itga suyak bermadi. Shunda it hayron bo'lib: \"Men kunduz kuni hech narsa qilmadim-ku, nega menga ovqat berilmayapti?\" dedi.",
+    savol: "Temirchi itga nima uchun ovqat bermadi?",
+    variantlar: ["Chunki it kun bo'yi hech qanday ish qilmagan edi", "Chunki it juda semirib ketgan edi", "Chunki ustaxonada ovqat qolmagan edi"],
+    javob: 0,
+    izoh: "Ovqat mehnatga qarab beriladi. It kun bo'yi qo'riqlash o'rniga uxlab yotgani uchun ulush olmadi. Har kim o'z mehnati bilan o'z ulushini topadi."
   }
 ];
