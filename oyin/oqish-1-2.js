@@ -68,7 +68,7 @@ OQ1.push(
  {t:"tf",q:"Yulduzlar bizga uzoqdan mitti bo‘lib ko‘rinadi.",a:true,e:"Aslida ulkan."},
  {t:"tf",q:"Oy Yerga eng yaqin yulduzdir.",a:false,e:"Oy yulduz emas; yaqin yulduz — Quyosh."}]},
 
-{id:"m33",n:"5-dars",t:"Mirzo Ulug‘bek",b:5,
+{id:"m33",img:["../xarita-img/oqish-1-m33"],n:"5-dars",t:"Mirzo Ulug‘bek",b:5,
  map:{c:"Olim va shoh",br:[
   {t:"Nevara",e:"👑",k:["Amir Temur","avlod","shoh"],x:"Ulug‘bek Amir Temurning nevarasi."},
   {t:"15 yosh",e:"🎓",k:["podshohlik","yoshlik","mas’uliyat"],x:"U 15 yoshidan yurtni boshqargan."},
@@ -85,7 +85,7 @@ OQ1.push(
  {t:"tf",q:"Mirzo Ulug‘bek yulduzlarni kuzatgan.",a:true,e:"Rasadxonada."},
  {t:"tf",q:"Ulug‘bek faqat savdogar bo‘lgan.",a:false,e:"U olim va shoh."}]},
 
-{id:"m34",n:"6-dars",t:"Koinotga parvoz",b:5,
+{id:"m34",img:["../xarita-img/oqish-1-m34"],n:"6-dars",t:"Koinotga parvoz",b:5,
  map:{c:"Koinot",br:[
   {t:"Cheksiz fazo",e:"🌌",k:["yulduz","sayyora","kometa"],x:"Koinot — chegarasiz ulkan fazo."},
   {t:"Yer",e:"🌍",k:["uchinchi","moviy","uyimiz"],x:"Yer Quyosh sistemasida uchinchi, fazodan moviy to‘pdek."},
@@ -102,7 +102,7 @@ OQ1.push(
  {t:"tf",q:"Fazogirlar parvozdan oldin maxsus tayyorgarlik ko‘radi.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Koinotning aniq chegarasi bor va u juda kichik.",a:false,e:"U ulkan, chegarasiz."}]},
 
-{id:"m35",n:"7-dars",t:"Bobur va ona sabog‘i",b:5,
+{id:"m35",img:["../xarita-img/oqish-1-m35"],n:"7-dars",t:"Bobur va ona sabog‘i",b:5,
  map:{c:"Bobur",br:[
   {t:"Andijon",e:"🏡",k:["tug‘ilgan","Umarshayx","avlod"],x:"Bobur Andijonda tug‘ilgan, Amir Temur avlodi."},
   {t:"Shoh va shoir",e:"✒️",k:["podshoh","olim","12 yosh"],x:"12 yoshida taxtga o‘tirgan, Hindistonda shohlik qilgan."},
@@ -119,7 +119,7 @@ OQ1.push(
  {t:"tf",q:"Bulutni momiq paxta kabi qo‘l bilan tutib bo‘ladi.",a:false,e:"U suv zarralari."},
  {t:"tf",q:"Bobur Amir Temurning avlodi.",a:true,e:"Matnda shunday."}]},
 
-{id:"m36",n:"8-dars",t:"Suv tomchisining sayohati",b:5,
+{id:"m36",img:["../xarita-img/oqish-1-m36"],n:"8-dars",t:"Suv tomchisining sayohati",b:5,
  map:{c:"Suv aylanishi",br:[
   {t:"Bug‘lanish",e:"♨️",k:["qizish","par","ko‘tarilish"],x:"Suv yuzasi qiziganda bug‘lanadi."},
   {t:"Bulut",e:"☁️",k:["birlashish","tomchi","shamol"],x:"Tomchilar birlashib bulut bo‘ladi, shamol yoyadi."},
@@ -136,7 +136,7 @@ OQ1.push(
  {t:"tf",q:"Suv tabiatda aylanib turadi.",a:true,e:"Bug‘lanadi va yog‘adi."},
  {t:"tf",q:"Bulutlar hech qachon shaklini o‘zgartirmaydi.",a:false,e:"Doimo o‘zgaradi."}]},
 
-{id:"m37",n:"9-dars",t:"Ajoyib so‘zlar: qo‘llar",b:5,
+{id:"m37",img:["../xarita-img/oqish-1-m37"],n:"9-dars",t:"Ajoyib so‘zlar: qo‘llar",b:5,
  map:{c:"Qo‘li ...",br:[
   {t:"Ochiq qo‘l",e:"🤲",k:["saxiy","ulashish","qizg‘anmaslik"],x:"Qizg‘anchiq bo‘lmagan kishi — «ochiq qo‘l»."},
   {t:"Qo‘li gul",e:"🌷",k:["hunar","usta","mohir"],x:"Hunarli bola — «ikki qo‘li gul»."},
@@ -153,7 +153,7 @@ OQ1.push(
  {t:"tf",q:"«Qo‘li gul» iborasi kishining qo‘lida chinakam gul borligini bildiradi.",a:false,e:"Bu hunarli degani."},
  {t:"tf",q:"Ba’zi iboralar ko‘chma ma’noda ishlatiladi.",a:true,e:"Qo‘li zar, qo‘li shirin."}]},
 
-{id:"m38",n:"1-dars",t:"Mehnat noni shirin",b:6,
+{id:"m38",img:["../xarita-img/oqish-1-m38"],n:"1-dars",t:"Mehnat noni shirin",b:6,
  map:{c:"Shakardan shirin",br:[
   {t:"Ertak",e:"📖",k:["xalq","orzu","adolat"],x:"Ertakda xalqning orzusi va donoligi bor."},
   {t:"Oila",e:"👵",k:["chol","kampir","o‘g‘il"],x:"Kambag‘al chol o‘tinchilik qilardi."},
@@ -170,7 +170,7 @@ OQ1.push(
  {t:"tf",q:"Ertakda cholning uchta farzandi bor edi.",a:false,e:"Yagona farzand."},
  {t:"tf",q:"Ertaklar yaxshilikka yetaklaydi.",a:true,e:"Matnda shunday."}]},
 
-{id:"m39",n:"2-dars",t:"Aql va boylik",b:6,
+{id:"m39",img:["../xarita-img/oqish-1-m39"],n:"2-dars",t:"Aql va boylik",b:6,
  map:{c:"Merosxo‘r",br:[
   {t:"Ota sharti",e:"👴",k:["aqlli","davlatmand","meros"],x:"Ota aqlli va davlatmand o‘g‘il merosxo‘r bo‘lishini aytdi."},
   {t:"Uzuk",e:"💍",k:["zumrad","oltin","ko‘rsatish"],x:"Bir o‘g‘il zumrad ko‘zli oltin uzugini ko‘rsatdi."},
@@ -187,7 +187,7 @@ OQ1.push(
  {t:"tf",q:"Chol faqat boyligiga qarab merosxo‘r tanladi.",a:false,e:"Aqlga qaradi."},
  {t:"tf",q:"Ertaklar to‘qima bo‘lsa ham hikmatga boy.",a:true,e:"Darslik misralari."}]},
 
-{id:"m40",n:"3-dars",t:"Zukko bo‘lgin, bolajon",b:6,
+{id:"m40",img:["../xarita-img/oqish-1-m40"],n:"3-dars",t:"Zukko bo‘lgin, bolajon",b:6,
  map:{c:"Og‘zaki ijod",br:[
   {t:"Topishmoq",e:"❓",k:["zehn","belgi","o‘xshatish"],x:"Topishmoq topsak, zehnimiz o‘tkirlashadi."},
   {t:"Maqol",e:"💬",k:["o‘git","hikmat","qisqa"],x:"Maqollarda o‘git va hikmat bor."},
@@ -204,7 +204,7 @@ OQ1.push(
  {t:"tf",q:"Topishmoq zehnni charxlaydi.",a:true,e:"«Zehnimiz o‘tkir bo‘lar»."},
  {t:"tf",q:"Topishmoqda narsaning nomi albatta ochiq aytiladi.",a:false,e:"Belgilari orqali topiladi."}]},
 
-{id:"m41",n:"4-dars",t:"Harakatda barakat",b:6,
+{id:"m41",img:["../xarita-img/oqish-1-m41"],n:"4-dars",t:"Harakatda barakat",b:6,
  map:{c:"Rivoyat",br:[
   {t:"Yong‘in",e:"🔥",k:["o‘rmon","xavf","jonivorlar"],x:"O‘rmonga o‘t ketdi."},
   {t:"Ikki guruh",e:"👥",k:["suv tashish","tomosha","tanlov"],x:"Bir qism suv tashidi, bir qism tomosha qildi."},
@@ -221,7 +221,7 @@ OQ1.push(
  {t:"tf",q:"Hamma jonivorlar o‘tni o‘chirishda qatnashdi.",a:false,e:"Ba’zilari tomosha qildi."},
  {t:"tf",q:"Kichik hissa ham qadrli.",a:true,e:"Chumoli misoli."}]},
 
-{id:"m42",n:"5-dars",t:"Boychechak qo‘shig‘i",b:6,
+{id:"m42",img:["../xarita-img/oqish-1-m42"],n:"5-dars",t:"Boychechak qo‘shig‘i",b:6,
  map:{c:"Xalq qo‘shig‘i",br:[
   {t:"Boychechak",e:"🌼",k:["ilk gul","bahor","yorib chiqqan"],x:"Boychechak qattiq yerni yorib chiqadi."},
   {t:"Ayron",e:"🥛",k:["qozon","ulashish","hazil"],x:"«Boychechagim boylandi, qozon to‘la ayrondir»."},
