@@ -4376,7 +4376,8 @@
       ["ezpb10","Ezop masallari · 181–200-masallar",20],
       ["ezpb11","Ezop masallari · 201–220-masallar",20],
       ["ezpb12","Ezop masallari · 221–240-masallar",20],
-      ["ezpb13","Ezop masallari · 241–260-masallar",20]
+      ["ezpb13","Ezop masallari · 241–260-masallar",20],
+      ["ezpb14","Ezop masallari · 261–280-masallar",1]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],

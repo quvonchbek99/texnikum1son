@@ -2149,5 +2149,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u urug'ni yerga ekmagan edi", "Chunki ekinga parvarish qilmadi va begona o'tlarni tozalamadi", "Chunki u urug'ni boshqa dalaga sochib yuborgan edi"],
     javob: 1,
     izoh: "Urug'ni ekish o'zi yetarli emas, ekinga muntazam parvarish kerak. Natija ekishdagi emas, keyingi mehnat va e'tiborga bog'liq."
+  },
+  {
+    id: "ez-261", mavzu: "ahloq", sarlavha: "Ikki novvoy",
+    matn: "Shaharda ikki novvoy bir-biriga yaqin do'konda non sotardi. Birinchisi har bir nonni tarozida to'g'ri o'lchab berar, ikkinchisi esa tarozi pallasiga tosh qo'yib, xaridorni aldardi. Bir kuni xaridorlardan biri ikkinchi novvoyning tarozisini sinab ko'rdi va nonning og'irligi kam ekanini bilib qoldi. Shundan keyin xaridorlar asta-sekin birinchi novvoyning do'koniga qatnay boshladi.",
+    savol: "Ikkinchi novvoyning mijozlari nega kamaydi?",
+    variantlar: ["Chunki non juda qimmat sota boshladi", "Chunki xaridorlar uning aldashini bilib, unga ishonishni to'xtatdi", "Chunki u boshqa shaharga ko'chib ketdi"],
+    javob: 1,
+    izoh: "Aldash bir marta sezilsa, odamlar ishonchni yo'qotadi. Ishonch yo'qolgach, mijozlar ham qaytib kelmaydi."
   }
 ];
