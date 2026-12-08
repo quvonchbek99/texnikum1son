@@ -186,8 +186,9 @@
   "use strict";
   if (window.kaMavzu) return;
   var D = document, H = D.documentElement, KEY = "ka.mavzu";
-  var STANDART = "asl";
+  var STANDART = "q";
   var RO = {
+    q: { nom: "Yorqin quvnoq", izoh: "Binafsha, ko'k va to'q sariq", r: ["#1b0f52", "#ffab2e", "#5aa2ff"] },
     asl: { nom: "Asl tungi", izoh: "Hozirgi neon ranglar", r: ["#060a1a", "#35f0c4", "#a27bff"] },
     a: { nom: "Yumshoq tungi", izoh: "Ko'zga yumshoq, matn tiniq", r: ["#0b1020", "#2dd4bf", "#8b5cf6"] },
     b: { nom: "Toza kunduzgi", izoh: "Yorug', printerga mos", r: ["#f6f4ef", "#16a34a", "#2563eb"] },
@@ -201,6 +202,8 @@
     return o;
   }
   var V = {
+    q: tarqat({ bg: "#170d47", "bg-soft": "#1f1359", card: "#281b6b", "panel-2": "#30217c", line: "#4a3aa6", text: "#fdfbff", "text-dim": "#c9c3f2",
+      accent: "#ffab2e", "accent-2": "#5aa2ff", teal: "#35e0ff", violet: "#b890ff", rose: "#ff5fa8", amber: "#ffcb45", gold: "#ffcb45", good: "#4ade80", bad: "#ff6b7d" }),
     a: tarqat({ bg: "#0b1020", "bg-soft": "#10162b", card: "#141b33", "panel-2": "#18203d", line: "#243056", text: "#eef1fb", "text-dim": "#9aa6c7",
       accent: "#2dd4bf", "accent-2": "#8b5cf6", teal: "#2dd4bf", violet: "#8b5cf6", rose: "#f472b6", amber: "#fbbf24", gold: "#fbbf24", good: "#34d399", bad: "#f87171" }),
     c: tarqat({ bg: "#0f2347", "bg-soft": "#132a55", card: "#16315f", "panel-2": "#1b3a6e", line: "#2a4a82", text: "#f4efe2", "text-dim": "#c9bfa6",
@@ -215,7 +218,23 @@
   function blok(sel, o) { return sel + "{" + Object.keys(o).map(function (k) { return "--" + k + ":" + o[k]; }).join(";") + "}"; }
   var INV = "invert(1) hue-rotate(180deg)";
   var MEDIA = "img,video,canvas,iframe,picture,.ka-kuvi,.ka-ball,.ka-say,.kvtip,.kvfab,.kuvi,.ka-mvm .sw,[data-asl]";
-  var css = blok("html.ka-t-a,html.ka-t-a body", V.a) + blok("html.ka-t-c,html.ka-t-c body", V.c) +
+  /* «Yorqin quvnoq» — standart mavzu: rangli fon, to'q sariq tugmalar, jonli kartalar (umumiy sinflar: knav, tile, brand-badge) */
+  var QCSS = "html.ka-t-q{color-scheme:dark;background:#170d47}" +
+    "html.ka-t-q body{background:radial-gradient(900px 520px at 88% -8%,rgba(255,95,168,.30),transparent 62%),radial-gradient(820px 520px at -8% 4%,rgba(90,162,255,.34),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(255,171,46,.14),transparent 65%),linear-gradient(180deg,#1d1160 0%,#170d47 46%,#120a3a 100%) no-repeat,#170d47!important;background-attachment:scroll!important}" +
+    "html.ka-t-q ::selection{background:rgba(255,171,46,.42);color:#fff}" +
+    "html.ka-t-q .brand-badge,html.ka-t-q .knav-head .brand-badge{background:linear-gradient(135deg,#ffcb45,#ff7a59 45%,#ff5fa8 75%,#8f6bff)!important;color:#1b0f52!important;box-shadow:0 6px 18px -6px rgba(255,122,89,.9)}" +
+    "html.ka-t-q .knav a:hover{background:rgba(255,255,255,.10);color:#fff}" +
+    "html.ka-t-q .knav a[aria-current=page]{background:linear-gradient(135deg,#ffcb45,#ff8a3d)!important;color:#2a1200!important;box-shadow:0 8px 20px -10px #ff8a3d}" +
+    "html.ka-t-q .tile{border-radius:20px;box-shadow:0 14px 34px -22px rgba(0,0,0,.7)}html.ka-t-q .tile:hover{border-color:#ffab2e;box-shadow:0 18px 40px -18px rgba(255,171,46,.55)}" +
+    "html.ka-t-q .tile.hot{background:linear-gradient(160deg,rgba(255,171,46,.20),rgba(90,162,255,.14) 60%,var(--card))}" +
+    "html.ka-t-q .btn.primary,html.ka-t-q .btn.pri,html.ka-t-q .btn-primary,html.ka-t-q .btn.solid{background:linear-gradient(135deg,#ffcb45,#ff8a3d)!important;color:#2a1200!important;border-color:transparent!important;box-shadow:0 10px 24px -12px #ff8a3d}" +
+    "html.ka-t-q .kicker{color:#ffcb45!important;border-color:rgba(255,203,69,.45)!important;background:rgba(255,203,69,.10)!important}" +
+    "html.ka-t-q .card{box-shadow:0 16px 36px -24px rgba(0,0,0,.75)}" +
+    "html.ka-t-q .card h2 .num{background:linear-gradient(135deg,#ffcb45,#ff7a59)!important;color:#2a1200!important}" +
+    "html.ka-t-q a:focus-visible,html.ka-t-q button:focus-visible{outline-color:#ffcb45!important}" +
+    "@media (hover:hover){html.ka-t-q ::-webkit-scrollbar-thumb{background:#5b49c4!important;background-clip:padding-box!important}html.ka-t-q ::-webkit-scrollbar-thumb:hover{background:#ff9d3d!important;background-clip:padding-box!important}}" +
+    "@media print{html.ka-t-q body{background:#fff!important}}";
+  var css = blok("html.ka-t-q,html.ka-t-q body", V.q) + QCSS + blok("html.ka-t-a,html.ka-t-a body", V.a) + blok("html.ka-t-c,html.ka-t-c body", V.c) +
     blok("html.ka-t-b.ka-mos,html.ka-t-b.ka-mos body", V.b) + blok("html.ka-t-b.ka-yorug,html.ka-t-b.ka-yorug body", V.bt) +
     "html.ka-t-a,html.ka-t-c{color-scheme:dark}html.ka-t-b.ka-mos{color-scheme:light}" +
     // ag'darish (B, eski sahifalar): rasm, video va o'yin maydonlari o'z rangida qoladi
@@ -236,13 +255,26 @@
     // faqat oqish-kulrang (deyarli oq) rang — #5ee6c7 kabi yorqin urg'u rangi qorong'i sahifalarda ham theme-color bo'lib keladi
     return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.85 && Math.max(r, g, b) - Math.min(r, g, b) < 40;
   }
+  // sahifaning o'z foni och rangmi (mavzu sinflari olib tashlangan holatda o'lchanadi)
+  function ochFon() {
+    if (!D.body) return false;
+    function lum(el) {
+      var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(el).backgroundColor || "");
+      if (!m || (m[4] !== undefined && +m[4] < 0.5)) return -1;
+      return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+    }
+    var b = lum(D.body), h = lum(H), img = getComputedStyle(D.body).backgroundImage || "";
+    if (b < 0 && h < 0) return !/gradient|url/.test(img); // fon berilmagan — brauzerning oq foni
+    return (b >= 0 ? b : h) > 0.6;
+  }
   var joriy = "asl";
   function qoy(id) {
     joriy = RO[id] ? id : STANDART;
     var M = mos(); if (M) H.classList.add("ka-mos");
-    H.classList.remove("ka-t-a", "ka-t-b", "ka-t-c", "ka-yorug");
+    H.classList.remove("ka-t-q", "ka-t-a", "ka-t-b", "ka-t-c", "ka-yorug");
     H.setAttribute("data-mavzu", joriy);
     if (joriy === "asl" || (!M && ochiq())) return;
+    if (joriy === "q" && !M && ochFon()) return; // asli och fonli sahifa (oq varaq, chop etiladigan hujjat) — «Yorqin quvnoq» tegmaydi
     H.classList.add("ka-t-" + joriy);
     if (joriy === "b" && !M) H.classList.add("ka-yorug");
   }

@@ -13,7 +13,7 @@
     if (/\/english\//.test(path)) return /ielts|sat/i.test(document.title + path) ? "ielts" : "en";
     if (/\/rus-tili\//.test(path)) return "ru";
     if (/sherlock|mantiq|sudoku|shaxmat|stroop|diqqat/.test(path)) return "logic";
-    if (/fizika|kimyo|biolog|tarix|geograf|informatika|avtotest|robot/.test(path)) return "free";
+    if (/fizika|kimyo|biolog|tarix|geograf|informatika|avtotest|robot|dron|fpv/.test(path)) return "free";
     return "math";
   }
   function fan() { var m = /(fizika|kimyo|biologiya|tarix|geografiya|informatika)/.exec(path); return m ? m[1] : ""; }
@@ -54,6 +54,11 @@
   function openChat() {
     css1(); if (document.querySelector(".kvov")) return;
     var ov = document.createElement("div"); ov.className = "kvov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Kuvi — AI ustoz");
+    // sahifa o'z bilimini bersa (window.KUVI_KONTEKST) — Kuvi shu sahifa mazmuni bo'yicha javob beradi
+    try { var kx = typeof window.KUVI_KONTEKST === "function" ? window.KUVI_KONTEKST() : window.KUVI_KONTEKST;
+      // sahifa o'zi bermagan bo'lsa — ekranda turgan matn (ka-tushun.js): Kuvi ovozda ham aynan shu darsni tushuntiradi
+      if (!kx && window.kaTushun && kaTushun.kontekst) { var kk = kaTushun.kontekst(); if (kk && kk.matn && kk.matn.length > 120) kx = "Ekrandagi mavzu: " + kk.mavzu + "\n" + kk.matn; }
+      if (kx) sessionStorage.setItem("ka.kuvi.ctx", JSON.stringify({ p: path, t: String(kx).slice(0, 14000) })); else sessionStorage.removeItem("ka.kuvi.ctx"); } catch (e) {}
     var f = fan(), m = mode(), t = m === "math" ? mt() : "", url = base + "ai-ustoz.html?embed=1&rejim=" + m + (f ? "&fan=" + f : "") + (t ? "&mt=" + t : "") + "&mavzu=" + encodeURIComponent(topic());
     ov.innerHTML = '<div class="bx"><button type="button" class="x" aria-label="Yopish">✕</button><iframe allow="microphone; autoplay" title="Kuvi — AI ustoz"></iframe></div>';
     ov.querySelector("iframe").src = url;

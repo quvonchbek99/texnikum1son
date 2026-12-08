@@ -80,6 +80,7 @@
     // asosiy matn to'q rangli — fon och bo'lishi shart (asli och sahifaga tungi mavzu tushgan holat ham)
     if (tL >= 0 && tL < .35) return "yorug";
     if (sinfBor("ka-t-c")) return "milliy";
+    if (sinfBor("ka-t-q")) return "quvnoq";
     if (sinfBor("ka-t-b")) return "yorug";
     if (ASOS) { var L = yorqinlik(ASOS); if (L < .3) return "tun"; if (L > .55) return "yorug"; }
     return tL > .5 ? "tun" : "yorug"; // fon aniq emas — matn rangiga qaraymiz (och matn = qorong'i sahifa)
@@ -115,6 +116,10 @@
       if (!A) o.push(P + "," + P + " body{--bg:#071327;--bg2:#0b1d38;--bg-soft:#0c1b36;--night:#071327;--night-2:#0c1b36;--card:#0e1e3a;--panel:#0e1e3a;--panel-2:#10264a;--line:#2b4a78;--border:#2b4a78;--bd:#2b4a78}");
       o.push(fon(c(120, 190, 255, .3), c(178, 150, 255, .2), c(120, 190, 255, .13), c(178, 150, 255, .09),
         "linear-gradient(180deg," + c(10, 26, 54) + " 0%," + c(7, 19, 39) + " 48%," + c(11, 27, 52) + " 100%)", c(7, 19, 39)));
+    } else if (tr === "quvnoq") {
+      // «Yorqin quvnoq» mavzu ranglari o'zgarmaydi — binafsha fon ustidan pushti va moviy qishki nur
+      o.push(fon("rgba(90,162,255,.36)", "rgba(255,95,168,.30)", "rgba(90,162,255,.22)", "rgba(255,95,168,.18)",
+        "linear-gradient(180deg,#1f1263 0%,#170d47 48%,#130a3c 100%)", "#170d47"));
     } else if (tr === "milliy") {
       // lojuvard mavzu ranglari o'zgarmaydi — faqat fon qishki nur bilan
       o.push(fon("rgba(140,195,255,.12)", "rgba(212,160,23,.15)", "rgba(140,195,255,.06)", "rgba(212,160,23,.05)",
@@ -143,7 +148,7 @@
       "border-top-color:" + c(150, 196, 240, .9) + ";box-shadow:inset 0 1px 0 " + c(255, 255, 255, .95) + ",0 12px 30px -18px " + c(40, 92, 160, .45) :
       "border-top-color:" + c(205, 232, 255, .55) + ";box-shadow:inset 0 1px 0 " + c(225, 242, 255, .14) + ",0 14px 34px -18px " + c(0, 6, 20, .75)) + "}");
     // sahifa fonini yopgan katta bo'limlar — shaffof qishki tus
-    o.push(P + " [data-ka-qfon]{background:" + (yor ? c(255, 255, 255, .4) : tr === "milliy" ? "rgba(15,35,71,.32)" : c(9, 24, 48, .3)) + "!important}");
+    o.push(P + " [data-ka-qfon]{background:" + (yor ? c(255, 255, 255, .4) : tr === "milliy" ? "rgba(15,35,71,.32)" : tr === "quvnoq" ? "rgba(23,13,71,.32)" : c(9, 24, 48, .3)) + "!important}");
     // o'yin boshlanishidagi to'liq ekran oynasi — qirov
     o.push(P + " [data-ka-qov]{box-shadow:" + (yor ?
       "inset 0 0 0 100vmax " + c(200, 226, 252, .14) + ",inset 0 0 110px 8px " + c(120, 172, 228, .3) :
@@ -441,7 +446,7 @@
     if (window.kaQish.yoniq) return;
     ASOS = asos(); tur = turiniTop(); sig = mavzuIzi();
     var yor = tur === "yorug" || tur === "ag";
-    QASOS = tur === "tun" ? [7, 19, 39] : tur === "agt" ? ters(7, 19, 39) : tur === "milliy" ? [15, 35, 71] : tur === "ag" ? ters(238, 245, 252) : [238, 245, 252];
+    QASOS = tur === "tun" ? [7, 19, 39] : tur === "agt" ? ters(7, 19, 39) : tur === "milliy" ? [15, 35, 71] : tur === "quvnoq" ? [23, 13, 71] : tur === "ag" ? ters(238, 245, 252) : [238, 245, 252];
     ochQor = yor;
     window.kaQish.yoniq = true; window.kaQish.tur = tur;
     st.textContent = uslub(tur) + "\n" + TUGMA_USLUB;

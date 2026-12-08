@@ -70,7 +70,7 @@
     var me = (D.currentScript && D.currentScript.src) || "", ss = D.querySelectorAll('script[src*="ka-dizayn.js"],script[src*="statistika.js"]');
     if (!me && ss.length) me = ss[ss.length - 1].src;
     var s = D.querySelector('script[src*="ka-fasl.js"]');
-    if (!s) { s = D.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-fasl.js?v=20261122a"; s.async = true; (D.head || H).appendChild(s); }
+    if (!s) { s = D.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-fasl.js?v=20261208a"; s.async = true; (D.head || H).appendChild(s); }
     var n = 0, t = setInterval(function () { if (window.kaMavzu || ++n > 50) { clearInterval(t); if (window.kaMavzu) cb(window.kaMavzu); } }, 100);
   }
   function btn() {

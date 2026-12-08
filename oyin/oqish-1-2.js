@@ -306,7 +306,7 @@ OQ1.push(
  {t:"tf",q:"Rostgo‘ylik inson ko‘rkidir.",a:true,e:"Dars shiori."},
  {t:"tf",q:"Durroj Sherning maslahati bilan yolg‘onni tashladi.",a:false,e:"Tashlamadi."}]},
 
-{id:"m47",n:"5-dars",t:"Orastalik qanday soz",b:7,
+{id:"m47",img:["../xarita-img/oqish-1-m47"],n:"5-dars",t:"Orastalik qanday soz",b:7,
  map:{c:"Orastalik",br:[
   {t:"Ozodalik",e:"🧼",k:["yuvinish","toza","sochiq"],x:"Alohida sochiq va ro‘molchadan foydalanamiz."},
   {t:"Tong mashqi",e:"🏃",k:["sahar","muzday suv","yugurish"],x:"Sahar turib yuz yuvib, yuguramiz."},
@@ -323,7 +323,7 @@ OQ1.push(
  {t:"tf",q:"Orastalik odob-axloq va yurish-turishni ham o‘z ichiga oladi.",a:true,e:"Matndagi ta’rif."},
  {t:"tf",q:"Badantarbiya orasta bolaga zarar.",a:false,e:"Foydali."}]},
 
-{id:"m48",n:"6-dars",t:"Yomon odatlardan saqlaning",b:7,
+{id:"m48",img:["../xarita-img/oqish-1-m48"],n:"6-dars",t:"Yomon odatlardan saqlaning",b:7,
  map:{c:"Fazilat va illat",br:[
   {t:"Hikoya",e:"🪙",k:["bir tiyin","yig‘lash","yo‘qotish"],x:"Bola bir tiyinini yo‘qotib yig‘ladi."},
   {t:"Rahmdillik",e:"🤲",k:["yordam","pul berish","kishi"],x:"Bir kishi unga pul berdi."},
@@ -340,7 +340,7 @@ OQ1.push(
  {t:"tf",q:"Hikoyadagi bolaning ishi ibratli.",a:false,e:"U qanoatsizlik qildi."},
  {t:"tf",q:"Yaxshi xislatlar egasi bo‘lishga intilish kerak.",a:true,e:"Darslik maslahati."}]},
 
-{id:"m49",n:"7-dars",t:"Maqtanchoq bo‘lmang",b:7,
+{id:"m49",img:["../xarita-img/oqish-1-m49"],n:"7-dars",t:"Maqtanchoq bo‘lmang",b:7,
  map:{c:"Maqtanchoq quyon",br:[
   {t:"Maqtanish",e:"🐇",k:["ola quyon","qo‘rqmayman","da’vo"],x:"Ola quyon bo‘ridan qo‘rqmasligini aytib maqtandi."},
   {t:"Bo‘ri",e:"🐺",k:["hujum","qochish","qo‘rquv"],x:"Bo‘ri kelganda u hammadan oldin qochdi."},
@@ -357,7 +357,7 @@ OQ1.push(
  {t:"tf",q:"Ola quyon rostdan ham bo‘rini yengdi.",a:false,e:"U yolg‘on maqtandi."},
  {t:"tf",q:"Kamtarlik yaxshi fazilat.",a:true,e:"Ertak saboqi."}]},
 
-{id:"m50",n:"8-dars",t:"Vaqtdan unumli foydalaning",b:7,
+{id:"m50",img:["../xarita-img/oqish-1-m50"],n:"8-dars",t:"Vaqtdan unumli foydalaning",b:7,
  map:{c:"Fursat — g‘animat",br:[
   {t:"Soat",e:"⏰",k:["chiq-chiq","zang","shoshish"],x:"Soat yurib turadi, vaqt kutmaydi."},
   {t:"Salimjon",e:"👦",k:["nimjon","vaqti yo‘q","chala"],x:"Salimjonning hech ishga vaqti yo‘q."},
@@ -374,7 +374,7 @@ OQ1.push(
  {t:"tf",q:"Salimjon darslarini puxta va vaqtida qiladi.",a:false,e:"Chala qoladi."},
  {t:"tf",q:"Vaqtni qadrlash kerak.",a:true,e:"Dars xulosasi."}]},
 
-{id:"m51",n:"9–10-dars",t:"Yaxshilik va axloq",b:7,
+{id:"m51",img:["../xarita-img/oqish-1-m51"],n:"9–10-dars",t:"Yaxshilik va axloq",b:7,
  map:{c:"Go‘zal odob",br:[
   {t:"Suv",e:"💧",k:["sharillash","topish","do‘st"],x:"Suv sharillash ovozi bor joyda topiladi."},
   {t:"Olov",e:"🔥",k:["tutun","belgi","do‘st"],x:"Olovni tutundan topish mumkin."},
@@ -391,7 +391,7 @@ OQ1.push(
  {t:"tf",q:"Odob-axloqni asrash juda muhim.",a:true,e:"Rivoyat xulosasi."},
  {t:"tf",q:"Suvni tutunidan topish mumkin deyilgan.",a:false,e:"Sharillash ovozidan."}]},
 
-{id:"m52",n:"1-dars",t:"Yoz — naqadar soz",b:8,
+{id:"m52",img:["../xarita-img/oqish-1-m52"],n:"1-dars",t:"Yoz — naqadar soz",b:8,
  map:{c:"Yoz",br:[
   {t:"Boshlanishi",e:"☀️",k:["qulupnaydan keyin","issiq","oftob"],x:"Qulupnay, tut, gilos tugagach, yoz boshlanadi."},
   {t:"Kun va tun",e:"🌞",k:["uzun kun","qisqa tun","jimirlash"],x:"Yozda kunduz uzun, kecha qisqa."},
@@ -408,7 +408,7 @@ OQ1.push(
  {t:"tf",q:"Yozda dehqonlarning ishi qiziydi.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Qulupnay yozdan keyin pishadi.",a:false,e:"U bahor ne’mati."}]},
 
-{id:"m53",n:"2-dars",t:"Qo‘lni toza yuv!",b:8,
+{id:"m53",img:["../xarita-img/oqish-1-m53"],n:"2-dars",t:"Qo‘lni toza yuv!",b:8,
  map:{c:"Salomatlik",br:[
   {t:"Ichburug‘",e:"🦠",k:["kasallik","ichak","mikrob"],x:"Ichburug‘ — yuqumli ichak kasalligi."},
   {t:"Iflos qo‘l",e:"✋",k:["yuvmaslik","o‘yinchoq","ovqat"],x:"Qo‘l yuvilmasa, mikrob ovqatga o‘tadi."},
@@ -425,7 +425,7 @@ OQ1.push(
  {t:"tf",q:"Artilmagan olmani yeyish mumkin.",a:false,e:"Yuvib yeyiladi."},
  {t:"tf",q:"Ozodalik kasallikdan saqlaydi.",a:true,e:"Dars xulosasi."}]},
 
-{id:"m54",n:"3-dars",t:"Quvnoq ta’til",b:8,
+{id:"m54",img:["../xarita-img/oqish-1-m54"],n:"3-dars",t:"Quvnoq ta’til",b:8,
  map:{c:"Ta’tilda",br:[
   {t:"Bog‘",e:"🌳",k:["dam olish","rohat","ko‘rkam"],x:"Bolalar ko‘rkam bog‘da dam oldi."},
   {t:"Tog‘",e:"⛰️",k:["sof havo","sayr","yuksak"],x:"Tog‘ kezib, sof havodan to‘yib nafas oldilar."},

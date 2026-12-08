@@ -2205,6 +2205,29 @@ window.EZOP_MASALLAR = [
     variantlar: ["Qaldirg'och", "Kaptar", "Bulbul"],
     javob: 2,
     izoh: "Bulbul na ikkinchi, na oxirgi bo'lgani uchun faqat birinchi o'rin qoladi. Shunda kaptar uchinchi, qaldirg'och ikkinchi o'rinda bo'ladi. Har bir shartni tekshirib, yagona javobga kelamiz."
+  },
+  {
+    id: "ez-268", mavzu: "mantiq", sarlavha: "Ko'prik va uch yo'lovchi",
+    matn: "Uch yo'lovchi — Aziz, Bobur va Komil — tor ko'prikdan o'tishi kerak edi. Ko'prikda bir vaqtning o'zida faqat ikki kishi yurishi mumkin edi. Aziz faqat Bobur bilan birga o'tishga rozi bo'ldi. Komil esa birinchi guruhda albatta bo'lishi kerak edi.",
+    savol: "Birinchi bo'lib kimlar o'tishi kerak?",
+    variantlar: ["Aziz va Bobur", "Bobur va Komil", "Aziz va Komil"],
+    javob: 1,
+    izoh: "Aziz faqat Bobur bilan o'tishga rozi, lekin unda Komil guruhda qolmaydi. Demak, Aziz birinchi guruhga kirmaydi. Komil albatta o'tishi kerak, shuning uchun juft Bobur va Komil bo'ladi."
+  },
+  {
+    id: "ez-269", mavzu: "mantiq", sarlavha: "Uch quyon va sabzi",
+    matn: "Uchta quyon — Kulrang, Dumaloq va Jigarrang — bog'dan sabzi terib keldi: biri sariq, biri to'q qizil, biri oq edi. Kulrang quyon sariq sabzi olmadi. Dumaloq quyon oq sabzi olmadi. Jigarrang quyon ham oq sabzi olmadi.",
+    savol: "Kulrang quyon qaysi sabzini oldi?",
+    variantlar: ["Sariq sabzi", "To'q qizil sabzi", "Oq sabzi"],
+    javob: 2,
+    izoh: "Kulrang sariq olmagani uchun, u qizil yoki oq sabzi olgan bo'lishi mumkin. Agar u qizil olsa, Dumaloq oq ololmagani uchun sariqni oladi va oq sabzi Jigarrangga qoladi, bu esa shartga zid. Demak, Kulrang oq sabzi olgan."
+  },
+  {
+    id: "ez-270", mavzu: "mantiq", sarlavha: "Uch o'rdak va tulki",
+    matn: "Hovuzda Ko'k, Oq va Qora ismli uch o'rdak yashardi. Bir kuni tulki hovuz yoqasiga kelib, ulardan birini tutib ketdi. Qolgan o'rdaklar nima bo'lganini so'rashdi va har biri o'z gapini aytdi. Ko'k: \"Tutilgan o'rdak Oq emas.\" Oq: \"Tutilgan o'rdak Qora emas.\" Qora: \"Men tutilmadim.\" Ularning uchala gapidan faqat bittasi rost edi.",
+    savol: "Tulki qaysi o'rdakni tutib ketdi?",
+    variantlar: ["Ko'kni", "Oqni", "Qorani"],
+    javob: 2,
+    izoh: "Agar Ko'k yoki Oq tutilgan bo'lsa, kamida ikkita gap rost bo'lib qolardi. Faqat Qora tutilganda, bittagina rost gap qoladi: Ko'kning \"Oq emas\" gapi. Demak, tulki Qorani tutgan."
   }
 ];
-
