@@ -238,7 +238,7 @@ OQ1.push(
  {t:"tf",q:"Xalq qo‘shiqlari og‘zaki ijodga kiradi.",a:true,e:"Bo‘lim mavzusi."},
  {t:"tf",q:"Boychechak yozda gullaydi.",a:false,e:"Bahorda gullaydi."}]},
 
-{id:"m43",n:"1-dars",t:"Odobning boshi — til",b:7,
+{id:"m43",img:["../xarita-img/oqish-1-m43"],n:"1-dars",t:"Odobning boshi — til",b:7,
  map:{c:"Sehrli so‘zlar",br:[
   {t:"Assalom",e:"👋",k:["salom","odob boshi","uchrashuv"],x:"«Odob boshi — Assalom»."},
   {t:"Rahmat",e:"🙏",k:["minnatdorlik","marhamat","xo‘p"],x:"«Rahmat», «Marhamat» hammaga yoqadi."},
@@ -255,7 +255,7 @@ OQ1.push(
  {t:"tf",q:"Sehrli so‘zlar odamlarga yoqadi.",a:true,e:"She’r mazmuni."},
  {t:"tf",q:"So‘zimizdan tarbiyamiz bilinmaydi.",a:false,e:"So‘z — ko‘zgu."}]},
 
-{id:"m44",n:"2-dars",t:"Kiyinish odobi",b:7,
+{id:"m44",img:["../xarita-img/oqish-1-m44"],n:"2-dars",t:"Kiyinish odobi",b:7,
  map:{c:"Eng qimmat libos",br:[
   {t:"Rivoyat",e:"📜",k:["Ardasher Bobak","o‘g‘il","nasihat"],x:"Ota o‘g‘liga qimmat kiyim haqida nasihat qildi."},
   {t:"Mato",e:"🧵",k:["go‘zal xulq","ezgu ish","bezak"],x:"Eng qimmat libosning matosi — go‘zal xulq va ezgu ish."},
@@ -272,7 +272,7 @@ OQ1.push(
  {t:"tf",q:"Rivoyatga ko‘ra, insonni faqat qimmat kiyim bezaydi.",a:false,e:"Xulq bezaydi."},
  {t:"tf",q:"Kiyim ozoda bo‘lishi kerak.",a:true,e:"Darslik maslahati."}]},
 
-{id:"m45",n:"3-dars",t:"Odobli bola",b:7,
+{id:"m45",img:["../xarita-img/oqish-1-m45"],n:"3-dars",t:"Odobli bola",b:7,
  map:{c:"Luqmoni Hakim",br:[
   {t:"Odob ko‘rki",e:"👋",k:["assalom","salom","chiroy"],x:"Odobning ko‘rki — salomda."},
   {t:"Ota-ona",e:"👨‍👩‍👦",k:["mehribon","hurmat","burch"],x:"Eng mehribon — ota-ona."},
@@ -289,7 +289,7 @@ OQ1.push(
  {t:"tf",q:"Ota-onani hurmat qilish har bir farzandning burchi.",a:true,e:"Rivoyatda shunday."},
  {t:"tf",q:"Rivoyatda odobning ko‘rki shovqinda deyilgan.",a:false,e:"Salomda."}]},
 
-{id:"m46",n:"4-dars",t:"Rostgo‘ylik — inson ko‘rki",b:7,
+{id:"m46",img:["../xarita-img/oqish-1-m46"],n:"4-dars",t:"Rostgo‘ylik — inson ko‘rki",b:7,
  map:{c:"Sher bilan Durroj",br:[
   {t:"Do‘stlar",e:"🦁",k:["ahil","to‘qay","birga"],x:"Sher va Durroj to‘qayda ahil yashardi."},
   {t:"Yolg‘on",e:"🤥",k:["aldash","ko‘p marta","odat"],x:"Durroj do‘stini ko‘p aldardi."},

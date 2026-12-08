@@ -746,7 +746,10 @@
   }
   function saveIdentity(name, group) { try { localStorage.setItem("mq_identity", JSON.stringify({ name: name, group: group })); } catch (e) {} }
   function postResult(p) {
-    return fetch(RESULTS_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) }).catch(function () {});
+    return (window.kaNatijaToken ? window.kaNatijaToken() : Promise.resolve(null)).then(function (tok) {
+      var q = Object.assign({}, p); if (tok) q.idToken = tok;
+      return fetch(RESULTS_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(q) });
+    }).catch(function () {});
   }
   function joinUrl(page, code) { var u = location.href.split("#")[0].split("?")[0]; u = u.replace(/[^/]*$/, page); return u + "?kod=" + code; }
 

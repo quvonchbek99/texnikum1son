@@ -1147,6 +1147,12 @@
   if (me()) syncIdentity();
   if (me() && me().cloud) { cloudSched(); setTimeout(function () { stRefresh(); }, 4000); }
 
+  // Natija webhook'i uchun Firebase kirish tokeni (akkauntga kirmagan bo'lsa — null). 4 soniyadan ortiq kutmaydi.
+  window.kaNatijaToken = function () {
+    var u = me(); if (!u || !u.cloud) return Promise.resolve(null);
+    var t = cloud().then(function (K) { return K ? K.session().then(function () { return K.idToken(); }) : null; }).catch(function () { return null; });
+    return Promise.race([t, new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); })]);
+  };
   // Boshqa modullar uchun
   window.kaAccount = {
     me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
@@ -1156,9 +1162,11 @@
     sendResult: function (topic, correct, total) {
       var u = me(); if (!u || !total) return false;
       try {
-        fetch("https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec", {
-          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ name: u.name, group: u.group || "—", topic: String(topic || "").slice(0, 120), correct: correct | 0, total: total | 0, date: new Date().toLocaleString("uz-UZ") })
+        window.kaNatijaToken().then(function (tok) {
+          return fetch("https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec", {
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name: u.name, group: u.group || "—", topic: String(topic || "").slice(0, 120), correct: correct | 0, total: total | 0, date: new Date().toLocaleString("uz-UZ"), idToken: tok || undefined })
+          });
         }).catch(function () {});
       } catch (e) {}
       try { if (u.cloud) cloud().then(function (K) { if (K) K.session().then(function () { return K.sendResult(topic, correct, total, u); }); }); } catch (e) {}

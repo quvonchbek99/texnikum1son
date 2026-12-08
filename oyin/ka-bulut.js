@@ -85,6 +85,19 @@
     };
   }
 
+  // Reyting uchun ochiq nusxa: reyting/{uid} = { name, group, av, coins } (users/{uid} endi faqat egasi, admin va o'qituvchiga ochiq).
+  // Qiymatlar users hujjatining o'zidan olinadi — qoidalar ikkalasi teng ekanini tekshiradi.
+  var mirrored = {};
+  async function mirror(c, uid, force) {
+    try {
+      var s = await c.F.getDoc(c.F.doc(c.db, "users", uid)); if (!s.exists()) return false;
+      var d = s.data(), r = { name: String(d.name || ""), group: String(d.group || ""), av: d.av | 0, coins: d.coins | 0 };
+      var key = JSON.stringify(r); if (!force && mirrored[uid] === key) return true;
+      await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r);
+      mirrored[uid] = key; return true;
+    } catch (e) { return false; }
+  }
+
   // Rol: o'quvchi yoki o'qituvchi (o'qituvchilikni admin tasdiqlaydi — teachers/{uid})
   function rolOf(r) { return r === "oqituvchi" ? "oqituvchi" : "oquvchi"; }
   function planOf(p) { return p === "oqituvchi" ? "oqituvchi" : "oquvchi"; }
@@ -132,6 +145,7 @@
         if (next.coins >= target.coins) break;
         if (gain) await new Promise(function (r) { setTimeout(r, 2200); });
       }
+      await mirror(c, u.uid);
       return true;
     } catch (e) {
       cloudState = null;
@@ -237,6 +251,7 @@
             topic: String(r.topic || "Kuvonch kartalar").slice(0, 120), correct: Math.min(r.correct | 0, Math.min(200, r.total | 0)), total: Math.min(200, r.total | 0), at: c.F.serverTimestamp() });
         } catch (e) {}
       }
+      await mirror(c, uid);
       return { coins: upd.coins, yangiParol: used !== s.pw ? used : "" };
     } finally { try { await c.A.signOut(c.auth); } catch (e) {} }
   }
@@ -263,6 +278,7 @@
       var first = clean(p, c.F); first.coins = Math.min(first.coins, 5000); first.rol = rolOf(p.rol);
       await setCompat(c.F, c.F.doc(c.db, "users", cred.user.uid), first, ["rol"]);
       cloudState = { coins: first.coins, correct: first.correct, answered: first.answered, tests: first.tests };
+      await mirror(c, cred.user.uid);
       return cred.user.uid;
     },
     // Kirish (boshqa qurilmadan ham): profilni serverdan oladi
@@ -272,6 +288,7 @@
       var cred = (await signInAny(c, email, password)).cred;
       window.__kaCloudAuth = c.auth; cloudState = null;
       var snap = await c.F.getDoc(c.F.doc(c.db, "users", cred.user.uid));
+      if (snap.exists()) mirror(c, cred.user.uid);
       return { uid: cred.user.uid, data: snap.exists() ? snap.data() : null };
     },
     // ---- Gmail (Google) ulash ----
@@ -358,6 +375,7 @@
       var first = clean(p, c.F); first.coins = Math.min(first.coins, 5000); first.rol = rolOf(p.rol);
       await setCompat(c.F, c.F.doc(c.db, "users", u.uid), first, ["rol"]);
       cloudState = { coins: first.coins, correct: first.correct, answered: first.answered, tests: first.tests }; pendingG = null;
+      await mirror(c, u.uid);
       return u.uid;
     },
     // Gmail'ni ism+guruh+parol bilan ochilgan mavjud akkountga ulash
@@ -461,10 +479,32 @@
     signOut: async function () { try { var c = await load(); cloudState = null; await c.A.signOut(c.auth); } catch (e) {} },
     push: push,
     // Reyting: eng ko'p tanga to'plaganlar (guruh bo'yicha mijoz tomonda saralanadi)
-    top: async function (n) {
-      var c = await load();
-      var q = c.F.query(c.F.collection(c.db, "users"), c.F.orderBy("coins", "desc"), c.F.limit(n || 50));
-      var s = await c.F.getDocs(q), out = [];
+    top: async function top(n) {
+      var c = await load(); await c.auth.authStateReady();
+      var me = c.auth.currentUser;
+      if (me) {
+        await mirror(c, me.uid);
+        // Admin kirganda: eski profillarni reyting nusxasiga bir marta ko'chirish (users endi hammaga ochiq emas)
+        if (!top.done) {
+          top.done = true;
+          try {
+            if ((await c.F.getDoc(c.F.doc(c.db, "admins", me.uid))).exists()) {
+              var have = {}; (await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.limit(2000)))).forEach(function (d) { have[d.id] = d.data().coins | 0; });
+              var all = await c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.orderBy("coins", "desc"), c.F.limit(1000)));
+              var b = c.F.writeBatch(c.db), k = 0;
+              all.forEach(function (d) {
+                var x = d.data(); if (have[d.id] === (x.coins | 0)) return;
+                b.set(c.F.doc(c.db, "reyting", d.id), { name: String(x.name || ""), group: String(x.group || ""), av: x.av | 0, coins: x.coins | 0 }); k++;
+              });
+              if (k) await b.commit();
+            }
+          } catch (e) {}
+        }
+      }
+      var s = null, out = [];
+      try { s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.orderBy("coins", "desc"), c.F.limit(n || 50))); } catch (e) { s = null; }
+      // Yangi qoidalar hali joylanmagan bo'lsa (yoki nusxa bo'sh) — eski usul
+      if (!s || s.empty) { try { s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.orderBy("coins", "desc"), c.F.limit(n || 50))); } catch (e) { if (!s) throw e; } }
       var tch = {}; try { (await c.F.getDocs(c.F.query(c.F.collection(c.db, "teachers"), c.F.limit(300)))).forEach(function (d) { tch[d.id] = 1; }); } catch (e) {}
       s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, av: x.av, coins: x.coins | 0, t: !!tch[d.id] }); });
       return out;
@@ -473,8 +513,10 @@
     sendResult: async function (topic, correct, total, profile) {
       try {
         var c = await load(), u = c.auth.currentUser; if (!u || !total) return false;
+        var ps = await c.F.getDoc(c.F.doc(c.db, "users", u.uid)); if (!ps.exists()) return false;
+        var pd = ps.data();
         await c.F.addDoc(c.F.collection(c.db, "results"), {
-          uid: u.uid, name: String(profile.name || "").slice(0, 40), group: String(profile.group || "").slice(0, 20),
+          uid: u.uid, name: String(pd.name || ""), group: String(pd.group || ""),
           topic: String(topic || "").slice(0, 120), correct: correct | 0, total: Math.min(200, total | 0), at: c.F.serverTimestamp()
         });
         return true;
@@ -606,7 +648,7 @@
       return out;
     },
     deleteProfile: async function () {
-      try { var c = await load(), u = c.auth.currentUser; if (u) await c.F.deleteDoc(c.F.doc(c.db, "users", u.uid)); } catch (e) {}
+      try { var c = await load(), u = c.auth.currentUser; if (u) { try { await c.F.deleteDoc(c.F.doc(c.db, "reyting", u.uid)); } catch (e2) {} await c.F.deleteDoc(c.F.doc(c.db, "users", u.uid)); } } catch (e) {}
     },
     // O'qituvchi: admins/{uid} hujjati bormi
     isAdmin: async function () {
