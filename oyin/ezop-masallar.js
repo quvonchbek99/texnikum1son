@@ -2245,5 +2245,29 @@ window.EZOP_MASALLAR = [
     variantlar: ["Yashil olmani", "Qizil olmani", "Sariq olmani"],
     javob: 2,
     izoh: "Bobur yashil va sariqni olmagani uchun qizil olmani oldi. Komil yashilni olmagani va qizil band bo'lgani uchun sariqni oldi. Aziz esa qolgan yashil olmani oldi."
+  },
+  {
+    id: "ez-273", mavzu: "ibrat", sarlavha: "Sher va duradgorning qizi",
+    matn: "Bir sher duradgorning go'zal qiziga oshiq bo'lib qoldi va uni xotinlikka so'rab, otasining oldiga bordi. Duradgor sherdan qo'rqsa-da, aqlli yo'l topdi: \"Qizimni berish uchun tirnoqlaringiz va tishlaringizni olib tashlang\", dedi. Sher rozi bo'lib, qurollaridan ajralgach, duradgor uni tayoq bilan urib, haydab yubordi.",
+    savol: "Duradgor sherni nima uchun haydab yubora oldi?",
+    variantlar: ["Chunki duradgor sherdan kuchliroq edi", "Chunki sher qizni sevishni to'xtatgan edi", "Chunki sher tishlari va tirnoqlaridan mahrum bo'lgan edi"],
+    javob: 2,
+    izoh: "Sherning xavfi tishlari va tirnoqlarida edi. Ularni yo'qotgach, u qudratsiz bo'lib qoldi va duradgorga tahdid solmadi. Kuch ko'pincha qurol va imkoniyatdan kelishini esda tuting."
+  },
+  {
+    id: "ez-274", mavzu: "ehtiyotkorlik", sarlavha: "Chuqur va ehtiyotkor quyon",
+    matn: "Tulki quyonni ovlash uchun chuqur qazib, ustini shox-shabba va barglar bilan yashirdi. Quyon o'tlab yurib chuqur yoniga keldi, lekin yerda tulkining izlari chuqurga qarab ketganini payqadi. U yerni diqqat bilan hidlab ko'rdi, barglar ostidagi bo'sh joyni sezdi va orqaga qaytdi. Tulki kech kirguncha kutdi, ammo quyon boshqa yo'ldan xotirjam o'tib ketdi.",
+    savol: "Quyon nima uchun chuqurga tushmadi?",
+    variantlar: ["Chunki u tulkini uzoqdan ko'rib qochib ketgan edi", "Chunki u barglar ostidagi bo'sh joyni sezib, ehtiyot bo'lgan", "Chunki tulki chuqurni ochiq qoldirgan edi"],
+    javob: 1,
+    izoh: "Quyon yerdagi shubhali belgilarni, ya'ni izlarni va bo'sh joyni payqab, xavfni oldindan sezdi. Ko'zga ko'rinmaydigan xavfni aniqlash uchun kuzatuvchanlik va ehtiyotkorlik kerak."
+  },
+  {
+    id: "ez-275", mavzu: "mantiq", sarlavha: "Uch do'st va uch savat",
+    matn: "Uch do'st — Ayiq, Bo'ri va Tulki — bozordan uchta savat olib qaytdi: biri olma, biri nok, biri uzum bilan to'la edi. Ayiq olmali savatni olmadi. Bo'ri nokli va uzumli savatlarni olmadi. Tulki uzumli savatni olmadi.",
+    savol: "Ayiq qaysi savatni oldi?",
+    variantlar: ["Olmali savatni", "Nokli savatni", "Uzumli savatni"],
+    javob: 2,
+    izoh: "Bo'ri nokli va uzumli savatni olmagani uchun olmali savatni oldi. Tulki uzumni olmagani va olma band bo'lgani uchun noklini oldi. Shunday qilib, Ayiqqa uzumli savat qoldi. Shartlarni birma-bir tekshirib, eng cheklangan holatdan boshlash mantiqni osonlashtiradi."
   }
 ];
