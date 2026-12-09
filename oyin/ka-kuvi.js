@@ -4,7 +4,7 @@
  * ES5 — eski telefonlarda ham ishlaydi.
  * API: kaYuz.svg(mood, cls, o) -> SVG matni   o: { outfit, sg }
  *      kaYuz.react(kind, {tz, n, sg, outfit}) -> {mood, text, html}   kind: ok | bad | timeout | cGood | cMid | cBad
- *      kaYuz.tease() -> tegajoq hazil yoqilganmi (AI ustoz sozlamasi bilan umumiy)
+ *      kaYuz.tease() -> hazil (laqabsiz, haqoratsiz) yoqilganmi (AI ustoz sozlamasi bilan umumiy)
  *      kaYuz.outfitFor(matn, rejim, fan) -> kiyim kaliti (prof, lab, doppi …) yoki ""
  *      kaYuz.pet(sg) -> erkalash so'zi (poponam, akam, kampirim …)
  *      kaYuz.art — AI ustoz sahifasidagi katta Kuvi uchun umumiy rasm bo'laklari
@@ -16,7 +16,7 @@
   var KSRC = (document.currentScript && document.currentScript.src) || "";
   function sozYukla() {
     if (window.KuviSoz) { sozOl(); return; }
-    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261203"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
+    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261208"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
   }
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -185,7 +185,7 @@
   // Ingliz va rus tili rejimida — o'sha tildagi erkalash so'zlari (qo'shtirnoq ichida — o'z tilidagi ovozda o'qiladi)
   var PET_EN = ["superstar", "champ", "buddy", "sweetie", "smarty", "rockstar", "my little genius"];
   var PET_RU = { boy: ["молодчина", "дружок", "чемпион", "умник", "зайчик", "солнышко", "богатырь"], girl: ["умница", "солнышко", "зайка", "красавица", "звёздочка", "принцесса"], x: ["солнышко", "умница", "дружок", "звёздочка", "чемпион"] };
-  var TZ = { en: ["silly goose", "sleepyhead", "pumpkin head", "noodle brain", "little dreamer"], ru: ["тыковка", "соня", "растеряшка", "ворона", "голова садовая"] };
+  var TZ = { en: ["my friend", "champ", "buddy", "little dreamer"], ru: ["дружок", "чемпион", "мечтатель"] }; // do'stona murojaat (laqab emas)
   function gk(sg) { return sg === "boy" || sg === "girl" ? sg : "x"; }
   function pet(sg, lang) {
     if (lang === "en") return '"' + pick(PET_EN) + '"';
@@ -228,22 +228,22 @@
       "Hmm, yana bir o'ylab ko'r-chi. Yechimga bir nazar tashla.", "Yaqin qolding! Yechimni o'qib, farqini top.", "Qo'rqma, xato — bilimning birinchi qadami!",
       "Bu safar chiqmadi, lekin sen albatta uddalaysan!", "Shoshilmagin, {p}!", "Hech qisi yo'q! Xato qilmagan odam o'rganmaydi."],
     cry: ["Uhu-uhu... yig'lab yubordim-ku! Burnim ham oqib ketdi. Yechimga qara, {p}!", "Voy-voy, ko'z yoshlarim to'kildi! Mayli, keyingisini birga topamiz, {p}."],
-    tease: ["Voy qovoq kalla-ey!", "Ey oshqovoq, shuni ham bilmaysanmi?", "Qovunjon, bir o'ylab ko'r-chi!", "Hay qovoq kallajonim...", "Oshqovoqcha, bunisi oson-ku!",
-      "Voy qovun-ey, shunga ham-a?", "Ey xumpar, qayoqqa qarayapsan?", "Voy eshakvoy-ey!", "Voy poponam-ey, shuni ham bilmaysanmi?", "Tarvuz kalla, bunisi oson-ku!", "Xumparvoy, miyangni ishlat-chi!",
-      "Hoy uyquchi, uyg'on-chi!", "Voy landovur-ey, savolni oxirigacha o'qidingmi?", "Laqmajonim, shoshma-da!", "Qovunjon, miyangda qovun pishyaptimi?", "Mijg'ovvoy, tezroq o'yla!"],
+    tease: ["Voy-bo'y, bu safar shoshib qolding-ku!", "Hay-hay, savolni oxirigacha o'qidingmi?", "Bu savol ayyor ekan — yana bir qara-chi!", "Voy poponam-ey, bunisi oson edi-ku!",
+      "Kalkulyatorim ham hayron qoldi!", "Oho, bu javob boshqa savolniki ekan!", "Miyani bir charxlab olamiz, qani!", "Voy, simlarim chigallashib ketdi — birga yechamiz!",
+      "Shoshma-shoshma, bir nafas olib, qayta o'yla.", "Ie, javob yo'lda adashib qolibdi-ku!", "Hoy do'stim, ko'zni kattaroq ochamiz!", "Voy-voy, bu tuzoqqa ko'pchilik tushadi — sen ham tushding."],
     timeout: ["Vaqt tugadi-ku! Keyingisida tezroq bo'l.", "Soatga qara, do'stim! Ulgurmay qolding.", "Vaqt uchib ketdi-ya! Keyingisida chaqqonroq bo'l.", "Tik-tak, tik-tak… vaqt tugadi! Keyingisida ulgurasan."],
-    timeoutT: ["Voy uyquchi-ey, vaqt tugadi-ku!", "Poponam, tezroq bo'l-da!", "Xumpar, soatga qara!", "Qovoq kalla, uxlab qoldingmi?"],
+    timeoutT: ["Voy-bo'y, vaqt tugadi-ku!", "Poponam, tezroq bo'l-da!", "Hoy do'stim, soatga ham qarab qo'y!", "Tik-tak… vaqt bizni kutmadi-ku!"],
     cGood: ["Barakalla, sinf! Deyarli hamma topdi!", "Zo'r sinf! Ofarin hammangizga!", "Qoyil! Bu sinf — chempionlar sinfi!", "Ha-ha! Ajoyib, poponlarim! Deyarli hammangiz topdingiz!", "Voy-bo'y, sinf! Hammangiz daho ekansiz!", "Ofarin! Bunday sinfga ustoz bo'lish — baxt!"],
     cMid: ["Yomon emas! Lekin yarmingiz yana o'ylab ko'ring.", "Yarmingiz topdi — keyingisida hammangiz topasiz!", "Hmm, o'rtacha. Yechimga diqqat bilan qarang!", "Yarmi topdi, yarmi o'ylab qoldi. Yechimni birga ko'ramiz!"],
     cBad: ["Bu savol qiyin bo'ldi. Keling, yechimini birga ko'ramiz.", "Ko'pchilik topa olmadi. Yechimga diqqat qiling!", "Uhu-uhu, ko'pchilik topmadi, yig'lab yuboraman-ku! Yechimni birga ko'ramiz.", "Hmm, bu savol hammani qiynadi. Keling, yechimini tahlil qilamiz."],
-    cBadT: ["Voy, butun sinf qovoq kalla bo'lib qoldimi?! Mayli, yechimni birga ko'ramiz.", "Eshakvoylarim-ey, shunga ham-a? Yechimga qaranglar!", "Oshqovoqlarim-ey, qani, yechimni o'qiylik!", "Xumparlar-ey, uyg'oninglar! Yechimga qarang."]
+    cBadT: ["Voy, bu savol butun sinfni chalg'itdi! Mayli, yechimni birga ko'ramiz.", "Hay-hay, sinf, shunga ham-a? Yechimga qaranglar!", "Poponlarim-ey, qani, yechimni o'qiylik!", "Hoy sinf, bir uyg'onib olamiz! Yechimga qarang."]
   };
   /* Qiz va o'g'il bolalarga alohida — mehrli hazil va pand-nasihat bilan (o'quvchi o'zi belgilagan jinsi bo'yicha) */
   var LG = {
     boy: {
       ok: ["Barakalla, qo'rqmasim! Mard o'g'lon shunday bo'ladi!", "Ofarin, qo'zivoy! Aqlingga qoyil!", "Qoyil-e, bahodirim! To'ppa-to'g'ri!", "Zo'r, arslonim! Shu zayilda davom et!", "Ana, o'g'lonim, uddalading-ku!"],
-      tease: ["Voy tentakvoy-ey!", "Hoy qo'zivoy, qayoqqa qarayapsan?", "Qo'rqmasim-ey, bu safar shoshib qolding-ku!", "Voy tentakvoyim-ey, shunga ham-a?", "Bahodirim, bir o'ylab ko'r-chi!", "Hoy polvon, kuchni miyaga ber-chi!"],
-      timeout: ["Hoy qo'zivoy, uxlab qoldingmi? Vaqt tugadi-ku!", "Tentakvoy, soatga qara-da!", "Qo'rqmasim, mard yigit vaqtni boy bermaydi!"]
+      tease: ["Voy polvonim-ey!", "Hoy qo'zivoy, qayoqqa qarayapsan?", "Qo'rqmasim-ey, bu safar shoshib qolding-ku!", "Voy bahodirim-ey, shunga ham-a?", "Bahodirim, bir o'ylab ko'r-chi!", "Hoy polvon, kuchni miyaga ber-chi!"],
+      timeout: ["Hoy qo'zivoy, uxlab qoldingmi? Vaqt tugadi-ku!", "Polvonim, soatga qara-da!", "Qo'rqmasim, mard yigit vaqtni boy bermaydi!"]
     },
     girl: {
       ok: ["Barakalla, opajonim! Aqlli qiz shunday bo'ladi!", "Voy kampirim-ey, aqlingga qoyil!", "Ofarin, oppoq qizim! To'ppa-to'g'ri!", "Qoyil, malikam! Shu zayilda davom et!", "Ana, oyimqiz, uddalading-ku!"],
@@ -288,7 +288,7 @@
   var SOZ = {
     maqtov: ["barakalla", "ofarin", "qoyil", "ajoyib", "zo'r", "yashavor", "mukammal", "a'lo", "daho", "bilimdon", "chempion", "aqlli", "chaqqon", "zehnli", "uddaburon"],
     erkalash: ["poponam", "jonim", "asalim", "yulduzim", "chempionim", "qo'zichog'im", "do'mbog'im", "akam", "ukam", "polvonim", "botirim", "opajon", "singlim", "kampirim", "malikam", "gulim", "toychog'im", "shunqorim"],
-    tegajoq: ["qovoq kalla", "oshqovoq", "qovun", "tarvuz kalla", "xumpar", "eshakvoy", "tentakvoy", "uyquchi", "qovunjon", "laqma", "mijg'ov", "landovur"],
+    tegajoq: ["Voy-bo'y, bu safar shoshib qoldik-ku!", "Hay-hay, savolni oxirigacha o'qidikmi?", "Bu savol ayyor ekan — yana bir qaraylik!", "Miyani bir charxlab olamiz!"], // hazil gaplar — laqabsiz, haqoratsiz
     dalda: ["xafa bo'lma", "hech qisi yo'q", "qo'rqma", "keyingisini topasan", "birga topamiz", "yana bir urin", "sen uddalaysan", "xato — bilimning birinchi qadami"],
     undov: ["Voy!", "Voy-bo'y!", "Ha-ha!", "Hay-hay!", "Ey!", "Uhu-uhu!", "Ana!", "Qarang-a!", "Ie!", "Oho!"]
   };
@@ -303,7 +303,7 @@
   // taqiqlangan so'z chiqib qolsa — boshqa gap tanlanadi
   function react(kind, o) {
     var r, i;
-    for (i = 0; i < 8; i++) { r = react0(kind, o); if (!window.KuviSoz || !KuviSoz.taqiqmi(r.text)) return r; }
+    for (i = 0; i < 8; i++) { r = react0(kind, o); if (!window.KuviSoz || (!KuviSoz.taqiqmi(r.text) && !(KuviSoz.yomonmi && KuviSoz.yomonmi(r.text)))) return r; }
     return react0("cMid", { tz: false, sg: o && o.sg, outfit: o && o.outfit });
   }
   function react0(kind, o) {

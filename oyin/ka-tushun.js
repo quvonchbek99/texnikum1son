@@ -19,7 +19,7 @@
   // test, imtihon va o'yin sahifalarida yordamchi chiqmaydi (javobni aytib qo'ymasin, o'yinga xalaqit bermasin)
   if (/daraja-test|avtotest|imtihon|sertifikat|real-test|milliy|sudoku|shaxmat|stroop|diqqat|oyin|virtual|poyga|arqon|yurak|uyga-vazifa|ustoz\.html|donat|akkount|premium/.test(path)) return;
   var me = (D.currentScript && D.currentScript.src) || "", BASE = me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/";
-  var VER = "20261208";
+  var VER = "20261208c";
   var KEY = "ka.tushun";
 
   /* ---------- xotira ---------- */
@@ -29,7 +29,6 @@
     if (!m.mv || !m.mv.length) m.mv = [];
     if (m.rol !== "us") m.rol = "oq";
     if (!m.sinf) { try { m.sinf = localStorage.getItem("ka.sinf") || ""; } catch (e) {} }
-    if (!m.sinf) { var u = /[?&]sinf=(\d{1,2})\b/.exec(location.search); if (u && +u[1] >= 1 && +u[1] <= 11) m.sinf = String(+u[1]); }
     return m;
   }
   function xoSaqla(m) { try { m.mv = m.mv.slice(0, 40); localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} }
@@ -42,6 +41,10 @@
     if (natija != null) { x.l = natija; x.b = Math.max(x.b || 0, natija); x.q = (x.q || 0) + 1; }
     m.mv.unshift(x); xoSaqla(m);
   }
+  // sahifa manzilida sinf bo'lsa (kitob.html?sinf=7) — shu sahifada o'sha sinf darajasida tushuntiriladi; saqlangan tanlov o'zgarmaydi
+  var URL_SINF = (function () { var u = /[?&]sinf=(\d{1,2})\b/.exec(location.search); return u && +u[1] >= 1 && +u[1] <= 11 ? String(+u[1]) : ""; })();
+  var sinfQol = false; // shu sahifada sinf qo'lda tanlandi
+  function sinfJ(m) { return (!sinfQol && URL_SINF) || (m || xo()).sinf || ""; }
   var SINFLAR = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "T", "A"];
   function sinfNom(s) { return s === "T" ? "texnikum talabasi" : s === "A" ? "abituriyent" : s ? s + "-sinf o'quvchisi" : "o'quvchi"; }
   function sinfYozuv(s) { return s === "T" ? "Texnikum" : s === "A" ? "Abituriyent" : s ? s + "-sinf" : "Sinf"; }
@@ -174,7 +177,7 @@
     ".kt-f{flex:none;display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a2c8c;background:#231666}" +
     ".kt-f textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:120px;border-radius:14px;border:1px solid #4a3aa6;background:#170d47;color:#fdfbff;font:400 16px/1.35 inherit;font-family:inherit;padding:10px 12px;outline:none}.kt-f textarea:focus{border-color:#ffab2e}" +
     ".kt-f textarea::placeholder{color:#9d95d6}.kt-f button{flex:none;width:46px;height:44px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffcb45,#ff8a3d);color:#2a1200;font-size:19px;font-weight:800;cursor:pointer}.kt-f button:disabled{opacity:.5}" +
-    ".kt-f button.cam{background:#170d47;border:1px solid #4a3aa6;color:#fff;font-weight:400}.kt-f button.cam:hover{border-color:#ffab2e}" +
+    ".kt-f button.cam[hidden]{display:none}.kt-f button.cam{background:#170d47;border:1px solid #4a3aa6;color:#fff;font-weight:400}.kt-f button.cam:hover{border-color:#ffab2e}" +
     ".kt-rs{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#231666;border-top:1px solid #3a2c8c;font-size:13px;color:#e6e1ff}.kt-rs[hidden]{display:none}.kt-rs img{width:46px;height:46px;object-fit:cover;border-radius:10px;border:1px solid #4a3aa6}.kt-rs span{flex:1}" +
     ".kt-rs button{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:#3f2f96;color:#fff;cursor:pointer}.kt-m.u img{display:block;max-width:180px;max-height:180px;border-radius:10px;margin:0 0 6px}" +
     ".kt-p button:focus-visible,.kt-p select:focus-visible,.kt-p a:focus-visible{outline:3px solid #ffcb45;outline-offset:2px}" +
@@ -211,7 +214,7 @@
       '<select id="ktSinf" aria-label="Sinf">' + SINFLAR.map(function (s) { return '<option value="' + s + '">' + sinfYozuv(s) + "</option>"; }).join("") + "</select></div>" +
       '<div class="kt-b" id="ktB" aria-live="polite"></div>' +
       '<div class="kt-rs" id="ktRs" hidden><img alt="Tanlangan rasm"><span>📷 Rasm tayyor — savol yozing yoki ➤ ni bosing</span><button type="button" aria-label="Rasmni olib tashlash">✕</button></div>' +
-      '<form class="kt-f"><input type="file" id="ktFile" accept="image/*" hidden><button type="button" class="cam" id="ktCam" title="Masalani rasmga oling" aria-label="Masalani rasmga olish yoki rasm tanlash">📷</button><textarea id="ktTa" rows="1" placeholder="Savolingizni yozing…" aria-label="Savolingiz" enterkeyhint="send"></textarea><button type="submit" id="ktYb" aria-label="Yuborish">➤</button></form>';
+      '<form class="kt-f"><input type="file" id="ktFile" accept="image/*" hidden><button type="button" class="cam" id="ktCam" hidden title="Masalani rasmga oling" aria-label="Masalani rasmga olish yoki rasm tanlash">📷</button><textarea id="ktTa" rows="1" placeholder="Savolingizni yozing…" aria-label="Savolingiz" enterkeyhint="send"></textarea><button type="submit" id="ktYb" aria-label="Yuborish">➤</button></form>';
     D.body.appendChild(ORT); D.body.appendChild(P);
     B = P.querySelector("#ktB"); TA = P.querySelector("#ktTa"); YB = P.querySelector("#ktYb");
     P.querySelector(".kt-h").addEventListener("click", function (e) {
@@ -223,7 +226,7 @@
       var m = xo(); m.rol = b.getAttribute("data-r"); xoSaqla(m); bosh();
     });
     P.querySelector("#ktSinf").addEventListener("change", function () {
-      var m = xo(); m.sinf = this.value; xoSaqla(m); try { localStorage.setItem("ka.sinf", this.value); } catch (e) {}
+      var m = xo(); m.sinf = this.value; sinfQol = true; xoSaqla(m); try { localStorage.setItem("ka.sinf", this.value); } catch (e) {}
     });
     P.querySelector(".kt-f").addEventListener("submit", function (e) { e.preventDefault(); var t = toza(TA.value); if ((!t && !RASM) || band) return; TA.value = ""; TA.style.height = "";
       if (RASM) sora(t || "Rasmdagi masalani o'qi va qadam-baqadam, sodda tilda yechib ber. Rasmda bir nechta masala bo'lsa — birinchisini yech va qolganlarini sanab o't.", t || "📷 Rasmdagi masalani yech"); else sora(t); });
@@ -235,6 +238,7 @@
         function (e) { xabar("k", '<span class="kt-x">😕 ' + esc((e && e.message) || "Rasm ochilmadi") + "</span>"); });
     });
     RS.querySelector("button").addEventListener("click", function () { RASM = null; RS.hidden = true; });
+    rasmTek();
     TA.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); YB.click(); } });
     TA.addEventListener("input", function () { TA.style.height = "auto"; TA.style.height = Math.min(120, TA.scrollHeight) + "px"; });
     B.addEventListener("click", function (e) {
@@ -244,10 +248,21 @@
     });
     D.addEventListener("keydown", function (e) { if (e.key === "Escape" && P.classList.contains("on")) yop(); });
   }
+  // 📷 tugma: serverda rasm o'qiy oladigan miya (Gemini va b.) ulangan bo'lsagina ko'rsatiladi — aks holda bosilganda xato chiqardi
+  function rasmTek() {
+    var cam = P && P.querySelector("#ktCam"); if (!cam) return;
+    function qoy(v) { cam.hidden = !v; }
+    try { var k = JSON.parse(sessionStorage.getItem("ka.tushun.rasm") || "null"); if (k && Date.now() - k.t < 30 * 60e3) return qoy(!!k.v); } catch (e) {}
+    ai().then(function (K) { return K.ping(); }).then(function (j) {
+      var b = (j && j.brains) || {}, v = !!(b.gemini || b.openai || b.nvidia || b.orouter);
+      try { sessionStorage.setItem("ka.tushun.rasm", JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+      qoy(v);
+    })["catch"](function () {});
+  }
   function bosh() {
     var m = xo(), rol = m.rol, i;
     Array.prototype.forEach.call(P.querySelectorAll(".kt-rol button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-r") === rol ? "true" : "false"); });
-    P.querySelector("#ktSinf").value = m.sinf || "";
+    P.querySelector("#ktSinf").value = sinfJ(m);
     P.querySelector("#ktMavzu").textContent = CTX.mavzu || sarlavha();
     TA.placeholder = rol === "us" ? "Ustoz, nima kerak? Yozing…" : "Savolingizni yozing…";
     B.innerHTML = ""; HIST = [];
@@ -297,7 +312,7 @@
   function holat() {
     var m = xo(), q = [];
     q.push("## Holat");
-    q.push(m.rol === "us" ? "Suhbatdosh — O'QITUVCHI (ustoz rejimi). O'quvchilari: " + sinfNom(m.sinf) + " darajasida." : "Suhbatdosh — " + sinfNom(m.sinf) + ". Shu darajaga mos til va misollar tanla.");
+    q.push(m.rol === "us" ? "Suhbatdosh — O'QITUVCHI (ustoz rejimi). O'quvchilari: " + sinfNom(sinfJ(m)) + " darajasida." : "Suhbatdosh — " + sinfNom(sinfJ(m)) + ". Shu darajaga mos til va misollar tanla.");
     q.push("Sahifa: " + sarlavha() + " (" + location.pathname.replace(/^.*\//, "") + ")");
     if (CTX.mavzu) q.push("Ekrandagi mavzu: " + CTX.mavzu);
     if (TANLOV) q.push("## O'quvchi belgilagan joy (aynan shuni tushuntir)\n\"\"\"\n" + TANLOV + "\n\"\"\"");
@@ -313,7 +328,7 @@
     if (!a) { for (i = 0; i < AMAL.oq.length; i++) if (AMAL.oq[i][0] === id) a = AMAL.oq[i]; }
     if (!a) return;
     if (id === "sina") return sina();
-    var t = a[2].replace("{DARS}", m.sinf === "T" ? "80 daqiqalik (1 juftlik)" : "45 daqiqalik");
+    var t = a[2].replace("{DARS}", sinfJ(m) === "T" ? "80 daqiqalik (1 juftlik)" : "45 daqiqalik");
     sora(t, a[1]);
   }
   function sora(matn, yorliq) {
@@ -373,6 +388,9 @@
       }
       if (q.s && q.v.length === 4 && q.v[0] && q.v[1] && q.v[2] && q.v[3] && q.t >= 0) out.push(q);
     }
+    // AI ba'zan bir savolni ikki marta yozadi — takrori olib tashlanadi
+    var kor = {};
+    out = out.filter(function (x) { var k = x.s.toLowerCase().replace(/\s+/g, " ").trim(); if (kor[k]) return false; kor[k] = 1; return true; });
     return out;
   }
   function sina() {
@@ -382,19 +400,19 @@
     var d = xabar("k", '<span class="kt-yoz"><i></i><i></i><i></i></span> <span style="opacity:.8">Kuvi savollar tuzmoqda…</span>');
     bandQil(true);
     ctrl = W.AbortController ? new AbortController() : null;
-    var soro = "Yuqoridagi mavzu va sahifa matni bo'yicha 4 ta test savoli tuz — osondan qiyinga, " + sinfNom(m.sinf) + " darajasida. " +
+    var soro = "Yuqoridagi mavzu va sahifa matni bo'yicha 4 ta test savoli tuz — osondan qiyinga, " + sinfNom(sinfJ(m)) + " darajasida. " +
       "Noto'g'ri variantlar o'quvchilarning tipik xatolaridan olinsin. To'g'ri javob har xil harfda bo'lsin. Formulalar $...$ ichida.\n" +
       "FAQAT quyidagi formatda yoz, boshqa hech narsa qo'shma (kirish so'z ham, yakun ham yo'q):\n" +
       "S: savol matni\nA) variant\nB) variant\nC) variant\nD) variant\nT: to'g'ri variant harfi\nI: nima uchun shu javob to'g'ri — 1-2 jumla\n---";
     ai().then(function (K) {
       return K.bilim().then(function (Bm) {
-        var tz = K.tizim(Bm, { asos: "Sen — Kuvi, aniq va xatosiz test tuzuvchi ustozsan. Har savolda faqat bitta to'g'ri javob bo'ladi; javobni o'zing hisoblab tekshir.", skill: ["formula"], qosh: holat() });
-        return K.sora({ tizim: tz, xabarlar: HIST.slice(-4).concat([{ role: "user", content: soro }]), max: 1800, signal: ctrl ? ctrl.signal : undefined })
+        var tz = K.tizim(Bm, { asos: "Sen — Kuvi, aniq va xatosiz test tuzuvchi ustozsan. Har savolda faqat bitta to'g'ri javob bo'ladi; javobni o'zing hisoblab tekshir. Savollarni adabiy tilda yoz.", skill: ["formula"], sheva: false, qosh: holat() });
+        return K.sora({ sheva: false, tizim: tz, xabarlar: HIST.slice(-4).concat([{ role: "user", content: soro }]), max: 1800, signal: ctrl ? ctrl.signal : undefined })
           .then(function (r) {
             var qs = testAjrat(K.teg ? K.teg(r.javob).t : r.javob);
             if (qs.length < 2) throw new Error("Savollar tuzilmadi — yana bir marta bosing");
             d.parentNode.parentNode.removeChild(d.parentNode);
-            testYur(K, qs.slice(0, 5));
+            testYur(K, qs.slice(0, 4));
           });
       });
     })["catch"](function (e) {

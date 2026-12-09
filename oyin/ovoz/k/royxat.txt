@@ -40,18 +40,11 @@ cd6ce2b414.mp3	Bu safar o'xshamadi.
 7e780ed21a.mp3	Hech kim to'xtata olmaydi!
 f66bfb7510.mp3	Yonib ketyapsan!
 158012e7f.mp3	To'ppa-to'g'ri!
-6e8497091d.mp3	Qovoq kalla, uxlab qoldingmi?
 fde911ffa.mp3	Barakalla!
-2de177bd1b.mp3	Xumparlar-ey, uyg'oninglar!
 f2a9c93010.mp3	Yechimga qarang.
 2b4992b18.mp3	Poponam, tezroq bo'l-da!
-c2a83e2a2c.mp3	Voy, butun sinf qovoq kalla bo'lib qoldimi?!
 ef76ca0a1f.mp3	Mayli, yechimni birga ko'ramiz.
-9dd689f61f.mp3	Voy uyquchi-ey, vaqt tugadi-ku!
-e51b358e1f.mp3	Eshakvoylarim-ey, shunga ham-a?
 bbea800c13.mp3	Yechimga qaranglar!
-d70bc2d14.mp3	Xumpar, soatga qara!
-592f1b1e2a.mp3	Oshqovoqlarim-ey, qani, yechimni o'qiylik!
 da8c23c48.mp3	Uhu-uhu...
 725c157216.mp3	Burnim ham oqib ketdi.
 41399cf921.mp3	Voy-voy, ko'z yoshlarim to'kildi!
@@ -90,27 +83,17 @@ c5d58dd741.mp3	Keling, bitta osonroq savol bilan davom etamiz, keyin dam olasiz!
 72e1606a21.mp3	Ana, ko'rdingmi, uddalading, Ali!
 416abd2919.mp3	Ofarin, juda yaxshi, Ali!
 2fbbc54113.mp3	Aynan shunday, Ali!
-d99c99261b.mp3	Voy qovun-ey, shunga ham-a?
 8e7db79333.mp3	Yordam: Shoshilma, savolni yana bir bor o'qib chiq.
 704cf5db6.mp3	Qoyil,
-bf924d761c.mp3	Oshqovoqcha, bunisi oson-ku!
 455b5b1614.mp3	Ofarin, juda yaxshi,
-cfb08aed15.mp3	Hay qovoq kallajonim...
 6fca493915.mp3	Voy, zo'rsan-ku, Ali!
 61ed0f931c.mp3	Ana, ko'rdingmi, uddalading,
-242aee231d.mp3	Tarvuz kalla, bunisi oson-ku!
-7515655813.mp3	Voy qovoq kalla-ey!
 1dae1b9826.mp3	Voy poponam-ey, shuni ham bilmaysanmi?
 e916b8a.mp3	Barakalla,
-e50887391e.mp3	Qovunjon, bir o'ylab ko'r-chi!
-a02ac51f.mp3	Xumparvoy, miyangni ishlat-chi!
-5d1150eb23.mp3	Ey oshqovoq, shuni ham bilmaysanmi?
 88cf92991f.mp3	Tanishganimdan xursandman, Ali!
 1770e7191f.mp3	Endi seni ismingdan chaqiraman.
 23bc014610.mp3	Voy, zo'rsan-ku,
-de2c3c4110.mp3	Voy eshakvoy-ey!
 f5b43944c.mp3	Keyingi son?
-7cc01231e.mp3	Ey xumpar, qayoqqa qarayapsan?
 f41b222a44.mp3	Maslahat: Barmoqlaringda sanab ko'r yoki kattarog'idan boshlab sana.
 d47d1218.mp3	Qoyil-e,
 468921331b.mp3	Ofarin, miyang charxlangan!
@@ -178,7 +161,6 @@ b1a5ad39c.mp3	Hay poponam...
 400314b81d.mp3	Uhu-uhu, yig'lab yubordim-ku!
 c73336ecb.mp3	Salom, Ali!
 44ab9a942f.mp3	Xafa bo'lma, ajoyib bolam, keyingisini topasan!
-18b04b1b.mp3	Eshak-ey, yana o'ylab ko'r!
 d7fb10b62d.mp3	Maslahat: Avval ko'paytirish, keyin qo'shish.
 a89d416d2e.mp3	Maslahat: Vergulni vergul ostiga qo'yib qo'sh.
 f679ad461c.mp3	Maslahat: Yuz = bo'yi × eni.

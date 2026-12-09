@@ -272,6 +272,7 @@
 
   /* ---------- Matn: qisqa izoh va tahlil (Gemini) ---------- */
   var TXT = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-2.5-flash-lite"];
+  var ODOB = "ODOB: so'kinma, qo'pol va haqoratli so'z ishlatma; o'quvchiga laqab qo'yma, uni hayvon yoki sabzavotga o'xshatma; «qasos olaman», «qasos olamiz», «o'ch olaman» dema — o'rniga «yana urinib ko'ramiz» de.";
   function text(prompt, sys, i) {
     i = i || 0;
     if (!i && left("txt") <= 0) {
@@ -280,8 +281,9 @@
     }
     if (!i) inc("ka.ai.day");
     return load().then(function () {
-      var o = { model: TXT[i] }; if (sys) o.systemInstruction = sys;
-      return S.M.getGenerativeModel(S.ai, o).generateContent(prompt).then(function (r) { return r.response.text(); });
+      // odob: Kuvi so'kinmaydi, laqab qo'ymaydi, «qasos olaman» demaydi — qoida tizim matniga qo'shiladi, javob esa chiqishdan oldin filtrlanadi (kuvi-ai/sozlar.js)
+      var o = { model: TXT[i] }; o.systemInstruction = (sys ? sys + "\n" : "") + ODOB;
+      return S.M.getGenerativeModel(S.ai, o).generateContent(prompt).then(function (r) { var t = r.response.text(); return window.KuviSoz && KuviSoz.tozala && t ? KuviSoz.tozala(t) : t; });
     })["catch"](function (e) {
       var m = String((e && ((e.code || "") + " " + (e.message || ""))) || e);
       if (/404|not found|not supported/i.test(m) && i < TXT.length - 1) return text(prompt, sys, i + 1);

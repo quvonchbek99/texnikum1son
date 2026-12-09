@@ -2229,5 +2229,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Ko'kni", "Oqni", "Qorani"],
     javob: 2,
     izoh: "Agar Ko'k yoki Oq tutilgan bo'lsa, kamida ikkita gap rost bo'lib qolardi. Faqat Qora tutilganda, bittagina rost gap qoladi: Ko'kning \"Oq emas\" gapi. Demak, tulki Qorani tutgan."
+  },
+  {
+    id: "ez-271", mavzu: "mantiq", sarlavha: "Uch qush va uya joyi",
+    matn: "Bahor kelganda uch qush — Qizil, Ko'k va Sariq — uya qurish uchun joy izlashdi. Ular daraxt, deraza va tomdan har biri bittasini tanladi, lekin hech kim ikkinchisining joyini olmadi. Qizil daraxtga uya qurmadi. Ko'k na daraxtni, na derazani tanladi. Sariq esa tomga uya qurmadi.",
+    savol: "Qizil qaysi joyda uya qurdi?",
+    variantlar: ["Daraxtda", "Derazada", "Tomda"],
+    javob: 1,
+    izoh: "Ko'k na daraxtni, na derazani tanlagani uchun tomda qoldi. Qizil daraxtni tanlamagani va tom band bo'lgani uchun derazada uya qurdi. Sariq esa daraxtga qoldi."
+  },
+  {
+    id: "ez-272", mavzu: "mantiq", sarlavha: "Uch bola va uch olma",
+    matn: "Bog'bon uch bolaga — Aziz, Bobur va Komilga — bog'dan uchta olma berdi: yashil, qizil va sariq. Aziz qizil olmani olmadi, Bobur yashil va sariq olmani olmadi, Komil esa yashil olmani olmadi. Har bola bittadan olma oldi.",
+    savol: "Komil qaysi olmani oldi?",
+    variantlar: ["Yashil olmani", "Qizil olmani", "Sariq olmani"],
+    javob: 2,
+    izoh: "Bobur yashil va sariqni olmagani uchun qizil olmani oldi. Komil yashilni olmagani va qizil band bo'lgani uchun sariqni oldi. Aziz esa qolgan yashil olmani oldi."
   }
 ];

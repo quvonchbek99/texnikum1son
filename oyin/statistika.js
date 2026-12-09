@@ -120,7 +120,7 @@
     if (window.__kaTushunL) return; window.__kaTushunL = 1;
     var me = document.currentScript && document.currentScript.src;
     if (!me) { var ss = document.querySelectorAll('script[src*="statistika.js"]'); me = ss.length ? ss[ss.length - 1].src : ""; }
-    var s = document.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-tushun.js?v=20261208b"; s.async = true;
+    var s = document.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-tushun.js?v=20261208c"; s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();

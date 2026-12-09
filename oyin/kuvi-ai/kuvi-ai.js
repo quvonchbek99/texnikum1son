@@ -13,12 +13,15 @@
  *   latex(markdown, sarlavha) -> .tex hujjat matni   overleaf(tex)   yukla(nom, matn, mime)   word(markdown)   nusxa(matn)
  *   ping() -> Promise<{v, fikr, brains}>         server() -> Kuvi serveri manzili
  *   miya(nom?) -> tanlangan AI (""=avto | claude | openai | deepseek | gemini | groq | orouter); sora({miya}) bilan ham beriladi
- *   So'zlar: kuvi-ai/sozlar.js (window.KuviSoz) — «hazil» skilli bor tizimga ro'yxat va TAQIQ so'zlar o'zi qo'shiladi
+ *   So'zlar: kuvi-ai/sozlar.js (window.KuviSoz) — «hazil» skilli bor tizimga ro'yxat va TAQIQ so'zlar o'zi qo'shiladi.
+ *            ODOB: har javob chiqishdan oldin KuviSoz.tozala() dan o'tadi — so'kinish, laqab va «qasos olaman» hech qachon chiqmaydi.
+ *   Shevalar: kuvi-ai/shevalar.js (window.KuviSheva) — Kuvi shevada yozilgan savolni tushunadi; sheva(id?) — foydalanuvchi tanlagan sheva
+ *            (""=adabiy | toshkent | andijon | namangan | samarqand | qipchoq | xorazm | shimoliy). tizim({sheva:false}) — shevasiz (test, hujjat).
  */
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-08";
+  var VER = "2026-12-08b";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -32,19 +35,32 @@
 
   /* ---------- Agentlar va skilllar ---------- */
   var bilimP = null;
-  function sozlar() {
-    if (window.KuviSoz || window.__kvSozP) return;
-    window.__kvSozP = 1;
-    try { var s = document.createElement("script"); s.src = BASE + "sozlar.js?v=" + VER; s.async = true; document.head.appendChild(s); } catch (e) {}
+  // qo'shimcha fayl (so'zlar, shevalar): yuklanmasa ham Kuvi ishlayveradi — shuning uchun xato bo'lsa ham «tayyor» deb hisoblanadi
+  function qoshimcha(nom, bor) {
+    var k = "__kv_" + nom;
+    if (bor()) return Promise.resolve();
+    if (!window[k]) window[k] = new Promise(function (res) {
+      try {
+        var s = document.createElement("script"); s.src = BASE + nom + ".js?v=" + VER; s.async = true;
+        s.onload = function () { res(); }; s.onerror = function () { window[k] = null; res(); };
+        document.head.appendChild(s);
+      } catch (e) { res(); }
+      setTimeout(res, 6000);
+    });
+    return window[k];
   }
-  sozlar();
+  function sozlar() { return qoshimcha("sozlar", function () { return !!window.KuviSoz; }); }
+  function shevalar() { return qoshimcha("shevalar", function () { return !!window.KuviSheva; }); }
+  sozlar(); shevalar();
   var MIYALAR = ["claude", "openai", "deepseek", "gemini", "groq", "orouter"];
   function miya(n) {
     if (n !== undefined) { n = MIYALAR.indexOf(n) >= 0 ? n : ""; try { localStorage.setItem("kuvi-ai.miya", n); } catch (e) {} return n; }
     var v = ""; try { v = localStorage.getItem("kuvi-ai.miya") || ""; } catch (e) {}
     return MIYALAR.indexOf(v) >= 0 ? v : "";
   }
-  function bilim() {
+  // agentlar + so'zlar (odob filtri) + shevalar tayyor bo'lgach javob beradi
+  function bilim() { return Promise.all([agentlar(), sozlar(), shevalar()]).then(function (a) { return a[0]; }); }
+  function agentlar() {
     if (window.KUVI_BILIM) return Promise.resolve(window.KUVI_BILIM);
     if (!bilimP) bilimP = new Promise(function (res, rej) {
       var s = document.createElement("script"); s.src = BASE + "agentlar.js?v=" + VER; s.async = true;
@@ -54,7 +70,14 @@
     });
     return bilimP;
   }
-  // tizim matni = agent (yoki sayt bergan «asos») + skilllar + fikrlash qoidalari + kayfiyat tegi + qo'shimcha kontekst
+  // so'zlar fayli yuklanmagan bo'lsa ham odob qoidasi tizim matnida bo'ladi
+  var ODOB = "## Odob\nSo'kinma, qo'pol va haqoratli so'z ishlatma; hech kimga laqab qo'yma, hayvon yoki sabzavotga o'xshatma; «qasos olaman», «qasos olamiz», «o'ch olaman» dema — o'rniga «yana urinib ko'ramiz» de.";
+  var SHEVA_AG = { javob: 1, tushun: 1, sheva: 1 }; // tanlangan shevada gapiradigan (suhbat) rejimlar
+  function toz(t) { return window.KuviSoz && KuviSoz.tozala && t ? KuviSoz.tozala(t) : t; }
+  // oqim paytida: «…qasos» deb tugab turgan chala gap ko'rsatilmaydi (davomi kelgach filtr to'liq ishlaydi)
+  function tozOqim(t) { t = toz(t); return t ? t.replace(/\s*(?:shirin\s+)?\b(?:qasos[a-z]*|o['\u2018\u2019\u02BB\u02BC`]ch[a-z]*)(?:\s+ol[a-z]*)?\s*$/i, "") : t; }
+  function sheva(id) { return window.KuviSheva ? KuviSheva.tanlov(id) : ""; }
+  // tizim matni = agent (yoki sayt bergan «asos») + skilllar + odob + shevalar + fikrlash qoidalari + kayfiyat tegi + qo'shimcha kontekst
   function tizim(B, o) {
     o = o || {}; B = B || window.KUVI_BILIM || { agent: {}, skill: {} };
     var a = B.agent && B.agent[o.agent], p = [];
@@ -62,7 +85,16 @@
     (o.skill || (a && a.skill) || ["formula"]).forEach(function (k) { if (B.skill && B.skill[k]) p.push(B.skill[k]); });
     var sk = o.skill || (a && a.skill) || [];
     if (window.KuviSoz && (sk.indexOf("hazil") >= 0 || o.sozlar)) p.push(KuviSoz.qoida({ tegajoq: o.tegajoq }));
-    else if (window.KuviSoz) p.push("TAQIQ so'zlar (hech qachon ishlatma): " + KuviSoz.royxat().taqiq.join(", ") + ".");
+    else if (window.KuviSoz) p.push("## Odob\n" + (KuviSoz.odob ? KuviSoz.odob() + "\n" : "") + "- TAQIQ so'zlar (hech qachon ishlatma): " + KuviSoz.royxat().taqiq.join(", ") + ".");
+    else p.push(ODOB);
+    // 🗣 shevalar: o.sheva === false — umuman qo'shilmaydi (test, hujjat); satr — aynan shu shevada gapir; aks holda foydalanuvchi tanlovi
+    var SH = window.KuviSheva;
+    if (SH && o.sheva !== false) {
+      p.push(SH.tushun());
+      if (o.agent === "sheva") p.push(SH.hammasi());
+      var tn = typeof o.sheva === "string" ? o.sheva : (SHEVA_AG[o.agent] || o.sheva === true ? SH.tanlov() : "");
+      if (tn && SH.ol(tn)) p.push(SH.gapir(tn));
+    }
     if (o.fikrlash && B.fikrlash) p.push(B.fikrlash);
     if (o.teg && B.teg) p.push(B.teg);
     if (o.qosh) p.push(o.qosh);
@@ -84,10 +116,43 @@
     var m = /^\s*<think>([\s\S]*?)(<\/think>|$)([\s\S]*)$/.exec(raw);
     return m ? { f: m[1], j: m[2] ? m[3] : "" } : { f: "", j: raw };
   }
+  // uzun matnni «## » bo'limlari (kerak bo'lsa «### » va satrlar) bo'yicha max belgidan oshmaydigan bo'laklarga ajratadi
+  function bolak(t, max) {
+    t = String(t || ""); max = max || 7600;
+    if (t.length <= max) return [t];
+    var out = [], cur = "";
+    function qo(x) { if (cur && cur.length + x.length + 2 > max) { out.push(cur); cur = ""; } cur += (cur ? "\n\n" : "") + x; }
+    t.split(/\n\n(?=## )/).forEach(function (q) {
+      if (q.length <= max) return qo(q);
+      q.split(/\n(?=### )/).forEach(function (y) {
+        if (y.length <= max) return qo(y);
+        var b = "";
+        y.split("\n").forEach(function (l) { l = l.slice(0, max); if (b && b.length + l.length + 1 > max) { qo(b); b = ""; } b += (b ? "\n" : "") + l; });
+        if (b) qo(b);
+      });
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
   function sora(o) {
     o = o || {};
     var t0 = Date.now(), lv = +o.fikrlash || 0;
-    var msgs = [{ role: "system", content: o.tizim || "" }].concat(o.xabarlar || []);
+    var tz0 = String(o.tizim || "");
+    // o'quvchi shevada yozgan bo'lsa (va sheva tanlanmagan bo'lsa) — o'sha shevani tushunish uchun yordam qo'shiladi
+    try {
+      if (window.KuviSheva && o.sheva !== false && tz0.indexOf("## Sheva") < 0) {
+        var um = (o.xabarlar || []).filter(function (m) { return m && m.role === "user" && typeof m.content === "string"; }).slice(-2).map(function (m) { return m.content; }).join("\n");
+        var sid = KuviSheva.aniqla(um.slice(-1500)); if (sid) tz0 += "\n\n" + KuviSheva.yordam(sid);
+      }
+    } catch (e) {}
+    var asl = o;
+    o = Object.assign({}, asl, {
+      onJavob: asl.onJavob ? function (j) { asl.onJavob(tozOqim(j)); } : null,
+      onFikr: asl.onFikr ? function (f) { asl.onFikr(toz(f)); } : null
+    });
+    // server har bir xabarni 8000 belgigacha qisqartiradi va faqat oxirgi 16 tasini oladi — uzun tizim matni bo'limlarga bo'lib yuboriladi
+    var sys = bolak(tz0, 7600).slice(0, 5).map(function (c) { return { role: "system", content: c }; });
+    var msgs = sys.concat((o.xabarlar || []).slice(-(16 - sys.length)));
     // 🧠🧠 (lv 2) — «to'liq chuqur o'ylash»: server avval yechadi, keyin mustaqil tekshiradi, xato bo'lsa tuzatadi
     var body = { messages: msgs, deep: lv > 0, chuqur: lv > 1, effort: lv > 1 ? "high" : lv ? "medium" : "low", max: o.max || (lv > 1 ? 6000 : lv ? 4000 : 1600), fikr: lv > 0 || !!o.fikr, stream: true };
     var mv = o.miya !== undefined ? o.miya : miya(); if (mv) body.miya = mv; // tanlangan AI birinchi sinaladi
@@ -98,11 +163,11 @@
       .then(function (r) {
         if (!r.ok) return r.json()["catch"](function () { return {}; }).then(function (j) { var e = new Error(xato(r.status, j.error)); e.status = r.status; throw e; });
         var model = r.headers.get("X-Kuvi-Model") || "", ct = r.headers.get("Content-Type") || "";
-        var done = function (x) { x.model = x.model || model; x.ms = Date.now() - t0; return x; };
+        var done = function (x) { x.model = x.model || model; x.ms = Date.now() - t0; x.javob = toz(x.javob); x.fikr = toz(x.fikr); if (asl.onJavob && x.javob) asl.onJavob(x.javob); return x; };
         if (!r.body || !r.body.getReader || !/event-stream/.test(ct)) {
           return r.json().then(function (j) {
             var s = ajrat(String(j.text || "")), f = String(j.fikr || "") + s.f;
-            if (f && o.onFikr) o.onFikr(f); if (o.onJavob) o.onJavob(s.j);
+            if (f && o.onFikr) o.onFikr(f);
             return done({ javob: s.j.trim(), fikr: f.trim(), model: j.model || "" });
           });
         }
@@ -549,9 +614,9 @@
   }
 
   window.KuviAI = {
-    v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg,
+    v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
     fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, tingla: tingla, rasmOl: rasmOl,
-    _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato }
+    _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato, bolak: bolak }
   };
 })();
