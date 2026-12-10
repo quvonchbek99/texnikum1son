@@ -2269,5 +2269,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Olmali savatni", "Nokli savatni", "Uzumli savatni"],
     javob: 2,
     izoh: "Bo'ri nokli va uzumli savatni olmagani uchun olmali savatni oldi. Tulki uzumni olmagani va olma band bo'lgani uchun noklini oldi. Shunday qilib, Ayiqqa uzumli savat qoldi. Shartlarni birma-bir tekshirib, eng cheklangan holatdan boshlash mantiqni osonlashtiradi."
+  },
+  {
+    id: "ez-276", mavzu: "mantiq", sarlavha: "Quyon va sher",
+    matn: "Sher o'rmon hayvonlarini navbat bilan o'z oldiga chaqirardi. Quyonning navbati kelganda u kech qoldi va sababini shunday tushuntirdi: yo'lda boshqa bir sher uni to'xtatib, o'rmonning haqiqiy shohi o'zi ekanini aytgan. G'azablangan sher quduq yoniga borib, suvga qaradi. U suvda o'z aksini ko'rib, raqib sher deb o'ylab, hujum qilish uchun suvga sakradi.",
+    savol: "Sher nima uchun suvga sakradi?",
+    variantlar: ["Suvda baliq ko'rgani uchun", "Suvdagi o'z aksini raqib sher deb o'ylagani uchun", "Quyon uni suvga itarib yuborgani uchun"],
+    javob: 1,
+    izoh: "Sher suvdagi o'z aksini boshqa sher deb adashdi. G'azab va shoshqaloqlik fikrlashni chalg'itadi, shuning uchun ko'rgan narsangizni avval tekshirib ko'rish muhim."
+  },
+  {
+    id: "ez-277", mavzu: "ishonch", sarlavha: "Tulkining va'dasi",
+    matn: "Qurbaqalar ko'lda tinch yashardi, ammo tulki ularni ovlash uchun ko'l atrofida ko'p aylanardi. Bir kuni tulki ko'l bo'yida turib, mehribon ohangda: \"Endi sizlarga zarar bermayman, do'st bo'lamiz\", dedi. Qurbaqalar bir-birlariga qarab, tulki ilgari ularni qanday aldab tutmoqchi bo'lganini eslashdi. Hech biri suvdan chiqmadi, tulki esa uzoq kutib, ochlikdan ketishga majbur bo'ldi.",
+    savol: "Qurbaqalar nega tulkining va'dasiga ishonmadi?",
+    variantlar: ["Chunki ular tulkining ovozini tanimas edi", "Chunki ular tulkining oldingi xatti-harakatlarini eslab, so'ziga emas, ishiga qaradi", "Chunki ko'l ichi juda sovuq edi"],
+    javob: 1,
+    izoh: "Qurbaqalar tulkining avvalgi xatti-harakatlarini esladi va shu asosda qaror qildi. Odamning so'zi emas, uning amallari va o'tmishdagi ishlari ishonchni belgilaydi."
   }
 ];
