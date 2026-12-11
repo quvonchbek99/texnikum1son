@@ -2285,5 +2285,46 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular tulkining ovozini tanimas edi", "Chunki ular tulkining oldingi xatti-harakatlarini eslab, so'ziga emas, ishiga qaradi", "Chunki ko'l ichi juda sovuq edi"],
     javob: 1,
     izoh: "Qurbaqalar tulkining avvalgi xatti-harakatlarini esladi va shu asosda qaror qildi. Odamning so'zi emas, uning amallari va o'tmishdagi ishlari ishonchni belgilaydi."
+  },
+  {
+    id: "ez-278", mavzu: "mantiq", sarlavha: "Bola va chirmovuq",
+    matn: "Bir bola bog' chetida o'ynab yurib, chirmovuqqa tegib qo'lini qichitirib oldi. Yig'lab onasining oldiga borgach, chirmovuq juda yomon o'simlik ekanini aytdi. Onasi o'sha chirmovuqni yana ko'rsatib, uni bir barmog'i bilan sekin ushlamaslikni, balki butun kaftini bilan mahkam qisib olishni o'rgatdi. Bola shunday qilganda, chirmovuqning mayda tukchalari ezilib ketib, qo'lini kuydirmadi.",
+    savol: "Bola chirmovuqni qanday ushlagani uchun qo'li kuymadi?",
+    variantlar: ["Uni bir barmog'i bilan sekin ushlagani uchun", "Uni butun kaftini bilan mahkam qisib olgani uchun", "Uni umuman ushlamay, faqat kuzatgani uchun"],
+    javob: 1,
+    izoh: "Chirmovuqning tukchalari yengil tegilganda sanchadi, mahkam siqilganda esa ezilib, zararsiz bo'ldi. Ba'zan ehtiyotkorlik emas, to'g'ri usul muhim: bir xil tegish har doim bir xil natija bermaydi."
+  },
+
+  {
+    id: "ez-279", mavzu: "mantiq", sarlavha: "Shoshilgan yo'lovchi",
+    matn: "Ikki yo'lovchi shaharga borish uchun birga yo'lga chiqdi. Biri qisqa yo'l deb, botqoqli o'rmondan o'tishni tanladi; ikkinchisi esa uzoqroq, ammo tekis yo'ldan ketdi. Botqoqqa yetgan yo'lovchining oyoqlari loyga botib, ancha vaqt chiqa olmay qoldi. Ikkinchisi esa tinch yurib, kun botmasdan manzilga yetib keldi.",
+    savol: "Ikkinchi yo'lovchi nega o'z vaqtida manzilga yetib keldi?",
+    variantlar: ["Chunki u yo'lda hech qachon to'xtamagani uchun", "Chunki u qisqa, ammo xavfli yo'l o'rniga uzoqroq, xavfsiz yo'lni tanlagani uchun", "Chunki u botqoqning ichidan eng tez o'tgani uchun"],
+    javob: 1,
+    izoh: "Qisqa yo'l har doim eng tez yo'l emas. Xavfli joydan qochib, ehtiyotkorlik bilan uzoqroq yo'lni tanlash ko'pincha vaqtni tejaydi."
+  },
+  {
+    id: "ez-280", mavzu: "topqirlik", sarlavha: "Tulki va mushuk",
+    matn: "Tulki va mushuk o'rmon chetida uchrashib qolishdi. Tulki maqtanib, unda yuzta hiyla borligini aytdi. Mushuk esa kamtarlik bilan, faqat bitta hiylasi borligini, lekin u hech qachon ishdan chiqmasligini dedi. Shu payt ov itlari hurib kelganda, tulki qochish uchun turli yo'llarni sinay boshladi, mushuk esa bir zumda baland daraxtga chiqib, o'zini xavfsiz joyga oldi.",
+    savol: "Nega mushuk itlardan qutulib qoldi, tulki esa qutula olmadi?",
+    variantlar: ["Chunki mushuk tulkidan ko'ra tezroq yugurgan edi", "Chunki u ko'p hiylani sinab o'tirmay, vaziyatga mos bitta to'g'ri yechimni tez tanladi", "Chunki itlar faqat tulkini tanigan edi"],
+    javob: 1,
+    izoh: "Ko'p hiylaga ega bo'lish o'zi yetarli emas; muhimi, vaziyatga mos to'g'ri harakatni vaqtida tanlash. Tulki ko'p usulni sinab, qimmat vaqtini yo'qotdi."
+  },
+  {
+    id: "ez-281", mavzu: "mantiq", sarlavha: "Nihollar va ildiz",
+    matn: "Ikki bog'bon bir xil ikkita nihol ekdi. Birinchi bog'bon har kuni niholning barglariga suv sepib, ularni yuvib turdi. Ikkinchi bog'bon esa suvni ildiz atrofiga asta-sekin quyib, tuproqni ho'l saqladi. Bir yil o'tgach, birinchi nihol so'lib qoldi, ikkinchisi esa baquvvat va yashil bo'lib o'sdi.",
+    savol: "Ikkinchi nihol nega yaxshi o'sdi?",
+    variantlar: ["Chunki uning barglariga ko'proq suv sepilgani uchun", "Chunki suv ildizga yetib, butun daraxtni oziqlantirgani uchun", "Chunki u boshqa nihollardan oldin ekilgani uchun"],
+    javob: 1,
+    izoh: "Ildiz suvni so'rib, butun daraxtga oziq yetkazadi. Barglarga sepilgan suv esa tez bug'lanib ketadi. Muammoning asl joyiga ta'sir qilish ko'pincha eng samarali yo'l."
+  },
+  {
+    id: "ez-282", mavzu: "mantiq", sarlavha: "G'ichirlagan g'ildirak",
+    matn: "Ikki buqa tog' yo'lida aravani tortib ketayotgan edi. Aravaning g'ildiragi har aylanganda qattiq g'ichirlar va butun yo'l bo'ylab shovqin solardi. Buqalar ter to'kib, bor kuchi bilan yukni tortar, g'ildirak esa faqat aylanib yurar edi. Yo'l o'rtasida aravakash shovqinni eshitib, aravani to'xtatdi va eng ko'p ovoz chiqarayotgan joyni qidirdi.",
+    savol: "Hikoyaga ko'ra, eng ko'p shovqin chiqargan g'ildirak haqiqatda nima qilgan?",
+    variantlar: ["Aravani eng ko'p tortgan", "Eng kam ish qilgan", "Buqalarni yo'lga boshlagan"],
+    javob: 1,
+    izoh: "G'ildirak eng ko'p shovqin chiqarsa-da, aravani tortmagan, faqat aylanib yurgan. Baland ovoz har doim katta ish degani emas; haqiqiy ishni ko'pincha jim, sabr bilan tortayotganlar bajaradi."
   }
 ];
