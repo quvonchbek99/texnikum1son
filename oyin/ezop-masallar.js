@@ -2326,5 +2326,31 @@ window.EZOP_MASALLAR = [
     variantlar: ["Aravani eng ko'p tortgan", "Eng kam ish qilgan", "Buqalarni yo'lga boshlagan"],
     javob: 1,
     izoh: "G'ildirak eng ko'p shovqin chiqarsa-da, aravani tortmagan, faqat aylanib yurgan. Baland ovoz har doim katta ish degani emas; haqiqiy ishni ko'pincha jim, sabr bilan tortayotganlar bajaradi."
+  },
+  {
+    id: "ez-283", mavzu: "hamkorlik", sarlavha: "Sher va ayiq",
+    matn: "Sher bilan ayiq o'rmon chetida o'lik kiyikni ko'rib qolishdi. Ikkalasi ham uni o'ziniki deb hisoblab, qattiq tortisha ketishdi. Ular bir-birini tishlab, soatlab kuch sinashdi va oxiri ikkalasi ham holdan toydi. Shu payt yaqin atrofda yotgan tulki asta yurib kelib, kiyikni olib ketdi.",
+    savol: "Kiyikni oxirida kim oldi?",
+    variantlar: ["Sher, chunki u ayiqdan kuchliroq edi", "Tulki, chunki u tortishuv tugab, ikkalasi charchaganini kutgan edi", "Ayiq, chunki u sherdan oldin kiyikka yetgan edi"],
+    javob: 1,
+    izoh: "Sher va ayiq bir-biriga qarshi kurashib, o'zlarini charchatdi. Tulki esa ularning kuchsizlanishini kutib, o'zi hech narsa qilmasdan o'ljani qo'lga kiritdi. Kelishmovchilik ko'pincha uchinchi tomonga foyda keltiradi."
+  },
+  {
+    id: "ez-284", mavzu: "mantiq", sarlavha: "Daraxtlar va bolta dastasi",
+    matn: "Bir o'rmonga odam kelib, daraxtlardan birining shoxini so'radi, chunki bolta uchun dasta kerak edi. Daraxtlar \"Bu kichik narsa, bersak nima bo'pti?\" deb o'ylab, shoxni berib yuborishdi. Odam dastani yasab, o'sha boltani ishga soldi. Bir necha yil o'tib, u o'rmonning har bir daraxtini birin-ketin kesib tashladi, daraxtlar esa qanday qilib o'z qurolini o'zlariga qarshi ishlatilayotganini endi anglab yetdi.",
+    savol: "Daraxtlar nima uchun o'z o'rmonidan ajrab qoldi?",
+    variantlar: ["Chunki ular bergan kichik narsaning keyingi oqibatini o'ylamagan edi", "Chunki odam ularni juda yomon ko'rardi", "Chunki ular boltaga qarshi kurasha olmasdi"],
+    javob: 0,
+    izoh: "Daraxtlar o'zlariga tegishli bo'lgan \"kichik\" yordamning kelajakda qanday ishlatilishini hisobga olmadi. Xavfsiz ko'rinadigan imtiyoz ham oqibatini oldindan baholashni talab qiladi."
+  },
+  {
+    id: "ez-285",
+    mavzu: "mantiq",
+    sarlavha: "Dehqon va sovuq bahor",
+    matn: "Bir dehqon bahorning birinchi iliq kunida dalasiga urug' sepdi. Qo'shnilari uni ogohlantirib, sovuq hali qaytishi mumkinligini aytishdi. U esa \"Havo iliq, bu yil bahor erta keldi\" deb javob berdi. Kechasi kutilmagan qattiq sovuq tushib, yosh nihollarning hammasi qurib qoldi.",
+    savol: "Dehqonning ekinlari nima uchun nobud bo'ldi?",
+    variantlar: ["Chunki u urug'ni juda chuqur ekib qo'ygan edi", "Chunki u bir kunlik iliqlikka tayanib, ogohlantirishga quloq solmagan edi", "Chunki qo'shnilari unga urug' berishni rad etgan edi"],
+    javob: 1,
+    izoh: "Dehqon faqat bir kunlik havoga qarab qaror qildi va atrofdagilarning ogohlantirishini e'tiborsiz qoldirdi. Ish boshlashdan oldin vaziyatni keng va ehtiyotkorlik bilan tekshirish kerak."
   }
 ];

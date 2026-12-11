@@ -1001,7 +1001,7 @@
         var s = stOf(cu), r = s.rol || cu.rol || "oquvchi", h = "";
         var bd = $(".acc-badges", card); if (bd) bd.innerHTML = badgesHTML(cu);
         var sb = $(".acc-name .sub", card); if (sb) sb.textContent = subTxt(cu);
-        if (s.teacher || s.admin) h = '<div class="acc-btns"><a class="acc-btn sm" href="ustoz.html">📊 O\'qituvchi paneli</a>' + (s.active && s.plan === "oqituvchi" ? "" : '<a class="acc-btn sm" href="premium.html#oqituvchi">💎 O\'qituvchi Pro</a>') + "</div>";
+        if (s.teacher || s.admin) h = '<div class="acc-btns"><a class="acc-btn sm" href="ustoz.html">📊 O\'qituvchi paneli</a><a class="acc-btn sm" href="sinf-oyinlari.html">🎯 Sinf o\'yinlari</a><a class="acc-btn sm" href="kartalar.html">🃏 Kuvonch kartalar</a><a class="acc-btn sm" href="ai-slayd.html">🤖 AI slayd va test</a>' + (s.active && s.plan === "oqituvchi" ? "" : '<a class="acc-btn sm" href="premium.html#oqituvchi">💎 O\'qituvchi Pro</a>') + "</div>";
         else if (r === "oqituvchi") h = '<div class="acc-banner">🎓 O\'qituvchi profili so\'raldi — admin tasdiqlagach belgingiz yashil bo\'ladi va o\'qituvchi paneli ochiladi.</div>';
         else if (!s.active) h = '<div class="acc-btns"><a class="acc-btn sm" href="premium.html">💎 O\'quvchi Pro</a></div>';
         box.innerHTML = h;
