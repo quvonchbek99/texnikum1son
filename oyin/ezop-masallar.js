@@ -2352,5 +2352,31 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u urug'ni juda chuqur ekib qo'ygan edi", "Chunki u bir kunlik iliqlikka tayanib, ogohlantirishga quloq solmagan edi", "Chunki qo'shnilari unga urug' berishni rad etgan edi"],
     javob: 1,
     izoh: "Dehqon faqat bir kunlik havoga qarab qaror qildi va atrofdagilarning ogohlantirishini e'tiborsiz qoldirdi. Ish boshlashdan oldin vaziyatni keng va ehtiyotkorlik bilan tekshirish kerak."
+  },
+  {
+    id: "ez-286",
+    mavzu: "ahloq",
+    sarlavha: "Ilon va yo'lovchi",
+    matn: "Qish kunlarining birida yo'lovchi yo'lda sovuqdan qotib qolgan bir ilonni topdi. U ilonga achinib, uni o'z ko'ylagi ichiga solib isitdi. Ilon isinib olgach, tirilib yo'lovchining qo'liga chaqib oldi. Yo'lovchi hayron bo'lib, \"Men senga yaxshilik qildim-ku!\" deganida, ilon yelka qisib javob berdi.",
+    savol: "Ilon nima uchun yo'lovchini chaqdi?",
+    variantlar: ["Chunki yo'lovchi ilonga yaxshilik qilgani uchun uni xafa qilmoqchi bo'ldi", "Chunki ilon o'z tabiatini yaxshilik bilan o'zgartira olmagan edi", "Chunki yo'lovchi ilonni ovqatsiz qoldirgan edi"],
+    javob: 1,
+    izoh: "Ilon isitilgandan keyin ham o'zining xavfli tabiatini saqlab qoldi. Yaxshilik qilish har doim ham yomon tabiatni o'zgartirmaydi, shuning uchun odamni qilgan ishlariga qarab baholash kerak."
+  },
+  {
+    id: "ez-287", mavzu: "mantiq", sarlavha: "Tulki va uya",
+    matn: "Bir tulki baland daraxt shoxidagi qushlar uyasini ko'rib, ichidagi tuxumlarga og'zi suvi kelib qoldi. U daraxtga bir necha bor sakrab ko'rdi, ammo har safar yiqilib tushdi. Oxiri u qushlarga qarab baqirdi: \"Tuxumlaringizni menga bering, aks holda sizlarni ham yeyman!\" Qushlar bir-biriga qarab kulishdi, chunki tulki daraxtga chiqa olmasligini o'zi ham bilib turardi.",
+    savol: "Tulki nima uchun qushlarning tuxumlarini ololmadi?",
+    variantlar: ["Chunki uya ko'zdan pinhona joyda edi", "Chunki u daraxtga chiqa olmasdi", "Chunki qushlar tuxumlarini boshqa joyga ko'chirib ketgan edi"],
+    javob: 1,
+    izoh: "Tulki uyaga yetolmagani uchun tahdid qildi, lekin tahdid haqiqiy imkoniyat emas edi. Muammoning asl sababini aniqlash, yolg'on yoki kuchli so'zlardan ko'ra, to'g'ri xulosaga olib boradi."
+  },
+  {
+    id: "ez-288", mavzu: "mantiq", sarlavha: "Qopdagi teshik",
+    matn: "Dehqon unni bozorga olib ketish uchun qopga solib, yelkasiga ortdi. Qopning pastki qismida kichik teshik bor edi, lekin u buni ko'rmadi. Yo'l bo'ylab un tomchilab to'kilib, orqasida oq iz qoldi. Uyga qaytganda qop bo'sh edi, dehqon esa g'azablanib: \"Qop yomon tikilgan ekan\", dedi.",
+    savol: "Dehqon nima uchun uyga bo'sh qop olib keldi?",
+    variantlar: ["Chunki qopda teshik bor edi va un yo'lda to'kilgan edi", "Chunki bozorda un sotilmagan edi", "Chunki qopni yo'lda boshqa odam o'g'irlagan edi"],
+    javob: 0,
+    izoh: "Un yo'lda to'kilgan, chunki qopda teshik bor edi. Dehqon sababni qopning yomon tikilganida deb o'ylagani bilan, haqiqiy sabab uning o'zi ko'rmagan teshik edi. Muammoning sababini topish uchun iz va natijani diqqat bilan kuzatish kerak."
   }
 ];
