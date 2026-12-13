@@ -143,7 +143,8 @@
   }
   function init() {
     ui(); watch();
-    if (lang !== "uz") loadDict(lang).then(function () { apply(document.body); }); else apply(document.body);
+    // o'zbekchada (asl matn) yangi ochilgan sahifada tarjima qilinadigan hech narsa yo'q: butun sahifani aylanmaymiz
+    if (lang !== "uz") loadDict(lang).then(function () { apply(document.body); }); else document.documentElement.lang = "uz";
   }
   window.kaTil = { get: function () { return lang; }, set: set, speech: function () { return SR[lang]; }, t: function (s) { return lang === "uz" ? s : (tr(s) || s); }, apply: function () { apply(document.body); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

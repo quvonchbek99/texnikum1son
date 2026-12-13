@@ -2410,6 +2410,31 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u xaridorlarni aldab, ularning ishonchini buzdi", "Chunki un juda qimmat bo'lib qoldi", "Chunki tarozi juda og'ir edi"],
     javob: 0,
     izoh: "Savdogar aldash orqali qisqa muddatda foyda ko'rdi, lekin haqiqiy sabab ishonchni buzgani edi. Aybni boshqa narsaga yuklash muammoni hal qilmaydi, ishonchni esa qayta tiklash qiyin."
+  },
+  {
+    id: "ez-293", mavzu: "mas'uliyat", sarlavha: "Shoshqaloq savdogar",
+    matn: "Bir savdogar bozorga don olib kelgan edi, lekin tushdan keyin shoshilib boshqa ishga ketdi. U donli xaltalarni ochiq maydonda qoldirdi va ustini yopmadi. Kechqurun kuchli yomg'ir yog'di, ertalab esa xaltalardagi donning ko'pi namlanib yaroqsiz bo'lib qoldi.",
+    savol: "Savdogarning donlari nima uchun yaroqsiz bo'lib qoldi?",
+    variantlar: ["Chunki bozorda don narxi tushib ketgan edi", "Chunki u xaltalarni yopmasdan ochiq qoldirgan edi", "Chunki xaltalar juda og'ir edi"],
+    javob: 1,
+    izoh: "Savdogar xaltalarni yopmasdan ketgani uchun yomg'ir donni namladi. Narsani qadrlaydigan kishi uni himoya qilishni ham o'z zimmasiga oladi."
+  },
+  {
+    id: "ez-294", mavzu: "mantiq", sarlavha: "Yo'qolgan sigir",
+    matn: "Bir dehqonning sigiri tongda yo'qolib qoldi. Dehqon butun qishloqni, tog' yonbag'irlarini va daryo bo'yini ikki kun davomida kezib chiqdi. Charchab qaytib kelgach, hovli darvozasini ochdi va omborxona ichidan sigirning ovozini eshitdi. Sigir kechasi o'zi omborga kirib, eshik orqasida uxlab qolgan edi.",
+    savol: "Dehqon sigirni nima uchun ikki kun davomida uzoqda qidirdi?",
+    variantlar: ["Chunki u sigir uzoqqa ketgan deb o'ylab, uyini tekshirmadi", "Chunki sigir uyidan qochishni yaxshi ko'rardi", "Chunki omborxonaning eshigi qulflangan edi"],
+    javob: 0,
+    izoh: "Dehqon sigirni uzoqdan izladi, holbuki u o'z uyida edi. Biror narsa yo'qolganda avval eng yaqin va eng ehtimolli joyni tekshirish kerak."
+  },
+  {
+    id: "ez-295", mavzu: "mantiq", sarlavha: "Ikki chumoli va don",
+    matn: "Ikki chumoli uyaga don olib qaytayotgan edi. Birinchisi eng katta donni ko'tarib oldi, ikkinchisi esa ancha kichikroq donni olib yurdi. Uyaning kirish joyi juda tor edi, katta don esa unga sig'masdan qolib ketdi.",
+    savol: "Ikki chumolidan qaysi biri donni uyaga kirita oldi?",
+    variantlar: ["Katta donni ko'targan chumoli, chunki u kuchliroq edi", "Kichik donni ko'targan chumoli, chunki don kirish joyidan o'tdi", "Ikkalasi ham kirmadi, chunki uyaning eshigi yopiq edi"],
+    javob: 1,
+    izoh: "Kirish joyi tor bo'lgani uchun yukning hajmi kuchdan ko'ra muhimroq. Kichik don o'tib ketdi, katta don esa tiqilib qoldi."
   }
 ];
+
 
