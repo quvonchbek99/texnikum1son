@@ -17,7 +17,7 @@
   if (H.hasAttribute("data-tushun-off")) return;
   if (/kuvi-ai\.html|ai-ustoz\.html|viktorina\.html|jamoa\.html|chempionat\.html|kartalar|\/live\/|\/playables\/|ezop-reels|kirish-ekrani|google[0-9a-f]+\.html|maxfiylik|shartlar/.test(path)) return;
   // test, imtihon va o'yin sahifalarida yordamchi chiqmaydi (javobni aytib qo'ymasin, o'yinga xalaqit bermasin)
-  if (/daraja-test|avtotest|imtihon|sertifikat|real-test|milliy|sudoku|shaxmat|stroop|diqqat|oyin|virtual|poyga|arqon|yurak|uyga-vazifa|ustoz\.html|donat|akkount|premium/.test(path)) return;
+  if (/daraja-test|avtotest|imtihon|sertifikat|real-test|milliy|sudoku|shaxmat|stroop|diqqat|oyin|virtual|poyga|arqon|iqtidor|yurak|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir|omad-gildiragi|uyga-vazifa|ustoz\.html|donat|akkount|premium/.test(path)) return;
   var me = (D.currentScript && D.currentScript.src) || "", BASE = me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/";
   var VER = "20261208c";
   var KEY = "ka.tushun";

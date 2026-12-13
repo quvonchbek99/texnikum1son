@@ -2378,5 +2378,38 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qopda teshik bor edi va un yo'lda to'kilgan edi", "Chunki bozorda un sotilmagan edi", "Chunki qopni yo'lda boshqa odam o'g'irlagan edi"],
     javob: 0,
     izoh: "Un yo'lda to'kilgan, chunki qopda teshik bor edi. Dehqon sababni qopning yomon tikilganida deb o'ylagani bilan, haqiqiy sabab uning o'zi ko'rmagan teshik edi. Muammoning sababini topish uchun iz va natijani diqqat bilan kuzatish kerak."
+  },
+  {
+    id: "ez-289", mavzu: "mantiq", sarlavha: "Cho'pon va dengiz",
+    matn: "Bir cho'pon qo'ylarini dengiz qirg'og'ida boqib yurardi. Dengiz har kuni sokin, silliq va ko'rkam ko'rinardi. Cho'pon bir kuni: \"Dengiz shunchalik xotirjam bo'lsa, savdo qilish ham oson bo'lsa kerak\", deb o'yladi. U qo'ylarini sotib, pulga kema oldi, ammo birinchi safarida kuchli bo'ron ko'tarilib, kema suvga g'arq bo'ldi.",
+    savol: "Cho'pon nima uchun hamma narsasini yo'qotdi?",
+    variantlar: ["Chunki u dengizning tinch ko'rinishiga aldanib, uning o'zgaruvchan xavfini hisobga olmadi", "Chunki u qo'ylarini sotmasligi kerak edi", "Chunki kema juda katta edi"],
+    javob: 0,
+    izoh: "Cho'pon dengizning faqat tinch holatiga qarab qaror qabul qildi va sokinlik doimiy emasligini o'ylamadi. Muhim qaror qabul qilishdan oldin vaziyatning boshqa tomonlarini ham tekshirish kerak."
+  },
+  {
+    id: "ez-290", mavzu: "mantiq", sarlavha: "Tuyaqush va qum",
+    matn: "Bir tuyaqush dushman yaqinlashayotganini ko'rib qoldi. U qochish o'rniga boshini qumga tiqib, o'zini ko'rinmas deb o'yladi. Ammo uning katta tanasi qum ustida hamon ochiq turardi va ovchi uni uzoqdan osonlik bilan ko'rib oldi.",
+    savol: "Tuyaqushning rejasi nima uchun foyda bermadi?",
+    variantlar: ["Chunki boshini yashirish butun tanasini yashirmadi va u xavfdan qochmadi", "Chunki qum juda issiq edi va u kuyib qoldi", "Chunki u dushmanni ko'rib, unga hujum qilmoqchi bo'ldi"],
+    javob: 0,
+    izoh: "Tuyaqush faqat boshini yashirib, xavfni ko'rmaslikni o'yladi. Yashirinish o'zini ko'rinmas qilmaydi; haqiqiy xavfdan qochish uchun vaziyatni ko'rib, to'g'ri harakat qilish kerak."
+  },
+  {
+    id: "ez-291", mavzu: "mantiq", sarlavha: "Ochiq darvoza",
+    matn: "Dehqon qo'ra darvozasini yopmasdan uyiga ketdi. Shu orada qo'ylar ochiq yo'ldan chiqib, bog'dagi sabzavotlarni payhon qilishdi. Dehqon qaytib kelganda bog' vayron bo'lgan, qo'ylar esa allaqachon qochib ketgan edi. U o'zining xatosini ko'rmay, qo'ylarni ayblab, ularni so'kib ketdi.",
+    savol: "Qo'ylar nima uchun bog'ga kirib qoldi?",
+    variantlar: ["Chunki qo'ra darvozasi ochiq qolgan edi", "Chunki qo'ylar sabzavotni juda yaxshi ko'rardi", "Chunki cho'pon ularni bog'ga o'zi haydagan edi"],
+    javob: 0,
+    izoh: "Darvoza ochiq qolgani uchun qo'ylar yo'l topib bog'ga kirdi. Dehqon o'z e'tiborsizligini ko'rmay, boshqalarni aybladi. Muammoning haqiqiy sababini topish uchun avval o'z harakatlarimizni tekshirish kerak."
+  },
+  {
+    id: "ez-292", mavzu: "ahloq", sarlavha: "Aldamchi savdogar",
+    matn: "Bir savdogar bozorda un sotardi, ammo tarozining pallasiga yashirin tosh qo'yib, xaridorlarni aldardi. Bir kuni xaridorlardan biri unni o'z tarozisida o'lchab ko'rdi va farq borligini sezdi. Savdogar aybni darhol tarozining eskiligiga yuklab, uni ustaga tuzatishga olib bordi. Ammo shundan keyin xaridorlar bu do'konga kelishdan qochdi.",
+    savol: "Savdogar nima uchun xaridorlarini yo'qotdi?",
+    variantlar: ["Chunki u xaridorlarni aldab, ularning ishonchini buzdi", "Chunki un juda qimmat bo'lib qoldi", "Chunki tarozi juda og'ir edi"],
+    javob: 0,
+    izoh: "Savdogar aldash orqali qisqa muddatda foyda ko'rdi, lekin haqiqiy sabab ishonchni buzgani edi. Aybni boshqa narsaga yuklash muammoni hal qilmaydi, ishonchni esa qayta tiklash qiyin."
   }
 ];
+

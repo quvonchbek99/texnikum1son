@@ -181,5 +181,5 @@
     return Promise.resolve(false);
   }
   function canShareFiles() { try { return !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([""], "a.pdf", { type: "application/pdf" })] })); } catch (e) { return false; } }
-  window.kaSertifikat = { canvas: canvas, pdf: pdf, save: save, share: share, canShare: canShareFiles, no: certNo, kind: kindOf, unvon: unvon };
+  window.kaSertifikat = { canvas: canvas, pdf: pdf, pdfCanvas: function (c) { return build([jpeg(c, 0.92)]); }, save: save, share: share, canShare: canShareFiles, no: certNo, kind: kindOf, unvon: unvon };
 })();
