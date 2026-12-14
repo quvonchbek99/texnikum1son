@@ -2434,6 +2434,30 @@ window.EZOP_MASALLAR = [
     variantlar: ["Katta donni ko'targan chumoli, chunki u kuchliroq edi", "Kichik donni ko'targan chumoli, chunki don kirish joyidan o'tdi", "Ikkalasi ham kirmadi, chunki uyaning eshigi yopiq edi"],
     javob: 1,
     izoh: "Kirish joyi tor bo'lgani uchun yukning hajmi kuchdan ko'ra muhimroq. Kichik don o'tib ketdi, katta don esa tiqilib qoldi."
+  },
+  {
+    id: "ez-296", mavzu: "sabab", sarlavha: "Duradgor va yashil yog'och",
+    matn: "Bir duradgor stol yasash uchun ikki xil taxta tayyorladi: birini uzoq vaqt quritgan, ikkinchisini esa yangi kesib olgan edi. Stol tayyor bo'lib, xonaga qo'yilgach, bir necha kun o'tmay yashil taxtalar qurib torayib, stolda yoriqlar paydo bo'ldi. Qo'shnisi kelib, nima uchun bunday bo'lganini so'radi. Duradgor esa \"Ishimda xato yo'q, taxta o'zi shunday bo'ldi\", deb javob berdi.",
+    savol: "Stol nima uchun yorilib ketdi?",
+    variantlar: ["Chunki duradgor yashil yog'ochni quritmasdan ishlatgan", "Chunki stol juda og'ir bo'lgan", "Chunki qo'shnisi stolga tegib yuborgan"],
+    javob: 0,
+    izoh: "Yashil yog'och hali namligi bor edi, shu sababli qurigach torayib yorildi. Sabab taxtaning o'zida edi, duradgor esa xatoni boshqa narsaga ag'darmasligi kerak edi."
+  },
+  {
+    id: "ez-297", mavzu: "mas'uliyat", sarlavha: "Ko'prikning sinik taxtasi",
+    matn: "Ariqning ikki tomonida ikki qo'shni yashardi, ularni yog'och ko'prik bog'lab turardi. Ko'prikning bir taxtasi sinib qolgan edi. Birinchi qo'shni buni hech qachon e'tiborga olmadi, ikkinchisi esa sinik taxtani darhol yangisiga almashtirdi. Bahorda suv ko'tarilib, ko'prikning sinik joyi qulab tushdi.",
+    savol: "Suv ko'tarilgandan keyin ariq ustidan kim xavfsiz o'tib ketdi?",
+    variantlar: ["Birinchi qo'shni, chunki u ko'prikka umuman chiqmagan", "Ikkinchi qo'shni, chunki u sinik taxtani vaqtida tuzatgan", "Ikkalasi ham, chunki suv ko'prikdan past edi"],
+    javob: 1,
+    izoh: "Sinik taxtani vaqtida tuzatgan qo'shni ko'prikdan xavfsiz o'tdi. Kichik nuqsonni e'tiborsiz qoldirish keyinroq katta falokatga olib kelishi mumkin."
+  },
+  {
+    id: "ez-298", mavzu: "mas'uliyat", sarlavha: "Chigirtkalarni tutgan bola",
+    matn: "Yoz kunlarining birida bir bola bog' chetida chigirtkalarni tutib, kichkina qutiga solardi. Chigirtkalar uchib ketmasligi uchun u qutining qopqog'ini mahkam yopdi, ammo ichiga hech qanday teshik qilmadi. Bir soatdan keyin qutidan sakrash tovushlari to'xtadi. Bola qutini ochganida, chigirtkalar harakatsiz yotgan edi.",
+    savol: "Chigirtkalar nima uchun harakatsiz qolib ketdi?",
+    variantlar: ["Chunki quti juda og'ir edi va ular siqilib qoldi", "Chunki qutida nafas oladigan havo yetarli emas edi", "Chunki bola ularni bog'ga qaytarib yuborgan edi"],
+    javob: 1,
+    izoh: "Qopqoq yopiq bo'lib, havo kiradigan teshik yo'q edi, shuning uchun chigirtkalar nafas ololmadi. Jonzotni qo'lga olgan kishi uning hayoti uchun ham mas'ul bo'ladi."
   }
 ];
 
