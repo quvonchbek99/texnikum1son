@@ -1,6 +1,6 @@
 window.T1 = window.T1 || [];
 T1.push(
-{id:"m1",img:"xarita-img/tarbiya-1-m1.jpg",n:"1-mavzu",t:"Men yashaydigan O‘zbekiston",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-1-m1"],n:"1-mavzu",t:"Men yashaydigan O‘zbekiston",b:1,
  map:{c:"O‘zbekiston — Vatanim",br:[
   {t:"Vatan",e:"🏡",k:["tug‘ilgan joy","ona yurt","muhabbat"],x:"Odam yer yuzining ma’lum joyida tug‘iladi. Shu joy uning Vatani bo‘ladi."},
   {t:"Go‘zal yurt",e:"🌄",k:["O‘zbekiston","go‘zal","bizning yurt"],x:"O‘zbekiston — bizning Vatanimiz. U dunyodagi eng go‘zal mamlakatlardan biri."},
@@ -17,7 +17,7 @@ T1.push(
  {t:"tf",q:"O‘zbekistonda boshqa millatlar ham ahil-inoq yashaydi.",a:true,e:"Yurtimizda o‘zbeklar bilan boshqa millatlar ham ahil yashaydi."},
  {t:"tf",q:"Samarqand mamlakatimiz poytaxtidir.",a:false,e:"Poytaxt — Toshkent shahri."}]},
 
-{id:"m2",img:"xarita-img/tarbiya-1-m2.jpg",n:"2-mavzu",t:"Men kimman?",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-1-m2"],n:"2-mavzu",t:"Men kimman?",b:1,
  map:{c:"O‘zim haqimda",br:[
   {t:"Men o‘quvchiman",e:"🎒",k:["katta bo‘ldim","maktab","do‘stlar"],x:"Kechagina bolajon edingiz, endi o‘quvchisiz. Maktabda yangi do‘stlar orttirasiz."},
   {t:"Tanishuv",e:"👋",k:["salom","ism","yosh"],x:"Tanishganda salom beramiz, ismimiz, yoshimiz va nimani yoqtirishimizni aytamiz."},
@@ -34,7 +34,7 @@ T1.push(
  {t:"tf",q:"Madina kitob o‘qishni yoqtiradi.",a:true,e:"Madina non yopish va kitob o‘qishni yoqtiradi."},
  {t:"tf",q:"Akmal konstruktor yig‘ishni yomon ko‘radi.",a:false,e:"Akmal konstruktor o‘yinchoqlarini yig‘ishni yaxshi ko‘radi."}]},
 
-{id:"m3",img:"xarita-img/tarbiya-1-m3.jpg",n:"3–4-mavzu",t:"Maktabga sayohat",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-1-m3"],n:"3–4-mavzu",t:"Maktabga sayohat",b:1,
  map:{c:"Maktab xonalari",br:[
   {t:"Sinf va yo‘lak",e:"🏫",k:["dars","tanaffus","shovqinsiz"],x:"Sinfda dars o‘tiladi. Yo‘lakda yugurish va shovqin solish mumkin emas."},
   {t:"Sport va ijod zali",e:"🎭",k:["sport zali","sahna","bayram"],x:"Sport zalida chiniqamiz. Ijod zalida yig‘ilish va bayramlar o‘tadi."},
@@ -51,7 +51,7 @@ T1.push(
  {t:"tf",q:"Kutubxona kitobini vaqtida va butun qaytarish kerak.",a:true,e:"Kitoblar o‘z vaqtida, butun holda qaytariladi."},
  {t:"tf",q:"Xavotirni doim ichda saqlash kerak.",a:false,e:"Xavotirni ichda saqlamay, psixolog bilan gaplashish mumkin."}]},
 
-{id:"m4",img:"xarita-img/tarbiya-1-m4.jpg",n:"5–6-mavzu",t:"Maktabim — ikkinchi uyim",b:1,
+{id:"m4",img:["../xarita-img/tarbiya-1-m4"],n:"5–6-mavzu",t:"Maktabim — ikkinchi uyim",b:1,
  map:{c:"Maktab — ikkinchi uy",br:[
   {t:"Ikkinchi uy",e:"🏫",k:["ilm","do‘stlar","qadrlash"],x:"Maktabda ilm olamiz va do‘st orttiramiz. Uni va jihozlarini asrash kerak."},
   {t:"Dars qoidalari",e:"✋",k:["qo‘l ko‘tarish","tinglash","uy vazifasi"],x:"Gapirmoqchi bo‘lsangiz qo‘l ko‘taring, diqqat bilan tinglang, tushunmasangiz so‘rang."},
@@ -68,7 +68,7 @@ T1.push(
  {t:"tf",q:"Ustoz bizga bilim beradi.",a:true,e:"Ustoz bilim beradi va bilmaganimizni o‘rgatadi."},
  {t:"tf",q:"Konfet qog‘ozini polga tashlash mumkin.",a:false,e:"Axlat qutiga tashlanadi, sinf toza turishi kerak."}]},
 
-{id:"m5",img:"xarita-img/tarbiya-1-m5.jpg",n:"7-mavzu",t:"Uydan maktabgacha yo‘l",b:1,
+{id:"m5",img:["../xarita-img/tarbiya-1-m5"],n:"7-mavzu",t:"Uydan maktabgacha yo‘l",b:1,
  map:{c:"Xavfsiz yo‘l",br:[
   {t:"Piyoda",e:"🚶",k:["yurib borish","ehtiyot","yo‘l"],x:"Ba’zi o‘quvchilar maktabga piyoda keladi."},
   {t:"Mashina va avtobus",e:"🚌",k:["mashina","avtobus","qatnov"],x:"Ba’zilar maktabga mashinada yoki avtobusda keladi."},
@@ -85,7 +85,7 @@ T1.push(
  {t:"tf",q:"Maktabga mashinada kelgan bola ham yo‘l qoidasiga amal qiladi.",a:true,e:"Qoidalar har qanday holatda ham zarur."},
  {t:"tf",q:"Yo‘ldan o‘tayotib telefon o‘ynash xavfsiz.",a:false,e:"Telefon chalg‘itadi, bu xavfli."}]},
 
-{id:"m6",img:"xarita-img/tarbiya-1-m6.jpg",n:"8-mavzu",t:"Biz ahil jamoamiz",b:1,
+{id:"m6",img:["../xarita-img/tarbiya-1-m6"],n:"8-mavzu",t:"Biz ahil jamoamiz",b:1,
  map:{c:"Ahil sinf",br:[
   {t:"Sinf — oila",e:"👨‍👩‍👧",k:["katta oila","quvonch","tashvish"],x:"Sinfimiz — katta, ahil oila. Unda quvonchli va tashvishli kunlar bo‘ladi."},
   {t:"Qo‘llab-quvvatlash",e:"🤝",k:["hurmat","yordam","birga"],x:"Ahil bo‘lish uchun bir-birimizni qo‘llab-quvvatlab, hurmat qilamiz."},
@@ -102,7 +102,7 @@ T1.push(
  {t:"tf",q:"Jamoa bo‘lib ishlasak, ish ancha oson bo‘ladi.",a:true,e:"Jamoa bo‘lib qilingan ish oson kechadi."},
  {t:"tf",q:"Cholning o‘g‘illari bir dasta novdani osongina sindirdi.",a:false,e:"Ular bir dasta novdani sindira olmadi."}]},
 
-{id:"m7",img:"xarita-img/tarbiya-1-m7.jpg",n:"9-mavzu",t:"Mustahkamlash: Maktabim va men",b:1,
+{id:"m7",img:["../xarita-img/tarbiya-1-m7"],n:"9-mavzu",t:"Mustahkamlash: Maktabim va men",b:1,
  map:{c:"Yaxshi o‘quvchi",br:[
   {t:"Tozalik",e:"🧹",k:["axlat qutisi","ozoda sinf","tartib"],x:"Akbar axlatni parta ostida qoldirdi. Bu noto‘g‘ri ish."},
   {t:"Mehnat qadri",e:"🙏",k:["navbatchi","mehnat","odob"],x:"Birovning mehnatini qadrlash — odob belgisi."},
@@ -119,7 +119,7 @@ T1.push(
  {t:"tf",q:"Uyga berilgan vazifani bajarish kerak.",a:true,e:"Uy vazifalarini albatta bajarish kerak."},
  {t:"tf",q:"Akbar axlatni qoldirib, to‘g‘ri ish qildi.",a:false,e:"Axlatni qutiga tashlash kerak edi."}]},
 
-{id:"m8",img:"xarita-img/tarbiya-1-m8.jpg",n:"10–11-mavzu",t:"So‘zlashish odobi",b:2,
+{id:"m8",img:["../xarita-img/tarbiya-1-m8"],n:"10–11-mavzu",t:"So‘zlashish odobi",b:2,
  map:{c:"Odobli so‘z",br:[
   {t:"Sehrli so‘zlar",e:"✨",k:["salom","rahmat","marhamat"],x:"Bu so‘zlar har qanday odamning ko‘ngliga yo‘l topadi."},
   {t:"O‘ylab gapirish",e:"🤔",k:["odobli bola","o‘ylash","so‘z"],x:"Odobli bola har bir so‘zini o‘ylab gapiradi."},
@@ -136,7 +136,7 @@ T1.push(
  {t:"tf",q:"Maqolda aytilgan: «Yaxshi so‘z — jon ozig‘i».",a:true,e:"Maqol: «Yaxshi so‘z — jon ozig‘i, yomon so‘z — bosh qozig‘i»."},
  {t:"tf",q:"Telefon xabari yuzma-yuz suhbatning o‘rnini to‘liq bosadi.",a:false,e:"Ular yuzma-yuz suhbatning o‘rnini bosa olmaydi."}]},
 
-{id:"m9",img:"xarita-img/tarbiya-1-m9.jpg",n:"12–13-mavzu",t:"O‘zaro yordam",b:2,
+{id:"m9",img:["../xarita-img/tarbiya-1-m9"],n:"12–13-mavzu",t:"O‘zaro yordam",b:2,
  map:{c:"Bir-biriga ko‘mak",br:[
   {t:"O‘zaro yordam",e:"🤲",k:["ko‘mak","bir-biriga","do‘st"],x:"Odamlarning bir-biriga ko‘mak berishi o‘zaro yordam deyiladi."},
   {t:"Hashar",e:"🧱",k:["katta ish","qo‘shnilar","birga"],x:"Xalqimiz katta ishlarni hashar yo‘li bilan qiladi."},
@@ -153,7 +153,7 @@ T1.push(
  {t:"tf",q:"Hayvon va o‘simliklarga ham yordam berish mumkin.",a:true,e:"Qo‘lingizdan kelsa, ularga ham yordam bering."},
  {t:"tf",q:"Faqat o‘zini o‘ylagan odam hamma narsaga erishadi.",a:false,e:"Faqat o‘zini o‘ylagan odam hech narsaga erisha olmaydi."}]},
 
-{id:"m10",img:"xarita-img/tarbiya-1-m10.jpg",n:"14–15-mavzu",t:"Minnatdorlik",b:2,
+{id:"m10",img:["../xarita-img/tarbiya-1-m10"],n:"14–15-mavzu",t:"Minnatdorlik",b:2,
  map:{c:"Minnatdorlik",br:[
   {t:"Ma’nosi",e:"💛",k:["yaxshilik","bilish","qadrlash"],x:"Minnatdorlik — yaxshilikni bilish demakdir."},
   {t:"Rahmat aytish",e:"🙏",k:["rahmat","tashakkur","odamlar"],x:"Qilingan yaxshiliklar uchun odamlarga rahmat aytamiz."},
@@ -170,7 +170,7 @@ T1.push(
  {t:"tf",q:"Bizga qilingan yaxshilikni unutmaslik kerak.",a:true,e:"Yordam bergan odamning yaxshiligini unutmang."},
  {t:"tf",q:"Faqat sovg‘a olgandagina rahmat aytiladi.",a:false,e:"Har qanday yaxshilik uchun minnatdor bo‘lamiz."}]},
 
-{id:"m11",img:"xarita-img/tarbiya-1-m11.jpg",n:"16-mavzu",t:"Mustahkamlash: Men va do‘stlarim",b:2,
+{id:"m11",img:["../xarita-img/tarbiya-1-m11"],n:"16-mavzu",t:"Mustahkamlash: Men va do‘stlarim",b:2,
  map:{c:"Do‘stlik",br:[
   {t:"Sehrli so‘zlar",e:"✨",k:["salom","iltimos","kechirasiz"],x:"Salom, iltimos, kechirasiz, rahmat — odobli so‘zlar."},
   {t:"Xayrlashish",e:"👋",k:["xayr","salomat bo‘ling","ko‘rishguncha"],x:"«Xayr» o‘rniga «salomat bo‘ling» yoki «ko‘rishguncha» deyish mumkin."},
@@ -187,7 +187,7 @@ T1.push(
  {t:"tf",q:"Maqolda aytilishicha, do‘st bo‘lsa, bog‘ing chamandir.",a:true,e:"«Do‘sting bo‘lsa, bog‘ing chamandir»."},
  {t:"tf",q:"Minnatdor bo‘lganda «ketaver» deyiladi.",a:false,e:"Minnatdor bo‘lganda «rahmat» deyiladi."}]},
 
-{id:"m12",img:"xarita-img/tarbiya-1-m12.jpg",n:"17–18-mavzu",t:"Ishonch nima?",b:3,
+{id:"m12",img:["../xarita-img/tarbiya-1-m12"],n:"17–18-mavzu",t:"Ishonch nima?",b:3,
  map:{c:"Ishonch",br:[
   {t:"Ishonch",e:"💎",k:["rostgo‘ylik","sadoqat","halollik"],x:"Ishonch — odamlarning to‘g‘riso‘zligi, sadoqati va halolligiga ishonish."},
   {t:"Sir saqlash",e:"🤫",k:["sir","dugona","sirdosh"],x:"Mashhura Madinaning sirini boshqalarga aytib qo‘ydi."},
@@ -204,7 +204,7 @@ T1.push(
  {t:"tf",q:"Munisa gullarini sug‘ormadi va ular so‘lib qoldi.",a:true,e:"Sug‘orilmagan gullar so‘lib qoldi."},
  {t:"tf",q:"Do‘st aytgan sirni hammaga tarqatish kerak.",a:false,e:"Sirni saqlash kerak, shunda ishonch yo‘qolmaydi."}]},
 
-{id:"m13",img:"xarita-img/tarbiya-1-m13.jpg",n:"19–20-mavzu",t:"Men mustaqil bo‘laman",b:3,
+{id:"m13",img:["../xarita-img/tarbiya-1-m13"],n:"19–20-mavzu",t:"Men mustaqil bo‘laman",b:3,
  map:{c:"Mustaqillik",br:[
   {t:"O‘zim bajaraman",e:"💪",k:["gul parvarishi","idish yuvish","kiyim taxlash"],x:"Ko‘p ishlarni bola o‘zi bajara oladi."},
   {t:"Kun tartibi",e:"⏰",k:["uyqu","badantarbiya","salomatlik"],x:"Kun tartibiga amal qilish salomatlik uchun foydali."},
@@ -221,7 +221,7 @@ T1.push(
  {t:"tf",q:"Vaqtida yotib, to‘yib uxlash kuch beradi.",a:true,e:"Bunday o‘quvchi kuch-quvvatga to‘ladi."},
  {t:"tf",q:"Soatlab telefonda o‘yin o‘ynash tavsiya qilinadi.",a:false,e:"Bolalar ekran oldida uzoq o‘tirmasligi kerak."}]},
 
-{id:"m14",img:"xarita-img/tarbiya-1-m14.jpg",n:"21–22-mavzu",t:"Halollik",b:3,
+{id:"m14",img:["../xarita-img/tarbiya-1-m14"],n:"21–22-mavzu",t:"Halollik",b:3,
  map:{c:"Halollik",br:[
   {t:"Rostgo‘ylik",e:"✅",k:["so‘zda","amalda","to‘g‘riso‘z"],x:"Halollik so‘zda ham, amalda ham rostgo‘y bo‘lishdir."},
   {t:"Gul ertagi",e:"🌱",k:["qirol","Suir","bo‘sh tuvak"],x:"Faqat Suir bo‘sh tuvak olib keldi va qirolga merosxo‘r bo‘ldi."},
@@ -238,7 +238,7 @@ T1.push(
  {t:"tf",q:"Maqol: «Rost gap aytgan yengilmas».",a:true,e:"Bu rostgo‘ylik haqidagi xalq maqoli."},
  {t:"tf",q:"Halollik faqat so‘zda kerak, amalda shart emas.",a:false,e:"Halollik so‘zda ham, amalda ham kerak."}]},
 
-{id:"m15",img:"xarita-img/tarbiya-1-m15.jpg",n:"23–24-mavzu",t:"Asrab-avaylaymiz",b:3,
+{id:"m15",img:["../xarita-img/tarbiya-1-m15"],n:"23–24-mavzu",t:"Asrab-avaylaymiz",b:3,
  map:{c:"Asraymiz",br:[
   {t:"Buyumlar",e:"🎒",k:["tabiat","maktab mulki","shaxsiy buyum"],x:"O‘quvchi tabiatni, maktab mulkini va buyumlarini asrashi kerak."},
   {t:"Tejamkorlik",e:"💡",k:["suv","chiroq","isrof"],x:"Tejash qizg‘anchiqlik emas, isrofning oldini olishdir."},
@@ -255,7 +255,7 @@ T1.push(
  {t:"tf",q:"Keragidan ortiq non ushatmaslik kerak.",a:true,e:"Nonni isrof qilmaslik uchun ortiq ushatilmaydi."},
  {t:"tf",q:"Suvni ochiq qoldirib ketish tejamkorlikdir.",a:false,e:"Bu isrof. Jo‘mrakni yopish kerak."}]},
 
-{id:"m16",img:"xarita-img/tarbiya-1-m16.jpg",n:"25-mavzu",t:"Mustahkamlash: Men va fazilatlarim",b:3,
+{id:"m16",img:["../xarita-img/tarbiya-1-m16"],n:"25-mavzu",t:"Mustahkamlash: Men va fazilatlarim",b:3,
  map:{c:"Yaxshi fazilatlar",br:[
   {t:"Bahs",e:"🐢",k:["toshbaqa","quyon","poyga"],x:"Toshbaqa bilan quyon kim chopqirligi haqida bahslashdi."},
   {t:"Quyon",e:"🐇",k:["ishonch","uyqu","yutqazish"],x:"Quyon chopqirligiga ishonib uxlab qoldi."},
@@ -272,7 +272,7 @@ T1.push(
  {t:"tf",q:"Maqsad sari harakat qilgan odam natijaga erishadi.",a:true,e:"Toshbaqa hikoyasi shuni o‘rgatadi."},
  {t:"tf",q:"Toshbaqa quyondan tez yuguradi.",a:false,e:"Toshbaqa imillab yuradi, lekin tirishqoqligi bilan yutdi."}]},
 
-{id:"m17",img:"xarita-img/tarbiya-1-m17.jpg",n:"26–27-mavzu",t:"Mening xatti-harakatlarim",b:4,
+{id:"m17",img:["../xarita-img/tarbiya-1-m17"],n:"26–27-mavzu",t:"Mening xatti-harakatlarim",b:4,
  map:{c:"Yaxshi iz",br:[
   {t:"Iz",e:"👣",k:["ish","yaxshi iz","yomon iz"],x:"Inson qilgan har bir ishdan yaxshi yoki yomon iz qoladi."},
   {t:"Favvora",e:"⛲",k:["savob","salqinlik","qushlar"],x:"Bir kishi favvora qurdi. Odamlar va qushlar undan bahramand bo‘ldi."},
@@ -289,7 +289,7 @@ T1.push(
  {t:"tf",q:"Bibixonim beva-bechoralarga yordam bergan.",a:true,e:"U ularning holidan xabar olib, yordam bergan."},
  {t:"tf",q:"Insonning yomon ishidan hech qanday iz qolmaydi.",a:false,e:"Har bir ishdan yaxshi yoki yomon iz qoladi."}]},
 
-{id:"m18",img:"xarita-img/tarbiya-1-m18.jpg",n:"28–29-mavzu",t:"Mehmondorchilik odobi",b:4,
+{id:"m18",img:["../xarita-img/tarbiya-1-m18"],n:"28–29-mavzu",t:"Mehmondorchilik odobi",b:4,
  map:{c:"Mehmon odobi",br:[
   {t:"Mehmondo‘stlik",e:"🫖",k:["ochiq chehra","hurmat","odat"],x:"O‘zbeklar mehmondo‘st xalq. Mehmonni ochiq chehra bilan kutib oladi."},
   {t:"Sovg‘a",e:"🎁",k:["quruq qo‘l","mezbon","bezash"],x:"Mehmonga sovg‘a bilan borish mezbonni xursand qiladi."},
@@ -306,7 +306,7 @@ T1.push(
  {t:"tf",q:"Mehmonga kech qolish odobdan emas.",a:true,e:"Taklif qilingan joyga vaqtida borish kerak."},
  {t:"tf",q:"Mehmonda juda uzoq o‘tirish yaxshi odat.",a:false,e:"Uzoq o‘tirib, mezbonni zeriktirmaslik kerak."}]},
 
-{id:"m19",img:"xarita-img/tarbiya-1-m19.jpg",n:"30–31-mavzu",t:"Bag‘rikeng yurtim",b:4,
+{id:"m19",img:["../xarita-img/tarbiya-1-m19"],n:"30–31-mavzu",t:"Bag‘rikeng yurtim",b:4,
  map:{c:"Bag‘rikenglik",br:[
   {t:"Ko‘p millatli yurt",e:"🌍",k:["o‘zbeklar","tojiklar","ruslar"],x:"Yurtimizda o‘zbek, qoraqalpoq, tojik, rus, qozoq va boshqa millatlar yashaydi."},
   {t:"Ahillik",e:"🤝",k:["inoq","birga","hurmat"],x:"Turli millat vakillari ahil-inoq yashaydi."},
@@ -323,7 +323,7 @@ T1.push(
  {t:"tf",q:"Yurtimizda qoraqalpoq va tojiklar ham yashaydi.",a:true,e:"Ko‘plab millat vakillari yashaydi."},
  {t:"tf",q:"Yurtimizda faqat bitta millat yashaydi.",a:false,e:"O‘zbekistonda ko‘p millat vakillari yashaydi."}]},
 
-{id:"m20",img:"xarita-img/tarbiya-1-m20.jpg",n:"32-mavzu",t:"Mustahkamlash: Bizning madaniyatimiz",b:4,
+{id:"m20",img:["../xarita-img/tarbiya-1-m20"],n:"32-mavzu",t:"Mustahkamlash: Bizning madaniyatimiz",b:4,
  map:{c:"Yaxshi bilganlarimiz",br:[
   {t:"Vatan",e:"🇺🇿",k:["O‘zbekiston","tug‘ilgan yurt","muhabbat"],x:"Odam tug‘ilgan joy uning Vatani."},
   {t:"Do‘stlik",e:"🤝",k:["yordam","ahillik","sadoqat"],x:"Do‘stlar bir-biriga yordam beradi."},
@@ -340,7 +340,7 @@ T1.push(
  {t:"tf",q:"Maktab mulkini asrash kerak.",a:true,e:"Maktab jihozlarini asrab-avaylash lozim."},
  {t:"tf",q:"Tabiatni asramaslikning zarari yo‘q.",a:false,e:"Tabiatni asramaslik yomon oqibatlarga olib keladi."}]},
 
-{id:"m21",img:"xarita-img/tarbiya-1-m21.jpg",n:"33-mavzu",t:"Yakuniy dars",b:4,
+{id:"m21",img:["../xarita-img/tarbiya-1-m21"],n:"33-mavzu",t:"Yakuniy dars",b:4,
  map:{c:"Tarbiya",br:[
   {t:"Oftob va odob",e:"☀️",k:["she’r","nur","huzur"],x:"Po‘lat Mo‘min: oftob nur beradi, odob esa huzur."},
   {t:"Salom-alik",e:"👋",k:["salom","odob","ko‘rinish"],x:"She’rda odob salom-alikda ko‘rinishi aytiladi."},

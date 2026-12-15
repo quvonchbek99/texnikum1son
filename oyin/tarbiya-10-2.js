@@ -104,7 +104,7 @@ T10.push(
  {t:"m",img:"p93a",q:"Labirint rasmi baxtga erishish yo‘lini ko‘rsatadi. Yo‘ldagi to‘siqlarni nima yengadi?",a:["Mehnat, sabr va halollik","Faqat omad","Boshqalarni chetlab o‘tish","Aldash"],e:"Yo‘l uzun, lekin halol qadamlar bilan baxtga yetiladi."},
  {t:"f",q:"Mehnati bilan shuhrat qozongan bir insonni misol keltiring va uning qaysi fazilati sizga ibrat ekanini ayting.",e:"Har qanday asoslangan misol: olim, sportchi, usta, ota-ona…"}]},
 
-{id:"m16",n:"23–24-mavzu",t:"Iste’mol va tadbirkorlik madaniyati",b:4,img:[],
+{id:"m16",n:"23–24-mavzu",t:"Iste’mol va tadbirkorlik madaniyati",b:4,img:["../xarita-img/tarbiya-10-m16"],
  map:{c:"Iste’mol va tadbirkorlik",br:[
   {t:"Ta’lim iste’molchisi",e:"🏫",k:["«Maktab kimniki?»","bepul ta’lim narxi","soliqlar"],x:"Maktab tekin emas — uni soliqlar to‘laydi. O‘quvchi — ta’limning iste’molchisi, sifatsiz o‘qish — chirigan kartoshka olish kabi."},
   {t:"Omadli fermer",e:"🌽",k:["sifatli urug‘ tarqatadi","gul changi","hamjihatlik"],x:"Fermer qo‘shnilariga eng yaxshi urug‘ beradi — shamol ularning changini ham olib keladi."},

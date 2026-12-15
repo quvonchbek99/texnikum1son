@@ -1,7 +1,7 @@
 /* 9-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari» (2020). 11–21-mavzular */
 window.T9 = window.T9 || [];
 T9.push(
-{id:"m11",n:"11–12-mavzu",t:"Tafakkur – kelajakka yetaklovchi vosita",b:2,
+{id:"m11",img:["../xarita-img/tarbiya-9-m11"],n:"11–12-mavzu",t:"Tafakkur – kelajakka yetaklovchi vosita",b:2,
  s:"Tafakkur va tasavvur innovatsiyalar kaliti bo‘lib, hayotni mazmunli rejalashtirishga yordam beradi. Darsda Navoiyning kelajakni ko‘ra olgan farazlari, Eynshteynning ehtimoliy o‘ylash usuli va Jorj Bernard Dansig voqeasi o‘rganiladi.",
  map:{c:"Tafakkur kuchi",br:[
   {t:"Innovatsiyalar kaliti",e:"🧠",k:["tafakkur","tasavvur mushaklari","puxta rejalar"],x:"Tafakkur har qanday kasbdagi reja, orzu va ixtirolarga poydevor. Inson qancha tafakkur qilsa, «tasavvur mushaklari» shuncha kuchayadi."},
@@ -23,7 +23,7 @@ T9.push(
  {t:"o",q:"Dansig voqealarini to‘g‘ri tartibda bosing:",a:["Darsga kech qoldi","Masalalarni ko‘chirib oldi","Bir hafta qunt bilan yechdi","Professor maqola tayyorlashni so‘radi"],e:"Kech qolgan talaba masalalarni vazifa deb ko‘chirdi, yechdi va ishlanmasini professorga qoldirdi."},
  {t:"f",q:"Dansig bu masalalarning yechimi yo‘q deb bilganida, ularga javob topa olarmidi? Fikringizni asoslang.",e:"Mezon: o‘z fikri, kamida bitta dalil; mehnat, intilish, qunt va o‘ziga ishonchning ahamiyati ko‘rsatiladi."}]},
 
-{id:"m13",n:"13-mavzu",t:"Bilimga asoslangan jamiyatda muvaffaqiyat qozonish",b:2,
+{id:"m13",img:["../xarita-img/tarbiya-9-m13"],n:"13-mavzu",t:"Bilimga asoslangan jamiyatda muvaffaqiyat qozonish",b:2,
  s:"Bilimga asoslangan jamiyat fuqarolarining bilim va salohiyatiga tayanadi. Muvaffaqiyat uchun bilimning o‘zi kifoya emas: muammoga keng qarash, tanqidiy va ijodiy fikrlash, odamlar bilan ishlash, qaror qabul qilish va hissiy bilish ko‘nikmalari ham zarur.",
  map:{c:"Muvaffaqiyat ko‘nikmalari",br:[
   {t:"Bilimli jamiyat",e:"🎓",k:["inson aqli","raqobatlasha olish","bilimli fuqaro"],x:"Bugun yetakchi kompaniyalar asosan inson aqli evaziga boyimoqda. Bilimli fuqaro innovatsiya va tadbirkorlikni harakatga keltiruvchi kuch."},
@@ -45,7 +45,7 @@ T9.push(
  {t:"m",q:"Darslikka ko‘ra, eng qiyin ish qaysi?",a:["Salbiy hislarni boshqarish","Kitob o‘qish","Reja yozish","Salomlashish"],e:"Salbiy hislar jismoniy holatga yomon ta’sir qiladi, ijobiy hislar esa sog‘lom bo‘lishga yordam beradi."},
  {t:"f",q:"Jahlingiz chiqqanda hislaringizni nazorat qilishning qanday usullarini bilasiz?",e:"Mezon: kamida 2 ta aniq usul (masalan, o‘tirib olish, baxtli onlarni eslash) va ularning foydasi tushuntiriladi."}]},
 
-{id:"m14",n:"14-mavzu",t:"Innovatsiya va ilg‘or fikrlash – taraqqiyot g‘ildiragi",b:2,
+{id:"m14",img:["../xarita-img/tarbiya-9-m14"],n:"14-mavzu",t:"Innovatsiya va ilg‘or fikrlash – taraqqiyot g‘ildiragi",b:2,
  s:"Innovatsiya — ijodiy yondashuv bilan bog‘liq yangilik bo‘lib, u ehtiyojdan tug‘iladi va hayot tarzimiz qadrini oshiradi. Darsda ijodiy fikrlash hamda «Google» rahbari Sundar Pichaining muvaffaqiyat yo‘li o‘rganiladi.",
  map:{c:"Innovatsiya",br:[
   {t:"Ehtiyoj va kashfiyot",e:"⚙️",k:["Aflotun","ehtiyoj","yangilik"],x:"Aflotun: «Ehtiyoj — kashfiyotning onasi». Innovatsiya — yangilik degani."},
@@ -67,7 +67,7 @@ T9.push(
  {t:"o",q:"Sundar Pichai hayotidagi voqealarni tartib bilan bosing:",a:["Stenford grantini yutdi","«Google»da menejer bo‘lib ish boshladi","Kompaniya rahbariga aylandi"],e:"Avval grant va o‘qish, 2004-yilda menejerlik, 2015-yilda rahbarlik."},
  {t:"f",q:"«Innovatsiya ehtiyojdan boshlanadi» degan fikrni hayotiy misol bilan izohlang.",e:"Mezon: aniq ehtiyoj, unga javoban yaratilgan yangilik va uning hayotga olib kirgan o‘zgarishi aytiladi."}]},
 
-{id:"m15",n:"15–16-mavzu",t:"Tanqidiy fikrlash",b:2,
+{id:"m15",img:["../xarita-img/tarbiya-9-m15"],n:"15–16-mavzu",t:"Tanqidiy fikrlash",b:2,
  s:"Tanqidiy fikrlash g‘oyalarni baholash, eng yaxshilarini saralash va muammoni ma’lumot hamda dalillarga tayanib hal qilish ko‘nikmasidir. U kreativ iqtisodiyotda ijodkorlarga yangilik yaratishda yordam beradi.",
  map:{c:"Tanqidiy fikrlash",br:[
   {t:"Innovatsiya tagzamini",e:"🔍",k:["g‘oyalarni baholash","saralash","oqilona savollar"],x:"Tanqidiy fikrlash orqali g‘oyalarni baholaymiz, eng yaxshilarini saralaymiz va hayotimizni o‘zgartirish uchun ishlatamiz."},
@@ -89,7 +89,7 @@ T9.push(
  {t:"m",q:"«Fikr insonning sharofatli, g‘ayratli bo‘lishiga sabab bo‘ladi» — kimning so‘zi?",a:["Abdulla Avloniy","Volter","Gyote","Beruniy"],e:"«Ma’naviyat xazinasidan» rukni: Abdulla Avloniy."},
  {t:"f",q:"Dunyoda hamma amal qilishi shart bo‘lgan bitta qoida taklif qiling va uni asoslang.",e:"Mezon: aniq qoida, undan ko‘zlangan maqsad va Yer yoki odamlar uchun ahamiyati dalil bilan aytiladi."}]},
 
-{id:"m17",n:"17–18-mavzu",t:"Liderlikka xos xususiyatlar",b:2,
+{id:"m17",img:["../xarita-img/tarbiya-9-m17"],n:"17–18-mavzu",t:"Liderlikka xos xususiyatlar",b:2,
  s:"Liderga qat’iy fe’l-atvor xos bo‘lib, qat’iy irodaning asosi sabr, ilm va mehnatdir. Darsda Amir Temur fazilatlari, Soichiro Honda yo‘li va katta o‘zgarishlarga olib boruvchi kichik odatlar o‘rganiladi.",
  map:{c:"Liderlik",br:[
   {t:"Qat’iy iroda",e:"💪",k:["sabr","ilm olish","mehnat"],x:"Qat’iylik — mashaqqat va sinovlarga qaramay, bardosh bilan olg‘a borish. Asosi: sabr, ilm va mehnat."},
@@ -111,7 +111,7 @@ T9.push(
  {t:"m",q:"Maykl Xartning «Tarixdagi 100 buyuk odam» asari bo‘yicha eng buyuk yo‘lboshchi deb kim tanlangan?",a:["Muhammad (s.a.v.)","Amir Temur","Aristotel","Genri Ford"],e:"Darslikka ko‘ra, kompyuter dunyo liderlari ichidan Muhammad (s.a.v.)ni tanlab bergan."},
  {t:"f",q:"Loyiha taqdimoti tugash arafasida jiddiy xatoga yo‘l qo‘yganingizni sezdingiz. Lider sifatida nima qilasiz?",e:"Mezon: ishni to‘xtatib xatoni baholash, tez tuzatish imkonini aniqlash; kerak bo‘lsa o‘qituvchiga xabar berib, muddat va vazifalarni qayta taqsimlash."}]},
 
-{id:"m19",n:"19-mavzu",t:"Bizning kuchli va kuchsiz tomonlarimiz",b:3,
+{id:"m19",img:["../xarita-img/tarbiya-9-m19"],n:"19-mavzu",t:"Bizning kuchli va kuchsiz tomonlarimiz",b:3,
  s:"Mashaqqat va sinovlar insonning kuchli jihatlarini yuzaga chiqaradi, mahoratni muntazam oshirish esa zaif tomonlardan xalos qiladi. Darsda kuchli sifatlarni rivojlantiruvchi qoidalar, Muhammad Ali tajribasi va bo‘ri haqidagi hikoya o‘rganiladi.",
  map:{c:"Kuchli tomonlarimiz",br:[
   {t:"Sinovlar maktabi",e:"🌊",k:["taslim bo‘lmaslik","matonat","tajriba"],x:"Beayov to‘lqinlar mohir kemaboshilarni kashf qilgani kabi, mashaqqatlar insonning kuchli jihatlarini ochadi."},
@@ -133,7 +133,7 @@ T9.push(
  {t:"m",q:"7 ovchini yenggan to‘da nega 3 yo‘lovchi oldida ojiz qoldi?",a:["7 kishi shunchaki to‘da edi, 3 kishi esa do‘stlar edi","Bo‘rilar uxlab qolgan edi","3 kishi 7 kishidan boyroq edi","Havo juda issiq edi"],e:"Yosh sardor javobi: «Kechagilar 3 nafar do‘stlar ekan»."},
  {t:"f",q:"O‘zingizning bitta kuchli va bitta kuchsiz tomoningizni ayting. Zaif jihatni qanday yengasiz?",e:"Mezon: halol baho, aniq misol va kamida bitta amaliy harakat rejasi."}]},
 
-{id:"m20",n:"20-mavzu",t:"Maqsadga qanday erishiladi?",b:3,
+{id:"m20",img:["../xarita-img/tarbiya-9-m20"],n:"20-mavzu",t:"Maqsadga qanday erishiladi?",b:3,
  s:"Maqsad qo‘yish yuksalishga xizmat qiladi, «SMART» texnologiyasi esa uni aniq, o‘lchanadigan, erishsa bo‘ladigan, ahamiyatli va muddati belgilangan qilishga yordam beradi. Darsda Maftuna, Akmal Fayziyev misollari va maqsad yo‘lidagi to‘siqlar o‘rganiladi.",
  map:{c:"Maqsadga erishish",br:[
   {t:"SMART",e:"🎯",k:["Specific — aniq","Measurable — o‘lchanadigan","Time-Bound — muddatli"],x:"SMART: aniq, o‘lchash mumkin, erishsa bo‘ladigan (Achievable), ahamiyatga ega (Relevant) va muddati aniq maqsad."},
@@ -155,7 +155,7 @@ T9.push(
  {t:"m",q:"Darslik sxemasida natijaga to‘sqinlik qiluvchi omil qaysi?",a:["O‘ziga ishonmaslik","Ijobiy o‘ylash","Vaqtdan to‘g‘ri foydalanish","O‘rganishdan to‘xtamaslik"],e:"Tushkunlik, o‘ziga ishonmaslik, vahima, qo‘rquv va dangasalik to‘siq bo‘ladi."},
  {t:"f",q:"Bitta shaxsiy maqsadingizni SMART mezonlari asosida ayting.",e:"Mezon: maqsad aniq, o‘lchovli, erishsa bo‘ladigan, ahamiyati tushuntirilgan va muddati belgilangan bo‘lsin."}]},
 
-{id:"m21",n:"21-mavzu",t:"Muvaffaqiyat – qimmatli tajriba mevasi",b:3,
+{id:"m21",img:["../xarita-img/tarbiya-9-m21"],n:"21-mavzu",t:"Muvaffaqiyat – qimmatli tajriba mevasi",b:3,
  s:"Muvaffaqiyatsizlik voz kechish uchun sabab emas, balki tajriba, o‘sish va rivojlanish uchun saboqdir. Darsda Stiven Spilberg va Ravshan Ermatovning mehnat, qat’iyat va uzoqni ko‘zlagan reja bilan erishgan yutuqlari o‘rganiladi.",
  map:{c:"Muvaffaqiyat",br:[
   {t:"Asl mag‘lubiyat",e:"🛑",k:["harakatdan to‘xtash","imkon","saboq"],x:"Asl muvaffaqiyatsizlik — hayotda harakatdan to‘xtash. Intilayotgan odamda hali imkon bor."},

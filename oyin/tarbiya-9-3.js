@@ -1,7 +1,7 @@
 /* 9-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari» (2020). 22–32-mavzular */
 window.T9 = window.T9 || [];
 T9.push(
-{id:"m22",n:"22–23-mavzu",t:"O‘ziga ishonch – mo‘jizakor kuch",b:3,
+{id:"m22",img:["../xarita-img/tarbiya-9-m22"],n:"22–23-mavzu",t:"O‘ziga ishonch – mo‘jizakor kuch",b:3,
  s:"Insonning eng ko‘p mag‘lub bo‘ladigan dushmani — ichidagi qo‘rquv, uni ishonch bilan yengish mumkin. O‘ziga ishonch mehnat tajribasi, muttasil o‘qib-o‘rganish va qat’iyat bilan erishilgan muvaffaqiyatdan paydo bo‘ladi. Qahramonlar mashqi va o‘zini ishonchli holatda tasavvur qilish ishonchni oshirishga yordam beradi.",
  map:{c:"O‘ziga ishonch",br:[
   {t:"Ichki qo‘rquvni yengish",e:"🕊️",k:["shubha-gumon","Piter Pen","chumchuq qanoti"],x:"Ko‘pchilik eng ko‘p mag‘lub bo‘ladigan dushman — ichimizdagi qo‘rquv. Daraxt chayqalsa ham chumchuq xotirjam: uning ikki qanoti bor."},
@@ -23,7 +23,7 @@ T9.push(
  {t:"o",q:"Fillar haqidagi voqealar tartibini bosing: boshlanishi → davomi → natijasi",a:["Filcha arqonni uzishga urinadi","Kuchi yetmasligini bilib, yon beradi","Katta bo‘lgach ham uzishga urinmaydi"],e:"Bolalikdagi muvaffaqiyatsizlikdan qolgan qo‘rquv katta filni ham ushlab turadi."},
  {t:"f",q:"Hayotimizdagi qaysi «arqonlar» bizni muvaffaqiyat uchun urinib ko‘rishdan to‘sib turadi? Misol keltiring va unga qarshi ijobiy fikr ayting.",e:"Masalan: «Men bunga hali tayyor emasman», «Rejam o‘xshamasa, ustimdan kulishsa-chi?» Qarshi fikr: «O‘rganaman va urinib ko‘raman»."}]},
 
-{id:"m24",n:"24-mavzu",t:"Muloqot va ijtimoiy ko‘nikmalar",b:3,
+{id:"m24",img:["../xarita-img/tarbiya-9-m24"],n:"24-mavzu",t:"Muloqot va ijtimoiy ko‘nikmalar",b:3,
  s:"Yaxshi suhbatdosh avvalo diqqat bilan tinglaydi: e’tiborli bo‘ladi, tinglayotganini namoyon qiladi, munosabat bildiradi va munosib javob beradi. Tinglash va samarali muloqot ish beruvchilar xodimdan kutadigan asosiy layoqatlardan biridir. Mehr-oqibat insonlar qalbini bir-biriga yaqin tutadi.",
  map:{c:"Muloqot ko‘nikmalari",br:[
   {t:"Tinglash kuchi",e:"👂",k:["Bahodir","zarur savol","Mohira"],x:"Bahodir do‘stini diqqat bilan tinglab, zarur savol beradi. Mohira esa shoshirib, ayb izlaydi — suhbat bahsga aylanadi."},
@@ -45,7 +45,7 @@ T9.push(
  {t:"o",q:"Suhbatni to‘g‘ri olib borish tartibini bosing: avval → keyin → oxirida",a:["Suhbatdoshga qarab, diqqat bilan tinglash","Tushunish uchun savol berib, aniqlik kiritish","Samimiy va hurmat bilan javob qaytarish"],e:"Avval e’tibor bilan tinglanadi, so‘ng fikr aniqlashtiriladi va munosib javob beriladi."},
  {t:"f",q:"Sizga kimdir baqirib gapirsa, qanday yo‘l tutasiz? Nega?",e:"Mezon: o‘zini nazorat qilish, past va hurmatli ohangda javob berish, avval tinglab sababini tushunish. Mehr — fe’l-atvorning muvozanati."}]},
 
-{id:"m25",n:"25-mavzu",t:"Kelajak kasblari",b:3,
+{id:"m25",img:["../xarita-img/tarbiya-9-m25"],n:"25-mavzu",t:"Kelajak kasblari",b:3,
  s:"Jamiyat va texnologiya rivojlangani sari ayrim kasblar eskiradi, yangi ish va xizmat turlari paydo bo‘ladi. XXI asr mehnat bozorida muloqot, hamkorlik, jamoaviylik, tanqidiy va ijodiy fikrlash ko‘nikmalariga ehtiyoj ortmoqda. Kasbiy reja o‘z qiziqish, qobiliyat va ustun jihatlarni anglashdan boshlanadi.",
  map:{c:"Kelajak kasblari",br:[
   {t:"Kasblar tarixi",e:"🔨",k:["temirchining bolasi","avloddan avlodga","tug‘ilguncha aniq kasb"],x:"Qadimda vazifa avloddan avlodga o‘tib, ko‘pchilikning kasbi tug‘ilishidan oldin aniq bo‘lgan."},
@@ -67,7 +67,7 @@ T9.push(
  {t:"o",q:"Ixtirochi kabi fikrlash bosqichlarini tartib bilan bosing: ehtiyoj → tanlov → g‘oya → namoyish",a:["Ehtiyojni aniqlash","Ulardan birini tanlash","G‘oyani pishitish","G‘oya taqdimotini o‘tkazish"],e:"Avval odamlarga nima kerakligi aniqlanadi, so‘ng bittasi tanlanib, g‘oya boyitiladi va taqdim etiladi."},
  {t:"f",q:"Kasbiy rejangiz uchun o‘zingizdagi ustun jihatlar va yoqtirgan mashg‘ulotlaringizni ayting. Ular qaysi sohaga mos?",e:"Mezon: qiziqish, qobiliyat, yaxshi o‘zlashtirayotgan fanlar va mos ish muhiti aytilib, soha bilan bog‘lansin."}]},
 
-{id:"m26",n:"26-mavzu",t:"Tadbirkorlik mezonlari",b:4,
+{id:"m26",img:["../xarita-img/tarbiya-9-m26"],n:"26-mavzu",t:"Tadbirkorlik mezonlari",b:4,
  s:"Tadbirkorlik — odamlarga foyda keltirish va ularning turmush tarzini yaxshilash; yosh tadbirkor uchun muvaffaqiyat asosi yaxshi xulq-atvordir. Tadbirkor ma’nan boy, halol, mas’uliyatli va yangilikka ochiq bo‘lishi kerak. Jek Ma hayoti izlanish, mehnat va dadil qarorning ahamiyatini ko‘rsatadi.",
  map:{c:"Tadbirkorlik mezonlari",br:[
   {t:"Xulq-atvor asosi",e:"🤝",k:["ma’nan boylik","halol va to‘g‘riso‘z","sifat qayg‘usi"],x:"Tadbirkor avvalo ma’nan boy bo‘lsin, oddiy ishga ham mas’uliyat va g‘ayrat bilan kirishsin. Ilg‘or fikr va tashabbus uni yetakchi qiladi."},
@@ -89,7 +89,7 @@ T9.push(
  {t:"o",q:"Jek Ma hayotidagi voqealarni vaqt tartibida bosing",a:["1964-yil: Xitoyda tug‘ildi","1988-yil: universitetni tamomladi","1995-yil: internet biznesini boshladi","1999-yil: Alibaba internet do‘koniga asos soldi"],e:"Izlanish va mehnat uni bosqichma-bosqich muvaffaqiyatga olib keldi."},
  {t:"f",q:"Qo‘lingizda 20 million so‘m bo‘lsa, uni qanday qilib halol yo‘l bilan ko‘paytirgan bo‘lardingiz?",e:"Mezon: talab va ehtiyoj hisobga olinsin, aniq reja bo‘lsin, halollik, sifat va odamlarga foyda ko‘rsatilsin."}]},
 
-{id:"m27",n:"27–28-mavzu",t:"Biznesni boshlash uchun zamonaviy g‘oyalar",b:4,
+{id:"m27",img:["../xarita-img/tarbiya-9-m27"],n:"27–28-mavzu",t:"Biznesni boshlash uchun zamonaviy g‘oyalar",b:4,
  s:"G‘oya to‘g‘ri vaqtda, to‘g‘ri joyda va to‘g‘ri insonda tug‘ilsa hamda unga ishonilsa, katta biznesga aylanishi mumkin. Eski g‘oyalarni o‘rganib takomillashtirish ham, hali urinilmagan yo‘nalishda yangilik qilish ham rivojlanish omilidir. Botir Orifjonov va Konosuke Matsushita bunga misol.",
  map:{c:"Biznes g‘oyalari",br:[
   {t:"Botir Orifjonov",e:"📱",k:["PAYNET","telefon kartasi","LeBazar"],x:"Telefon hisobiga karta topolmagan Botirda elektron to‘lov g‘oyasi tug‘ildi. 2005-yilda PAYNETga asos soldi."},
@@ -111,7 +111,7 @@ T9.push(
  {t:"o",q:"Atom haqidagi g‘oya rivojini vaqt tartibida bosing",a:["Demokrit g‘oyani ilgari surdi","Jon Dalton uni isbotladi","Jozef Tompson atom tuzilishini tasvirladi"],e:"Demokrit — mil. avv. 460-yillarda yashagan; Dalton — XIX asr; Tompson — 1897-yil."},
  {t:"f",q:"Eskirib borayotgan bir mahsulot yoki xizmatni ayting. Uni qanday yangilardingiz va g‘oyangiz kimning ehtiyojini qondiradi?",e:"Mezon: aniq mahsulot, yangilash usuli, undan manfaat ko‘radigan odamlar va ular pul to‘lashga tayyorligi asoslansin."}]},
 
-{id:"m29",n:"29-mavzu",t:"Frilanserlik – qo‘shimcha daromad manbai",b:4,
+{id:"m29",img:["../xarita-img/tarbiya-9-m29"],n:"29-mavzu",t:"Frilanserlik – qo‘shimcha daromad manbai",b:4,
  s:"Axborot texnologiyalari masofadan turib ishlash imkonini berdi. Veb-frilanser — mijozlarga masofadan xizmat ko‘rsatuvchi, o‘z-o‘zini ish bilan ta’minlagan shaxs. Frilanserlik qo‘shimcha daromad, tajriba va aloqalar beradi, kompaniyalar xarajatini ham kamaytiradi.",
  map:{c:"Frilanserlik",br:[
   {t:"Frilanser kim",e:"🏠",k:["masofadan xizmat","o‘z-o‘zini ta’minlash","Internet platformalari"],x:"Veb-frilanser ofisga bormasdan, odatda Internet platformalari orqali biznes vakillariga xizmat ko‘rsatadi."},
@@ -133,7 +133,7 @@ T9.push(
  {t:"o",q:"Frilanserning o‘z nomini yaratish yo‘lini tartib bilan bosing",a:["Platforma orqali buyurtma oladi","Yaxshi xizmat ko‘rsatadi","Reytingi va dovrug‘i oshadi"],e:"Frilanserning yaxshi ishlashi o‘z nomiga xizmat qiladi."},
  {t:"f",q:"Sizga qaysi frilanserlik faoliyati mos? Buning uchun qanday ko‘nikmalar kerak?",e:"Mezon: faoliyat turi (tarjima, dizayn, dasturlash va h.k.), o‘z qiziqishi va kerakli ko‘nikmalar asoslab aytilsin."}]},
 
-{id:"m30",n:"30–31-mavzu",t:"Insonni boy va qashshoq qiluvchi omillar",b:4,
+{id:"m30",img:["../xarita-img/tarbiya-9-m30"],n:"30–31-mavzu",t:"Insonni boy va qashshoq qiluvchi omillar",b:4,
  s:"Hayotimiz qarorlarimizga, qarorlarimiz esa fe’l-atvor va odatlarimizga bog‘liq. Pulni tejash, kamroq sarflash va jamg‘armani foydali ishga tikish — to‘g‘ri odat. Xohish va ehtiyojni farqlash, bilim va halol mehnat farovonlikka yordam beradi.",
  map:{c:"Boy va qashshoq qiluvchi omillar",br:[
   {t:"Kundalik odatlar",e:"🌅",k:["erta uyg‘onish","badantarbiya","kunni rejalash"],x:"Qarorlar — fe’l-atvor mevasi. Foydali tonggi, tushki va kechki odatlar sog‘lom, baxtli va boy qiladi."},
@@ -155,7 +155,7 @@ T9.push(
  {t:"o",q:"Mustaqil faoliyatdagi pul tejash qoidasini tartib bilan bosing",a:["Pul ishlab topiladi","Jamg‘arma idishiga solinadi","Sarflashdan oldin kattalar bilan maslahatlashiladi","Pul xarajatlar idishiga solinadi"],e:"Ikkita idish: jamg‘arma va xarajat uchun. Sarfdan oldin xohishmi yoki ehtiyojmi — aniqlanadi."},
  {t:"f",q:"Oilangizda so‘nggi bir oyda qilingan xarajatlardan qaysilari ehtiyoj, qaysilari xohish? Pulni tejash uchun bitta taklif bering.",e:"Mezon: zarur va usiz yashash mumkin bo‘lgan narsalar ajratilsin, amaliy tejash usuli taklif qilinsin."}]},
 
-{id:"m32",n:"32-mavzu",t:"Boylikdan foydalanish mezonlari",b:4,
+{id:"m32",img:["../xarita-img/tarbiya-9-m32"],n:"32-mavzu",t:"Boylikdan foydalanish mezonlari",b:4,
  s:"Boylik faqat mol-mulk emas: ijodkorlik, kuch-g‘ayrat, maqsad, bilim va qobiliyat kabi nomoddiy boyliklar ham bor. Yaxshi ta’lim daromad va farovonlikka xizmat qiladi. Alisher Usmonov va Endryu Karnegi misolida boylikni ezgu ishlarga sarflash ko‘rsatilgan.",
  map:{c:"Boylikdan foydalanish",br:[
   {t:"Nomoddiy boylik",e:"💎",k:["Robert Kiyosaki","ijodkorlik","kuch-g‘ayrat"],x:"Kiyosaki boylikni «daromad keltiruvchi mulk» deydi; unga ko‘ra hayotni go‘zal qiladigan omil — nomoddiy boylik."},

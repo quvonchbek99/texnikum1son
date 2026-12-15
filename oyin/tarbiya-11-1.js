@@ -1,7 +1,7 @@
 /* 11-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari» (2021). I–IV boblar */
 window.T11 = window.T11 || [];
 T11.push(
-{id:"m1",n:"1-mavzu",t:"Vatan taraqqiyotiga men ham mas’ulman",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-11-m1"],n:"1-mavzu",t:"Vatan taraqqiyotiga men ham mas’ulman",b:1,
  map:{c:"Vatan taraqqiyotiga men ham mas’ulman",br:[
   {t:"Daxldorlik",e:"🤝",k:["aloqadorlik","sheriklik","birlashtiradi"],x:"Daxldorlik — biror faoliyat yoki jarayonga aloqadorlik va sheriklik. U insonlarni birlashtiradi, burch va mas’uliyatni kuchaytiradi."},
   {t:"Munosib hissa",e:"🏅",k:["Anvarbek Rahmatov","olimpiada medallari","Vatan dovrug‘i"],x:"Qorako‘l tumanidagi o‘quvchi Anvarbek Rahmatov xalqaro olimpiadalarda medallar olgan; maqsadi — Vatan dovrug‘ini dunyoga tanitish."},
@@ -22,7 +22,7 @@ T11.push(
  {t:"tf",q:"Zebo yo‘l chetida yotgan kishiga befarq bo‘lmay, odamlarni yordamga chorlagan.",a:true,e:"Zebo bekatdagilarga vaziyatni tushuntirdi, natijada «Tez yordam» chaqirildi."},
  {t:"f",q:"Vatan taraqqiyotiga o‘quvchi sifatida qanday hissa qo‘sha olasiz? Kamida ikkita misol keltiring.",e:"A’lo o‘qish va kasb egallash, mahalla ishlarida qatnashish, tabiatni asrash, oilada o‘z vazifasini bajarish — daxldorlik shu ishlarda ko‘rinadi."}]},
 
-{id:"m2",n:"2-mavzu",t:"Erkin va farovon hayot mazmuni",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-11-m2"],n:"2-mavzu",t:"Erkin va farovon hayot mazmuni",b:1,
  map:{c:"Erkin va farovon hayot mazmuni",br:[
   {t:"Ikki qanot",e:"⚖️",k:["moddiy olam","ma’naviy olam","yuksalish"],x:"Moddiy va ma’naviy olam uyg‘unlashib qo‘sh qanotga aylansa, inson, jamiyat va davlat yuksaladi."},
   {t:"Mangulikka daxldor",e:"🍇",k:["Mahmud Mirzayev","bog‘dorchilik","300 dan ortiq asar"],x:"Mahmud Mirzayev agronomlikdan akademiklikkacha yo‘l bosdi; 2013-yilda ilmiy tadqiqot instituti unga nomlandi."},
@@ -43,7 +43,7 @@ T11.push(
  {t:"tf",q:"Ma’naviyatning iqtisodiy rivojlanishga aloqasi yo‘q.",a:false,e:"Darslikda ma’naviyat ishlab chiqarish va iqtisodiy rivojlanish bilan uzviy bog‘liq deyiladi."},
  {t:"f",q:"Nima uchun faqat moddiy boylik bilan farovon hayot qurib bo‘lmaydi? Fikringizni misol bilan asoslang.",e:"Ma’naviyatsiz boylik uzoqqa bormaydi: ishonch, hurmat, halollik, bilim va kasb bo‘lmasa, farovonlik barqaror bo‘lmaydi."}]},
 
-{id:"m3",n:"3–4-mavzu",t:"Dadil qadamlar bilan katta hayot sari",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-11-m3"],n:"3–4-mavzu",t:"Dadil qadamlar bilan katta hayot sari",b:1,
  map:{c:"Dadil qadamlar bilan katta hayot sari",br:[
   {t:"Vaqt qadri",e:"⏳",k:["samarali mehnat","lahza qadri","Navoiy hikmati"],x:"Zoye ketgan vaqt qaytmaydi. Tiriklikning asosi — aql, davomiyligi — samarali mehnat."},
   {t:"O‘ziga baho",e:"🪞",k:["oyna qiyosi","xolislik","o‘z portreti"],x:"O‘ziga noxolis baho qiyshiq oyna kabi noto‘g‘ri aks beradi."},
@@ -64,7 +64,7 @@ T11.push(
  {t:"tf",q:"Ajdodlarimiz farzandlariga nasl-nasabini o‘rgatishga e’tibor bermagan.",a:false,e:"Aksincha, ular farzandlarga ota-bobolar nasabini o‘rgatganlar."},
  {t:"f",q:"Katta hayotda qoqilmaslik uchun vaqtingizni qanday rejalashtirasiz va qaysi fazilatlarni shakllantirasiz?",e:"Kun tartibi, maqsad va reja; ilm olish, mehnat; diqqat, intizom, qat’iy iroda, rostgo‘ylik va yaxshilikka intilish."}]},
 
-{id:"m4",n:"5-mavzu",t:"Oila mas’uliyati, sha’ni va qadri",b:1,
+{id:"m4",img:["../xarita-img/tarbiya-11-m4"],n:"5-mavzu",t:"Oila mas’uliyati, sha’ni va qadri",b:1,
  map:{c:"Oila mas’uliyati, sha’ni va qadri",br:[
   {t:"Mo‘jaz Vatan",e:"🏠",k:["ilk tushunchalar","ma’naviyat","avlodlar kamoli"],x:"Dunyoqarash, e’tiqod va eng pok tuyg‘ular oila bag‘rida shakllanadi."},
   {t:"Tabiatdagi buvilar",e:"🐘",k:["odamlar","kitlar","fillar"],x:"Filchalar 5 yoshgacha buvilari bilan yuradi, katta fillar ularga yashash qoidalarini o‘rgatadi."},
@@ -85,7 +85,7 @@ T11.push(
  {t:"tf",q:"Ota «ona qizim» deb murojaat qilishi farzandning ulug‘ ishlaridan suyunishi bilan bog‘liq.",a:true,e:"Farzandining ulug‘ ishini ko‘rgan ota o‘g‘lini «ota o‘g‘il», qizini «ona qizim» deb suyadi."},
  {t:"f",q:"Oilangiz baxtli va mustahkam bo‘lishi uchun sizning zimmangizda qanday mas’uliyat bor?",e:"Ota-onani hurmat qilish, uka-singillarga g‘amxo‘rlik, uy ishlariga yordam, rostgo‘ylik, oila sha’nini asrash."}]},
 
-{id:"m5",n:"6-mavzu",t:"Ibrat maskani",b:2,
+{id:"m5",img:["../xarita-img/tarbiya-11-m5"],n:"6-mavzu",t:"Ibrat maskani",b:2,
  map:{c:"Ibrat maskani",br:[
   {t:"Mahalla kuchi",e:"🏘️",k:["tarbiya","jipslik","issiq-sovuq"],x:"Mahalla aholini jipslashtiradi, poklik va xolislikni qaror toptiradi, odamlar bir-biridan xabar oladi."},
   {t:"Isomjon bobo o‘giti",e:"👴",k:["qizlarni tanish","qadrdonlik","inson insonga kerak"],x:"Bobo qizlarni ajdodlariga o‘xshatib taniydi: mahalladoshlar qarindoshdek bo‘lib ketadi."},
@@ -106,7 +106,7 @@ T11.push(
  {t:"tf",q:"Ashraf aka hasharda oilasi bilan eng faol qatnashdi.",a:false,e:"U mardikor yollashni, pulini berib qo‘yishni taklif qildi."},
  {t:"f",q:"Mahallangiz obod bo‘lishi uchun o‘zingiz bajara oladigan ikki-uch ishni va rejangizni yozing.",e:"Hasharda qatnashish, ko‘chat ekib parvarishlash, keksalarga yordam, ozodalikni saqlash; har biriga vaqt va sheriklar belgilanadi."}]},
 
-{id:"m6",n:"7-mavzu",t:"Bag‘rikenglik",b:2,
+{id:"m6",img:["../xarita-img/tarbiya-11-m6"],n:"7-mavzu",t:"Bag‘rikenglik",b:2,
  map:{c:"Bag‘rikenglik",br:[
   {t:"Davlat bag‘rikengligi",e:"🕊️",k:["yetti tilda ta’lim","64 bola","do‘stlik"],x:"O‘zbekistonda ta’lim yetti tilda olib boriladi; 2019-yilda Yaqin Sharqdan 64 bola olib kelindi."},
   {t:"Uch non rivoyati",e:"🍞",k:["qarz uzish","qarzga berish","burch"],x:"Bir non ota-onaga (qarz uzish), biri farzandlarga (qarzga), biri o‘ziga."},
@@ -127,7 +127,7 @@ T11.push(
  {t:"tf",q:"XIX asrda Rossiyadan majburan ko‘chirilgan dehqonlarga mahalliy aholi yordam bermagan.",a:false,e:"Iyeromonax Xariton guvohligicha, mahalliy aholi ularga rahmdillik qilgan."},
  {t:"f",q:"Bag‘rikeng inson qanday bo‘ladi? Kundalik hayotingizdan misol keltiring.",e:"O‘zga millat, din va fikrni hurmat qiladi, kechirimli va oqibatli bo‘ladi; masalan, boshqa millatli sinfdoshga yordam beradi, nizoni murosa bilan hal qiladi."}]},
 
-{id:"m7",n:"8–9-mavzu",t:"Ksenofobiya",b:2,
+{id:"m7",img:["../xarita-img/tarbiya-11-m7"],n:"8–9-mavzu",t:"Ksenofobiya",b:2,
  map:{c:"Ksenofobiya",br:[
   {t:"Tushuncha",e:"😨",k:["ksenos — begona","fobos — qo‘rquv","hadik"],x:"Ksenofobiya — begona, notanish narsa yoki shaxsdan haddan ortiq qo‘rqish va nafratlanish."},
   {t:"Yangilikdan qo‘rqish",e:"🔭",k:["Kopernik","Galiley","kartoshka"],x:"Olimlar ixtirolari shubha bilan kutilgan; XXI asrda qo‘rquv obyekti o‘zgardi, xolos."},
@@ -148,7 +148,7 @@ T11.push(
  {t:"tf",q:"XXI asrda odamlarda yangilikdan qo‘rqish hissi butunlay yo‘qoldi.",a:false,e:"Qo‘rquv yo‘qolmadi, faqat uning obyekti o‘zgardi."},
  {t:"f",q:"Ksenofobiyani yengish uchun nima qilish kerak? Ikki-uch taklif bering.",e:"Begona narsani bilib o‘rganish, ishonchli manbalardan foydalanish, muloqot va bag‘rikenglik, kamsitishga yo‘l qo‘ymaslik."}]},
 
-{id:"m8",n:"10–11-mavzu",t:"Missionerlik – yoshlar kelajagiga tahdid",b:2,
+{id:"m8",img:["../xarita-img/tarbiya-11-m8"],n:"10–11-mavzu",t:"Missionerlik – yoshlar kelajagiga tahdid",b:2,
  map:{c:"Missionerlik – yoshlar kelajagiga tahdid",br:[
   {t:"Tushunchalar",e:"🎯",k:["missionerlik","prozelitizm","majburan singdirish"],x:"Missionerlik — odamni o‘z diniga kiritish uchun mafkuraviy ta’sir; prozelitizm — boshqa konfessiyaga o‘tkazishga qaratilgan shakli."},
   {t:"«10/40 oyna»",e:"🗺️",k:["parallellar","resurslar","mojarolar"],x:"Missionerlar e’tibori boy resursli, aholisi asosan islom, budda, hind va konfutsiy dinidagi hududga qaratilgan."},
@@ -169,7 +169,7 @@ T11.push(
  {t:"tf",q:"Matluba hikoyasida u ota-onasining so‘zi bilan darhol yo‘lidan qaytdi.",a:false,e:"U qaytmadi, hatto ota-onasini ham qo‘shilishga chaqirdi."},
  {t:"f",q:"Missionerlar ta’siriga tushib qolmaslik uchun o‘zingiz va yaqinlaringizga qanday maslahat berasiz?",e:"Shubhali yordam va kurslarni tekshirish, axborotni tahlil qilish, diniy bilimni ishonchli manbadan olish, kattalar va mas’ullar bilan maslahatlashish."}]},
 
-{id:"m9",n:"12–13-mavzu",t:"Kibermakonda axborot iste’moli madaniyati",b:2,
+{id:"m9",img:["../xarita-img/tarbiya-11-m9"],n:"12–13-mavzu",t:"Kibermakonda axborot iste’moli madaniyati",b:2,
  map:{c:"Kibermakonda axborot iste’moli madaniyati",br:[
   {t:"Axborot",e:"📡",k:["sezgi a’zolari","tarmoqlar","kino"],x:"Axborot turli shaklda uzatiladi; kinematografiya eng intensiv usulga aylangan va dunyoqarashga ta’sir qiladi."},
   {t:"Yashirin ta’sir",e:"🎬",k:["seriallar","multfilmlar","begona g‘oyalar"],x:"Film va seriallar orqali g‘oyalar ochiq yoki yashirin singdirilishi mumkin."},
@@ -190,7 +190,7 @@ T11.push(
  {t:"tf",q:"Seriallar va multfilmlardagi axborot bolalarning hayot tarziga ta’sir etishi mumkin.",a:true,e:"Odobga zid odatlar ularning hayot tarziga aylanib qolishi mumkin."},
  {t:"f",q:"Internetda notanish kishidan shubhali da’vat kelsa, qanday yo‘l tutasiz? Nima uchun?",e:"Javob bermaslik va bloklash, havolalarni ochmaslik, kattalarga yoki tegishli organga xabar berish, ma’lumotni rasmiy manbadan tekshirish."}]},
 
-{id:"m10",n:"14–15-mavzu",t:"Dunyo dinlarida tinchlik g‘oyasi",b:2,
+{id:"m10",img:["../xarita-img/tarbiya-11-m10"],n:"14–15-mavzu",t:"Dunyo dinlarida tinchlik g‘oyasi",b:2,
  map:{c:"Dunyo dinlarida tinchlik g‘oyasi",br:[
   {t:"Umumiy g‘oya",e:"☮️",k:["tinchlik","insonparvarlik","urushga qarshi"],x:"Hech qaysi din nohaq qon to‘kish, urush va buzg‘unchilikni targ‘ib qilmaydi."},
   {t:"Budda va Iso ta’limoti",e:"🛐",k:["tirik jonga ozor bermaslik","yaxshilik","ezgulik"],x:"Buddaviylik va xristianlik yomonlik qilmaslikka chaqiradi."},
@@ -211,7 +211,7 @@ T11.push(
  {t:"tf",q:"Fuqarolik va siyosiy huquqlar paktiga ko‘ra, urushni targ‘ib qilish qonun bilan taqiqlanishi kerak.",a:true,e:"20-moddada urush va adovat targ‘ibini taqiqlash belgilangan."},
  {t:"f",q:"«Din terror emas, terror din emas» degan fikrni o‘z so‘zlaringiz bilan izohlang.",e:"Dinlar tinchlik va ezgulikka chaqiradi; terrorchilar dinni niqob qiladi, ularning qilmishi din ta’limotiga zid."}]},
 
-{id:"m11",n:"16–17-mavzu",t:"Tuyg‘ularning xilmaxilligi",b:3,
+{id:"m11",img:["../xarita-img/tarbiya-11-m11"],n:"16–17-mavzu",t:"Tuyg‘ularning xilmaxilligi",b:3,
  map:{c:"Tuyg‘ularning xilmaxilligi",br:[
   {t:"O‘spirinlik",e:"🌱",k:["nozik davr","orzu va hadik","iroda"],x:"Katta hayot bo‘sag‘asida qat’iylik, shijoat, andisha, oriyat va ijodkorlik zarur."},
   {t:"Nozik tuyg‘ular",e:"💞",k:["muhabbat","sadoqat","vafo"],x:"Do‘stlik, ishonch, muhabbat, sadoqat va vafo — insonga xos nozik tuyg‘ular."},
@@ -232,7 +232,7 @@ T11.push(
  {t:"tf",q:"Ali ibn Abu Tolib baxil bilan do‘stlashishni tavsiya qiladi.",a:false,e:"Aksincha, undan saqlanishni uqtiradi: u eng kerakli narsani sendan uzoq qiladi."},
  {t:"f",q:"Haqiqiy do‘stlikda qaysi tuyg‘u va fazilatlar muhim? Fikringizni misol bilan yozing.",e:"Ishonch, sadoqat, vafo, hurmat, rostgo‘ylik; do‘st qiyin paytda yonda turadi va to‘g‘ri yo‘lga undaydi."}]},
 
-{id:"m12",n:"18-mavzu",t:"Nafosat va ma’naviyat",b:3,
+{id:"m12",img:["../xarita-img/tarbiya-11-m12"],n:"18-mavzu",t:"Nafosat va ma’naviyat",b:3,
  map:{c:"Nafosat va ma’naviyat",br:[
   {t:"Nafosat tushunchasi",e:"🌸",k:["go‘zallik","mukammallik","mutanosiblik"],x:"Nafosat — narsa va hodisalar ko‘rinishidagi mukammallik, mutanosiblik; inson aqli, ko‘rinishi, nutqi va fazilatlari uyg‘unligi."},
   {t:"Haqiqiy va soxta",e:"✨",k:["ichki dunyo","tabiiy go‘zallik","ijtimoiy mazmun"],x:"Yuksak fazilat va xalqchil g‘oyani jamlagan nafosatgina haqiqiy."},
@@ -253,7 +253,7 @@ T11.push(
  {t:"tf",q:"Ma’ruzada bosh g‘oya iloji boricha mavhum va murakkab tilda berilishi kerak.",a:false,e:"Bosh g‘oya ochiq, sodda va ravon bayon qilinadi."},
  {t:"f",q:"Nafosat va ma’naviyat qanday bog‘liq? O‘zingiz bilgan misol bilan tushuntiring.",e:"Tashqi go‘zallik ichki fazilatlar bilan uyg‘unlashsa haqiqiy bo‘ladi: shirin so‘z, odob, orastalik, hunarmandning didli ishi."}]},
 
-{id:"m13",n:"19–20-mavzu",t:"Surat va siyrat",b:3,
+{id:"m13",img:["../xarita-img/tarbiya-11-m13"],n:"19–20-mavzu",t:"Surat va siyrat",b:3,
  map:{c:"Surat va siyrat",br:[
   {t:"Imij",e:"🪪",k:["qiyofa","ta’sir","image"],x:"Imij — odamlarga hissiy-ruhiy ta’sir ko‘rsatish uchun shakllantiriladigan qiyofa."},
   {t:"Jamoa imiji",e:"🏢",k:["har bir a’zo","o‘quv-seminar","brend"],x:"Jamoa imijini yaratish har bir a’zo zimmasida; tashkilotga ham brend kerak."},
@@ -274,7 +274,7 @@ T11.push(
  {t:"tf",q:"Imij faqat insonlarga kerak, tashkilotlarga uning ahamiyati yo‘q.",a:false,e:"Tashkilot va firmalar ham bozorda o‘rin olish uchun o‘z imijiga muhtoj."},
  {t:"f",q:"«Mening imijim» mavzusida: odamlar sizni qanday tanishini xohlaysiz va buning uchun nima qilasiz?",e:"Bilimli, odobli, ozoda ko‘rinish; muomala va nutq ustida ishlash; so‘z va ish birligi, aslidek ko‘rinish."}]},
 
-{id:"m14",n:"21–22-mavzu",t:"Etiket",b:3,
+{id:"m14",img:["../xarita-img/tarbiya-11-m14"],n:"21–22-mavzu",t:"Etiket",b:3,
  map:{c:"Etiket",br:[
   {t:"Mohiyat",e:"📏",k:["o‘zini tutish","muloqot","subordinatsiya"],x:"Etiket — o‘zini tutish qoidalari; muloqot elementlari: salomlashish, tanishuv, murojaat, subordinatsiya."},
   {t:"Salomlashish",e:"👋",k:["tabassum","qo‘l berish","kattaga hurmat"],x:"Kichiklar kattalarga salom beradi, qo‘lni qattiq qismaslik kerak."},
@@ -295,7 +295,7 @@ T11.push(
  {t:"tf",q:"Og‘izda luqma bo‘lganda gapirmagan ma’qul.",a:true,e:"Bu dasturxon odobi qoidalaridan."},
  {t:"f",q:"Maktabda yoki mehmondorchilikda amal qiladigan uchta etiket qoidangizni yozib, ahamiyatini tushuntiring.",e:"Kattalarga salom berish, past ovozda gapirish, dasturxonda o‘z oldidan olish; bu hurmat va o‘zaro qulaylikni ta’minlaydi."}]},
 
-{id:"m15",n:"23–24-mavzu",t:"Renessans poydevori",b:4,
+{id:"m15",img:["../xarita-img/tarbiya-11-m15"],n:"23–24-mavzu",t:"Renessans poydevori",b:4,
  map:{c:"Renessans poydevori",br:[
   {t:"Sharq uyg‘onishi",e:"🏛️",k:["IX–XII asrlar","Ma’mun akademiyasi","Temuriylar"],x:"Ikki Uyg‘onish davri allomalari ilmi Yevropa Renessansiga katta ta’sir ko‘rsatdi."},
   {t:"To‘rt ustun",e:"🧱",k:["tarbiyachi","muallim","professor va ziyolilar"],x:"Yangi Renessans ustunlari — pedagog va ziyolilar; ota-onalar beshinchi ustun."},
@@ -316,7 +316,7 @@ T11.push(
  {t:"tf",q:"Aflotun ilm olishda yeb-ichishga chiroq moyidan ko‘proq pul sarflaganini aytgan.",a:false,e:"Aksincha, chiroq moyiga yeb-ichishdan ko‘proq xarajat qilgan."},
  {t:"f",q:"Uchinchi Renessans poydevoriga siz qanday hissa qo‘shmoqchisiz? Rejangizni yozing.",e:"Chuqur bilim va kasb egallash, kitob o‘qish, chet tili va innovatsion g‘oyalar, allomalar merosini o‘rganish."}]},
 
-{id:"m16",n:"25–26-mavzu",t:"Halollik vaksinasi",b:4,
+{id:"m16",img:["../xarita-img/tarbiya-11-m16"],n:"25–26-mavzu",t:"Halollik vaksinasi",b:4,
  map:{c:"Halollik vaksinasi",br:[
   {t:"Halollik",e:"💉",k:["poklik","baraka","xotirjamlik"],x:"Halol insonning dili va yo‘li to‘g‘ri, darajasi ulug‘ bo‘ladi."},
   {t:"Kasb mas’uliyati",e:"💼",k:["Azizbek","Zarifa","sotuvchi"],x:"Keyslar ish vaqtini behuda o‘tkazish, mas’uliyat va insofsizlik haqida o‘ylatadi."},
@@ -337,7 +337,7 @@ T11.push(
  {t:"tf",q:"Darslikka ko‘ra, halollik bor joyda haromning yo‘li bekiladi.",a:true,e:"Barcha ezguliklarning boshi halollikdir."},
  {t:"f",q:"Do‘kondor xarid pulini shaxsiy kartasiga o‘tkazishni so‘rasa, nima qilasiz? Javobingizni halollik bilan asoslang.",e:"Rasmiy to‘lov va chek talab qilish: aks holda soliq yashirilishi mumkin; bu davlat va jamiyat haqiga daxl qiladi."}]},
 
-{id:"m17",n:"27–28-mavzu",t:"Havas qil va oldinga intil",b:4,
+{id:"m17",img:["../xarita-img/tarbiya-11-m17"],n:"27–28-mavzu",t:"Havas qil va oldinga intil",b:4,
  map:{c:"Havas qil va oldinga intil",br:[
   {t:"Hasad balosi",e:"🐍",k:["ko‘hna xastalik","g‘araz","kasalliklar"],x:"Hasadgo‘y zimdan ish ko‘radi; hasad o‘z egasining salomatligiga zarar beradi."},
   {t:"Arastu oynasi",e:"🪞",k:["zahri qotil nazar","o‘z aksi","halokat"],x:"Yomon nazar oyna orqali o‘ziga qaytdi."},
@@ -358,7 +358,7 @@ T11.push(
  {t:"tf",q:"Bahodir Jalolov Tokio–2020 Olimpiadasida boks bo‘yicha oltin medal olgan.",a:true,e:"U 2019-yilda jahon chempioni ham bo‘lgan."},
  {t:"f",q:"Havas bilan hasadning farqi nimada? Hayotdan misol keltiring.",e:"Havas ibrat olib, mehnat bilan intilishga undaydi; hasad boshqaning yutug‘ini ko‘rolmay, zarar istaydi."}]},
 
-{id:"m18",n:"29-mavzu",t:"Mehnatidan qadr topganlar",b:4,
+{id:"m18",img:["../xarita-img/tarbiya-11-m18"],n:"29-mavzu",t:"Mehnatidan qadr topganlar",b:4,
  map:{c:"Mehnatidan qadr topganlar",br:[
   {t:"Ro‘za Kuziyeva",e:"🏋️",k:["paurlifting","kumush medal","cheksiz imkoniyat"],x:"Nogironligiga qaramay Tokio–2020 paralimpiadasida kumush medal oldi."},
   {t:"Bukilmas iroda",e:"🎨",k:["Mavluda","Gulshoda","hunar va biznes"],x:"Mavluda rassomlik va gilamchilikni egalladi, Gulshoda tikuvchilik bilan biznes boshladi."},
@@ -379,7 +379,7 @@ T11.push(
  {t:"tf",q:"Ro‘za Kuziyeva o‘z imkoniyatini cheklangan deb hisoblaydi.",a:false,e:"Uning so‘zicha, imkoniyatlari cheksiz."},
  {t:"f",q:"Mavzu qahramonlarini qaysi umumiy fazilatlar birlashtiradi? Ulardan qanday saboq oldingiz?",e:"Mustahkam iroda, tinimsiz mehnat, o‘qish, maqsadga sadoqat; qiyinchilik to‘siq emasligi."}]},
 
-{id:"m19",n:"30-mavzu",t:"Men tanlagan yo‘l",b:4,
+{id:"m19",img:["../xarita-img/tarbiya-11-m19"],n:"30-mavzu",t:"Men tanlagan yo‘l",b:4,
  map:{c:"Men tanlagan yo‘l",br:[
   {t:"Yo‘l tanlash",e:"🧭",k:["maqsad","orzu","fazilat"],x:"11 yillik tarbiya mustaqil hayotda maqsad va yo‘l tanlashga tayanch bo‘ladi."},
   {t:"Bugungi jasorat",e:"🦁",k:["g‘oyaviy xurujga qarshilik","halol yashash","daxldorlik"],x:"Halol yashash va Vatan taqdiriga daxldor bo‘lishning o‘zi katta jasorat."},

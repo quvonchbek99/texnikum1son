@@ -1,6 +1,6 @@
 window.T8 = window.T8 || [];
 T8.push(
-{id:"m1",n:"1-mavzu",t:"Iftixorimsan – jannatmakon O‘zbekiston!",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-8-m1"],n:"1-mavzu",t:"Iftixorimsan – jannatmakon O‘zbekiston!",b:1,
  map:{c:"Jannatmakon O‘zbekiston",br:[
   {t:"Vatan tuyg‘usi",e:"🏡",k:["kindik qoni","ona va Vatan","yuksak jasorat"],x:"Inson ulg‘aygan sari o‘z Vatanida kerakligini, uning bir bo‘lagi ekanini his qiladi va Vatanini onasidek yaxshi ko‘radi."},
   {t:"Haqiqiy vatanparvar",e:"🛡️",k:["shaxsiy daxldorlik","el-yurt ravnaqi","faollik"],x:"Donishmand: vatanparvar — Vatan qudrati, el-yurt ravnaqi va yosh avlod kamoloti yo‘lida shaxsiy daxldorlikni his etgan, faol inson."},
@@ -21,7 +21,7 @@ T8.push(
  {t:"tf",q:"Yoshlarning kelajagi butun bir millatning shirin tashvishi deb ta’riflanadi.",a:true,e:"Darslikdagi matnda aynan shunday fikr aytilgan."},
  {t:"f",q:"Nima uchun Vatan onaga qiyoslanadi? O‘z fikringizni 2 ta dalil bilan yozing.",e:"Masalan: Vatan ham ona kabi qadrli va yagona; uni sevib, ko‘z qorachig‘idek ardoqlash unga munosib farzand bo‘lishni anglatadi."}]},
 
-{id:"m2",n:"2-mavzu",t:"Millatlararo hamjihatlik",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-8-m2"],n:"2-mavzu",t:"Millatlararo hamjihatlik",b:1,
  map:{c:"Millatlararo hamjihatlik",br:[
   {t:"Bag‘rikenglik",e:"🤝",k:["ahil yashash","bir diyor farzandlari","teng huquq"],x:"O‘zbek, qoraqalpoq, rus, qozoq yoki boshqa millat vakili bo‘lsin — barchasi bir diyor farzandlari."},
   {t:"Dinlar totuvligi",e:"🕊️",k:["16 ta konfessiya","an’analar","sharoit"],x:"Respublikamizda 16 ta diniy konfessiya vakillari ahil-inoq yashaydi; ularga an’analarini bajarish uchun sharoit yaratiladi."},
@@ -42,7 +42,7 @@ T8.push(
  {t:"tf",q:"Milliy madaniy markazlar yosh avlodni millatlararo bag‘rikenglik ruhida tarbiyalashga hissa qo‘shadi.",a:true,e:"Markazlar qadriyat va an’analarni asraydi hamda yoshlarni bag‘rikenglikda tarbiyalaydi."},
  {t:"f",q:"Bag‘rikeng inson bo‘lish uchun nima qilish kerak? Misol keltiring.",e:"Masalan: boshqa millat va din vakillarining qadriyatlarini hurmat qilish, ahil va do‘stona munosabatda bo‘lish."}]},
 
-{id:"m3",n:"3-mavzu",t:"Har bir farzand – Vatan himoyachisi",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-8-m3"],n:"3-mavzu",t:"Har bir farzand – Vatan himoyachisi",b:1,
  map:{c:"Vatan himoyachisi",br:[
   {t:"Barkamol avlod",e:"💪",k:["jismoniy tarbiya","mehnat","toza havo"],x:"Jismoniy tarbiya, aqliy va jismoniy mehnat, ertalabki sayr yoshlarni kuchli, mehnatsevar va mustaqil fikrli qiladi."},
   {t:"Sharafli vazifa",e:"🎖️",k:["Vatan himoyasi","qutlug‘ ne’mat","muqaddas tuproq"],x:"Sharafli vazifalar ichida Vatanni himoya qilish eng sharaflisidir. Vatan — insonga ato etilgan eng qutlug‘ ne’mat."},
@@ -63,7 +63,7 @@ T8.push(
  {t:"tf",q:"Jaloliddin Manguberdi ordeni Vatan himoyasida jasorat ko‘rsatgan qo‘mondonlik tarkibidagi harbiylarga beriladi.",a:true,e:"Orden yuksak harbiy mahorat va jasorat ko‘rsatgan qo‘mondonlik tarkibiga kiruvchi harbiylarga beriladi."},
  {t:"f",q:"Siz hozir o‘quvchi sifatida Vatan himoyasiga qanday tayyorlana olasiz?",e:"Masalan: sog‘liqni mustahkamlash, sport bilan shug‘ullanish, bilim olish, iroda va intizomni tarbiyalash, qoidalarga rioya qilish."}]},
 
-{id:"m4",n:"4-mavzu",t:"Hayotda o‘z istaklarimizni anglash",b:2,
+{id:"m4",img:["../xarita-img/tarbiya-8-m4"],n:"4-mavzu",t:"Hayotda o‘z istaklarimizni anglash",b:2,
  map:{c:"Istaklarni anglash",br:[
   {t:"Xohishlar",e:"💭",k:["son-sanoqsiz","aniq ko‘rish","kelajak"],x:"Xohishlar juda ko‘p. Ularni aniq ko‘ra olsak, yaxshi istaklarga erishish mumkin. Xohishlar hozir va ertaga kim bo‘lishimizni belgilaydi."},
   {t:"Kelajakni tasavvur",e:"🔭",k:["20 yildan keyin","uy va kasb","oila"],x:"Xohishlarni anglashning eng yaxshi yo‘li — o‘zingizni kelajakda tasavvur qilish."},
@@ -84,7 +84,7 @@ T8.push(
  {t:"tf",q:"Sevimli mashg‘ulotingiz orqali siz muvaffaqiyatga qisman allaqachon erishgan bo‘lasiz.",a:true,e:"Darslik: sevimli mashg‘ulot orqali 10 foizga bo‘lsa ham muvaffaqiyatga erishgansiz."},
  {t:"f",q:"Bitta maqsadingizni yozing: unga erishish uchun ishni nimadan boshlaysiz va nimadan voz kechasiz?",e:"Javobda aniq maqsad, imkoniyat, birinchi qadam, voz kechiladigan narsa va kerakli yordam ko‘rsatilsin."}]},
 
-{id:"m5",n:"5-mavzu",t:"Qat’iy fe’l-atvorning muhimligi",b:2,
+{id:"m5",img:["../xarita-img/tarbiya-8-m5"],n:"5-mavzu",t:"Qat’iy fe’l-atvorning muhimligi",b:2,
  map:{c:"Qat’iy fe’l-atvor",br:[
   {t:"Maqsad sharti",e:"🎯",k:["qattiq xohish","iroda","mas’uliyat"],x:"Qattiq xohish, mustahkam e’tiqod, qat’iy iroda, mas’uliyat va oliy maqsad bilan astoydil harakat qilgan inson maqsadiga erishadi."},
   {t:"Mustahkam poydevor",e:"🗼",k:["Minorai Kalon","47,5 metr","asos"],x:"Minorai Kalon mustahkam poydevori tufayli asrlar osha turibdi. Inson umri va muvaffaqiyatining asosi — fe’l-atvor."},
@@ -105,7 +105,7 @@ T8.push(
  {t:"tf",q:"Qattiq xohish, iroda, mas’uliyat va oliy maqsad bilan astoydil harakat qilgan inson maqsadiga erisha oladi.",a:true,e:"Darslikda aynan shunday ta’kidlanadi."},
  {t:"f",q:"Muvaffaqiyat uchun o‘zingizda qaysi 2 ta fazilatni shakllantirmoqchisiz va nega?",e:"Masalan: sabr-matonat va qat’iyat — qiyinchilikda to‘xtab qolmaslikka yordam beradi."}]},
 
-{id:"m6",n:"6-mavzu",t:"Qiyin vaziyatda hissiyotlarni boshqarish",b:2,
+{id:"m6",img:["../xarita-img/tarbiya-8-m6"],n:"6-mavzu",t:"Qiyin vaziyatda hissiyotlarni boshqarish",b:2,
  map:{c:"Hissiyotlarni boshqarish",br:[
   {t:"Hissiyot — quvvat",e:"⚡",k:["ichki kuch","to‘g‘ri yo‘naltirish","tashabbus"],x:"Hissiyot — quvvat. To‘g‘ri yo‘naltirilsa yutuq yaratadi, noto‘g‘ri ishlatilsa buzg‘unchilik va yo‘qotishga olib keladi."},
   {t:"Irodali shoir",e:"✒️",k:["«O‘zbegim»","5 yil ishsizlik","«Faust»"],x:"Erkin Vohidov «O‘zbegim» qasidasi tufayli tazyiqqa uchradi, ammo irodasi sinmay «Faust»ni tarjima qildi."},
@@ -126,7 +126,7 @@ T8.push(
  {t:"tf",q:"O‘tkir Hoshimov o‘z ildizini inkor qilgan daraxt qurib qolishini yozgan.",a:true,e:"Nuqul o‘tmishidan noliydigan odam kelajagini barbod qilishi mumkin."},
  {t:"f",q:"Jahlingiz chiqqanda o‘zingizni qanday tinchlantirasiz? Mavzudagi maslahatlardan foydalaning.",e:"Masalan: darhol javob bermaslik, chuqur nafas olish, yaxshi voqeani eslash, ijobiy javob qaytarish."}]},
 
-{id:"m7",n:"7-mavzu",t:"Hayot – ulug‘ ne’mat",b:2,
+{id:"m7",img:["../xarita-img/tarbiya-8-m7"],n:"7-mavzu",t:"Hayot – ulug‘ ne’mat",b:2,
  map:{c:"Hayot — omonat",br:[
   {t:"Qadrli omonat",e:"🎁",k:["imkoniyat","xiyonat qoralanadi","barcha dinlar"],x:"Hayot — insonga berilgan eng qadrli omonat va imkoniyat. Bu omonatga xiyonat barcha dinlarda qoralanadi."},
   {t:"Giyohvandlik",e:"⛔",k:["qabih yo‘l","200 mingdan ortiq","yomonliklar boshi"],x:"Qiyinchilikka sabri yetmagan ba’zilar qabih yo‘lni tanlaydi. Giyohvandlikdan har yili 200 mingdan ortiq odam o‘ladi."},
@@ -147,7 +147,7 @@ T8.push(
  {t:"tf",q:"«UMR» izohiga ko‘ra, mas’uliyat — hayot yuklagan vazifadan qochishdir.",a:false,e:"Aksincha, uni zimmaga olib, sharaf bilan ado etishdir."},
  {t:"f",q:"Hayot omonatiga xiyonat qilmaslik uchun nima qilish kerak?",e:"Masalan: zararli odatlardan saqlanish, maqsad qo‘yib mehnat qilish, vaqtni behuda sarflamaslik, sinovlarga sabr qilish."}]},
 
-{id:"m8",n:"8-mavzu",t:"Tushkunlik va besaranjomlikni boshqarish",b:3,
+{id:"m8",img:["../xarita-img/tarbiya-8-m8"],n:"8-mavzu",t:"Tushkunlik va besaranjomlikni boshqarish",b:3,
  map:{c:"Tushkunlikni yengish",br:[
   {t:"Otabek sinovi",e:"🍅",k:["issiqxona","bo‘ron","ona dalda"],x:"Bo‘ron issiqxonaga zarar yetkazdi. Onasi haj uchun yig‘gan pulini berib, «faqat oldinga intil», dedi."},
   {t:"Malika xulosasi",e:"🥈",k:["kumush medal","shoshqaloqlik","yangi maqsad"],x:"Malika bir vergul xatosi bilan kumush oldi, tushkunlikdan so‘ng keyingi yili g‘olib bo‘lishga ahd qildi."},
@@ -168,7 +168,7 @@ T8.push(
  {t:"tf",q:"Tuya hikoyatidan xulosa: qiyinchilik kelajakda yuqoriroq darajaga ko‘tarilishga yordam berishi mumkin.",a:true,e:"Muammo — otilgan tosh; shu toshlar yordamida yuksalish mumkin."},
  {t:"f",q:"Tushkunlikka tushgan do‘stingizga 3 ta maslahat yozing.",e:"Masalan: xotirjam bo‘l, imkoniyatingni chamala, reja tuz, sabrli bo‘l, xatodan xulosa chiqarib oldinga intil."}]},
 
-{id:"m9",n:"9-mavzu",t:"Mashaqqatlarni yengib o‘tish",b:3,
+{id:"m9",img:["../xarita-img/tarbiya-8-m9"],n:"9-mavzu",t:"Mashaqqatlarni yengib o‘tish",b:3,
  map:{c:"Mashaqqatlarni yengish",br:[
   {t:"Pavel Durov",e:"📱",k:["Telegram","sodda turmush","yaratuvchanlik"],x:"Durov sodda yashaydi, mol-dunyo o‘tkinchi, hayotning bosh ehtiyoji — yaratuvchanlik deb biladi."},
   {t:"Pul quli bo‘lmaslik",e:"⛓️",k:["badnafslik","isrofgarchilik","erkinlik"],x:"Pulning quliga aylanib qolish — o‘z hayotiga egalik qila olmaslikdir."},
@@ -189,7 +189,7 @@ T8.push(
  {t:"tf",q:"Darslikka ko‘ra, mustahkam iroda va imon-e’tiqod mashaqqatni yengish uchun asosdir.",a:true,e:"Bu fazilatlar inson salohiyatini ro‘yobga chiqarishga zamin yaratadi."},
  {t:"f",q:"Sheval hayotidan qanday saboq oldingiz? Uni o‘z hayotingizga bog‘lang.",e:"Kuchli xohish, qat’iyat va tinimsiz mehnat bilan masxara va qiyinchilikka qaramay orzuga erishish mumkin."}]},
 
-{id:"m10",n:"10-mavzu",t:"Tanqid va tanqidiy fikrlashning muhimligi",b:3,
+{id:"m10",img:["../xarita-img/tarbiya-8-m10"],n:"10-mavzu",t:"Tanqid va tanqidiy fikrlashning muhimligi",b:3,
  map:{c:"Tanqidiy fikrlash",br:[
   {t:"Nega kerak",e:"🧠",k:["bilim va xotira","muammo yechimi","ko‘nikma"],x:"Ko‘p bilim va kuchli xotira ham tanqidiy fikrlashsiz ayrim muammolarni hal qilishga yetmaydi."},
   {t:"Tekshirish",e:"🔍",k:["aniqlik","baholash","manbalar"],x:"Ma’lumot aniqligini o‘rganish, tekshirish, baholash va ishonchli manbalarga tayanish kerak."},
@@ -210,7 +210,7 @@ T8.push(
  {t:"tf",q:"O‘z nuqtayi nazariga ega bo‘lish va uni himoya qila olish tanqidiy fikrlash bilan bog‘liq.",a:true,e:"Darslikdagi belgilar orasida shu ko‘nikma ham bor."},
  {t:"f",q:"Tanqidiy fikrlashning oddiy tanqiddan farqi nimada? Misol bilan tushuntiring.",e:"Tanqidiy fikrlash — ma’lumotni tahlil qilib, dalilini tekshirib, mustaqil asosli xulosa chiqarish; shunchaki kamchilik aytish bundan farq qiladi."}]},
 
-{id:"m11",n:"11-mavzu",t:"Fan-texnika taraqqiyoti va inson ma’naviyati",b:4,
+{id:"m11",img:["../xarita-img/tarbiya-8-m11"],n:"11-mavzu",t:"Fan-texnika taraqqiyoti va inson ma’naviyati",b:4,
  map:{c:"Taraqqiyot va ma’naviyat",br:[
   {t:"Qulaylik",e:"💻",k:["tezkor axborot","unumdorlik","masofa"],x:"Axborot texnologiyalari bilan ma’lumot tez aylanadi, mehnat unumdorligi oshadi, masofa chegarasi yo‘qoladi."},
   {t:"Yo‘qotishlar",e:"📵",k:["tobelik","diqqat bo‘linishi","salomatlik"],x:"Tobelik kuchayadi, diqqat bo‘linadi, yuzma-yuz muloqot qadri kamayadi, sog‘liqqa putur yetadi."},
@@ -231,7 +231,7 @@ T8.push(
  {t:"tf",q:"Xorazm Ma’mun akademiyasida turli din va millat vakillari ilm bilan shug‘ullangan.",a:true,e:"Olimlar ahillikda ilm-fan bilan mashg‘ul bo‘lishgan."},
  {t:"f",q:"Telefondan foydalanishda ma’naviy muvozanatni saqlash uchun o‘zingizga 3 ta qoida yozing.",e:"Masalan: vaqtni cheklash, suhbat paytida telefonni chetga qo‘yish, haqorat va yolg‘on yozmaslik, ma’lumotni tekshirish."}]},
 
-{id:"m12",n:"12-mavzu",t:"Ilm va zakovat",b:4,
+{id:"m12",img:["../xarita-img/tarbiya-8-m12"],n:"12-mavzu",t:"Ilm va zakovat",b:4,
  map:{c:"Ilm va zakovat",br:[
   {t:"Allomalar kashfiyoti",e:"🧮",k:["Xorazmiy","Beruniy","Ulug‘bek"],x:"Allomalarimiz hisoblash tizimi, manfiy va irratsional sonlar, ildiz chiqarish, kvadrat tenglama usullarini topganlar."},
   {t:"Beruniy ixtirosi",e:"⚙️",k:["volvelle","g‘ildirakli tasvir","analog kompyuter"],x:"Volvelle — analog kompyuterlarning ilk qog‘oz namunasi; uning takomili Beruniy nomi bilan bog‘lanadi."},
@@ -252,7 +252,7 @@ T8.push(
  {t:"tf",q:"Mustaqillik davrida jadid bobolarimizning nomlari tiklanib, meroslari o‘rganilmoqda.",a:true,e:"Ularning orzulari ro‘yobga chiqdi, meroslari chuqur o‘rganilmoqda."},
  {t:"f",q:"Ilm inson hayotini qanday o‘zgartiradi? Zafarbek misolida tushuntiring.",e:"Tinimsiz o‘qish va intilish orqali Zafarbek yaxshi mutaxassis bo‘ldi, mas’uliyatli lavozimga erishdi, oilasi farovon yashadi."}]},
 
-{id:"m13",n:"13-mavzu",t:"Til bilishning ahamiyati",b:4,
+{id:"m13",img:["../xarita-img/tarbiya-8-m13"],n:"13-mavzu",t:"Til bilishning ahamiyati",b:4,
  map:{c:"Til — bilim kaliti",br:[
   {t:"Jahongir yo‘li",e:"🏫",k:["17 yosh","ingliz tili","Cambridge markazi"],x:"Jahongir Po‘latov 17 yoshida bolalarga ingliz tili o‘rgata boshladi, 22 yoshida biznesiga asos soldi."},
   {t:"Ali va Vali",e:"💼",k:["chet tili","maosh","IELTS 7,5"],x:"Chet tilini bilgan Ali ikki baravar ko‘p maosh oladi, Vali esa til o‘rganmaganidan afsusda."},
@@ -273,7 +273,7 @@ T8.push(
  {t:"tf",q:"Namangandagi Ibrat nomidagi maktab-internat 2017-yilda tashkil etilgan.",a:true,e:"Unda 7 ta xorijiy til o‘rganiladi."},
  {t:"f",q:"Chet tilini bilish sizga qanday imkoniyat beradi? Uni o‘rganish rejangizni yozing.",e:"Masalan: yaxshi ish, xorijda o‘qish, yangi g‘oyalar; reja — har kuni mashq, mutolaa, texnologiyalardan foydalanish."}]},
 
-{id:"m14",n:"14-mavzu",t:"Vaqt – oliy ne’mat",b:4,
+{id:"m14",img:["../xarita-img/tarbiya-8-m14"],n:"14-mavzu",t:"Vaqt – oliy ne’mat",b:4,
  map:{c:"Vaqt qadri",br:[
   {t:"Zoye ketgan umr",e:"🥀",k:["ota ranjishi","vijdon azobi","nadomat"],x:"Ota-onani ranjitib, imkoniyatni boy bergan avlod haqidagi hikoya: behuda sarflangan umr nadomat keltiradi."},
   {t:"Umr mohiyati",e:"⏳",k:["omonat","sinov","imkoniyat"],x:"Umr — omonat, sinov, imkoniyat va ne’mat. Uni sabr-toqat va sa’y-harakat bilan o‘tkazish kerak."},
@@ -294,7 +294,7 @@ T8.push(
  {t:"tf",q:"Umr omonat bo‘lgani uchun unga xiyonat qilib bo‘lmaydi.",a:true,e:"Umr — ato etilgan ishonch."},
  {t:"f",q:"Ertangi kuningiz uchun reja tuzing va ishlarni «kerak» va «nokerak»ka ajrating.",e:"Muhim ishlar (dars, yordam, sport) uchun aniq vaqt ajratilsin; behuda mashg‘ulotlar kamaytirilsin."}]},
 
-{id:"m15",n:"15-mavzu",t:"Go‘zal tarbiya tamoyillari",b:5,
+{id:"m15",img:["../xarita-img/tarbiya-8-m15"],n:"15-mavzu",t:"Go‘zal tarbiya tamoyillari",b:5,
  map:{c:"Go‘zal tarbiya",br:[
   {t:"Milliy qadriyat",e:"🤲",k:["ota-onaga hurmat","bag‘rikenglik","yordam"],x:"Kattalarga hurmat, kichiklarga izzat, muhtojlarga yordam milliy qadriyat darajasiga ko‘tarilgan."},
   {t:"Yaxshi xulqlar",e:"🌹",k:["Avloniy","matonat","hifzi lison"],x:"Avloniy yaxshi xulqlarga matonat, g‘ayrat, sabr, intizom, vijdon, vatanni suymak va boshqalarni kiritadi."},
@@ -315,7 +315,7 @@ T8.push(
  {t:"tf",q:"Jamiyat darajasi ma’lum ma’noda fuqarolarning muomala madaniyati bilan ham belgilanadi.",a:true,e:"Darslikda shunday ta’kidlangan."},
  {t:"f",q:"Oxirgi paytda qilgan yoki ko‘rgan bir yaxshilikni yozing. U qaysi fazilatga misol?",e:"Masalan: qariyaga yordam berish — mehr-oqibat va xayrixohlik; salom berish — odob."}]},
 
-{id:"m16",n:"16-mavzu",t:"Tabiat va inson",b:5,
+{id:"m16",img:["../xarita-img/tarbiya-8-m16"],n:"16-mavzu",t:"Tabiat va inson",b:5,
  map:{c:"Tabiat va inson",br:[
   {t:"Tabiatni sevish",e:"🌳",k:["vatanparvarlik","axloqiy fazilat","oila"],x:"Tabiatni sevish vatanparvarlik tarbiyasi asoslaridan biri, muhim axloqiy fazilat; u oiladan boshlanadi."},
   {t:"Oilaviy sayohat",e:"🏕️",k:["shahar tashqarisi","g‘amxo‘rlik","maktab"],x:"Shahardan tashqariga oilaviy sayohatlar tabiatni sevish va asrashni o‘rgatadigan o‘ziga xos maktab."},
@@ -336,7 +336,7 @@ T8.push(
  {t:"tf",q:"Tabiatni avaylash insonning musaffo va toza havodan nafas olishiga ko‘maklashadi.",a:true,e:"Darslikda shunday fikr bildirilgan."},
  {t:"f",q:"Tabiatni asrash uchun oilangiz bilan bajara oladigan 3 ta ishni yozing.",e:"Masalan: ko‘chat ekish, chiqindi tashlamaslik, suvni tejash, hayvonlarga g‘amxo‘rlik qilish."}]},
 
-{id:"m17",n:"17-mavzu",t:"Tejamkorlik – farovonlik garovi",b:5,
+{id:"m17",img:["../xarita-img/tarbiya-8-m17"],n:"17-mavzu",t:"Tejamkorlik – farovonlik garovi",b:5,
  map:{c:"Tejamkorlik",br:[
   {t:"Mazmuni",e:"💰",k:["haddan oshmaslik","shukronalik","farovonlik"],x:"Tejamkorlik farovon turmush garovi, haddan oshmaslik va shukronalik alomati. Isrof boy oilani ham xorlikka olib boradi."},
   {t:"Non ushog‘i",e:"🍞",k:["sarbon","rizq","hurmat"],x:"Sarbon tushib ketgan non ushog‘i joyiga bino qurdirib, rizqqa hurmat bildirishni yozdirdi."},
@@ -357,7 +357,7 @@ T8.push(
  {t:"tf",q:"Isrof har bir ishda haddan oshish deb ta’riflanadi.",a:true,e:"«Isrof – har bir ishda haddan oshishdir. Isrof ne’matning zavolidir»."},
  {t:"f",q:"Maktabda suv va elektr energiyasini tejash uchun qanday loyiha taklif qilasiz?",e:"Masalan: buzuq jo‘mraklarni tuzattirish, chiroqlarni o‘chirish navbatchiligi, tushuntiruv plakatlari."}]},
 
-{id:"m18",n:"18-mavzu",t:"Xotira va qadriyat",b:5,
+{id:"m18",img:["../xarita-img/tarbiya-8-m18"],n:"18-mavzu",t:"Xotira va qadriyat",b:5,
  map:{c:"Xotira va qadrlash",br:[
   {t:"Xotira kuni",e:"🕯️",k:["9-may","umumxalq bayrami","qahramonlar"],x:"9-may — Xotira va qadrlash kuni, umumxalq bayrami sifatida nishonlanadi."},
   {t:"Urush yo‘qotishi",e:"📊",k:["1 433 230","450 mingdan ortiq","nogironlar"],x:"Urushda O‘zbekistondan 1 433 230 kishi qatnashdi; 450 mingdan ortig‘i halok bo‘ldi, 604 052 kishi nogiron qaytdi."},

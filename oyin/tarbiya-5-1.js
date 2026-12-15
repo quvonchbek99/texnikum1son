@@ -1,7 +1,7 @@
 /* 5-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari» (2020). I–IV boblar */
 window.T5 = window.T5 || [];
 T5.push(
-{id:"m1",n:"1–2-mavzu",t:"Vatanga muhabbat",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-5-m1"],n:"1–2-mavzu",t:"Vatanga muhabbat",b:1,
  map:{c:"Vatanga muhabbat",br:[
   {t:"Vatanparvarlik",e:"❤️",k:["muhabbat","sadoqat","ona yurt"],x:"Vatanparvarlik — kishilarning ona yurtiga, o‘z oshyoniga muhabbat va sadoqatini ifodalaydigan tushuncha."},
   {t:"Namoyon bo‘lishi",e:"🏅",k:["fidokorlik","olimpiada g‘alabalari","yaxshi o‘qish"],x:"U shifokor va o‘qituvchilarning fidokorligida, sportchilarning g‘alabalarida, sizning o‘qishdagi yutuqlaringizda ko‘rinadi."},
@@ -22,7 +22,7 @@ T5.push(
  {t:"tf",q:"Vatanparvarlik Vatan ravnaqi va gullab-yashnashiga hissa qo‘shishdir.",a:true,e:"Darslikda aynan shunday xulosa berilgan."},
  {t:"f",q:"Siz vatanparvarligingizni qanday ishlar bilan ko‘rsata olasiz? 2–3 misol keltiring.",e:"Masalan: a’lo o‘qish, maktab mulkini asrash, daraxt ekish, ko‘chani toza tutish."}]},
 
-{id:"m2",n:"3–4-mavzu",t:"Biz o‘z xatti-harakatlarimiz uchun javobgarmiz",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-5-m2"],n:"3–4-mavzu",t:"Biz o‘z xatti-harakatlarimiz uchun javobgarmiz",b:1,
  map:{c:"Mas’uliyat",br:[
   {t:"Mas’uliyat nima",e:"⚖️",k:["so‘z","harakat","javob berish"],x:"Mas’uliyat — insonning har bir so‘zi, xatti-harakati va ishi uchun javob berishga qodirligi va tayyorligi."},
   {t:"Kimlar oldida",e:"👨‍👩‍👧",k:["o‘zi","oila","jamiyat"],x:"Mas’uliyat o‘z xatti-harakati, oila va yaqinlar hamda jamiyat oldida namoyon bo‘ladi."},
@@ -43,7 +43,7 @@ T5.push(
  {t:"tf",q:"Yaqinlarni hurmat qilish va qo‘llab-quvvatlash mas’uliyatga aloqador emas.",a:false,e:"Bu oila va yaqinlar oldidagi mas’uliyatning namoyon bo‘lishidir."},
  {t:"f",q:"Xalos bo‘lishni istagan bitta odatingizni ayting. Uni qanday yengasiz?",e:"Masalan, kech yotish: kun tartibini tuzib, vazifalarni vaqtida bajarish."}]},
 
-{id:"m3",n:"5–6-mavzu",t:"Insonning huquq va majburiyatlari",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-5-m3"],n:"5–6-mavzu",t:"Insonning huquq va majburiyatlari",b:1,
  map:{c:"Huquq va majburiyat",br:[
   {t:"Huquq",e:"📘",k:["imkoniyat","talab","davlat belgilaydi"],x:"Huquq — davlat tomonidan berilgan, biz foydalanishimiz mumkin bo‘lgan imkoniyat. Huquqlarni davlat belgilaydi."},
   {t:"Bola huquqlari",e:"🧒",k:["1989-yil 20-noyabr","Konvensiya","BMT"],x:"1989-yil 20-noyabrda BMT Bosh Assambleyasi «Bola huquqlari to‘g‘risida»gi Konvensiyani qabul qildi."},
@@ -64,7 +64,7 @@ T5.push(
  {t:"tf",q:"Davlat huquqlarga amal qilinishini ta’minlaydi.",a:true,e:"Fuqarolar esa qonunlarga bo‘ysunishi va davlatni himoya qilishga tayyor turishi kerak."},
  {t:"f",q:"Ta’lim olish huquqi sizga nima beradi va bunda sizning majburiyatingiz nima?",e:"Bilim va kasb egallash imkonini beradi; majburiyat — astoydil o‘qish, maktab mulkini va qoidalarni hurmat qilish."}]},
 
-{id:"m4",n:"7–8-mavzu",t:"Ona tabiatni asrash – bizning burchimiz",b:1,
+{id:"m4",img:["../xarita-img/tarbiya-5-m4"],n:"7–8-mavzu",t:"Ona tabiatni asrash – bizning burchimiz",b:1,
  map:{c:"Tabiatni asrash",br:[
   {t:"Ekologiya",e:"🌿",k:["eykos — uy-joy","logos — fan","tirik va jonsiz"],x:"Ekologiya — atrof-muhitdagi organizmlar hayotini o‘rganadigan fan. «Eykos» — uy-joy, «logos» — fan, bilim."},
   {t:"Muammolar",e:"🏭",k:["o‘rmon kesilishi","suv tanqisligi","havo ifloslanishi"],x:"O‘rmonlar kesilishi, suvlar ifloslanishi, ichimlik suvi yetishmasligi, harorat ko‘tarilishi, muzlik erishi, turlar yo‘qolishi."},
@@ -85,7 +85,7 @@ T5.push(
  {t:"tf",q:"Global ekologik muammolarni bir kishining yolg‘iz o‘zi to‘liq hal qila oladi.",a:false,e:"Ularni faqat hamma birlashib hal etishi mumkin."},
  {t:"f",q:"Ekologik muammolarni hal qilishga siz bugundan qanday yordam bera olasiz?",e:"Suvni tejash, chiqindini saralash, qog‘ozni qayta ishlashga topshirish, daraxt ekish."}]},
 
-{id:"m5",n:"9-mavzu",t:"Bir-birimizni tushunishni o‘rganamiz",b:2,
+{id:"m5",img:["../xarita-img/tarbiya-5-m5"],n:"9-mavzu",t:"Bir-birimizni tushunishni o‘rganamiz",b:2,
  map:{c:"His-tuyg‘ular",br:[
   {t:"His-tuyg‘u",e:"💭",k:["munosabat","ichki kechinma","ifoda"],x:"His-tuyg‘ular — atrofimizda yoki dilimizda sodir bo‘layotganlarga munosabatimizni ifodalashdir."},
   {t:"Ijobiy",e:"😊",k:["shodlik","mamnuniyat","ilhom"],x:"Xursandchilik, shodlik, mamnuniyat, ilhomlanish — yoqimli tuyg‘ular."},
@@ -106,7 +106,7 @@ T5.push(
  {t:"tf",q:"Boshqa insonning his-tuyg‘usini to‘g‘ri tushunish oilada va maktabda zarur.",a:true,e:"Bu hayotning barcha jabhalarida muhim."},
  {t:"f",q:"Jahlingiz chiqqanda o‘zingizni qanday tinchlantirasiz? 2 ta usul yozing.",e:"Teskari sanash, chuqur nafas olish, sababini aytish, musiqa tinglash, kitob o‘qish."}]},
 
-{id:"m6",n:"10-mavzu",t:"Mehr qadri",b:2,
+{id:"m6",img:["../xarita-img/tarbiya-5-m6"],n:"10-mavzu",t:"Mehr qadri",b:2,
  map:{c:"Mehr qadri",br:[
   {t:"Mehribonlik",e:"💗",k:["samimiyat","e’tibor","ochiqko‘ngillik"],x:"Mehribonlik — insonlarga, jonli va jonsiz narsalarga samimiy, e’tiborli va ochiqko‘ngil bo‘lish."},
   {t:"Ko‘rinishlari",e:"🤲",k:["beg‘araz yordam","hamdardlik","zarar yetkazmaslik"],x:"Beg‘araz yordam, birovning dardini his qilish, e’tiborlilik va boshqalarga zarar yetkazmaslik."},
@@ -127,7 +127,7 @@ T5.push(
  {t:"tf",q:"Mehribonlikning yetishmasligi bag‘ritoshlikni kamaytiradi.",a:false,e:"Aksincha, bemehrlik va bag‘ritoshlik paydo bo‘lishiga olib keladi."},
  {t:"f",q:"So‘nggi paytda kimga va qanday mehr ko‘rsatdingiz? O‘zingizni qanday his qildingiz?",e:"Erkin javob: yaqinidan xabar olish, bemorga iliq so‘z, kichiklarga yordam va hokazo."}]},
 
-{id:"m7",n:"11-mavzu",t:"Ezgu orzular ro‘yobi",b:2,
+{id:"m7",img:["../xarita-img/tarbiya-5-m7"],n:"11-mavzu",t:"Ezgu orzular ro‘yobi",b:2,
  map:{c:"Ezgu orzular ro‘yobi",br:[
   {t:"Uch do‘st g‘oyasi",e:"💡",k:["ijara","to‘shak","nonushta"],x:"Uch talaba sayohatchilarga o‘z xonadonidan joy, havo to‘ldirilgan to‘shak va nonushta taklif etishga qaror qildi."},
   {t:"To‘siqlar",e:"🚧",k:["mablag‘ yo‘q","rad javobi","tushkunlikka tushmaslik"],x:"Sarmoyadorlar rad etsa ham ishonchini yo‘qotmadi, shirinlik sotib mablag‘ yig‘di."},
@@ -148,7 +148,7 @@ T5.push(
  {t:"tf",q:"Tirishqoqlikning yo‘qligi tushkunlik va qat’iyatsizlikka yetaklaydi.",a:true,e:"Shu bilan birga ortig‘i ham zarar, shuning uchun o‘rta yo‘lni tanlash tavsiya etiladi."},
  {t:"f",q:"Hayotingizda qachon qat’iyat ko‘rsatgansiz? Natijasi qanday bo‘ldi?",e:"Erkin javob: qiyin vazifani oxiriga yetkazish, sportda mashq qilib natijaga erishish va hokazo."}]},
 
-{id:"m8",n:"12-mavzu",t:"Maqsadim – mening ishtiyoqim",b:2,
+{id:"m8",img:["../xarita-img/tarbiya-5-m8"],n:"12-mavzu",t:"Maqsadim – mening ishtiyoqim",b:2,
  map:{c:"Maqsad va ishtiyoq",br:[
   {t:"Motivatsiya",e:"🔥",k:["istak","ichki kuch","maqsad"],x:"Motivatsiya (ishtiyoq) — u yoki bu narsa bilan shug‘ullanish istagi."},
   {t:"Dengiz yulduzlari",e:"⭐",k:["bolakay","qirg‘oq","qutqarish"],x:"Bola dengiz yulduzlarini dengizga qaytardi; uning namunasi boshqalarni ham ilhomlantirdi."},
@@ -169,7 +169,7 @@ T5.push(
  {t:"tf",q:"O‘ziga va o‘z kuchiga ishonmaslik maqsadga erishishga yordam beradi.",a:false,e:"Bu odamni maqsaddan voz kechishga olib keladigan sabablardan biri."},
  {t:"f",q:"Oldingizga qanday maqsad qo‘ygansiz va unga erishish uchun nima qilasiz?",e:"Erkin javob: maqsad, ehtiyoj, aniq harakatlar va mashqlar ko‘rsatiladi."}]},
 
-{id:"m9",n:"13–14-mavzu",t:"Har bir inson hurmatga loyiq",b:2,
+{id:"m9",img:["../xarita-img/tarbiya-5-m9"],n:"13–14-mavzu",t:"Har bir inson hurmatga loyiq",b:2,
  map:{c:"Hurmatga loyiq inson",br:[
   {t:"Har xil va teng",e:"🌐",k:["7,7 milliard","farqlar","teng huquq"],x:"Odamlar millati, tili, qiziqishlari bilan farq qiladi, ammo teng huquqlidir. Biz har xilmiz va bir xilmiz!"},
   {t:"Paralimpiyachilar",e:"🏊",k:["iroda","chidam","namuna"],x:"O‘zbekiston paralimpiyachilari (Muslima Odilova, Fotimaxon Alimova va b.) tirishqoqlik va iroda namunasidir."},
@@ -190,7 +190,7 @@ T5.push(
  {t:"tf",q:"Sport irodalilik, tirishqoqlik va chidamlilikni oshiradi.",a:true,e:"Darslikda sport sog‘liq va ruhni mustahkamlaydi, deyilgan."},
  {t:"f",q:"Imkoniyati cheklangan sinfdoshingizni qanday qo‘llab-quvvatlagan bo‘lardingiz?",e:"Hurmat bilan do‘st bo‘lish, darsda va o‘yinda birga bo‘lish, kerak paytda yordam taklif qilish."}]},
 
-{id:"m10",n:"15-mavzu",t:"O‘zgalarga yordam berib, o‘zingda insoniylikni kashf et",b:3,
+{id:"m10",img:["../xarita-img/tarbiya-5-m10"],n:"15-mavzu",t:"O‘zgalarga yordam berib, o‘zingda insoniylikni kashf et",b:3,
  map:{c:"Yordam va insoniylik",br:[
   {t:"Mehribonlik kuni",e:"📅",k:["13-noyabr","ko‘ngillilar","xayriya"],x:"13-noyabr — Butun jahon mehribonlik kuni. U turli mamlakatlardagi ko‘ngillilarni birlashtiradi."},
   {t:"Ko‘ngillilar",e:"🙋",k:["o‘z ixtiyori","xolis yaxshilik","vaqt va kuch"],x:"Ko‘ngillilar o‘z ixtiyori bilan xolis yaxshilik qiladi, vaqt va kuchini sarflashga tayyor."},
@@ -211,7 +211,7 @@ T5.push(
  {t:"tf",q:"Boshqalarga yordam berish faqat kattalarning qo‘lidan keladi.",a:false,e:"Har birimiz do‘stimiz, ota-onamiz, qo‘shnimizga yordam bera olamiz."},
  {t:"f",q:"Qo‘shningiz yolg‘iz keksa buvi, oyog‘i og‘riydi. Unga qanday yordam berasiz?",e:"Do‘kondan oziq-ovqat va dori keltirish, hol so‘rash, uy ishlarida ko‘maklashish."}]},
 
-{id:"m11",n:"16-mavzu",t:"Hamkorlik – muvaffaqiyat garovi",b:3,
+{id:"m11",img:["../xarita-img/tarbiya-5-m11"],n:"16-mavzu",t:"Hamkorlik – muvaffaqiyat garovi",b:3,
  map:{c:"Hamkorlik",br:[
   {t:"Ta’rif",e:"🤝",k:["umumiy maqsad","birgalik","intilish"],x:"Hamkorlik — umumiy maqsadga erishish uchun bir qancha odamlarning birgalikdagi intilishi."},
   {t:"Qadimda",e:"🏹",k:["ov","vazifa","tajriba"],x:"Qadimda odamlar jamoaga birlashgan: kim ov qilgan, kim meva yetishtirgan, keksalar bolalarni tarbiyalagan."},
@@ -232,7 +232,7 @@ T5.push(
  {t:"tf",q:"Qadimgi hamjamiyatda hech kimning aniq vazifasi bo‘lmagan.",a:false,e:"Hammaning aniq belgilangan majburiyatlari bo‘lgan."},
  {t:"f",q:"Maktab shanbaligida jamoangiz ishini qanday tashkil qilasiz? Nima uchun?",e:"Vazifalarni a’zolarning imkoniga qarab taqsimlash, bir-biriga yordam berish — vaqt tejaladi."}]},
 
-{id:"m12",n:"17–18-mavzu",t:"Jonivorlarga g‘amxo‘rlik qilish",b:3,
+{id:"m12",img:["../xarita-img/tarbiya-5-m12"],n:"17–18-mavzu",t:"Jonivorlarga g‘amxo‘rlik qilish",b:3,
  map:{c:"Jonivorlarga g‘amxo‘rlik",br:[
   {t:"Tirik mavjudot",e:"🐾",k:["og‘riq","ochlik","quvonch"],x:"Hayvonlar ham ochlik, sovuq va og‘riqni his qiladi, azoblanadi va quvonadi."},
   {t:"Ehtiyotkorlik",e:"✋",k:["darhol silamaslik","baqirmaslik","daydi hayvon"],x:"Notanish hayvonni darhol silash, unga baqirish va qo‘l silkitish kerak emas."},
@@ -253,7 +253,7 @@ T5.push(
  {t:"tf",q:"Hayvonlar og‘riqni his qilmaydi.",a:false,e:"Ular ham tirik mavjudot: og‘riq, ochlik va sovuqni sezadi."},
  {t:"f",q:"Yo‘l chetida yarador it ko‘rsangiz, qanday yo‘l tutasiz?",e:"Kattalarni chaqirish, veterinar klinikasi yoki hayvonlar tashkilotiga qo‘ng‘iroq qilish."}]},
 
-{id:"m13",n:"19–20-mavzu",t:"Xulq-atvor qoidalari – hayot tarzi",b:3,
+{id:"m13",img:["../xarita-img/tarbiya-5-m13"],n:"19–20-mavzu",t:"Xulq-atvor qoidalari – hayot tarzi",b:3,
  map:{c:"Xulq-atvor qoidalari",br:[
   {t:"Axloq",e:"📖",k:["xulq","odob","irodaning odati"],x:"Axloq — «xulq» so‘zining ko‘pligi; kishilarning munosabatlarida ko‘rinadigan xatti-harakat va odoblar majmuyi."},
   {t:"Teatrda",e:"🎭",k:["15 daqiqa oldin","garderob","telefon o‘chiq"],x:"Oldinroq o‘tirish, ustki kiyimni garderobga topshirish, telefonni o‘chirish, baland gapirmaslik."},
@@ -274,7 +274,7 @@ T5.push(
  {t:"tf",q:"Axloqiy qoidalarni bilishning o‘zi yetarli, ularga amal qilish shart emas.",a:false,e:"Hurmatga sazovor bo‘lish uchun ularga amal qilish ham zarur."},
  {t:"f",q:"Jamoat transportida qaysi odob qoidalariga amal qilasiz? 3 tasini yozing.",e:"Kattalarga joy berish, baland gapirmaslik, axlat tashlamaslik, tartib bilan kirib-chiqish."}]},
 
-{id:"m14",n:"21–22-mavzu",t:"Sog‘lig‘imiz – boyligimiz",b:3,
+{id:"m14",img:["../xarita-img/tarbiya-5-m14"],n:"21–22-mavzu",t:"Sog‘lig‘imiz – boyligimiz",b:3,
  map:{c:"Sog‘liq — boylik",br:[
   {t:"Sog‘lom turmush",e:"🥗",k:["kun tartibi","toza havo","faol harakat"],x:"Asosiy qoidalar: kun tartibi, toza havo, faol harakat, foydali ovqat, ruhiy uyg‘unlik."},
   {t:"Yomon odatlar",e:"🚭",k:["chekish","spirtli ichimlik","uzoq kompyuter"],x:"Bu odatlar sog‘liqni yomonlashtiradi; tanlov insonning o‘ziga bog‘liq."},
@@ -295,7 +295,7 @@ T5.push(
  {t:"tf",q:"O‘smirlik davrida ba’zan kayfiyat to‘satdan o‘zgarishi mumkin.",a:true,e:"Bu davrdagi muhim o‘zgarishlardan biri."},
  {t:"f",q:"Ibn Sinoning «Birorta ham dori harakatning o‘rnini bosa olmaydi» fikrini qanday tushunasiz?",e:"Jismoniy harakat salomatlikni saqlaydi; dori uning foydasini to‘liq almashtira olmaydi."}]},
 
-{id:"m15",n:"23–24-mavzu",t:"Xotira – abadiy, qadr – muqaddas",b:4,
+{id:"m15",img:["../xarita-img/tarbiya-5-m15"],n:"23–24-mavzu",t:"Xotira – abadiy, qadr – muqaddas",b:4,
  map:{c:"Xotira va qadr",br:[
   {t:"Xalq xotirasi",e:"🧠",k:["avloddan avlodga","qadriyat","ma’naviy meros"],x:"Xalq xotirasi — avloddan avlodga o‘tuvchi qadriyatlardir."},
   {t:"Meros turlari",e:"🏺",k:["moddiy","ma’naviy","an’ana"],x:"Moddiy: obida, haykal, san’at asari. Ma’naviy: bilim, urf-odat, musiqa, she’riyat."},
@@ -316,7 +316,7 @@ T5.push(
  {t:"tf",q:"Vaqt o‘tishi bilan qadriyatlar ahamiyatini butunlay yo‘qotadi.",a:false,e:"Ularning mazmuni xotiraga ko‘chadi, lekin ahamiyatini yo‘qotmaydi."},
  {t:"f",q:"Oilangizda qaysi buyum xotira sifatida asraladi? Nega u qadrli?",e:"Erkin javob: bobo-buvidan qolgan buyum, surat yoki mukofot va unga bog‘liq xotira."}]},
 
-{id:"m16",n:"25–26-mavzu",t:"Merosimiz – faxrimiz",b:4,
+{id:"m16",img:["../xarita-img/tarbiya-5-m16"],n:"25–26-mavzu",t:"Merosimiz – faxrimiz",b:4,
  map:{c:"Madaniy meros",br:[
   {t:"Moddiy meros",e:"🏛️",k:["obida","yodgorlik","haykal"],x:"Qadimiy obidalar, yodgorliklar, haykallar va san’at asarlari o‘tmish haqida ishonchli ma’lumot beradi."},
   {t:"Registon",e:"🕌",k:["Samarqand","uch madrasa","«qumloq joy»"],x:"Registon ansambli Ulug‘bek, Tillakori va Sherdor madrasalaridan iborat."},
@@ -337,7 +337,7 @@ T5.push(
  {t:"tf",q:"Qadimiy yodgorliklar ajdodlar turmushi haqida hech qanday ma’lumot bermaydi.",a:false,e:"Aksincha, ular tufayli ajdodlar turmushi va madaniyati o‘rganiladi."},
  {t:"f",q:"Moddiy meros nega vayron bo‘ladi va uni asrash uchun nima qilish mumkin?",e:"Sabablar: urush, beparvolik, tabiiy ta’sir va b. Chora: tinchlik, ta’mirlash, ehtiyotkorlik, e’tiborni jalb etish."}]},
 
-{id:"m17",n:"27–28-mavzu",t:"Milliy an’ana va qadriyatlarimiz",b:4,
+{id:"m17",img:["../xarita-img/tarbiya-5-m17"],n:"27–28-mavzu",t:"Milliy an’ana va qadriyatlarimiz",b:4,
  map:{c:"An’ana va qadriyat",br:[
   {t:"Oilaviy hurmat",e:"👨‍👩‍👧",k:["kattalarga hurmat","kichiklarga izzat","yordam"],x:"Nilufar dugonasi Shohidadan o‘rnak olib, onasiga yordam bera boshladi."},
   {t:"An’ana",e:"🔄",k:["urf-odat","tajriba","avloddan avlodga"],x:"An’ana — avloddan avlodga o‘tuvchi urf-odat, qarash, tajriba va oiladagi munosabatlar."},
@@ -358,7 +358,7 @@ T5.push(
  {t:"tf",q:"O‘zbekistonning barcha hududida do‘ppilar bir xil shakl va bezakka ega.",a:false,e:"Hududlar do‘ppilari shakli va naqshi bilan farqlanadi."},
  {t:"f",q:"Oilangizda qaysi qadriyat va an’analar bor? 3 tasini ayting.",e:"Masalan: kattalarga hurmat, kichiklarga izzat, hashar, Navro‘zni birga nishonlash."}]},
 
-{id:"m18",n:"29-mavzu",t:"Kitoblarda olam sirlari",b:4,
+{id:"m18",img:["../xarita-img/tarbiya-5-m18"],n:"29-mavzu",t:"Kitoblarda olam sirlari",b:4,
  map:{c:"Kitoblar olami",br:[
   {t:"Ilk kitoblar",e:"📜",k:["xotira","papirus","pergament"],x:"Yozuvgacha ma’lumot yod olingan; ilk qo‘lyozma kitoblar papirus va pergamentga yozilgan."},
   {t:"Qog‘oz",e:"📄",k:["Xitoy","tut po‘stlog‘i","Samarqand qog‘ozi"],x:"Qog‘oz ilk bor Xitoyda paydo bo‘lgan. Samarqand qog‘ozi yupqa, silliq va chidamli bo‘lgan."},

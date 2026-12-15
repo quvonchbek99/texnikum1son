@@ -16,7 +16,7 @@
   var KSRC = (document.currentScript && document.currentScript.src) || "";
   function sozYukla() {
     if (window.KuviSoz) { sozOl(); return; }
-    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261208"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
+    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261215a"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
   }
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }

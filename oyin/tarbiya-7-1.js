@@ -1,6 +1,6 @@
 window.T7 = window.T7 || [];
 T7.push(
-{id:"m1",n:"1-mavzu",t:"Inson – ezgulik ijodkori",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-7-m1"],n:"1-mavzu",t:"Inson – ezgulik ijodkori",b:1,
  map:{c:"Inson – ezgulik ijodkori",br:[
   {t:"Bunyodkorlik",e:"🏛️",k:["Yuliy Sezar","Amir Temur","imoratlar"],x:"Inson shaharlar, bog‘lar va inshootlar yaratadi. Amir Temur: «Qudratimizga shubha qilsangiz, biz qurgan imoratlarga boqing»."},
   {t:"Vatanga qaytish",e:"✈️",k:["sayohat","uy zavqi","Vatan bo‘lagi"],x:"Sayohat qilish, dunyo ko‘rish yaxshi, ammo Vatanga qaytishning gashti o‘zgacha. Inson Vatanning aziz bir bo‘lagi."},
@@ -21,7 +21,7 @@ T7.push(
  {t:"tf",q:"Konstitutsiyaning 49-moddasiga oid topshiriq tarixiy va madaniy merosni asrash majburiyati haqida.",a:true,e:"Topshiriqda fuqarolar nega tarixiy, ma’naviy va madaniy merosni avaylab-asrashi shartligi so‘raladi."},
  {t:"f",q:"«Kishi yurtida sulton bo‘lguncha, o‘z yurtingda cho‘pon bo‘l» hikmatini hayotiy misol bilan tushuntiring.",e:"O‘z yurtida inson yaqinlari orasida bo‘ladi, Vatanga xizmat qiladi; begona yurtdagi boylik va mansab Vatan sog‘inchini bosolmaydi."}]},
 
-{id:"m2",n:"2-mavzu",t:"Oliy maqsadlar bilan yashash",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-7-m2"],n:"2-mavzu",t:"Oliy maqsadlar bilan yashash",b:1,
  map:{c:"Oliy maqsadlar",br:[
   {t:"Ustoz Zohid sabog‘i",e:"🏹",k:["kamon","bog‘langan ko‘z","nishon"],x:"Ko‘zi bog‘langan ustoz nishonga ura olmadi va shuni uqtirdi: maqsadga ko‘zing yetsagina erishasan."},
   {t:"Aniq maqsad",e:"🎯",k:["ko‘ra bilish","harakat","fe’l-atvor"],x:"Maqsadni aniq ko‘rish, unga erishishga ta’sir qiluvchi omillarni va kerakli fe’l-atvorni bilish muhim."},
@@ -42,7 +42,7 @@ T7.push(
  {t:"tf",q:"Montining amakisi keyinchalik ham o‘z e’tirozida qat’iy turib oldi.",a:false,e:"Yillar o‘tib u: «Men o‘shanda nohaq ekanman», deb tan oldi."},
  {t:"f",q:"O‘z orzuingizni maqsadga aylantirish uchun qanday reja tuzasiz?",e:"Maqsad aniq belgilanadi, unga ta’sir etuvchi omillar (kitob mutolaa qilish, tinimsiz harakat va b.) va qadamlar yoziladi, kerakli fazilatlar shakllantiriladi."}]},
 
-{id:"m3",n:"3-mavzu",t:"Muvaffaqiyat – qunt va qat’iyat natijasi",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-7-m3"],n:"3-mavzu",t:"Muvaffaqiyat – qunt va qat’iyat natijasi",b:1,
  map:{c:"Muvaffaqiyat",br:[
   {t:"Qat’iyat",e:"💪",k:["dadillik","sabot","«Bo‘lishi mumkin!»"],x:"Qat’iyat – dadillik, matonat, sabot; o‘z so‘zi va qarorida qattiq turish."},
   {t:"Qunt",e:"🔧",k:["hafsala","sabr-toqat","astoydil"],x:"Qunt – biror ishni astoydil berilib, sabr-toqat bilan bajarish ishtiyoqi."},
@@ -63,7 +63,7 @@ T7.push(
  {t:"tf",q:"«Muvaffaqiyat kaliti» matnida muvaffaqiyat sizdan qat’iyatlilikni talab qilishi aytilgan.",a:true,e:"Muvaffaqiyatning siri oddiy va u qat’iyatlilikni talab qiladi."},
  {t:"f",q:"Qunt va qat’iyat muvaffaqiyatga qanday yordam berishini bir misolda ko‘rsating.",e:"Komiljon robotni bir yil davomida buzib, qayta yig‘ib g‘olib bo‘ldi; Dayson ham minglab urinishdan keyin maqsadiga erishdi."}]},
 
-{id:"m4",n:"4–5-mavzu",t:"Umr-umid-sinov-imkoniyat",b:1,
+{id:"m4",img:["../xarita-img/tarbiya-7-m4"],n:"4–5-mavzu",t:"Umr-umid-sinov-imkoniyat",b:1,
  map:{c:"Umr va imkoniyat",br:[
   {t:"Umr – oqar daryo",e:"🌊",k:["suv – vaqt","xarsang","mayda tosh"],x:"Bobo tushuntiradi: daryo suvi vaqtga, katta xarsanglar katta maqsadlarga, mayda toshlar kichik maqsadlarga o‘xshaydi."},
   {t:"Vaqt qadri",e:"⌛",k:["zoye vaqt","hisob berish","vijdon"],x:"Kun oxirida vijdon oldida «nima ish qildim?» degan savolga dadil javob bera olsangiz, kun bekor o‘tmagan."},
@@ -84,7 +84,7 @@ T7.push(
  {t:"tf",q:"Amir Temur tadbirsiz, loqayd kishilar ko‘pligi bitta shijoatli tadbirkordan yaxshiroq, degan.",a:false,e:"Aksincha: azmi qat’iy, hushyor bir kishi ming-minglab tadbirsiz, loqayd kishilardan yaxshiroq."},
  {t:"f",q:"Abu Mansur Moturidiyning «O‘tgan hayotingni o‘z mualliming deb bil» fikrini qanday tushunasiz?",e:"O‘tgan yutuq va xatolardan saboq olish, vaqtni qadrlash va kelgusida imkoniyatlardan to‘g‘ri foydalanish kerak."}]},
 
-{id:"m5",n:"6-mavzu",t:"Tabiatni asrash – hayotni asrash",b:1,
+{id:"m5",img:["../xarita-img/tarbiya-7-m5"],n:"6-mavzu",t:"Tabiatni asrash – hayotni asrash",b:1,
  map:{c:"Tabiatni asrash",br:[
   {t:"Havo ifloslanishi",e:"🏭",k:["is gazi","transport 40%","zaharli gazlar"],x:"Atmosferani zaharlaydigan moddalarning 40% transportdan, 20% turli yoqilg‘ilardan, 15% ishlab chiqarishdan, 25% boshqa manbalardan chiqadi."},
   {t:"Orol dengizi",e:"🚢",k:["ichki havza","68 metr","baliq"],x:"Orol dunyoning to‘rtta eng yirik ichki suv havzasidan biri bo‘lgan, chuqurligi ayrim joyda qariyb 68 metrga yetgan."},
@@ -105,7 +105,7 @@ T7.push(
  {t:"tf",q:"Zaharli kimyoviy moddalar inson salomatligiga katta zarar keltiradi.",a:true,e:"Ularning atrof-muhitda barqarorligi va ko‘chib yurishi salomatlikka zarar yetkazadi."},
  {t:"f",q:"Yashash joyingizdagi bitta ekologik muammoni ayting va yechim taklif qiling.",e:"Masalan, chiqindi tashlanishi: chiqindi qutilari qo‘yish, saralash, hashar o‘tkazish, ko‘chat ekish va targ‘ibot olib borish."}]},
 
-{id:"m6",n:"7-mavzu",t:"Inson axloqi bilan go‘zal",b:2,
+{id:"m6",img:["../xarita-img/tarbiya-7-m6"],n:"7-mavzu",t:"Inson axloqi bilan go‘zal",b:2,
  map:{c:"Go‘zal axloq",br:[
   {t:"Xushmuomalalik",e:"😊",k:["tabassum","shirin so‘z","muomala"],x:"Donishmand eng yaxshi fazilatlar deb tabassum, shirin so‘z va xushmuomalalikni aytgan."},
   {t:"Odob",e:"🎩",k:["xulq-atvor","yurish-turish","el-yurt orasida"],x:"Odob – odamning jamoatda o‘zini tutishi, muomalasi, bo‘sh vaqtini tashkil etishi va kundalik xulqini ifodalovchi xususiyat."},
@@ -126,7 +126,7 @@ T7.push(
  {t:"tf",q:"Darslikdagi hikmatga ko‘ra, barcha yaxshilik xushxulqlikdadir.",a:true,e:"«Barcha yaxshilik – xushxulqlikdadir» degan hikmat keltirilgan."},
  {t:"f",q:"Donishmandning «Hammasi o‘z qo‘lingda» degan javobi hayotda nimani o‘rgatadi?",e:"Yaxshilik yoki yomonlik qilish, o‘zgalar hayotiga qanday ta’sir etish insonning o‘z tanlovi va mas’uliyatiga bog‘liq."}]},
 
-{id:"m7",n:"8-mavzu",t:"Inson odobida aks etuvchi fe’l-atvor",b:2,
+{id:"m7",img:["../xarita-img/tarbiya-7-m7"],n:"8-mavzu",t:"Inson odobida aks etuvchi fe’l-atvor",b:2,
  map:{c:"Odob va fe’l-atvor",br:[
   {t:"Yaxshini ko‘rish",e:"⚪",k:["qora nuqta","oq varaq","xato"],x:"Biz ko‘pincha insonning kichik xatosiga diqqat qilib, barcha to‘g‘ri ishlarini unutib qo‘yamiz."},
   {t:"O‘zini tarbiyalash",e:"🧘",k:["Beruniy","his-tuyg‘u","illat"],x:"Beruniy: inson hislarini boshqarishga, illatlarni asta-sekin bartaraf etishga qodir."},
@@ -147,7 +147,7 @@ T7.push(
  {t:"tf",q:"Ibn Sino kattalar hurmatini joyiga qo‘yish va kichiklarga shafqatni ham ezgulik asoslariga kiritgan.",a:true,e:"U halollik, adolat, xushmuomalalik qatorida bularni ham sanaydi."},
  {t:"f",q:"Inson ko‘nglini nimalar og‘ritadi va bunga yo‘l qo‘ymaslik uchun nima qilasiz?",e:"Qo‘pol so‘z, yolg‘on, hurmatsizlik, ayblash ko‘ngilni sindiradi; rostgo‘y, xushmuomala, g‘azabini tiyadigan bo‘lish va o‘ziga ravo ko‘rmaganni boshqaga ravo ko‘rmaslik kerak."}]},
 
-{id:"m8",n:"9-mavzu",t:"Insonlarni birlashtiruvchi umuminsoniy xislatlar",b:2,
+{id:"m8",img:["../xarita-img/tarbiya-7-m8"],n:"9-mavzu",t:"Insonlarni birlashtiruvchi umuminsoniy xislatlar",b:2,
  map:{c:"Umuminsoniy xislatlar",br:[
   {t:"Chin do‘stlik",e:"🤝",k:["uch do‘st","moddiy yordam","dalda"],x:"Qiyin ahvolda uchinchi do‘st koyimay va maqtanmay, mablag‘ berib, ko‘nglini ko‘tardi."},
   {t:"Rostgo‘ylik",e:"🗣️",k:["onaga va’da","qirq tanga","qaroqchilar"],x:"Yigit onasiga bergan va’dasiga sodiq qolib, qaroqchilarga ham rost gapirdi."},
@@ -168,7 +168,7 @@ T7.push(
  {t:"tf",q:"Mavzuda omonat qilib aytilgan gapni boshqaga aytmaslik, sir saqlash tavsiya etiladi.",a:true,e:"«Sir saqlashni o‘rganing» deyilgan."},
  {t:"f",q:"Uch do‘stdan qaysi birining yo‘lini tutgan bo‘lardingiz va nega?",e:"Uchinchi do‘st yo‘li ma’qul: koyish va maqtanish emas, amaliy yordam va dalda qiyin paytda kuch beradi."}]},
 
-{id:"m9",n:"10–11-mavzu",t:"Baxtiyor hayotning ustunlari",b:2,
+{id:"m9",img:["../xarita-img/tarbiya-7-m9"],n:"10–11-mavzu",t:"Baxtiyor hayotning ustunlari",b:2,
  map:{c:"Baxtiyor hayot",br:[
   {t:"Arastu ta’limoti",e:"🏺",k:["baxtiyorlik","axloq","mushohada"],x:"Arastu: yashashdan maqsad – baxtiyorlik; baxtli yashash uchun aqlning o‘zi yetmaydi, axloq ham muhim."},
   {t:"Aql va nafs",e:"⚖️",k:["bilim","nafs","ochko‘zlik"],x:"Aql nafsdan ustun kelsa, mushohada sodir bo‘ladi; bilim nafs ustidan g‘olib bo‘lishga yordam beradi."},
@@ -189,7 +189,7 @@ T7.push(
  {t:"tf",q:"Rumiyga ko‘ra, tanga tarkibida oltin misdan ko‘p bo‘lsa, u oltin hisoblanadi.",a:true,e:"Xuddi shunday, insonda qaysi tabiat ustun bo‘lsa, u shunga aylanadi."},
  {t:"f",q:"Sizningcha, baxtiyor hayotning eng muhim ikki «ustuni» qaysi? Asoslang.",e:"Masalan, axloq va bilim: bilim nafsni yengishga yordam beradi, axloq to‘g‘ri mushohada va yaxshi munosabatlarga asos bo‘ladi; mehr-oqibat ham muhim."}]},
 
-{id:"m10",n:"12-mavzu",t:"Hammasi o‘z qo‘limizda",b:2,
+{id:"m10",img:["../xarita-img/tarbiya-7-m10"],n:"12-mavzu",t:"Hammasi o‘z qo‘limizda",b:2,
  map:{c:"Tanlov o‘zimizda",br:[
   {t:"Munosabat va tanlov",e:"🧭",k:["Tarbiya kompasi","hamyon","qaror"],x:"Voqealar har lahzada yuz berishi mumkin, ularning hayotimizga ta’sirini bizning munosabatimiz belgilaydi."},
   {t:"Xayrli ishlar",e:"🤲",k:["yarashtirish","tabassum","savob"],x:"Arazlashganlarni yarashtirish, ulovga minishga yordamlashish, tabassum bilan yaxshi so‘z aytish – xayrli ishlar."},
@@ -210,7 +210,7 @@ T7.push(
  {t:"tf",q:"Arazlashib qolgan kishilarni yarashtirish darslikda savob ish deb ko‘rsatilgan.",a:true,e:"«Ma’naviyat xazinasidan» ruknida shunday deyilgan."},
  {t:"f",q:"Yo‘lda pul to‘la hamyon topib olsangiz, nima qilasiz va nega?",e:"Egasini topish choralarini ko‘rish kerak (kattalar yoki mas’ullarga murojaat qilish); bu halollik va vijdonlilik belgisi."}]},
 
-{id:"m11",n:"13-mavzu",t:"Inson umri ...",b:3,
+{id:"m11",img:["../xarita-img/tarbiya-7-m11"],n:"13-mavzu",t:"Inson umri ...",b:3,
  map:{c:"Umr va salomatlik",br:[
   {t:"Hayot – ne’mat",e:"🕊️",k:["dinlar","qasd qilmaslik","qadr"],x:"Dinlar zo‘ravonlik va o‘z joniga qasd qilishni taqiqlaydi. Islomda hayot Alloh bergan ne’mat sanaladi."},
   {t:"Tamaki zarari",e:"🚭",k:["1,1 milliard","6 million","zaharli unsur"],x:"Dunyoda 1,1 milliard kashanda bor, yiliga ularning 6 millioni kasalliklardan vafot etadi."},
@@ -231,7 +231,7 @@ T7.push(
  {t:"tf",q:"Tamaki tarkibidagi zaharli unsurlar yurak-qon tomirlarining torayishiga sabab bo‘lishi mumkin.",a:true,e:"O‘pka, tish, ko‘z va oshqozon-ichakka ham zarar yetkazadi."},
  {t:"f",q:"Sog‘lom turmush tarzi uchun qaysi qoidalarga amal qilasiz?",e:"Gigiyenaga rioya qilish, zararli odatlardan (tamaki, nos, ichkilik, giyohvandlik) saqlanish, kasal bo‘lsa shifokorga ko‘rinish."}]},
 
-{id:"m12",n:"14-mavzu",t:"Ogohlik",b:3,
+{id:"m12",img:["../xarita-img/tarbiya-7-m12"],n:"14-mavzu",t:"Ogohlik",b:3,
  map:{c:"Ogohlik",br:[
   {t:"Ogohlik ma’nosi",e:"👁️",k:["e’tibor","tahlil","taqqoslash"],x:"Ogohlik – atrofga sinchkov bo‘lish, yangiliklarni tahlil qilib, o‘z xatti-harakatini belgilay olish."},
   {t:"Befarqlik xavfi",e:"😶",k:["Rumiy","loqayd","g‘aflat"],x:"Rumiy: befarq va loqayddan qo‘rq, chunki u o‘g‘ri va qotilga yo‘l qo‘yib beradi."},
@@ -252,7 +252,7 @@ T7.push(
  {t:"tf",q:"Darslikka ko‘ra, ogohlik va hushyorlik bor joyda balo-ofatlar chekinadi.",a:true,e:"Sezgirlik va sergaklik xavf-xatarni to‘xtatishga yordam beradi."},
  {t:"f",q:"Lolaning xatosi nimada edi va internetda qaysi qoidalarga amal qilish kerak?",e:"Notanish guruhga qo‘shilib, topshiriqlarni bajargan; notanishlarga ishonmaslik, shubhali o‘yindan chiqish, ota-onaga aytish kerak."}]},
 
-{id:"m13",n:"15–16-mavzu",t:"Ko‘zga ko‘rinmas xatarlar",b:3,
+{id:"m13",img:["../xarita-img/tarbiya-7-m13"],n:"15–16-mavzu",t:"Ko‘zga ko‘rinmas xatarlar",b:3,
  map:{c:"Ko‘rinmas xatarlar",br:[
   {t:"Internet asri",e:"🌐",k:["4,1 milliard","12,2 million","foyda"],x:"Darslikka ko‘ra dunyoda 4,1 milliard, O‘zbekistonda taxminan 12,2 million internet foydalanuvchisi bor."},
   {t:"Onlayn tahdid",e:"🕸️",k:["jaholat","ekstremizm","zo‘ravonlik"],x:"G‘araz niyatli kishilar qo‘lida internet buzg‘unchilik va axloqsizlik tarqatish quroliga aylanmoqda."},
@@ -273,7 +273,7 @@ T7.push(
  {t:"tf",q:"Yomg‘ir va chaqmoq vaqtida ochiq joyda qo‘l telefonidan ko‘proq foydalanish kerak.",a:false,e:"Bunday paytda yopiq binolardan tashqarida telefondan foydalanmaslik kerak."},
  {t:"f",q:"Internetdan xavfsiz foydalanishning kamida uchta qoidasini yozing.",e:"Shaxsiy ma’lumotni tarqatmaslik, notanishlar bilan aloqaga kirishmaslik, shubhali saytlardan qochish, vaqtni me’yorlash, tahdid haqida kattalarga aytish."}]},
 
-{id:"m14",n:"17–18-mavzu",t:"«Men qanday insonman?»",b:3,
+{id:"m14",img:["../xarita-img/tarbiya-7-m14"],n:"17–18-mavzu",t:"«Men qanday insonman?»",b:3,
  map:{c:"Men qanday insonman?",br:[
   {t:"O‘zini bilish",e:"🪞",k:["yutuq","kamchilik","savol"],x:"Ko‘pincha o‘zimizga kam savol beramiz; yutuq va kamchiliklarni aniqlash ularni tuzatishga yordam beradi."},
   {t:"Odatni almashtirish",e:"🔄",k:["qusur","yaxshi odat","reja"],x:"Va’dabozlik, vaqtni behuda o‘tkazish, yolg‘on kabi qusurlarni yaxshi odatga almashtirish kerak."},
@@ -294,7 +294,7 @@ T7.push(
  {t:"tf",q:"Ma’naviyat xazinasiga ko‘ra, e’tiborsiz qolgan kichik muammo bir kun hammaning katta muammosiga aylanadi.",a:true,e:"Shuning uchun befarq bo‘lmaslik kerak."},
  {t:"f",q:"Qaysi yomon odatingizdan xalos bo‘lmoqchisiz va uni nimaga almashtirasiz?",e:"Qusur va uning sababi aniqlanadi, o‘rniga qilinadigan yaxshi ish belgilanadi, natija va rag‘bat yoziladi."}]},
 
-{id:"m15",n:"19-mavzu",t:"Muomala uchun zarur odoblar",b:4,
+{id:"m15",img:["../xarita-img/tarbiya-7-m15"],n:"19-mavzu",t:"Muomala uchun zarur odoblar",b:4,
  map:{c:"Muomala odobi",br:[
   {t:"Begona mehmonlar",e:"🍽️",k:["Habibulla Qodiriy","non","dimog‘dor"],x:"Mehmon ayol nondan yemadi, iliq so‘z aytmadi va mezbonga dimog‘dor ko‘rindi."},
   {t:"Kibr sabablari",e:"👑",k:["boylik","ilm, martaba","husn"],x:"Habibulla Qodiriyning otasi: to‘rt narsa kishini kibr-havolantiradi – boylik, ilm, martaba va husn."},
@@ -315,7 +315,7 @@ T7.push(
  {t:"tf",q:"«Xush kelibsiz» iborasi odatga aylantirish tavsiya etilgan so‘zlar qatorida bor.",a:true,e:"U ro‘yxatda birinchi bo‘lib berilgan."},
  {t:"f",q:"Sinfdoshingiz yordam so‘rasa va siz band bo‘lsangiz, odob bilan qanday javob berasiz?",e:"Qo‘pol gapirmasdan, uzr aytib sababini tushuntirish, imkon bo‘lganda yordam berishni taklif qilish kerak."}]},
 
-{id:"m16",n:"20-mavzu",t:"Kommunikativlik – muvaffaqiyat kaliti",b:4,
+{id:"m16",img:["../xarita-img/tarbiya-7-m16"],n:"20-mavzu",t:"Kommunikativlik – muvaffaqiyat kaliti",b:4,
  map:{c:"Kommunikativlik",br:[
   {t:"Tushuncha",e:"🤝",k:["muomala qobiliyati","yaqinlashish","munosabat"],x:"Kommunikativlik – to‘g‘ri muomala qila bilish, odamlar bilan samarali munosabat o‘rnatish qobiliyati."},
   {t:"Hisni boshqarish",e:"🧘",k:["aravakash","vazminlik","uzr"],x:"Aravakash xotirjam uzr so‘rab, g‘azablangan yigitni shashtidan tushirdi."},
@@ -336,7 +336,7 @@ T7.push(
  {t:"tf",q:"Suxandon maslahatiga ko‘ra, juda tez gapirmaslik kerak.",a:true,e:"«Juda tez gapirmang» – ro‘yxatdagi maslahat."},
  {t:"f",q:"Nutqingizni rivojlantirish uchun qaysi mashqlarni bajarasiz?",e:"Ovoz chiqarib o‘qish, ko‘zgu oldida gapirish, fikrni yozish, tez aytish, tovushlarni to‘g‘ri talaffuz qilish, ko‘proq tinglash."}]},
 
-{id:"m17",n:"21–22-mavzu",t:"Samarali muloqot sirlari",b:4,
+{id:"m17",img:["../xarita-img/tarbiya-7-m17"],n:"21–22-mavzu",t:"Samarali muloqot sirlari",b:4,
  map:{c:"Samarali muloqot",br:[
   {t:"Maqsad va tinglash",e:"👂",k:["nima xohlaysiz","tinglash","savol"],x:"Avval nima xohlayotganingizni aniqlang, boshqalar fikrini tinglang va savol bering."},
   {t:"Samimiyat",e:"👀",k:["e’tibor","ko‘z aloqasi","xayrixohlik"],x:"Samimiy bo‘ling, suhbatdosh ko‘ziga qarang, telefon bilan chalg‘imang."},
@@ -357,7 +357,7 @@ T7.push(
  {t:"tf",q:"Samarali muloqot uchun gapirishdan oldin boshqalarning fikrini tinglash kerak.",a:true,e:"Tinglash ikki tomonlama tushunish asosi."},
  {t:"f",q:"Sizga xafa bo‘lgan do‘stingiz bilan suhbatni qanday olib borasiz?",e:"Samimiy va e’tiborli bo‘lish, tinglash, savol berish, ko‘zga qarab tasdiqlash, xayrixohlik bildirish, telefonni chetga qo‘yish."}]},
 
-{id:"m18",n:"23–24-mavzu",t:"Farzand – oila ko‘zgusi",b:4,
+{id:"m18",img:["../xarita-img/tarbiya-7-m18"],n:"23–24-mavzu",t:"Farzand – oila ko‘zgusi",b:4,
  map:{c:"Farzand – oila ko‘zgusi",br:[
   {t:"Oiladagi tarbiya",e:"🏠",k:["Malika","onasining nasihati","saxiylik"],x:"Onasining «hammaning ham qurbi yetmaydi» degan gapini eslagan Malika ko‘ylagini sovg‘a qilgisi keldi."},
   {t:"Inoq oila",e:"👨‍👩‍👧‍👦",k:["sabrlilik","kechirimlilik","muhabbat"],x:"Xitoylik katta oilaning baxt siri: sabrlilik, kechirimlilik va muhabbat."},
@@ -378,7 +378,7 @@ T7.push(
  {t:"tf",q:"Mavzuda odobli, bilimdon va mehnatsevar farzand ota-ona hamda jamiyat boyligi sifatida ta’riflanadi.",a:true,e:"Savollarda aynan shu fikr keltirilgan."},
  {t:"f",q:"Nima uchun «Farzand – oila ko‘zgusi» deyiladi? Misol keltiring.",e:"Farzand xulqida oiladagi tarbiyaviy muhit aks etadi: masalan, Malika onasining nasihati ta’sirida saxiylik qilmoqchi bo‘ldi."}]},
 
-{id:"m19",n:"25-mavzu",t:"Avval tinglashni o‘rganing",b:4,
+{id:"m19",img:["../xarita-img/tarbiya-7-m19"],n:"25-mavzu",t:"Avval tinglashni o‘rganing",b:4,
  map:{c:"Tinglash",br:[
   {t:"Buzuq telefon",e:"☎️",k:["zanjir","eslab qolish","taqqoslash"],x:"O‘yinda matn ishtirokchidan ishtirokchiga yashirin aytiladi va oxirida asl matn bilan solishtiriladi."},
   {t:"Tinglash odobi",e:"👂",k:["e’tibor","xushmuomalalik","xulq"],x:"E’tibor bilan tinglash xushmuomalalik va yaxshi xulqni aks ettiradi."},
@@ -399,7 +399,7 @@ T7.push(
  {t:"tf",q:"Tinglash qobiliyati suhbatni yaxshilashga yordam bermaydi.",a:false,e:"Aksincha, u suhbat va munosabatni yaxshilashi mumkin."},
  {t:"f",q:"Uchrashgan do‘stlar suhbatlashish o‘rniga smartfonga qarab o‘tirsa, bu holatni qanday baholaysiz?",e:"Bu bir-biriga e’tiborsizlik, muloqot va do‘stlikka zarar; telefonni chetga qo‘yib, diqqat bilan tinglash kerak."}]},
 
-{id:"m20",n:"26-mavzu",t:"Harakat qilmagan baxtga yetolmas",b:4,
+{id:"m20",img:["../xarita-img/tarbiya-7-m20"],n:"26-mavzu",t:"Harakat qilmagan baxtga yetolmas",b:4,
  map:{c:"Harakat va baxt",br:[
   {t:"Tokzordagi oltin",e:"🍇",k:["dehqon","ketmon","mo‘l hosil"],x:"O‘g‘il oltin qidirib tok tagini kovladi, mo‘l hosildan boyidi: ota mehnatdan unadigan oltinni aytgan edi."},
   {t:"Binoiy va Sofokl",e:"📜",k:["barakat","harakat","yaxshi hayot"],x:"Binoiy: harakatga qarab barakat topiladi. Sofokl: yaxshi hayot harakat bilan hisoblashadi."},
@@ -420,7 +420,7 @@ T7.push(
  {t:"tf",q:"Maslahatlardan biri – ezgu istaklarni maqsadga aylantirib, orzulardan voz kechmaslik.",a:true,e:"Munosib hayot maqsadlarini ro‘yobga chiqarganlarga nasib etadi."},
  {t:"f",q:"Dehqon hikoyasidan qanday xulosa chiqardingiz?",e:"Boylik va baxt tayyor topilmaydi, mehnat va harakat bilan qo‘lga kiritiladi."}]},
 
-{id:"m21",n:"27–28-mavzu",t:"Yaxshilik yo‘lida hamkorlik",b:5,
+{id:"m21",img:["../xarita-img/tarbiya-7-m21"],n:"27–28-mavzu",t:"Yaxshilik yo‘lida hamkorlik",b:5,
  map:{c:"Hamkorlik",br:[
   {t:"Pufaklar sabog‘i",e:"🎈",k:["40 xodim","ulashish","unumdorlik"],x:"Har kim o‘z pufagini qidirganda topolmadi, bir-biriga uzatganda esa tez topdi."},
   {t:"Hamkorlik qoidalari",e:"📋",k:["ishonch","fikrni hurmat","qo‘llab-quvvatlash"],x:"Ishonchni yo‘qotmaslik, o‘zgalar fikri va mahoratini hurmat qilish, og‘ir paytda qo‘llash."},
@@ -441,7 +441,7 @@ T7.push(
  {t:"tf",q:"«Ma’naviyat xazinasi»ga ko‘ra, bir nafar kishining o‘zi jamoa bo‘la oladi.",a:false,e:"Odam jamoaning muhim qismi bo‘lishi mumkin, lekin yolg‘iz jamoa emas."},
  {t:"f",q:"Turnalar parvozidan sinf jamoasi nimani o‘rganishi mumkin?",e:"Bitta yo‘nalishda birga harakat qilish, bir-birini qo‘llash, yetakchilik va yukni navbat bilan bo‘lishish."}]},
 
-{id:"m22",n:"29-mavzu",t:"Do‘stlik",b:5,
+{id:"m22",img:["../xarita-img/tarbiya-7-m22"],n:"29-mavzu",t:"Do‘stlik",b:5,
  map:{c:"Do‘stlik",br:[
   {t:"Do‘stlik qoidalari",e:"📝",k:["guruhda ishlash","muhokama","10 qoida"],x:"O‘quvchilar o‘z qoidalarini yozib, bosqichma-bosqich muhokama qiladi va 10 ta qoidaga birlashtiradi."},
   {t:"Do‘stlik lafzi",e:"🎖️",k:["Qurbonboy","Nikolay","ont"],x:"Qurbonboy urushda halok bo‘lgan tutingan inisi Nikolayning nomini olib, ontiga sodiq qoldi."},
@@ -462,7 +462,7 @@ T7.push(
  {t:"tf",q:"Yaxshi do‘st bo‘lish qoidalarida yolg‘on gapirmaslik tavsiya etiladi.",a:true,e:"«Yolg‘on gapirmang» – qoidalardan biri."},
  {t:"f",q:"Chin do‘stingizning qaysi fazilatlari sizga yoqadi va siz qanday do‘stsiz?",e:"Samimiylik, rostgo‘ylik, tinglash, qo‘llab-quvvatlash, so‘zida turish kabi fazilatlar misollar bilan yoziladi."}]},
 
-{id:"m23",n:"30-mavzu",t:"Insoniylik – xalqimizning eng buyuk fazilati",b:5,
+{id:"m23",img:["../xarita-img/tarbiya-7-m23"],n:"30-mavzu",t:"Insoniylik – xalqimizning eng buyuk fazilati",b:5,
  map:{c:"Insoniylik",br:[
   {t:"Temur va ruboiy",e:"📜",k:["ming tanga","qalandar","yaxshi nom"],x:"Yosh Temur qo‘y pulini ruboiyga berdi; otasi uni ezgu sarf deb baholadi."},
   {t:"Ezgu nom",e:"🌟",k:["Kamol Xo‘jandiy","zulm","yaxshilik"],x:"Ruboiy mazmuni: zulm bilan nom qoldirib bo‘lmaydi, dunyoda yaxshilik bilan nom qoldir."},
@@ -483,7 +483,7 @@ T7.push(
  {t:"tf",q:"Darslikka ko‘ra, volontyorning bir soatlik ezgu ishi kimningdir hayotini o‘zgartirishi mumkin.",a:true,e:"«Bilasizmi?» ruknida shunday deyilgan."},
  {t:"f",q:"Siz qaysi sohada volontyorlik qila olasiz va bu kimga foyda beradi?",e:"Masalan, keksalarga yordam, ekologik hashar, kichiklarga dars; faoliyat ixtiyoriy va beg‘araz bo‘lishi kerak."}]},
 
-{id:"m24",n:"31-mavzu",t:"Bag‘rikenglik – tinchlik va totuvlik sari muhim qadam",b:5,
+{id:"m24",img:["../xarita-img/tarbiya-7-m24"],n:"31-mavzu",t:"Bag‘rikenglik – tinchlik va totuvlik sari muhim qadam",b:5,
  map:{c:"Bag‘rikenglik",br:[
   {t:"Tushuncha",e:"🕊️",k:["tolerantlik","sabr-toqat","qabul qilish"],x:"Bag‘rikenglik – o‘zgalarning fikri, e’tiqodi va turmush tarziga sabr-toqatli bo‘lib, ularni qanday bo‘lsa shunday qabul qilish."},
   {t:"Olimjon sabog‘i",e:"🧹",k:["farrosh ayol","ism-sharif","hurmat"],x:"Ustoz farrosh ayolning ismini so‘rab, tadbirkorlik avvalo insoniylik ustiga qurilishini uqtirdi."},
@@ -504,7 +504,7 @@ T7.push(
  {t:"tf",q:"Voqeadan keyin Olimjon atrofidagi odamlarning kimligi va ismini bilishga e’tibor qiladigan bo‘ldi.",a:true,e:"U farrosh va haydovchini ham yaxshi biladi."},
  {t:"f",q:"Sinfingizda bag‘rikenglik qanday namoyon bo‘lishi mumkin?",e:"Boshqa millat va fikrdagi tengdoshlarni hurmat qilish, ustidan kulmaslik, tinglash va yordam berish."}]},
 
-{id:"m25",n:"32-mavzu",t:"Daxldorlik",b:5,
+{id:"m25",img:["../xarita-img/tarbiya-7-m25"],n:"32-mavzu",t:"Daxldorlik",b:5,
  map:{c:"Daxldorlik",br:[
   {t:"Befarq bo‘lmaslik",e:"⚡",k:["uzilgan sim","1050","mas’uliyat"],x:"Bahromjon uzilib yotgan elektr simini ko‘rib, avariya xizmatiga qo‘ng‘iroq qildi."},
   {t:"Irena Sendler",e:"🚑",k:["Varshava","getto","2500 bola"],x:"Irena Sendler hayotini xavfga qo‘yib, 2500 bolani o‘limdan qutqardi."},
@@ -525,7 +525,7 @@ T7.push(
  {t:"tf",q:"Irena Sendler bolalarni qahramon bo‘lish uchun emas, insoniylik burchi sababli qutqarganini aytgan.",a:true,e:"U millati va dinidan qat’i nazar yordam berish kerakligini ta’kidlagan."},
  {t:"f",q:"Daxldorlikni o‘z hayotingizdagi misol bilan tushuntiring.",e:"Atrofdagi muammoga befarq bo‘lmay, xavfni tegishli xizmatga xabar qilish, muhtojga yordam berish, tozalik va tartibga hissa qo‘shish."}]},
 
-{id:"m26",n:"33-mavzu",t:"Mahallamiz farovonligi – bizning farovonligimiz",b:5,
+{id:"m26",img:["../xarita-img/tarbiya-7-m26"],n:"33-mavzu",t:"Mahallamiz farovonligi – bizning farovonligimiz",b:5,
  map:{c:"Mahalla farovonligi",br:[
   {t:"Mahallani tanish",e:"🗺️",k:["manzil","aholi","millatlar"],x:"Mahallaning manzili, yer maydoni, aholisi va millat vakillari haqida ma’lumot to‘planadi."},
   {t:"Mahalla yig‘ini",e:"👥",k:["oqsoqol","xodimlar","vazifa"],x:"Mahalla oqsoqoli bilan suhbatlashib, yig‘in faoliyati va xodimlar vazifasi o‘rganiladi."},

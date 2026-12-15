@@ -1,7 +1,7 @@
 /* 6-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari» (2020). I–IV boblar */
 window.T6 = window.T6 || [];
 T6.push(
-{id:"m1",n:"1–2-mavzu",t:"Men «oltin qoida» bo‘yicha yashayman",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-6-m1"],n:"1–2-mavzu",t:"Men «oltin qoida» bo‘yicha yashayman",b:1,
  map:{c:"Axloqning «oltin qoidasi»",br:[
   {t:"Odamiylik",e:"🧑",k:["1 raqami","nollar","eng zarur xususiyat"],x:"O‘qituvchi doskaga 1 yozib, uni odamiylik dedi. Yonidagi nollar — yutuq, tajriba va boshqa fazilatlar. 1 o‘chirilsa, ma’nosiz nollar qoladi."},
   {t:"Ezgulik va yovuzlik",e:"⚖️",k:["ikki bo‘ri","tanlov","yuksalish"],x:"Rivoyatda qalbdagi yaxshi va yomon bo‘ri kurashadi. Inson qaysi birini parvarishlasa, o‘sha g‘olib bo‘ladi."},
@@ -22,7 +22,7 @@ T6.push(
  {t:"tf",q:"Inson o‘zini boshqaning o‘rniga qo‘yib, o‘z xatti-harakatini to‘g‘rilashi kerak.",a:true,e:"Shunda atrofdagilar bilan munosabat xursandchilikka to‘la bo‘ladi."},
  {t:"f",q:"«Nima eksang, shuni o‘rasan» maqolini «oltin qoida» bilan bog‘lab tushuntiring.",e:"Boshqalarga qanday munosabatda bo‘lsak, ular ham bizga shunday munosabatda bo‘ladi: yaxshilik yaxshilik bo‘lib qaytadi."}]},
 
-{id:"m2",n:"3–4-mavzu",t:"Rostgo‘ylik va burchni his etib yashash",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-6-m2"],n:"3–4-mavzu",t:"Rostgo‘ylik va burchni his etib yashash",b:1,
  map:{c:"Rostgo‘ylik va burch",br:[
   {t:"Rostgo‘ylik",e:"💬",k:["o‘ziga rost","o‘zgaga rost","poydevor"],x:"Rostgo‘ylik — insonlar o‘rtasidagi do‘stlik va birdamlik kabi rishtalarning poydevori."},
   {t:"Haqiqatgo‘y inson",e:"✅",k:["xatoni tan olish","adolatli baho","qonunga rioya"],x:"Haqiqatgo‘y inson xato va kamchiligini tan oladi, boshqalarni qanday mezonda baholasa, o‘zini ham shunday baholaydi."},
@@ -43,7 +43,7 @@ T6.push(
  {t:"tf",q:"Said do‘stiga onasi eshitganini bilmasa ham, o‘zi bilishini aytdi.",a:true,e:"Bu — o‘ziga nisbatan ham rostgo‘ylik namunasi."},
  {t:"f",q:"O‘ziga nisbatan va boshqalarga nisbatan rostgo‘ylik qanday namoyon bo‘ladi? Misol keltiring.",e:"O‘ziga: xatosini tan olish, o‘zini aldamaslik. Boshqalarga: yolg‘on gapirmaslik, va’dada turish."}]},
 
-{id:"m3",n:"5-mavzu",t:"Adolat – hayot haqiqati",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-6-m3"],n:"5-mavzu",t:"Adolat – hayot haqiqati",b:1,
  map:{c:"Adolat",br:[
   {t:"Adolat nima",e:"⚖️",k:["baholash","jazolash","mukofotlash"],x:"Adolat — xatti-harakatlarni oqibatiga ko‘ra ezgulik va yovuzlik nuqtayi nazaridan baholab, shunga qarab jazolash yoki mukofotlash."},
   {t:"Qonun va axloq",e:"📘",k:["huquqiy qoidalar","davlat","yozilmagan qoida"],x:"Huquqiy munosabatlar qonunlarda aks etadi va davlat tartibga soladi; axloqiy qoidalar yozilmasa ham odamlar ularga amal qiladi."},
@@ -64,7 +64,7 @@ T6.push(
  {t:"tf",q:"Shavkat Mirziyoyev qonun va adolat uchun kurashadiganlar bugungi kun qahramonlari bo‘lishi kerakligini aytgan.",a:true,e:"Bu hikmat darslikda keltirilgan."},
  {t:"f",q:"Do‘stingiz gultuvakni sindirib, aybni boshqaga ag‘darsa, qanday adolatli yo‘l tutasiz?",e:"Do‘stga haqiqatni aytishni va kechirim so‘rashni maslahat beraman; aybsiz sinfdosh nohaq jazolanmasligi kerak."}]},
 
-{id:"m4",n:"6–7-mavzu",t:"Minnatdorlik yuragimda yashaydi",b:1,
+{id:"m4",img:["../xarita-img/tarbiya-6-m4"],n:"6–7-mavzu",t:"Minnatdorlik yuragimda yashaydi",b:1,
  map:{c:"Minnatdorlik",br:[
   {t:"Ta’rif",e:"💛",k:["yaxshilik","iliq his","qadrlash"],x:"Minnatdorchilik — ko‘rsatilgan yaxshilik uchun minnatdorlik hissi."},
   {t:"Yaxshi «virus»",e:"🔁",k:["tarqaladi","rahmat","yangi yaxshilik"],x:"«Rahmat» eshitgan odam unga munosib bo‘lish uchun yana yaxshilik qilishga intiladi."},
@@ -85,7 +85,7 @@ T6.push(
  {t:"tf",q:"Ozgina e’tibor uchun ham bir-birimizga minnatdorchilik bildirish tavsiya etiladi.",a:true,e:"«Rahmat» so‘zini hech qachon unutmaslik kerak."},
  {t:"f",q:"Bugun kimga va nima uchun minnatdorsiz? Minnatdorligingizni qanday izhor etasiz?",e:"Masalan: ota-onaga g‘amxo‘rligi uchun, ustozga ta’limi uchun; so‘z, xat, rasm yoki yordam bilan."}]},
 
-{id:"m5",n:"8-mavzu",t:"Kechirimlilik kuchlilar xislatidir",b:1,
+{id:"m5",img:["../xarita-img/tarbiya-6-m5"],n:"8-mavzu",t:"Kechirimlilik kuchlilar xislatidir",b:1,
  map:{c:"Kechirimlilik",br:[
   {t:"Xafagarchilik",e:"😔",k:["nohaq zarar","g‘azab","qalb jarohati"],x:"Xafagarchilik — nohaq zarar yetkazilganda his etiladigan, munosabatlarni buzadigan tuyg‘u."},
   {t:"G‘ijimlangan qog‘oz",e:"📄",k:["iz qoladi","ehtiyot bo‘lish","qalb"],x:"G‘ijimlangan qog‘ozni avvalgidek tekislab bo‘lmaydi: birovni xafa qilishdan oldin o‘ylash kerak."},
@@ -106,7 +106,7 @@ T6.push(
  {t:"tf",q:"Aybni tan olishni o‘rganish kerak.",a:true,e:"Bu maslahatlar ro‘yxatidagi qoida."},
  {t:"f",q:"Nima uchun kechirimlilik kuchlilar xislati deyiladi?",e:"Aybni tan olish va ginani yengish jasorat, sabr va rahm-shafqat talab qiladi."}]},
 
-{id:"m6",n:"9-mavzu",t:"Sabr-toqatlilik",b:1,
+{id:"m6",img:["../xarita-img/tarbiya-6-m6"],n:"9-mavzu",t:"Sabr-toqatlilik",b:1,
  map:{c:"Sabr-toqatlilik",br:[
   {t:"Sabr ta’rifi",e:"⏳",k:["chidam","bardosh","o‘zini tiyish"],x:"Sabr (chidam, bardosh, iroda) — holat yoki hodisani bardosh bilan kutish, qanoat qilish, o‘zini tiyish."},
   {t:"Maqsad sari",e:"🎯",k:["taslim bo‘lmaslik","ildam borish","mehnatsevarlik"],x:"Sabrlilik taslim bo‘lmaslik va maqsad sari borishni o‘rgatadi."},
@@ -127,7 +127,7 @@ T6.push(
  {t:"tf",q:"«Asl boylik — qanoat» maqoli sabr mavzusida keltirilgan.",a:true,e:"Sabr ta’rifida qanoat qilish ham bor."},
  {t:"f",q:"Qaysi vaziyatda sabr qilish sizga qiyin bo‘ladi? Sabrli bo‘lish uchun nima qilasiz?",e:"Masalan: navbat kutish yoki sovg‘ani kutish. Maqsadni eslash, foydali ish bilan band bo‘lish, mashq qilish."}]},
 
-{id:"m7",n:"10-mavzu",t:"Ona yurtim – oltin beshigim",b:2,
+{id:"m7",img:["../xarita-img/tarbiya-6-m7"],n:"10-mavzu",t:"Ona yurtim – oltin beshigim",b:2,
  map:{c:"Ona yurt",br:[
   {t:"Faxr manbalari",e:"🇺🇿",k:["non isi","tarixiy obidalar","raqs va kuy"],x:"Nonning xushbo‘y isi, kuy-laparlar, raqslar, obidalar, dorbozlar yurtdoshlar va mehmonlarni befarq qoldirmaydi."},
   {t:"Sadoqat",e:"🛡️",k:["sarhad himoyasi","til va e’tiqod","urf-odat"],x:"Vatanga sodiqlik — uning sarhadlarini himoya qilish, xalqning tili, e’tiqodi va urf-odatlarini sevish."},
@@ -148,7 +148,7 @@ T6.push(
  {t:"tf",q:"Lolaxon maktab o‘quvchisi bo‘lganidayoq ota-onasi bilan dalaga chiqar edi.",a:true,e:"U ekishdan paxta terimigacha ularning yonida bo‘lgan."},
  {t:"f",q:"Vatanimiz ravnaqiga hozirdan qanday hissa qo‘sha olasiz?",e:"Masalan: yaxshi o‘qish, kasb o‘rganish, tabiat va obidalarni asrash, mahallaga yordam berish."}]},
 
-{id:"m8",n:"11–12-mavzu",t:"Mening mahallam – mening faxrim",b:2,
+{id:"m8",img:["../xarita-img/tarbiya-6-m8"],n:"11–12-mavzu",t:"Mening mahallam – mening faxrim",b:2,
  map:{c:"Mahalla",br:[
   {t:"Mahalla nima",e:"🏘️",k:["arabcha so‘z","o‘zini boshqarish","jamoa"],x:"Mahalla — o‘z-o‘zini boshqarishning an’anaviy usuli; arabcha so‘z «o‘rin», «joy» ma’nosini bildiradi."},
   {t:"Boshqaruv",e:"👤",k:["rais","3 yil","faollar"],x:"Mahallani rais boshqaradi; u aholi tomonidan 3 yilga saylanadi. Rais va faollar to‘y, marosim, hasharlarda ishtirok etadi."},
@@ -169,7 +169,7 @@ T6.push(
  {t:"tf",q:"Ba’zi mahallalar hududidagi diqqatga sazovor joylar nomi bilan atalgan.",a:true,e:"Ba’zan aholi ko‘chib kelgan shahar yoki qishloq nomi ham berilgan."},
  {t:"f",q:"Mahallangiz uchun qanday foydali ish qila olasiz? Uchta misol yozing.",e:"Masalan: hasharda qatnashish, ko‘chat ekish, keksalardan xabar olish, chiqindini to‘g‘ri tashlash."}]},
 
-{id:"m9",n:"13–14-mavzu",t:"Xatti-harakat qanday bo‘lsa, oqibat ham shunday bo‘ladi",b:2,
+{id:"m9",img:["../xarita-img/tarbiya-6-m9"],n:"13–14-mavzu",t:"Xatti-harakat qanday bo‘lsa, oqibat ham shunday bo‘ladi",b:2,
  map:{c:"Xatti-harakat va oqibat",br:[
   {t:"Tushuncha",e:"🚶",k:["xulq-atvor","yurish-turish","shaxsni baholash"],x:"Xatti-harakat — insonning xulq-atvori, yurish-turishi; u qanday shaxs ekanini ko‘rsatadi."},
   {t:"Ketma-ketlik",e:"➡️",k:["fikr","harakat","natija"],x:"Avval fikr, so‘ng harakat, keyin natija. «Yetti o‘lchab, bir kes»."},
@@ -190,7 +190,7 @@ T6.push(
  {t:"tf",q:"«Nihol» she’rida yurtdoshga bog‘ga nihol qadash taklif etiladi.",a:true,e:"Erkin Vohidov niholni yaxshilik deb atashni so‘raydi."},
  {t:"f",q:"«Aytilgan so‘z — otilgan o‘q» maqolini xatti-harakat oqibati bilan bog‘lab tushuntiring.",e:"Aytilgan so‘zni qaytarib bo‘lmaydi, u dilni og‘ritishi mumkin; shuning uchun avval o‘ylab gapirish kerak."}]},
 
-{id:"m10",n:"15–16-mavzu",t:"Bilim ol, kasb-hunar tanla!",b:2,
+{id:"m10",img:["../xarita-img/tarbiya-6-m10"],n:"15–16-mavzu",t:"Bilim ol, kasb-hunar tanla!",b:2,
  map:{c:"Bilim va kasb",br:[
   {t:"Bilim",e:"📖",k:["maktab fanlari","tillar","amalda qo‘llash"],x:"Gyote: bilimning o‘zi yetarli emas, uni amalda qo‘llay bilish ham kerak."},
   {t:"Malaka va ko‘nikma",e:"🛠️",k:["tajriba","takrorlash","mahorat"],x:"Malaka — ishni o‘zlashtirish orqali orttirilgan tajriba; ko‘nikma amallarni takrorlab yaxshiroq bajarishdan paydo bo‘ladi."},
@@ -211,7 +211,7 @@ T6.push(
  {t:"tf",q:"Ba’zi kasblar uchun aniqlik va yuqori intizom talab etiladi.",a:true,e:"Har bir kasbga oid muayyan xislatlar zarur."},
  {t:"f",q:"Qaysi kasbni tanlamoqchisiz? Unga qanday bilim va xislatlar kerak?",e:"Javobda kasb, o‘rganiladigan fanlar va zarur xislatlar (sabr, aniqlik, mas’uliyat va h.k.) ko‘rsatiladi."}]},
 
-{id:"m11",n:"17–18-mavzu",t:"Zamonaviy texnologiyalar ezgulik xizmatida",b:3,
+{id:"m11",img:["../xarita-img/tarbiya-6-m11"],n:"17–18-mavzu",t:"Zamonaviy texnologiyalar ezgulik xizmatida",b:3,
  map:{c:"Zamonaviy texnologiyalar",br:[
   {t:"Hayotdagi o‘rni",e:"📱",k:["mobil aloqa","internet","maishiy texnika"],x:"Texnologiyalar aloqa, xarid, o‘qish va uy ishlarini yengillashtiradi."},
   {t:"Atamalar",e:"💻",k:["raqamli olam","media","raqamli media"],x:"Media — axborotni saqlash, qayta ishlash va uzatish vositalari; raqamli media — elektron axborot va aloqa vositalari."},
@@ -232,7 +232,7 @@ T6.push(
  {t:"tf",q:"Ayrim ishlarni texnologiyalarsiz bajarishning ham o‘z afzalliklari bor.",a:true,e:"Masalan, yuzma-yuz suhbat."},
  {t:"f",q:"Texnologiyali va texnologiyasiz mashg‘ulotlar o‘rtasida me’yorni qanday o‘rnatasiz?",e:"Kun rejasini tuzish, ekran vaqtini cheklash, sayr, sport va oila davrasiga vaqt ajratish."}]},
 
-{id:"m12",n:"19–20-mavzu",t:"Salomatlik – ulkan boylik",b:3,
+{id:"m12",img:["../xarita-img/tarbiya-6-m12"],n:"19–20-mavzu",t:"Salomatlik – ulkan boylik",b:3,
  map:{c:"Salomatlik",br:[
   {t:"Ibn Sinoning 5 tabibi",e:"🩺",k:["ozodalik","badantarbiya","parhez, mizoj, kayfiyat"],x:"Besh tabib: ozodalik, badantarbiya, parhez, mizoj, kayfiyat."},
   {t:"Chiniqish",e:"🏃",k:["sport","ochiq havo","kun tartibi"],x:"Badanni chiniqtirishning uch vositasi: badantarbiya, sport, ochiq havodagi mashg‘ulot."},
@@ -253,7 +253,7 @@ T6.push(
  {t:"tf",q:"Muhim musobaqa oldidan yengil jismoniy mashq asabni tinchlantiradi.",a:true,e:"U fikrni bir joyga jamlashga ham yordam beradi."},
  {t:"f",q:"Salomatligingizga foyda va zarar keltiradigan odatlarni sanab, bittasini qanday o‘zgartirishingizni yozing.",e:"Foyda: vaqtida ovqatlanish, harakat, ozodalik. Zarar: pala-partish ovqatlanish, dam olmaslik."}]},
 
-{id:"m13",n:"21–22-mavzu",t:"Do‘stlik va mehr-oqibat",b:3,
+{id:"m13",img:["../xarita-img/tarbiya-6-m13"],n:"21–22-mavzu",t:"Do‘stlik va mehr-oqibat",b:3,
  map:{c:"Do‘stlik",br:[
   {t:"Chin do‘stlik",e:"🤗",k:["samimiyat","yordam","quvonch va tashvish"],x:"Nodira hamma bilan yaqin bo‘lish hali chin do‘stlik emasligini tushundi."},
   {t:"Oltin qoidalar",e:"🌟",k:["hurmat","tushunish","ishonchlilik"],x:"Chin do‘stlar hurmat qiladi, kayfiyatni tushunadi, qiyin damda yordam beradi, ozor bermay kamchilikni aytadi."},
@@ -274,7 +274,7 @@ T6.push(
  {t:"tf",q:"Do‘st bilan suhbatda telefonga chalg‘imaslik tavsiya etiladi.",a:true,e:"Suhbatdoshga e’tibor berish kerak."},
  {t:"f",q:"Sadoqatli do‘stning uchta belgisini yozing va misol keltiring.",e:"Masalan: sirni saqlaydi, qiyin damda yonda bo‘ladi, kamchilikni kechiradi va yordam beradi."}]},
 
-{id:"m14",n:"23–24-mavzu",t:"Rostgo‘ylik va halollik",b:3,
+{id:"m14",img:["../xarita-img/tarbiya-6-m14"],n:"23–24-mavzu",t:"Rostgo‘ylik va halollik",b:3,
  map:{c:"Rostgo‘ylik va halollik",br:[
   {t:"Yolg‘on oqibati",e:"🐺",k:["cho‘pon bola","aldov","ishonch yo‘qolishi"],x:"Bo‘ri haqida yolg‘on baqirgan cho‘ponga haqiqiy xavfda hech kim yordamga kelmadi."},
   {t:"Halollik",e:"💎",k:["to‘g‘riso‘zlik","so‘z va ish birligi","go‘zal fazilat"],x:"Halol odam rost so‘zlaydi, aytgan gapi bilan qilgan ishi bir xil bo‘ladi."},
@@ -295,7 +295,7 @@ T6.push(
  {t:"tf",q:"«Yolg‘onning umri qisqa» — xalq maqoli.",a:true,e:"Cho‘pon hikoyasi oldidan shu maqol berilgan."},
  {t:"f",q:"Sotuvchi sizga adashib ortiqcha qaytim bersa, nima qilasiz? Nega?",e:"Qaytarib beraman: pul meniki emas, sotuvchi kamomad uchun javob berishi mumkin; bu halollik."}]},
 
-{id:"m15",n:"25-mavzu",t:"Ishonchli va ishonchsiz axborotlar",b:3,
+{id:"m15",img:["../xarita-img/tarbiya-6-m15"],n:"25-mavzu",t:"Ishonchli va ishonchsiz axborotlar",b:3,
  map:{c:"Axborotni tekshirish",br:[
   {t:"Soxta axborot",e:"❌",k:["uydirma","mish-mish","afsona"],x:"Soxta va yolg‘on axborot — voqea yoki inson haqida haqiqatdan yiroq mish-mish va asossiz ma’lumotlar."},
   {t:"Tarix",e:"📰",k:["1835-yil","«New York Sun»","Oy haqida"],x:"Bosma nashrlardagi birinchi yolg‘on axborot — 1835-yilda Oy va undagi jonzotlar haqidagi uydirma maqolalar."},
@@ -316,7 +316,7 @@ T6.push(
  {t:"tf",q:"Soxta axborot tarqatuvchilarning maqsadlarini bilish foydali.",a:true,e:"Bu aldanib qolmaslikka yordam beradi."},
  {t:"f",q:"Muhim yangilik haqida soxta video tarqalsa, qanday oqibat bo‘lishi mumkin? Uni qanday tekshirasiz?",e:"Vahima va noto‘g‘ri qarorlar. Manba va muallifni aniqlash, ishonchli manbalar bilan solishtirish, tekshirmay tarqatmaslik."}]},
 
-{id:"m16",n:"26–27-mavzu",t:"Oila – qadriyatlar beshigi",b:4,
+{id:"m16",img:["../xarita-img/tarbiya-6-m16"],n:"26–27-mavzu",t:"Oila – qadriyatlar beshigi",b:4,
  map:{c:"Oila va qadriyatlar",br:[
   {t:"Oila nima",e:"🏠",k:["jamiyat qismi","umumiy maqsad","immunitet"],x:"Oila — qarindoshlargina emas, qiziqish, his-tuyg‘u va maqsadlari yaqin odamlar; unda qiyinchilikni yengadigan «immunitet» hosil bo‘ladi."},
   {t:"Qadriyatlar",e:"💎",k:["an’ana","urf-odat","hurmat"],x:"Oilaviy qadriyatlar — barcha a’zolar qadrlaydigan, hurmat qilinadigan an’ana va urf-odatlar."},
@@ -337,7 +337,7 @@ T6.push(
  {t:"tf",q:"«Oila tinch — yurt tinch» maqoli darslikda keltirilgan.",a:true,e:"Yana: «Oila — qo‘sh ustunli ayvon»."},
  {t:"f",q:"Oilangizdagi qaysi qadriyatni eng muhim deb bilasiz? Nima uchun?",e:"Masalan: hurmat, mehr, o‘zaro yordam, ishonch — misol bilan asoslanadi."}]},
 
-{id:"m17",n:"28–29-mavzu",t:"Oilaviy kitobxonlik",b:4,
+{id:"m17",img:["../xarita-img/tarbiya-6-m17"],n:"28–29-mavzu",t:"Oilaviy kitobxonlik",b:4,
  map:{c:"Oilaviy kitobxonlik",br:[
   {t:"Kitob foydasi",e:"📚",k:["dunyoqarash","nutq","xotira"],x:"Kitob dunyoqarashni boyitadi, nutqni o‘stiradi, xotirani mustahkamlaydi — sadoqatli hamroh."},
   {t:"Sharq an’anasi",e:"🕯️",k:["oila davrasi","ma’naviy aloqa","ishonch"],x:"Oilada birga kitob o‘qish shaxsni shakllantiradi va ishonchli munosabat o‘rnatadi."},
@@ -358,7 +358,7 @@ T6.push(
  {t:"tf",q:"Kitob insonni o‘qituvchi singari tarbiyalay oladi.",a:true,e:"Darslik kitobni muallim deb ataydi."},
  {t:"f",q:"Oilangizda mutolaani rivojlantirish uchun qanday taklif bergan bo‘lardingiz?",e:"Masalan: kechki o‘qish soati, birga kitob tanlash va muhokama, uy kutubxonasi."}]},
 
-{id:"m18",n:"30-mavzu",t:"To‘g‘ri ovqatlanish qoidalari",b:4,
+{id:"m18",img:["../xarita-img/tarbiya-6-m18"],n:"30-mavzu",t:"To‘g‘ri ovqatlanish qoidalari",b:4,
  map:{c:"To‘g‘ri ovqatlanish",br:[
   {t:"Ahamiyati",e:"💪",k:["salomatlik","mehnat qobiliyati","energiya"],x:"To‘g‘ri ovqatlanish salomatlik va mehnat qobiliyatini ta’minlovchi eng muhim omil."},
   {t:"Elementlar",e:"🧬",k:["makroelement","mikroelement","ichki a’zolar"],x:"Makro va mikroelementli mahsulotlar organizmga energiya ishlab chiqarish uchun zarur."},
@@ -379,7 +379,7 @@ T6.push(
  {t:"tf",q:"Velosiped minish va suzish profilaktik tadbirlar qatoriga kiradi.",a:true,e:"Qandli diabet haqidagi matnda aytilgan."},
  {t:"f",q:"O‘zingiz uchun bir kunlik foydali ovqatlanish tartibini tuzing.",e:"Masalan: nonushtaga bo‘tqa yoki tvorog; tushlikka suyuq va quyuq taom, salat; kechga yengil taom, meva."}]},
 
-{id:"m19",n:"31–32-mavzu",t:"Ekologik xavflar",b:4,
+{id:"m19",img:["../xarita-img/tarbiya-6-m19"],n:"31–32-mavzu",t:"Ekologik xavflar",b:4,
  map:{c:"Ekologik xavflar",br:[
   {t:"Uch davr",e:"🕰️",k:["yig‘im-terim, ov","dehqonchilik","sanoat asri"],x:"Avval inson tabiatga bog‘liq edi, ~10 ming yil oldin dehqonchilik boshlandi, bugun sanoat va ilmiy kashfiyotlar asri."},
   {t:"Inson ta’siri",e:"🏭",k:["resurs qazish","chiqindi","zaharli gaz"],x:"Zavodlar, qurilish, kimyoviy va sanoat chiqindilari suv, tuproq va havoni ifloslaydi."},

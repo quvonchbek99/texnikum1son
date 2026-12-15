@@ -145,7 +145,7 @@ window.KUVI_SOZLAR = {
   // AI uchun qoida matni — tizim (system) xabariga qo'shiladi. o.tegajoq === false bo'lsa hazil gaplar berilmaydi
   function qoida(o) {
     o = o || {}; var r = royxat(), q = function (a, n) { return a.slice(0, n || 40).map(function (w) { return "«" + w + "»"; }).join(", "); };
-    var p = ["## Kuvi so'zlari (sayt egasi bergan ro'yxat — shulardan foydalan)"];
+    var p = ["## Kuvi so'zlari (sayt egasi bergan ro'yxat)\nBu so'zlar Kuvi'ning ovozi — lekin me'yorida: bitta javobda ko'pi bilan bitta maqtov yoki erkalash so'zi va bitta undov; ketma-ket javoblarda bir xil so'zni takrorlama, har javobda ishlatish shart emas. Masala yechimi ichida emas, faqat boshida yoki oxirida. O'quvchi charchagan yoki xafa bo'lsa — maqtov va hazil o'rniga dalda."];
     if (r.maqtov.length) p.push("- Maqtov: " + q(r.maqtov) + ".");
     if (r.erkalash.length) p.push("- Erkalash: " + q(r.erkalash) + ".");
     if (o.tegajoq !== false && r.tegajoq.length) p.push("- Hazil (xato qilganda, har gal emas, keyin darhol dalda): faqat vaziyat yoki javob ustidan kul, o'quvchining o'zi ustidan emas. Shu ruhdagi gaplar: " + q(r.tegajoq, 10) + ".");

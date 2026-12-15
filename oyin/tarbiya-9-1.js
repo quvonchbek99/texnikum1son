@@ -1,6 +1,6 @@
 window.T9 = window.T9 || [];
 T9.push(
-{id:"m1",n:"1-mavzu",t:"Ulug‘imsan, Vatanim!",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-9-m1"],n:"1-mavzu",t:"Ulug‘imsan, Vatanim!",b:1,
  s:"Vatan — inson uchun eng qadrli va suyukli dargoh, uni obod qilish har bir kishining burchi. Musofirlikdagi talaba, Bobur va shoir Muhammad Yusuf misolida Vatan sog‘inchi va unga muhabbat ko‘rsatiladi.",
  map:{c:"Ulug‘imsan, Vatanim!",br:[
   {t:"Vatan nima?",e:"🏠",k:["arabcha atama","tug‘ilgan makon","ona yurt"],x:"«Vatan» — arabcha so‘z, «tug‘ilgan makon», «ona yurt» degani. Bu insonning tug‘ilib o‘sgan, go‘dakligidan mehr qo‘ygan maskani."},
@@ -22,7 +22,7 @@ T9.push(
  {t:"m",q:"Sharq hikmatiga ko‘ra, avlodlarga qoldirish mumkin bo‘lgan eng munosib meros nima?",a:["Vatan erkinligi, zaminni sevish tuyg‘usi va go‘zal tarbiya","Katta hovli va boylik","Yuqori lavozim","Qimmatbaho buyumlar"],e:"Meros faqat moddiy emas: erkinlik, Vatanga muhabbat va tarbiya eng qadrlisidir."},
  {t:"f",q:"Qaysi xatti-harakatlaringiz Vatanga muhabbatingizni ifodalaydi? Kamida 3 ta misol keltiring.",e:"Masalan: yaxshi o‘qish, maktab va mahallani obod saqlash, daraxt ekish, kattalarga yordam berish."}]},
 
-{id:"m2",n:"2-mavzu",t:"Yashamoq – o‘zidan yaxshi nom qoldirmoq",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-9-m2"],n:"2-mavzu",t:"Yashamoq – o‘zidan yaxshi nom qoldirmoq",b:1,
  s:"Inson o‘zidan yaxshi nom qoldirishi uning ezgu ishlari bilan bog‘liq. Darsda mashhur insonlar, buyuk allomalar hikmatlari va sirk oldidagi beminnat yordam hikoyasi orqali yaxshilik qadri ochiladi.",
  map:{c:"Yaxshi nom qoldirmoq",br:[
   {t:"Unutilmas nomlar",e:"🌟",k:["Gutenberg","Behbudiy","Abdulla Oripov"],x:"Gutenberg, Mendeleyev, Ajiniyoz, Behbudiy, Rizamat ota Musamuhamedov, Vera Pak, Abdulla Oripov, Dilbar Ikromova — darslik ularning amalga oshirgan ishlarini eslashga chorlaydi."},
@@ -44,7 +44,7 @@ T9.push(
  {t:"tf",q:"Mahmudxo‘ja Behbudiy darslikdagi unutilmas insonlar qatorida keltirilgan.",a:true,e:"Uning surati va yillari (1875–1919) mavzu boshidagi ro‘yxatda berilgan."},
  {t:"f",q:"Nima uchun ayrim insonlarning nomi asrlar o‘tsa ham unutilmaydi? Misol bilan tushuntiring.",e:"Chunki ular odamlarga foydali ish, ilm yoki ijod qoldirgan. Har kim o‘z misolini asoslaydi."}]},
 
-{id:"m3",n:"3–4-mavzu",t:"Yuksalish – o‘zingni anglashdan boshlanadi",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-9-m3"],n:"3–4-mavzu",t:"Yuksalish – o‘zingni anglashdan boshlanadi",b:1,
  s:"Har bir inson davlat uchun noyob boylik, undagi iste’dodni ta’lim yuzaga chiqaradi. Mavzuda inson ehtiyojlari, Abdulla Avloniyning tarbiya haqidagi fikrlari va shaxsiy rivojlanish qadamlari o‘rganiladi.",
  map:{c:"O‘zini anglash",br:[
   {t:"Inson omili",e:"💡",k:["noyob boylik","iste’dod","ta’lim"],x:"Har bir inson — davlat uchun noyob boylik. Undagi iste’dodni kashf qilish vositasi — ta’lim."},
@@ -66,7 +66,7 @@ T9.push(
  {t:"o",q:"Unumdorlikka erishishning uch bosqichini tartib bilan bosing:",a:["Qo‘lingizdan keladigan ishni qiling","Shu yo‘nalishda o‘qib-o‘rganing","Rivojlanish rejasini tuzing"],e:"Avval qobiliyatga mos ish, so‘ng uni o‘rganish, keyin rivojlanish rejasi."},
  {t:"f",q:"Hozir oldingizda qanday maqsad turibdi? Unga yetishdagi to‘siq va kerakli ko‘nikmalarni ayting.",e:"3 qadam bo‘yicha: maqsadni yozing, to‘siqlarni aniqlang, kerakli bilim va ko‘nikmani rejalashtiring."}]},
 
-{id:"m5",n:"5-mavzu",t:"Faol o‘quvchidan faol fuqarolikkacha",b:1,
+{id:"m5",img:["../xarita-img/tarbiya-9-m5"],n:"5-mavzu",t:"Faol o‘quvchidan faol fuqarolikkacha",b:1,
  s:"Faol fuqaro nafaqat o‘zi, balki boshqalar farovonligi va jamiyat rivojini ham o‘ylaydi. Mahalladagi hashar, qo‘shnilarga yordam, ko‘ngillilik va elektron ishtirok faol fuqarolik ko‘rinishlaridir.",
  map:{c:"Faol fuqarolik",br:[
   {t:"E’tiborlilik",e:"⚡",k:["Bahromjon","1050","osoyishtalik"],x:"Bahromjon uzilib yotgan elektr simini ko‘rib, boshqalarni o‘ylab, 1050 avariya xizmatiga qo‘ng‘iroq qildi."},
@@ -88,7 +88,7 @@ T9.push(
  {t:"o",q:"Bahromjon voqeasini tartib bilan bosing:",a:["Uzilib yotgan simni ko‘rdi","Bolalar va qariyalarni o‘ylab, 1050 ga qo‘ng‘iroq qildi","Muammo tezda bartaraf etildi"],e:"E’tibor — mas’uliyat — natija."},
  {t:"f",q:"Siz fuqaro sifatida mahallangizda befarqlik va loqaydlikka qarshi nima qila olasiz?",e:"Masalan: nosozlik haqida xabar berish, hasharda qatnashish, keksalarni yo‘qlash, ko‘ngilli bo‘lish."}]},
 
-{id:"m6",n:"6–7-mavzu",t:"Kelajakka sarmoya – vaqtni mazmunli o‘tkazish",b:1,
+{id:"m6",img:["../xarita-img/tarbiya-9-m6"],n:"6–7-mavzu",t:"Kelajakka sarmoya – vaqtni mazmunli o‘tkazish",b:1,
  s:"Vaqtni to‘g‘ri taqsimlab, avval eng muhim ishlarga o‘rin berish kerak. Foydali odatlar kelajakka sarmoya bo‘ladi, Internetdagi o‘ylanmagan harakatlar esa qimmatga tushishi mumkin.",
  map:{c:"Vaqt — sarmoya",br:[
   {t:"Idish tajribasi",e:"🫙",k:["qayroqtosh","shag‘al","qum"],x:"Idish — umr timsoli. Qayroqtosh — oila, do‘stlar, salomatlik; shag‘al — ish va istaklar; qum — mayda-chuydalar."},
@@ -110,7 +110,7 @@ T9.push(
  {t:"tf",q:"Matndagi muallif yomon odatlardan voz kechishni juda oson deb biladi.",a:false,e:"U qiynalayotganini tan oladi: illatlar miyada «dasturlangan» bo‘ladi."},
  {t:"f",q:"Hayotingizdagi «qayroqtosh», «mayda shag‘al» va «qum»ga misol keltiring.",e:"Masalan: oila va sog‘liq — qayroqtosh; qiziqishlar — shag‘al; maqsadsiz telefon titkilash — qum."}]},
 
-{id:"m8",n:"8-mavzu",t:"Baxt – oilada",b:1,
+{id:"m8",img:["../xarita-img/tarbiya-9-m8"],n:"8-mavzu",t:"Baxt – oilada",b:1,
  s:"Oila — baxt qo‘rg‘oni: undagi hurmat, mehr va tarbiya inson hamda mamlakat kuchining asosidir. Tomas Edison hikoyasi onaning donoligini, keyingi matn esa bobo-buvilarning beqiyos o‘rnini ko‘rsatadi.",
  map:{c:"Baxt – oilada",br:[
   {t:"Oila fayzi",e:"🏡",k:["tinchlik","duo","an’ana"],x:"Tinch uyg‘onish, oila davrasida nonushta, kattalar duosi va o‘giti — ulug‘ ne’mat. Vatanga muhabbat shu an’analar orqali singadi."},
@@ -132,7 +132,7 @@ T9.push(
  {t:"o",q:"Edison hayotidagi voqealarni tartib bilan bosing:",a:["Maktabdan onasiga muallima xatini olib keldi","Onasidan uyda saboq olib, yerto‘lada laboratoriya ochdi","Onasining jomadonidan o‘sha xatni topib o‘qidi"],e:"Katta bo‘lgach xatning asl mazmunini bilib, onasidan yana bir bor minnatdor bo‘ldi."},
  {t:"f",q:"Edisonning onasi haqiqatni farzandidan yashirib to‘g‘ri qilganmi? Fikringizni asoslang.",e:"Onaning ishonchi va mehri o‘g‘ilga kuch bergan. O‘quvchi o‘z fikrini dalil bilan himoya qiladi."}]},
 
-{id:"m9",n:"9-mavzu",t:"Baxtiyorlik – umrning bosh maqsadi",b:1,
+{id:"m9",img:["../xarita-img/tarbiya-9-m9"],n:"9-mavzu",t:"Baxtiyorlik – umrning bosh maqsadi",b:1,
  s:"Baxt Vatanga xizmat, yaqinlarga mehr, yaxshilik va harakat bilan bog‘liq. Milliarder maktubi insonni qadrlashga, kichik odatlar haqidagi matn esa barqaror harakatga undaydi.",
  map:{c:"Baxtiyorlik",br:[
   {t:"Vatan uchun yashash",e:"🇺🇿",k:["Behbudiy","ilm-ma’rifat","maktab"],x:"Behbudiy taraqqiyotni ilm-ma’rifatda deb bildi: maktab ochdi, darslik yozdi, teatr, gazeta va jurnal orqali ma’rifat yoydi."},
@@ -154,7 +154,7 @@ T9.push(
  {t:"m",q:"«Birgina qandil orqali minglab qandillarga charog‘onlik ulashish mumkin…» hikmatida yana nima deyilgan?",a:["Bu bilan o‘sha qandilning umri qisqarib qolmaydi","Bu qandilni tez so‘ndiradi","Qandilni asrab, hech kimga bermaslik kerak","Faqat katta qandil yorug‘lik beradi"],e:"Budda hikmati: ezgulik va baxtni ulashgan bilan u kamaymaydi."},
  {t:"f",q:"«Baxtli inson …» ro‘yxatini o‘zingizning 3 ta fikringiz bilan davom ettiring.",e:"Darslikdagi namunalar: yaqinlariga vaqt ajratadi, har kuni yangilik o‘rganadi, yechimlar haqida o‘ylaydi, sog‘lom ovqatlanadi."}]},
 
-{id:"m10",n:"10-mavzu",t:"Buyuklarni aziz qilgan – bilim",b:2,
+{id:"m10",img:["../xarita-img/tarbiya-9-m10"],n:"10-mavzu",t:"Buyuklarni aziz qilgan – bilim",b:2,
  s:"Bilim — o‘zgarishlar asosi va muvaffaqiyatning ibtidosi, u allomalarga umrboqiy qudrat bergan. Mavzuda al-Xorazmiy va algoritm hamda kitobga mehr qo‘ygan Shayx Muhammad Sodiq Muhammad Yusuf hayoti o‘rganiladi.",
  map:{c:"Bilim qudrati",br:[
   {t:"Bilim haqida",e:"💡",k:["Gyote","Arastu","Zamaxshariy"],x:"Arastu: ta’lim — omad bezagi, nochorlikda panoh. Zamaxshariy: ilmli bo‘l yoki ilmga tayan, ilmdan tashqarida bo‘lma."},

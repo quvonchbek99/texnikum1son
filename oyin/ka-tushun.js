@@ -19,7 +19,7 @@
   // test, imtihon va o'yin sahifalarida yordamchi chiqmaydi (javobni aytib qo'ymasin, o'yinga xalaqit bermasin)
   if (/daraja-test|avtotest|imtihon|sertifikat|real-test|milliy|sudoku|shaxmat|stroop|diqqat|oyin|virtual|poyga|arqon|iqtidor|yurak|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir|omad-gildiragi|uyga-vazifa|ustoz\.html|donat|akkount|premium/.test(path)) return;
   var me = (D.currentScript && D.currentScript.src) || "", BASE = me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/";
-  var VER = "20261208c";
+  var VER = "20261215e";
   var KEY = "ka.tushun";
 
   /* ---------- xotira ---------- */

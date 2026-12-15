@@ -2458,7 +2458,46 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki quti juda og'ir edi va ular siqilib qoldi", "Chunki qutida nafas oladigan havo yetarli emas edi", "Chunki bola ularni bog'ga qaytarib yuborgan edi"],
     javob: 1,
     izoh: "Qopqoq yopiq bo'lib, havo kiradigan teshik yo'q edi, shuning uchun chigirtkalar nafas ololmadi. Jonzotni qo'lga olgan kishi uning hayoti uchun ham mas'ul bo'ladi."
+  },
+  {
+    id: "ez-299", mavzu: "ehtiyotkorlik", sarlavha: "Chol va bog' darvozasi",
+    matn: "Bir chol bog' darvozasining qulfini bahorda sindirib qo'ygan, ammo tuzatishni ertaga qoldirgan edi. Shu kecha ikki ayiq darvozadan kirib, pishgan olmalarni yedi. Ertasi kuni chol darvozaga mustahkam qulf osib, to'siqni tikanlar bilan o'rab chiqdi. Shundan keyin bog'ga hech kim kirolmadi.",
+    savol: "Bog'ga ikkinchi marta kirishning oldini nima oldi?",
+    variantlar: ["Chol darvozani sindirgan qulfni tuzatmagani", "Chol darvozaga qulf osib, to'siqni mustahkamlagani", "Ayiqlarning bog'dan ko'chib ketgani"],
+    javob: 1,
+    izoh: "Chol darvozani mustahkamlagani uchun bog'ga kirish imkonsiz bo'ldi. Muammoni vaqtida hal qilish keyingi zararlarning oldini oladi."
+  },
+  {
+    id: "ez-300", mavzu: "ehtiyotkorlik", sarlavha: "Yo'lbars va chumolilar",
+    matn: "Yo'lbars o'rmonda o'zini hech kimdan qo'rqmaydigan eng kuchli jonzot deb hisoblardi. Bir kuni u katta daraxt soyasida uxlab yotganida, bir to'da chumoli uning qulog'iga kirib oldi. Yo'lbars chumolilarni haydash uchun yerga urildi, shoxlarga tashlandi, ammo ular qulog'ini tark etmadi. Oxiri kuchli yo'lbars kichik jonzotlar sababli bir necha kun tinchini yo'qotib, qiynalib yurdi.",
+    savol: "Kuchli yo'lbars nima uchun tinchini yo'qotdi?",
+    variantlar: ["Chunki u juda kuchsiz va kasal edi", "Chunki kichik chumolilar uning qulog'iga kirib olgan edi", "Chunki o'rmonda juda ko'p shovqin bor edi"],
+    javob: 1,
+    izoh: "Kuch hamma narsani yengmaydi. Kichik, lekin zarar yetkazadigan narsa katta kuchga ega jonzotni ham qiynashi mumkin, shuning uchun kichik xavfni e'tiborsiz qoldirmaslik kerak."
+  },
+  {
+    id: "ez-301", mavzu: "sabab", sarlavha: "Xo'roz va quyosh",
+    matn: "Xo'roz har kuni tong otishidan oldin baland ovozda qichqirar va o'zini quyoshni chaqiradigan kuch deb hisoblardi. Shu tufayli u har kuni ertalab hamma uyg'onishini kutib, o'zini juda muhim sezardi. Bir kuni tunda xo'rozning tomog'i og'rib, ovozi chiqmay qoldi. Ammo ertasi kuni ham tong otdi va quyosh o'z vaqtida chiqdi.",
+    savol: "Xo'roz qichqirmaganda quyosh nima uchun baribir chiqdi?",
+    variantlar: ["Chunki quyosh xo'rozning ovozidan qo'rqardi", "Chunki boshqa xo'roz quyoshni chaqirib qichqirdi", "Chunki quyosh xo'rozning ovozidan qat'i nazar o'z tartibi bilan chiqadi"],
+    javob: 2,
+    izoh: "Xo'roz qichqirishi quyosh chiqishidan oldin sodir bo'lgan, lekin uning sababi emas edi. Ketma-ket sodir bo'lgan ikki voqea bir-biriga sabab bo'lmasligi mumkin."
+  },
+  {
+    id: "ez-302", mavzu: "mantiq", sarlavha: "Tulki va ovchi",
+    matn: "Ovchi tulkini izlab o'rmonga kirdi. Tulki oldida ikki yo'l turardi: biri yumshoq qumli yo'l, ikkinchisi qattiq toshli tog' yo'li edi. Tulki tog' yo'lini tanladi, chunki bu yerda ovchi uning izini ko'ra olmasdi.",
+    savol: "Tulki nima uchun tog' yo'lini tanladi?",
+    variantlar: ["Tog' yo'lida ko'proq oziq bor edi", "Qumda qadam izlari qolib, ovchi uni topishi mumkin edi", "Tog' yo'li o'rmon yo'lidan qisqa edi"],
+    javob: 1,
+    izoh: "Qumli yerda qadam izlari aniq qoladi, toshli yerda esa deyarli qolmaydi. Shuning uchun tulki izini yashirish uchun tog' yo'lini tanladi."
+  },
+  {
+    id: "ez-303", mavzu: "mantiq", sarlavha: "Nordon olma",
+    matn: "Ikki bola bog'dan bir xil ko'rinishdagi olma terib keldi. Birinchi bola olmaning qizil rangiga qarab, uni shirin deb maqtadi, lekin tatib ko'rmadi. Ikkinchi bola esa olmadan bir tishlam olib, uning nordonligini bildi.",
+    savol: "Olma haqida to'g'ri bilimni qaysi bola egalladi?",
+    variantlar: ["Maqtagan bola, chunki u olmaning rangini yaxshi ko'rgan edi", "Tatib ko'rgan bola, chunki u olmani o'zi sinab bilgan edi", "Ikkala bola ham bir xil bilgan, chunki olmalar bir bog'dan edi"],
+    javob: 1,
+    izoh: "Faqat tashqi ko'rinishga qarab hukm chiqarish xato bo'lishi mumkin. Ishonchli bilim ko'pincha o'zi sinab ko'rishdan keladi."
   }
 ];
-
 

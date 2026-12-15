@@ -1,7 +1,7 @@
 /* 3-sinf Tarbiya (2023). I–IV bo‘limlar */
 window.T3 = window.T3 || [];
 T3.push(
-{id:"m1",n:"1-mavzu",t:"Vatanim haqida nimalarni bilaman?",b:1,
+{id:"m1",img:["../xarita-img/tarbiya-3-m1"],n:"1-mavzu",t:"Vatanim haqida nimalarni bilaman?",b:1,
  map:{c:"Mening Vatanim",br:[
   {t:"Davlat ramzlari",e:"🇺🇿",k:["bayroq","gerb","madhiya"],x:"Bayroq, gerb va madhiya — davlatimiz ramzlari. Bino ustida bayroq tursa, bu davlat muassasasi bo‘ladi."},
   {t:"Pul birligi",e:"💵",k:["valyuta","qog‘oz pul","tanga"],x:"Deyarli har bir davlatning o‘z puli bor. Pulda mashhur insonlar, obidalar va tarixiy binolar tasvirlanadi."},
@@ -19,7 +19,7 @@ T3.push(
  {t:"tf",q:"Har bir insonning o‘ziga xos xususiyati va iste’dodi bor.",a:true,e:"Transformer-do‘ppi aytganidek, har birimizning ajoyib xususiyatlarimiz va iste’dodimiz bor."},
  {t:"tf",q:"Tug‘ilgan joyimiz tarixini bilishimiz shart emas.",a:false,e:"Noto‘g‘ri. O‘zligini bilib faxrlanish uchun inson tug‘ilgan joyi tarixini bilishi lozim."},
  {t:"f",q:"Chet ellik o‘rtog‘ingizga O‘zbekiston haqida nimalarni aytib bergan bo‘lardingiz?",e:"Masalan: davlat ramzlari, tarixiy obidalar, milliy taomlar, do‘ppilar va naqshlar, mashhur insonlar."}]},
-{id:"m2",n:"2-mavzu",t:"O‘zbekiston xalqi — Vatanimiz faxri",b:1,
+{id:"m2",img:["../xarita-img/tarbiya-3-m2"],n:"2-mavzu",t:"O‘zbekiston xalqi — Vatanimiz faxri",b:1,
  map:{c:"Vatanimiz faxri",br:[
   {t:"Olima Dilfuza",e:"🔬",k:["biolog","foydali mikroblar","toza mevalar"],x:"Olima Dilfuza Egamberdiyeva kashf etgan foydali mikroblar o‘simliklarning tez o‘sishiga yordam beradi."},
   {t:"Ilm va tillar",e:"📚",k:["ona tili","ingliz tili","“Nima uchun?”"],x:"Avval ona tilini mukammal bilib, keyin chet tillarni, ayniqsa ingliz tilini o‘rganish kerak."},
@@ -37,7 +37,7 @@ T3.push(
  {t:"tf",q:"Sergey Denisenkoga «O‘zbekiston iftixori» unvoni berilgan.",a:true,e:"Everestga bayrog‘imizni o‘rnatgani uchun unga shu unvon berildi."},
  {t:"tf",q:"Olimaning fikricha, inson faqat olim degan nom olish uchun o‘qiydi.",a:false,e:"Noto‘g‘ri. U ilm olish farz ekanini va ilmni insonlar foydasiga sarflash kerakligini aytgan."},
  {t:"f",q:"Kim bo‘lishni orzu qilasiz va bu orzuga yetish uchun nima qilasiz?",e:"Masalan: qiziqqan sohamni tanlayman, yaxshi o‘qiyman, tillarni o‘rganaman, iste’dodimni rivojlantiraman."}]},
-{id:"m3",n:"3-mavzu",t:"Men yashayotgan olam",b:1,
+{id:"m3",img:["../xarita-img/tarbiya-3-m3"],n:"3-mavzu",t:"Men yashayotgan olam",b:1,
  map:{c:"Atrofimdagi olam",br:[
   {t:"Atrofimizdagilar",e:"👨‍👩‍👧",k:["qarindoshlar","qo‘shnilar","do‘stlar"],x:"Atrofimizda qarindoshlar, qo‘shnilar, do‘stlar va sinfdoshlar yashaydi."},
   {t:"Turli millatlar",e:"🤝",k:["o‘zbek","qozoq","tojik"],x:"Ular orasida o‘zbek, qoraqalpoq, qozoq, tatar, rus, turkman, tojik, qirg‘iz va boshqa millat vakillari bor."},
@@ -55,7 +55,7 @@ T3.push(
  {t:"tf",q:"Atrofimizda uzoq yurtlardan, masalan, Xitoy yoki Germaniyadan kelganlar ham bo‘lishi mumkin.",a:true,e:"Angliya, Fransiya, Germaniya, Xitoydan kelganlar ham bo‘lishi mumkin."},
  {t:"tf",q:"Chet elda tartib-qoidalarga rioya qilmasak ham bo‘ladi.",a:false,e:"Noto‘g‘ri. Jamoat joylarida odob saqlab, qoidalarga rioya qilish shart."},
  {t:"f",q:"Qaysi mamlakatga sayohat qilishni xohlaysiz va unga qanday tayyorlanasiz?",e:"Masalan: u haqida ma’lumot to‘playman, salomlashish va rahmat so‘zlarini hamda urf-odatlarini o‘rganaman."}]},
-{id:"m4",n:"4-mavzu",t:"Sayyoramizga nimalar xavf solmoqda?",b:1,
+{id:"m4",img:["../xarita-img/tarbiya-3-m4"],n:"4-mavzu",t:"Sayyoramizga nimalar xavf solmoqda?",b:1,
  map:{c:"Yerni asraylik",br:[
   {t:"Plastikakl qissasi",e:"🐬",k:["Donik","plastik","okean"],x:"Dengiz jonivorlari birlashib, okeanni ko‘p yillar to‘plangan plastik chiqindidan tozalashdi."},
   {t:"Suv va havo",e:"🏭",k:["zavod chiqindisi","ozon qatlami","baliqlar"],x:"Zavod chiqindilari suv jonivorlarini qiradi, havoga chiqqanlari ozon qatlamini yemiradi."},
@@ -73,7 +73,7 @@ T3.push(
  {t:"tf",q:"Kiyimni keragidan ortiq sotib olmaslik tabiatga foydali.",a:true,e:"Kiyim ishlab chiqarishga juda ko‘p energiya va suv sarflanadi."},
  {t:"tf",q:"Bizning sog‘lig‘imiz Yer sayyorasining holatiga bog‘liq emas.",a:false,e:"Noto‘g‘ri. Yerga ziyon yetkazsak, o‘z sog‘lig‘imizga zarar yetkazgan bo‘lamiz."},
  {t:"f",q:"Tabiatni asrash uchun har kuni qaysi ishlarni qila olasiz?",e:"Masalan: elektr va suvni tejayman, plastikni kam ishlataman, axlat tashlamayman, daraxt ekaman."}]},
-{id:"m5",n:"5-mavzu",t:"Biz qanday dunyoda yashashni istaymiz?",b:1,
+{id:"m5",img:["../xarita-img/tarbiya-3-m5"],n:"5-mavzu",t:"Biz qanday dunyoda yashashni istaymiz?",b:1,
  map:{c:"Kelajak dunyosi",br:[
   {t:"Kelajakni o‘ylash",e:"🔮",k:["kelajak","tengdosh","savollar"],x:"Kelajakka tushib qolsangiz, tengdoshlaringizdan nimalarni so‘rar va nimalarni aytib berardingiz?"},
   {t:"Maktub",e:"✉️",k:["kelajakka xat","yigirma yil","3-sinf"],x:"Maktub yigirma yildan keyingi uchinchi sinf o‘quvchisiga yoki o‘sha paytdagi o‘zingizga yoziladi."},
@@ -91,7 +91,7 @@ T3.push(
  {t:"tf",q:"Gazeta yoki kollaj kichik guruhlarda tayyorlanadi.",a:true,e:"Bu ish sinfdoshlar bilan birgalikda bajariladi."},
  {t:"tf",q:"Kelajakka maktubda o‘z hayotingiz haqida yozish mumkin emas.",a:false,e:"Noto‘g‘ri. Darslik o‘z hayotingiz haqida nimalar gapirib berishingizni o‘ylab ko‘rishni so‘raydi."},
  {t:"f",q:"Siz qanday dunyoda yashashni istaysiz? Uchta orzuingizni ayting.",e:"Masalan: tabiat toza bo‘lsin, odamlar ahil yashasin, hech kim xafa qilinmasin."}]},
-{id:"m6",n:"6-mavzu",t:"Tenglik nima?",b:2,
+{id:"m6",img:["../xarita-img/tarbiya-3-m6"],n:"6-mavzu",t:"Tenglik nima?",b:2,
  map:{c:"Tenglik",br:[
   {t:"Biz — insonlarmiz",e:"🌍",k:["teri rangi","millat","inson"],x:"Rangimiz, yoshimiz, millatimiz har xil bo‘lishi mumkin, lekin bizni inson ekanimiz birlashtiradi."},
   {t:"Inson huquqlari",e:"📜",k:["oila","ilm","kasb tanlash"],x:"Har bir inson oilali bo‘lish, ilm olish, tibbiy yordam olish va kasb tanlash huquqiga ega."},
@@ -109,7 +109,7 @@ T3.push(
  {t:"tf",q:"Qiz bolalar ham, o‘g‘il bolalar ham sport bilan shug‘ullanish huquqiga ega.",a:true,e:"Ular ilm olish, sport va san’at, kasb tanlashda teng huquqli."},
  {t:"tf",q:"Uy ishlarini faqat qizlar qilishi kerak.",a:false,e:"Noto‘g‘ri. Tenglik va oiladagi majburiyatlar nuqtayi nazaridan har bir a’zo yordam beradi."},
  {t:"f",q:"O‘g‘il va qiz bolalar tengligiga hayotingizdan misol keltiring.",e:"Masalan: ikkalasi ham maktabda o‘qiydi, to‘garak tanlaydi, uyda yordam beradi."}]},
-{id:"m7",n:"7-mavzu",t:"Kamsitish nima?",b:2,
+{id:"m7",img:["../xarita-img/tarbiya-3-m7"],n:"7-mavzu",t:"Kamsitish nima?",b:2,
  map:{c:"Kamsitishga yo‘q",br:[
   {t:"Kamsitish",e:"🚫",k:["huquq buzilishi","yomon munosabat","muammo"],x:"Kamsitish — ma’lum toifadagi insonlarga ko‘r-ko‘rona yomon munosabatda bo‘lib, huquqini poymol qilish."},
   {t:"Nega paydo bo‘ladi?",e:"🤔",k:["o‘zimiznikilar","begonalar","bosim"],x:"Odamlar ba’zan «o‘zimiznikilar» va «begonalar» deb ajratadi va o‘ziga o‘xshamaganlarga bosim qiladi."},
@@ -127,7 +127,7 @@ T3.push(
  {t:"tf",q:"Bunday yomon munosabat ba’zan maktabda va sinfda ham uchraydi.",a:true,e:"Afsuski, kamsitish maktabda, sinfda ham uchrab turadi."},
  {t:"tf",q:"Har qanday tortishuv albatta kamsitish bo‘ladi.",a:false,e:"Noto‘g‘ri. Kamsitish va o‘zaro tortishuv boshqa-boshqa narsalar, farqini bilish kerak."},
  {t:"f",q:"Sinfingizda kamsitish bo‘lmasligi uchun nima qila olasiz?",e:"Masalan: hammani hurmat qilaman, masxara qilmayman, chetda qolganni o‘yinga qo‘shaman, kattalarga aytaman."}]},
-{id:"m8",n:"8-mavzu",t:"Sinfdagi muhit",b:2,
+{id:"m8",img:["../xarita-img/tarbiya-3-m8"],n:"8-mavzu",t:"Sinfdagi muhit",b:2,
  map:{c:"Ahil sinf",br:[
   {t:"O‘yinmi, masxarami?",e:"🧢",k:["qalpoq o‘yini","kulgi","xafa bo‘lish"],x:"O‘yinda hamma xursand bo‘lishi kerak. Bir bolani har kuni masxara qilish o‘yin emas."},
   {t:"Bulling",e:"⚠️",k:["xo‘rlash","yakkalash","g‘iybat"],x:"Birovni doim xafa qilish, qo‘rqitish, yakkalab qo‘yish, yomon gap tarqatish — bulling."},
@@ -145,7 +145,7 @@ T3.push(
  {t:"tf",q:"Sinfda o‘zaro hurmat va ahillik bo‘lsa, bulling paydo bo‘lmaydi.",a:true,e:"Ahil va hurmatli sinfda bullingga o‘rin qolmaydi."},
  {t:"tf",q:"Anvar masalada xato qilsa va uni «ahmoq» deyishsa, u rostdan ahmoq bo‘lib qoladi.",a:false,e:"Yo‘q. Haqorat so‘z insonni yomon qilmaydi, aksincha, aytgan odam haqida yomon taassurot qoldiradi."},
  {t:"f",q:"Sinfingizga yangi o‘quvchi kelsa, unga qanday yordam berasiz?",e:"Masalan: tanishaman, maktabni ko‘rsataman, birga o‘tiraman va o‘ynayman, ustidan kulishlariga yo‘l qo‘ymayman."}]},
-{id:"m9",n:"9-mavzu",t:"Volontyorlik",b:2,
+{id:"m9",img:["../xarita-img/tarbiya-3-m9"],n:"9-mavzu",t:"Volontyorlik",b:2,
  map:{c:"Volontyorlik",br:[
   {t:"Volontyor kim?",e:"🙌",k:["beg‘araz","maoshsiz","yordam"],x:"Volontyorlar — odamlarga beg‘araz yaxshilik qilish uchun birlashgan insonlar. Ularga maosh to‘lanmaydi."},
   {t:"Eko-volontyorlar",e:"🌱",k:["Sevara va Anna","ko‘chat","sug‘orish"],x:"Sevara va Anna har kuni kechqurun mahalladagi ko‘chatlarni sug‘oradi."},
@@ -163,7 +163,7 @@ T3.push(
  {t:"tf",q:"Volontyorlarga oylik maosh to‘lanmaydi.",a:true,e:"Volontyorlik — xolis, beg‘araz xizmat."},
  {t:"tf",q:"Rasm chizib, yaxshi g‘oyalarni tarqatish volontyorlik bo‘la olmaydi.",a:false,e:"Noto‘g‘ri. Rasm chizish, suratga olish, yaxshi g‘oya tarqatish ham volontyorlik."},
  {t:"f",q:"Siz qaysi savobli ishni tanlar edingiz va nega?",e:"Masalan: keksalarga yordam berish, ko‘chat sug‘orish, hasharda qatnashish, jonivorlarga qarash."}]},
-{id:"m10",n:"10-mavzu",t:"Men hayotni sevaman!",b:3,
+{id:"m10",img:["../xarita-img/tarbiya-3-m10"],n:"10-mavzu",t:"Men hayotni sevaman!",b:3,
  map:{c:"Hayotni sevish",br:[
   {t:"Ertak qahramonlari",e:"🐻",k:["Vinni Pux","Xo‘tikvoy","dum"],x:"Xomush Xo‘tikvoy dumini yo‘qotdi. Vinni Pux uni topib berishga ahd qildi."},
   {t:"Optimist",e:"😊",k:["yaxshi tomon","quvonch","umid"],x:"Optimist har qanday voqeaning yaxshi tomonini ko‘radi, hayotga quvonch bilan qaraydi."},
@@ -181,7 +181,7 @@ T3.push(
  {t:"tf",q:"Xo‘tikvoy Vinni Puxni haqiqiy do‘st deb aytdi.",a:true,e:"Xo‘tikvoy: rahmat, sen haqiqiy do‘stsan, dedi."},
  {t:"tf",q:"Pessimist har bir ishdan faqat yaxshilik kutadi.",a:false,e:"Noto‘g‘ri. Pessimist faqat yomon tomonni ko‘radi; yaxshilikni ko‘ruvchi — optimist."},
  {t:"f",q:"«Uy vazifasi qiyin, baribir xato qilaman» degan gapni optimistcha qanday aytasiz?",e:"Masalan: vazifa qiyin, lekin harakat qilsam o‘rganaman, xatolarim menga saboq bo‘ladi."}]},
-{id:"m11",n:"11-mavzu",t:"His-tuyg‘ularimiz",b:3,
+{id:"m11",img:["../xarita-img/tarbiya-3-m11"],n:"11-mavzu",t:"His-tuyg‘ularimiz",b:3,
  map:{c:"His-tuyg‘ular",br:[
   {t:"Hissiyot",e:"💓",k:["shodlik","qayg‘u","qo‘rquv"],x:"Hissiyot — his-tuyg‘ularimizning ifodasi: shodlik, qayg‘u, g‘azab, taajjub, qo‘rquv."},
   {t:"Kayfiyat",e:"🌈",k:["sog‘liq","umr","ta’sir"],x:"Yaxshi kayfiyat sog‘liqqa foydali, yomoni zarar qilishi va boshqalar kayfiyatini buzishi mumkin."},
@@ -199,7 +199,7 @@ T3.push(
  {t:"tf",q:"Yomon kayfiyat boshqalarning ham kayfiyatini buzishi mumkin.",a:true,e:"Kayfiyatimiz o‘zimizga ham, atrofdagilarga ham ta’sir qiladi."},
  {t:"tf",q:"Yomon vaziyatdan chiqishning hech qachon yo‘li bo‘lmaydi.",a:false,e:"Noto‘g‘ri. Har qanday vaziyatdan chiqishning, albatta, bir yo‘li bor."},
  {t:"f",q:"Kayfiyatingiz buzilsa, uni ko‘tarish uchun nima qilasiz?",e:"Masalan: hisim nomini aytaman, sababini topaman, yaqinlarim bilan gaplashaman, yoqqan ish bilan shug‘ullanaman."}]},
-{id:"m12",n:"12-mavzu",t:"Mening odatlarim",b:3,
+{id:"m12",img:["../xarita-img/tarbiya-3-m12"],n:"12-mavzu",t:"Mening odatlarim",b:3,
  map:{c:"Odatlar",br:[
   {t:"Odat nima?",e:"🔁",k:["har kuni","takrorlash","xatti-harakat"],x:"Odat — inson uchun odatiy bo‘lib qolgan, doim qilib yuradigan ishlar."},
   {t:"Yaxshi odatlar",e:"💪",k:["badantarbiya","yuvinish","tartib"],x:"Yaxshi odatlar bizni kuchli, sog‘lom, aqlli qiladi va rivojlantiradi."},
@@ -217,7 +217,7 @@ T3.push(
  {t:"tf",q:"Kompyuterda ishlaganda ko‘zni vaqti-vaqti bilan dam oldirish foydali odat.",a:true,e:"Bu ko‘z sog‘lig‘ini asraydi."},
  {t:"tf",q:"Yomon odatlarning zararini biz har doim darrov sezamiz.",a:false,e:"Noto‘g‘ri. Ko‘pincha biz buni sezmaymiz yoki tushunmaymiz."},
  {t:"f",q:"Qaysi yangi yaxshi odatni o‘rganmoqchisiz va uni qanday boshlaysiz?",e:"Masalan: ertalab badantarbiya — 21 kun bir vaqtda qilib, kundalikda belgilab boraman."}]},
-{id:"m13",n:"13-mavzu",t:"Mening sog‘lig‘im",b:3,
+{id:"m13",img:["../xarita-img/tarbiya-3-m13"],n:"13-mavzu",t:"Mening sog‘lig‘im",b:3,
  map:{c:"Sog‘lom ovqatlanish",br:[
   {t:"Donli mahsulotlar",e:"🍞",k:["non","guruch","kletchatka"],x:"Non, guruch, makaron, yorma, kartoshka ovqatimizning uchdan biri bo‘lishi kerak. Ular quvvat beradi."},
   {t:"Sut mahsulotlari",e:"🥛",k:["kalsiy","vitaminlar","bolalar"],x:"Sut mahsulotlari kalsiy va vitaminlarga boy, bolalar tanasi rivojlanishiga yordam beradi."},
@@ -235,7 +235,7 @@ T3.push(
  {t:"tf",q:"To‘g‘ri ovqatlansak, suyak va tishlar mustahkam bo‘ladi.",a:true,e:"Shuningdek, immunitet va xotira yaxshilanadi."},
  {t:"tf",q:"Yog‘ inson tanasiga umuman kerak emas.",a:false,e:"Noto‘g‘ri. Yog‘ tana oziqlanishi uchun kerak, lekin ko‘pi zararli."},
  {t:"f",q:"Bir kunlik foydali ovqatlar ro‘yxatini tuzing.",e:"Masalan: nonushtaga yorma va sut, tushlikka sho‘rva, non va sabzavot, kechki payt meva va qatiq."}]},
-{id:"m14",n:"14-mavzu",t:"O‘zimni boshqaraman",b:3,
+{id:"m14",img:["../xarita-img/tarbiya-3-m14"],n:"14-mavzu",t:"O‘zimni boshqaraman",b:3,
  map:{c:"Ichki intizom",br:[
   {t:"Ertalabki tartib",e:"🌅",k:["soat 6","badantarbiya","21 kun"],x:"Madina do‘stiga qo‘ng‘iroqni soat 6 ga qo‘yib, darrov turishni va mashq qilishni maslahat berdi."},
   {t:"Ichki intizom",e:"🧭",k:["iroda","majburlash","maqsad"],x:"Istagan narsaga erishish uchun istamagan ishni ham qilishga o‘zini majbur qilish — ichki intizom."},
@@ -253,7 +253,7 @@ T3.push(
  {t:"tf",q:"Faqat xohishning o‘zi bilan ish bitmaydi, harakat va iroda ham kerak.",a:true,e:"Dangasa va o‘yinqaroq odam xohlagan narsasiga erisha olmaydi."},
  {t:"tf",q:"Hikoya boshida shogird juda sabrli va intizomli edi.",a:false,e:"Yo‘q. Ustozi aytishicha, u mas’uliyatsiz, sabrsiz va intizomsiz edi."},
  {t:"f",q:"Vaqtni behuda ketkazmaslik uchun kun tartibingizga nimalarni yozasiz?",e:"Masalan: erta turish, badantarbiya, maktab, dars tayyorlash, sport, o‘z vaqtida uxlash."}]},
-{id:"m15",n:"15-mavzu",t:"An’analar — xalq xotirasidir",b:4,
+{id:"m15",img:["../xarita-img/tarbiya-3-m15"],n:"15-mavzu",t:"An’analar — xalq xotirasidir",b:4,
  map:{c:"An’analar",br:[
   {t:"An’ana",e:"📜",k:["arabcha so‘z","avloddan avlodga","qadriyat"],x:"An’ana — kattalardan kichiklarga, avloddan avlodga o‘tadigan qadriyatlar."},
   {t:"Kulolchilik",e:"🏺",k:["loy","xumdon","lagan"],x:"Kulollar loy buyumlarni xumdonda pishirib, naqsh chizadi. Rishton — asosiy kulolchilik markazi."},
@@ -271,7 +271,7 @@ T3.push(
  {t:"tf",q:"O‘zbek palovi UNESKOning madaniy meroslar ro‘yxatiga kiritilgan.",a:true,e:"Palovimizni butun dunyo tan olgan."},
  {t:"tf",q:"Buxoro faqat o‘tov tikish bilan mashhur.",a:false,e:"Noto‘g‘ri. Buxoro qadimdan zargarlik va zardo‘zlik markazi."},
  {t:"f",q:"Oilangizda qanday an’ana bor? U haqda aytib bering.",e:"Masalan: bayramda palov yoki sumalak pishirish, kattalardan hunar o‘rganish, mehmon kutish."}]},
-{id:"m16",n:"16-mavzu",t:"O‘zbekiston xalqlari madaniyati",b:4,
+{id:"m16",img:["../xarita-img/tarbiya-3-m16"],n:"16-mavzu",t:"O‘zbekiston xalqlari madaniyati",b:4,
  map:{c:"Do‘stlik va madaniyat",br:[
   {t:"Do‘stlik kuni",e:"🤝",k:["30-iyul","milliy libos","bayram"],x:"30-iyulda O‘zbekiston xalqlari do‘stligi kuni nishonlanadi."},
   {t:"Ko‘p millatli yurt",e:"🌍",k:["130 dan ortiq","ahillik","madaniy markaz"],x:"Yurtimizda 130 dan ortiq millat va elat vakillari bir oiladek tinch-totuv yashaydi."},
@@ -289,7 +289,7 @@ T3.push(
  {t:"tf",q:"Yurtimizda turli millatlarning milliy madaniy markazlari bor.",a:true,e:"Ular madaniyat va urf-odatlarni saqlashga katta hissa qo‘shadi."},
  {t:"tf",q:"Navro‘z faqat O‘zbekistonda nishonlanadi.",a:false,e:"Noto‘g‘ri. U Qozog‘iston, Tojikiston, Eron, Turkiya va boshqa davlatlarda ham nishonlanadi."},
  {t:"f",q:"Qaysi milliy bayram sizga yoqadi? U qanday nishonlanadi?",e:"Masalan: Navro‘z — sumalak pishiriladi, milliy o‘yinlar o‘ynaladi, yaqinlar dasturxon atrofida to‘planadi."}]},
-{id:"m17",n:"17-mavzu",t:"O‘zbekiston shaharlari",b:4,
+{id:"m17",img:["../xarita-img/tarbiya-3-m17"],n:"17-mavzu",t:"O‘zbekiston shaharlari",b:4,
  map:{c:"Shaharlarimiz",br:[
   {t:"Poytaxt",e:"🏙️",k:["Toshkent","metro","2200 yil"],x:"Toshkent — poytaxt, 2200 yillik tarixga ega, Markaziy Osiyodagi eng katta shahar."},
   {t:"Qadimiy shaharlar",e:"🕌",k:["Samarqand","Buxoro","Xiva"],x:"Samarqandda Registon, Buxoroda Minorayi Kalon, Xivada Ichan qal’a mashhur."},
@@ -307,7 +307,7 @@ T3.push(
  {t:"tf",q:"Namanganda har yili gullar festivali o‘tkaziladi.",a:true,e:"Namangan — gullar shahri."},
  {t:"tf",q:"Savitskiy nomidagi mashhur muzey Buxoroda joylashgan.",a:false,e:"Noto‘g‘ri. Savitskiy muzeyi Nukusda."},
  {t:"f",q:"Siz yashaydigan hudud nimasi bilan mashhur?",e:"Masalan: tarixiy obidalar, hunarmandchilik, mevalar, taniqli insonlar yoki tabiat go‘zalligi."}]},
-{id:"m18",n:"18-mavzu",t:"Muzeylar — moziy ko‘zgusi",b:4,
+{id:"m18",img:["../xarita-img/tarbiya-3-m18"],n:"18-mavzu",t:"Muzeylar — moziy ko‘zgusi",b:4,
  map:{c:"Muzeylar",br:[
   {t:"Muzey nima?",e:"🏛️",k:["yunoncha so‘z","moziy","osori atiqa"],x:"Muzeyda ajdodlar hayoti va urf-odatlarini aks ettiruvchi qadimiy buyumlar saqlanadi."},
   {t:"Eksponat",e:"🖼️",k:["tomosha","san’at asari","hujjat"],x:"Eksponat — tomosha uchun muzey yoki ko‘rgazmaga qo‘yilgan buyum."},
@@ -325,7 +325,7 @@ T3.push(
  {t:"tf",q:"Muzeylar tariximizni bilish va keyingi avlodlarga yetkazish uchun kerak.",a:true,e:"Muzeyga borgan odam tarix haqida aniq tasavvur oladi."},
  {t:"tf",q:"Muzeydagi eksponatlarni xohlagancha ushlab, o‘ynash mumkin.",a:false,e:"Noto‘g‘ri. Qadimiy buyumlar nozik, muzey qoidalariga rioya qilib, ehtiyot bo‘lish kerak."},
  {t:"f",q:"Muzeyda qaysi tartib-qoidalarga rioya qilish kerak?",e:"Masalan: eksponatlarga tegmaslik, shovqin qilmaslik, taqiqlangan joyda suratga olmaslik, gidni tinglash."}]},
-{id:"m19",n:"19-mavzu",t:"O‘zbekiston bo‘ylab sayohat",b:4,
+{id:"m19",img:["../xarita-img/tarbiya-3-m19"],n:"19-mavzu",t:"O‘zbekiston bo‘ylab sayohat",b:4,
  map:{c:"Yurtim bo‘ylab",br:[
   {t:"Mashhur shaharlar",e:"🧳",k:["Samarqand","Buxoro","Xiva"],x:"Bu eng mashhur va qadimiy shaharlarga butun dunyodan sayyohlar keladi."},
   {t:"Qadimiy joylar",e:"🏰",k:["Ayozqal’a","Qirqqiz","Xonbandi"],x:"Qizilqum chetida Ayozqal’a, Termizda Qirqqiz, Forish yonida qadimiy Xonbandi to‘g‘oni bor."},

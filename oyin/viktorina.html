@@ -725,7 +725,16 @@ details.how>summary h2{margin:0}
 @media (min-width:1000px){.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.duo>.card{margin:10px 0 0}}
 </style>
 <script async src="statistika.js"></script>
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+/* O'yin paytida Doska va Navbatchi tugmalari javoblar ustiga tushmasin */
+body:has(#ps.on) #kd-fab{top:7px!important;left:auto!important;right:110px!important;width:34px!important;height:34px!important;font-size:15px!important;border-width:1px!important}
+body:has(#ps.on) #kd-fab small{display:none!important}
+body:has(#hs.on) #kd-fab{top:auto!important;bottom:12px!important;left:12px!important;width:44px!important;height:44px!important;font-size:19px!important}
+body:has(#hs.on) #kd-fab small{display:none!important}
+body:has(#hs.on) .hq-nav .st{padding-left:52px}
+@media (max-width:560px){.hero .lead{display:none}.hero h1{font-size:30px;margin:6px 0 4px}.hero{padding-top:6px;padding-bottom:4px}}
+.pheir{left:50%;bottom:auto;top:13px;transform:translateX(-62%);padding:3px 8px;font-size:11px;opacity:.9}
+</style>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/logo-48.png" type="image/png">
 <link rel="stylesheet" href="ebaza.css">
@@ -946,7 +955,7 @@ details.how>summary h2{margin:0}
 <script src="ka-kirish.js?v=20261122a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script src="ka-sertifikat.js?v=20261110a"></script>
-<script src="ka-kuvi.js?v=20261208"></script>
+<script src="ka-kuvi.js?v=20261215a"></script>
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261208"></script>
 <script src="ka-bolimlar.js?v=20261202m"></script>
@@ -995,6 +1004,8 @@ details.how>summary h2{margin:0}
   var FANS = [["all", "🌐 Hammasi", null], ["mat", "📐 Matematika", [31, 32, 19, 0, 1, 2, 3, 4, 5, 6, 7, 8]], ["mantiq", "🧠 Mantiq", [9]], ["zakovat", "🦉 Zakovat", [30]], ["ingliz", "🇬🇧 Ingliz tili", [10]], ["rus", "🇷🇺 Rus tili", [11]], ["fizika", "⚛️ Fizika", [12, 5]], ["kimyo", "🧪 Kimyo", [13]], ["biologiya", "🧬 Biologiya", [14]], ["geografiya", "🌍 Geografiya", [15]], ["tarix", "📜 Tarix", [16]], ["informatika", "💻 Informatika", [17]], ["ona", "📝 Ona tili", [18]], ["adabiyot", "📖 Adabiyot", [21]], ["huquq", "⚖️ Huquq", [22]], ["iqtisod", "💰 Iqtisodiyot", [23]], ["astronomiya", "🔭 Astronomiya", [24]], ["chizma", "✏️ Chizmachilik", [25]], ["ekologiya", "🌱 Ekologiya", [26]], ["tarbiya", "🤝 Tarbiya", [27]], ["chqbt", "🎖️ ChQBT", [28]], ["sport", "🏃 Jismoniy tarbiya", [29]], ["avto", "🚗 Avtotest", [20]]];
   // 🔌 saytdagi alohida fan bo'limlari (Ibrohim tarix, 10-sinf tarbiya, Umida huquq …) — ka-bolimlar.js MANIFEST dan o'zi qo'shiladi
   if (window.KA_BOLIM) window.KA_BOLIM.apply(TOPICS, GROUPS, FANS);
+  // 📜 Ibrohim tarix — asosiy fanlar qatorida, «Tarix» dan keyin
+  (function () { var i = -1, j = -1; FANS.forEach(function (f, k) { if (f[0] === "ibrohim") i = k; if (f[0] === "tarix") j = k; }); if (i > -1 && j > -1 && i !== j + 1) FANS.splice(j + 1, 0, FANS.splice(i, 1)[0]); })();
   var fanParam = ((/[?&]fan=([a-z]+)/i.exec(location.search) || [])[1] || "").toLowerCase();
   var ALLT = TOPICS, ALLF = FANS;
   var TITLE = {}; ALLT.forEach(function (t) { TITLE[t[0]] = t[1]; });
