@@ -2498,6 +2498,37 @@ window.EZOP_MASALLAR = [
     variantlar: ["Maqtagan bola, chunki u olmaning rangini yaxshi ko'rgan edi", "Tatib ko'rgan bola, chunki u olmani o'zi sinab bilgan edi", "Ikkala bola ham bir xil bilgan, chunki olmalar bir bog'dan edi"],
     javob: 1,
     izoh: "Faqat tashqi ko'rinishga qarab hukm chiqarish xato bo'lishi mumkin. Ishonchli bilim ko'pincha o'zi sinab ko'rishdan keladi."
+  },
+  {
+    id: "ez-304", mavzu: "mantiq", sarlavha: "Uchta do'st va sindirilgan ko'za",
+    matn: "Uy ichidagi sopol ko'za sinib yotardi. Uchta do'st — Akbar, Bahrom va Sami — bir-biriga qaradi. Akbar: \"Ko'zani Bahrom sindirdi\", dedi. Bahrom: \"Men sindirmadim\", dedi. Sami esa: \"Akbar yolg'on gapiryapti\", dedi. Keyinroq ma'lum bo'ldiki, uchalasidan faqat bittasi rost gapirgan.",
+    savol: "Agar uchalasidan faqat bittasi rost gapirgani aniq bo'lsa, ko'zani kim sindirgan?",
+    variantlar: ["Akbar", "Bahrom", "Sami"],
+    javob: 1,
+    izoh: "Agar Akbar sindirgan bo'lsa, Bahrom va Sami rost gapirgan bo'lardi — ikkita rost. Agar Sami sindirgan bo'lsa, yana ikkita rost gap chiqadi. Faqat Bahrom sindirgan bo'lsa, rost gap bittagina qoladi: Akbarniki."
+  },
+  {
+    id: "ez-305", mavzu: "mantiq", sarlavha: "Ko'zi ojiz va chiroq",
+    matn: "Ko'zi ojiz bir kishi har kecha qo'lida yoqilgan chiroq ko'tarib yurardi. Do'stlari hayron bo'lib: \"Sen-ku ko'rmaysan, chiroq senga nima kerak?\" deb so'rashdi. Ko'zi ojiz kulib javob berdi: \"Chiroq menga emas, sizlarga kerak. Qorong'ida sizlar meni ko'rmasangiz, urilib ketishingiz mumkin.\"",
+    savol: "Ko'zi ojiz kishi nima uchun chiroq ko'tarib yurardi?",
+    variantlar: ["Chunki u o'z yo'lini ko'rish uchun emas, boshqalar uni ko'rib, urilib ketmasligi uchun", "Chunki u qorong'ida qo'rqardi va yorug'likka intilardi", "Chunki chiroq uning qo'lida chiroyli ko'rinardi"],
+    javob: 0,
+    izoh: "Ko'zi ojiz kishi chiroqni o'zi uchun emas, boshqalar uchun ko'tarardi. Chiroq uni boshqalarga ko'rinadigan qilib, to'qnashuvning oldini olardi."
+  },
+  {
+    id: "ez-306", mavzu: "mantiq", sarlavha: "Uchta xumcha",
+    matn: "Omborda uchta xumcha turardi: biri asal, biri sut, biri suv bilan to'la edi. Xo'jayin ularga yorliq yopishtirdi: birinchisiga \"Asal\", ikkinchisiga \"Sut\", uchinchisiga \"Suv\" deb yozdi. Keyin ma'lum bo'ldiki, uchala yorliq ham noto'g'ri ekan. Bola \"Asal\" yozilgan xumchadan bir qultum ichib ko'rdi va u sut ekanini bildi.",
+    savol: "Endi \"Sut\" yozilgan xumchada nima bor?",
+    variantlar: ["Asal", "Suv", "Sut"],
+    javob: 1,
+    izoh: "\"Asal\" yozilgan xumchada sut bor, demak asal va suv qolgan ikki xumchada. \"Suv\" yozilgan xumcha suv bo'la olmaydi, shuning uchun unda asal bor. Qolgan xumcha, ya'ni \"Sut\" yozilgani, suv bilan to'la."
+  },
+  {
+    id: "ez-307", mavzu: "mantiq", sarlavha: "Qo'ylar sanog'i",
+    matn: "Cho'pon o'n ikki qo'yini tog' yonbag'rida boqardi. Bir kuni bo'ri ulardan uchtasini olib ketdi. Qolgan qo'ylardan ikkitasi o't izlab adashib ketdi, ammo kech kirganda ular o'zlari qo'raga qaytib kelishdi.",
+    savol: "Kechqurun qo'raga nechta qo'y kirdi?",
+    variantlar: ["Yetti", "To'qqiz", "O'n bitta"],
+    javob: 1,
+    izoh: "O'n ikkitadan bo'ri olib ketgan uchtasini ayirsak, to'qqiz qo'y qoladi. Adashgan ikki qo'y qaytib kelgani uchun ular ham shu to'qqiz tarkibida, demak qo'rada to'qqizta qo'y bor."
   }
 ];
-
