@@ -336,3 +336,139 @@ c99b56157.mp3	Rahmat!
 550ab073d.mp3	Davom etamiz!
 6eb11a8a1c.mp3	Shirin so'zing uchun rahmat!
 76dabf7120.mp3	Endi bilimingni ham ko'rsat-chi.
+2b68c49c10.mp3	Sherlar oldinda!
+459a78b81d.mp3	Sherlar g'alabaga juda yaqin!
+c94d3651f.mp3	Sherlar g'olib!
+6c3247d116.mp3	Navbat sizga, Sherlar!
+390b959b11.mp3	Bo'rilar oldinda!
+ee9382ed1e.mp3	Bo'rilar g'alabaga juda yaqin!
+e6c5bc410.mp3	Bo'rilar g'olib!
+28382a2e17.mp3	Navbat sizga, Bo'rilar!
+a63cad5712.mp3	Burgutlar oldinda!
+b8bbeca11f.mp3	Burgutlar g'alabaga juda yaqin!
+658ad60011.mp3	Burgutlar g'olib!
+bb1246c218.mp3	Navbat sizga, Burgutlar!
+237d91e114.mp3	Yo'lbarslar oldinda!
+c3ae61721.mp3	Yo'lbarslar g'alabaga juda yaqin!
+10f9587e13.mp3	Yo'lbarslar g'olib!
+7d0b1fcc1a.mp3	Navbat sizga, Yo'lbarslar!
+f481732c10.mp3	Ayiqlar oldinda!
+d8627d881d.mp3	Ayiqlar g'alabaga juda yaqin!
+4e944c01f.mp3	Ayiqlar g'olib!
+6db4954116.mp3	Navbat sizga, Ayiqlar!
+ffc80db311.mp3	Tulkilar oldinda!
+aee89ec51e.mp3	Tulkilar g'alabaga juda yaqin!
+925fd23c10.mp3	Tulkilar g'olib!
+b0dbffc217.mp3	Navbat sizga, Tulkilar!
+72de191a12.mp3	Delfinlar oldinda!
+367a56a21f.mp3	Delfinlar g'alabaga juda yaqin!
+ff66888b11.mp3	Delfinlar g'olib!
+d518ee1f18.mp3	Navbat sizga, Delfinlar!
+ce98bae212.mp3	Tulporlar oldinda!
+8a8d7c0a1f.mp3	Tulporlar g'alabaga juda yaqin!
+9eae08f311.mp3	Tulporlar g'olib!
+96f8807f18.mp3	Navbat sizga, Tulporlar!
+7be3d39cf.mp3	Arilar oldinda!
+eaa085b81c.mp3	Arilar g'alabaga juda yaqin!
+57cb4b51e.mp3	Arilar g'olib!
+8dd67dd115.mp3	Navbat sizga, Arilar!
+cd41e45913.mp3	Boyqushlar oldinda!
+f86774f20.mp3	Boyqushlar g'alabaga juda yaqin!
+923a523612.mp3	Boyqushlar g'olib!
+cf521a0019.mp3	Navbat sizga, Boyqushlar!
+a6f98d5ef.mp3	Qizlar oldinda!
+f0733ece1c.mp3	Qizlar g'alabaga juda yaqin!
+44a69d3fe.mp3	Qizlar g'olib!
+d8f8e74315.mp3	Navbat sizga, Qizlar!
+423fef2117.mp3	O'g'il bolalar oldinda!
+74dddd724.mp3	O'g'il bolalar g'alabaga juda yaqin!
+e334b03e16.mp3	O'g'il bolalar g'olib!
+664cff8c1d.mp3	Navbat sizga, O'g'il bolalar!
+10b143d1e.mp3	Robot oldinda!
+17ca9471b.mp3	Robot g'alabaga juda yaqin!
+608e3e8ed.mp3	Robot g'olib!
+30f1396d12.mp3	Lochinlar oldinda!
+f0fe2ffb1f.mp3	Lochinlar g'alabaga juda yaqin!
+48936f2a11.mp3	Lochinlar g'olib!
+f1c46f9018.mp3	Navbat sizga, Lochinlar!
+9a9c466917.mp3	Qaldirg'ochlar oldinda!
+c3146d5f24.mp3	Qaldirg'ochlar g'alabaga juda yaqin!
+b567596616.mp3	Qaldirg'ochlar g'olib!
+e4c9c2801d.mp3	Navbat sizga, Qaldirg'ochlar!
+e32efac816.mp3	Moychechaklar oldinda!
+35e8ee9c23.mp3	Moychechaklar g'alabaga juda yaqin!
+cf9cda1d15.mp3	Moychechaklar g'olib!
+a114dcad1c.mp3	Navbat sizga, Moychechaklar!
+5fde2ffc13.mp3	Shunqorlar oldinda!
+ec6db99820.mp3	Shunqorlar g'alabaga juda yaqin!
+8f1e3b112.mp3	Shunqorlar g'olib!
+6b3af40519.mp3	Navbat sizga, Shunqorlar!
+4b0c25912.mp3	Yulduzlar oldinda!
+f9d4d14f1f.mp3	Yulduzlar g'alabaga juda yaqin!
+dd52bc3611.mp3	Yulduzlar g'olib!
+ff27d1dc18.mp3	Navbat sizga, Yulduzlar!
+c554216613.mp3	Chaqmoqlar oldinda!
+e976bff620.mp3	Chaqmoqlar g'alabaga juda yaqin!
+de12d16712.mp3	Chaqmoqlar g'olib!
+1c2eecbf19.mp3	Navbat sizga, Chaqmoqlar!
+be04a26a11.mp3	Ninjalar oldinda!
+ec55f4b21e.mp3	Ninjalar g'alabaga juda yaqin!
+57ac4b3b10.mp3	Ninjalar g'olib!
+e859ab9f17.mp3	Navbat sizga, Ninjalar!
+6e50d0b612.mp3	Raketalar oldinda!
+d0c209c61f.mp3	Raketalar g'alabaga juda yaqin!
+b1835ad711.mp3	Raketalar g'olib!
+a68e805b18.mp3	Navbat sizga, Raketalar!
+32cb6ae322.mp3	Men Kuvi, o'yinni birga kuzataman!
+726af84010.mp3	O'yin boshlandi!
+af0785ffd.mp3	Hammaga omad!
+9676e54d12.mp3	To'g'ri topdingiz!
+b2648e8a10.mp3	Juda zo'r javob!
+591719241c.mp3	Ajoyib, shunday davom eting!
+12fc56eb11.mp3	Aqlingizga balli!
+ac75e49f10.mp3	Juda aniq javob!
+5e0a2a5019.mp3	Mana buni bilim deydilar!
+2df94c078.mp3	Yashang!
+9983ca1616.mp3	Qani, keyingi savolga!
+49f3cdc817.mp3	Navbat keyingi jamoaga!
+2c5162e0c.mp3	Tayyormisiz?
+9ead868d11.mp3	Omad kulib boqdi!
+5e0e2ae113.mp3	Zo'r sovg'a chiqdi!
+40e348891f.mp3	Ketma-ket uch ta to'g'ri javob!
+dcf25f6121.mp3	Ketma-ket to'rt ta to'g'ri javob!
+21359e1320.mp3	Ketma-ket besh ta to'g'ri javob!
+6958bab31c.mp3	Bu jamoani to'xtatish qiyin!
+e238530224.mp3	To'g'ri javoblar ketma-ket kelyapti!
+2571835719.mp3	G'oliblarni tabriklaymiz!
+4c868a1514.mp3	Ajoyib o'yin bo'ldi!
+90d5b7fe19.mp3	Hammangizga katta rahmat!
+8099a53812.mp3	Qarsaklar bo'lsin!
+87d1f3d713.mp3	Robotni yengdingiz!
+3f9c89a123.mp3	Hechqisi yo'q, keyingisini topasiz!
+fa521d7c13.mp3	Xato ham o'rgatadi!
+376d29681f.mp3	Shoshilmang, yaxshilab o'ylang.
+e55acc6422.mp3	Dadil bo'ling, hali imkoniyat bor!
+516592371c.mp3	Yechimga bir nazar tashlang.
+507a30620.mp3	Keyingi safar albatta ulgurasiz!
+6eb29c2512.mp3	Yetakchi o'zgardi!
+336257e213.mp3	Kurash qizib ketdi!
+8fe856511e.mp3	Ortda qolganlar, bo'shashmang!
+d652d5e718.mp3	G'alabaga juda oz qoldi!
+c4494e619.mp3	Endi har bir javob muhim!
+6c9e235816.mp3	Oxirgi kuchni yig'ing!
+7c7f50ea15.mp3	Oxirgi o'ttiz soniya!
+861ba7d424.mp3	Vaqt oz qoldi, dadil harakat qiling!
+5f266e5812.mp3	Robot javob berdi!
+bd5f902217.mp3	Robot bo'sh kelmayapti!
+36edf3aa1b.mp3	Qani, robotga yetib olamiz!
+ee759dcb15.mp3	Bu safar robot yutdi!
+c48c737922.mp3	Keyingi safar albatta siz yutasiz!
+4871026e14.mp3	Endi navbat robotga!
+8baf22737.mp3	Durang!
+f73a0c5512.mp3	Kuchlar teng ekan!
+d8a16be819.mp3	Do'stlik g'alaba qozondi!
+23a72de512.mp3	Voy, bomba chiqdi!
+e1b7a38526.mp3	Xafa bo'lmang, o'yin hali davom etadi!
+6544c80d1c.mp3	Mana bu kutilmagan burilish!
+da0dc972f.mp3	Hisob o'zgardi!
+c6195fc712.mp3	Hisoblar almashdi!

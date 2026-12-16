@@ -176,6 +176,8 @@
     {"k": "dinlarl", "nom": "🕊️ 11-sinf Dunyo dinlari tarixi", "guruh": "🕊️ 11-sinf Dunyo dinlari tarixi", "p": "dnl", "g": "DIN11", "f": ["dunyo-dinlari-11-1.js"], "sahifa": "dunyo-dinlari-11.html"},
     {"k": "fizikal", "nom": "⚡ 11-sinf Fizika", "guruh": "⚡ 11-sinf Fizika", "p": "fzl", "g": "FIZ11", "f": ["fizika-11-1.js"], "sahifa": "fizika-11.html"},
     {"k": "geometriyal", "nom": "📐 11-sinf Geometriya", "guruh": "📐 11-sinf Geometriya", "p": "gml", "g": "GMT11", "f": ["geometriya-11-1.js"], "sahifa": "geometriya-11.html"},
+    {"k": "pogorelov", "nom": "📘 Pogorelov geometriya", "guruh": "📘 Pogorelov — Geometriya 7–11", "p": "pg", "g": "POG_DATA", "f": ["pogorelov-1.js"], "sahifa": "pogorelov.html"},
+    {"k": "puza", "nom": "📙 Puza geometriya (YÖS)", "guruh": "📙 Puza Yayınları — Geometriya (YÖS uslubi)", "p": "pz", "g": "PUZA_DATA", "f": ["puza-geometriya-1.js"], "sahifa": "puza-geometriya.html"},
     {"k": "huquql", "nom": "⚖️ 11-sinf Huquq", "guruh": "⚖️ 11-sinf Huquq", "p": "hql", "g": "HUQ11", "f": ["huquq-11-1.js"], "sahifa": "huquq-11.html"},
     {"k": "informatikal", "nom": "💻 11-sinf Informatika", "guruh": "💻 11-sinf Informatika", "p": "itl", "g": "INF11", "f": ["informatika-11-1.js"], "sahifa": "informatika-11.html"},
     {"k": "inglizl", "nom": "🇬🇧 11-sinf Ingliz tili", "guruh": "🇬🇧 11-sinf Ingliz tili", "p": "inl", "g": "ENG11", "f": ["ingliz-tili-11-1.js"], "sahifa": "ingliz-tili-11.html"},
@@ -3248,6 +3250,53 @@
       ["gmlm11","11-sinf Geometriya · 15-mavzu Sfera sirtining yuzi",8],
       ["gmlm12","11-sinf Geometriya · 16–17-mavzu Stereometriyani takrorlash",8]
     ],
+    "pogorelov": [
+      ["pgp1","Pogorelov geometriya · 1-§ Eng sodda geometrik shakllarning asosiy xossalari",14],
+      ["pgp2","Pogorelov geometriya · 2-§ Qo'shni va vertikal burchaklar",14],
+      ["pgp3","Pogorelov geometriya · 3-§ Uchburchaklar tengligining alomatlari",14],
+      ["pgp4","Pogorelov geometriya · 4-§ Uchburchak burchaklarining yig'indisi",14],
+      ["pgp5","Pogorelov geometriya · 5-§ Geometrik yasashlar",14],
+      ["pgp6","Pogorelov geometriya · 6-§ To'rtburchaklar",14],
+      ["pgp7","Pogorelov geometriya · 7-§ Pifagor teoremasi",14],
+      ["pgp8","Pogorelov geometriya · 8-§ Tekislikda dekart koordinatalari",14],
+      ["pgp9","Pogorelov geometriya · 9-§ Harakat",14],
+      ["pgp10","Pogorelov geometriya · 10-§ Vektorlar",14],
+      ["pgp11","Pogorelov geometriya · 11-§ O'xshash shakllar",14],
+      ["pgp12","Pogorelov geometriya · 12-§ Uchburchaklarni yechish",14],
+      ["pgp13","Pogorelov geometriya · 13-§ Ko'pburchaklar",14],
+      ["pgp14","Pogorelov geometriya · 14-§ Shakllarning yuzlari",14],
+      ["pgp15","Pogorelov geometriya · 15-§ Stereometriya aksiomalari va ularning eng sodda natijalari",14],
+      ["pgp16","Pogorelov geometriya · 16-§ To'g'ri chiziqlar va tekisliklarning parallelligi",14],
+      ["pgp17","Pogorelov geometriya · 17-§ To'g'ri chiziqlar va tekisliklarning perpendikulyarligi",14],
+      ["pgp18","Pogorelov geometriya · 18-§ Fazoda dekart koordinatalari va vektorlar",14],
+      ["pgp19","Pogorelov geometriya · 19-§ Ko'pyoqlar",14],
+      ["pgp20","Pogorelov geometriya · 20-§ Aylanish jismlari",14],
+      ["pgp21","Pogorelov geometriya · 21-§ Ko'pyoqlarning hajmlari",14],
+      ["pgp22","Pogorelov geometriya · 22-§ Aylanish jismlarining hajmlari va sirtlari",14]
+    ],
+    "puza": [
+      ["pzz1","Puza geometriya (YÖS) · 1-mavzu Nuqta, to'g'ri chiziq va burchaklar",20],
+      ["pzz2","Puza geometriya (YÖS) · 2-mavzu Parallel to'g'ri chiziqlar",17],
+      ["pzz3","Puza geometriya (YÖS) · 3-mavzu Uchburchakda burchaklar",18],
+      ["pzz4","Puza geometriya (YÖS) · 4-mavzu To'g'ri burchakli uchburchak",21],
+      ["pzz5","Puza geometriya (YÖS) · 5-mavzu Teng yonli va teng tomonli uchburchak",20],
+      ["pzz6","Puza geometriya (YÖS) · 6-mavzu Bissektrisa",18],
+      ["pzz7","Puza geometriya (YÖS) · 7-mavzu Mediana va og'irlik markazi",19],
+      ["pzz8","Puza geometriya (YÖS) · 8-mavzu Tomon va burchak munosabatlari",18],
+      ["pzz9","Puza geometriya (YÖS) · 9-mavzu O'xshashlik va Fales teoremasi",18],
+      ["pzz10","Puza geometriya (YÖS) · 10-mavzu Uchburchak yuzi",18],
+      ["pzz11","Puza geometriya (YÖS) · 11-mavzu Menelay, Cheva, Styuart",16],
+      ["pzz12","Puza geometriya (YÖS) · 12-mavzu Ko'pburchaklar",22],
+      ["pzz13","Puza geometriya (YÖS) · 13-mavzu Parallelogramm va romb",20],
+      ["pzz14","Puza geometriya (YÖS) · 14-mavzu To'g'ri to'rtburchak va kvadrat",20],
+      ["pzz15","Puza geometriya (YÖS) · 15-mavzu Trapetsiya va deltoid",19],
+      ["pzz16","Puza geometriya (YÖS) · 16-mavzu Aylanada burchaklar",21],
+      ["pzz17","Puza geometriya (YÖS) · 17-mavzu Aylanada uzunliklar",20],
+      ["pzz18","Puza geometriya (YÖS) · 18-mavzu Doira, sektor va segment yuzi",21],
+      ["pzz19","Puza geometriya (YÖS) · 19-mavzu Analitik geometriya",22],
+      ["pzz20","Puza geometriya (YÖS) · 20-mavzu Fazoviy jismlar: prizma va silindr",23],
+      ["pzz21","Puza geometriya (YÖS) · 21-mavzu Piramida, konus va shar",23]
+    ],
     "huquql": [
       ["hqlm1","11-sinf Huquq · 1-dars Mehnatga oid huquqiy munosabatlar",8],
       ["hqlm2","11-sinf Huquq · 2–3-dars Ishga joylashish va mehnat shartnomasi",8],
@@ -4379,7 +4428,7 @@
       ["ezpb13","Ezop masallari · 241–260-masallar",20],
       ["ezpb14","Ezop masallari · 261–280-masallar",20],
       ["ezpb15","Ezop masallari · 281–300-masallar",20],
-      ["ezpb16","Ezop masallari · 301–320-masallar",7]
+      ["ezpb16","Ezop masallari · 301–320-masallar",9]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],
@@ -4552,7 +4601,7 @@
   function done() { return MANIFEST.every(function (m) { return !(INDEX[m.k] || []).length || regd[m.k]; }); }
   function has(id) { return !!BY_ID[id]; }
   // matematika bo'limlari (1–11-sinf): matematika/algebra/geometriya + bitta harf
-  function mat(k) { return /^(matematika|algebra|geometriya)[a-z]$/.test(k); }
+  function mat(k) { return /^((matematika|algebra|geometriya)[a-z]|pogorelov|puza)$/.test(k); }
   function matId(id) { return mat(BY_ID[id] || ""); }
   // savol rasmi: faqat saytdagi rasm papkalari va bayroqlar (flagcdn)
   function okImg(r) { return typeof r === "string" && /^(https:\/\/flagcdn\.com\/|[a-z0-9-]+-img\/)[\w\/.-]+\.(png|jpe?g|webp|svg)$/i.test(r); }

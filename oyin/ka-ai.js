@@ -79,7 +79,8 @@
   /* Azure bepul (F0) tarif cheklovlari: ovozga aylantirish — BUTUN SAYT uchun daqiqasiga 20 ta so'rov,
      ovozni tanish — bir vaqtda 1 ta. Limitga urilsa (429), Azure'ni 10 daqiqaga o'chirmaymiz:
      bir oz kutib qayta urinamiz, bo'lmasa 20 soniyagina zaxira ovozga o'tamiz. */
-  function azFail(e) { S.azErr = String((e && e.message) || e); S.azErrAt = Date.now(); S.azOff = Date.now() + (/429/.test(S.azErr) ? 20000 : 90000); try { console.warn("[Kuvi] Azure:", S.azErr); } catch (x) {} }
+  // 401 / 403 — kalit yaroqsiz (server 502 ichida «azure 401» deb ham qaytaradi): 30 daqiqa so'ramaymiz, har gap o'lik serverni kutmasin
+  function azFail(e) { S.azErr = String((e && e.message) || e); S.azErrAt = Date.now(); S.azOff = Date.now() + (/azure (stt )?40[13]\b/i.test(S.azErr) ? 30 * 60000 : /429/.test(S.azErr) ? 20000 : 90000); try { console.warn("[Kuvi] Azure:", S.azErr); } catch (x) {} }
   function later(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   // shu qurilmadan oxirgi daqiqadagi Azure so'rovlari (xotiradagi gaplar hisobga kirmaydi)
   var azLog = [];
@@ -89,7 +90,8 @@
     azNote();
     return fetch(azUrl() + "/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: body }).then(function (r) {
       if (r.status === 429 && !retry) return later(1600 + Math.random() * 900).then(function () { return azFetch(body, 1); });
-      if (!r.ok) throw new Error("azure " + r.status); return r;
+      if (!r.ok) return r.text().then(function (t) { return t; }, function () { return ""; }).then(function (t) { throw new Error("azure " + r.status + (t ? " " + t.slice(0, 160) : "")); });
+      return r;
     });
   }
   function azTTS(text, mood, g, lang) {
@@ -253,6 +255,11 @@
   // Gapni bulut ovozida aytadi; uzun matnni gaplarga bo'lib, hammasini birdaniga tayyorlaydi (uzilishsiz)
   function speak(text, mood, g) {
     var my = ++gen; stop();
+    // kutubxona ro'yxati hali yuklanmagan bo'lsa — qisqa kutamiz: tayyor gaplar Azure'ga bog'liq bo'lib qolmasin
+    if (!LIB.map && !LIB.tried && window.fetch) return Promise.race([libLoad(), later(2500)]).then(function () { LIB.tried = 1; if (my === gen) return speak1(text, mood, g, my); });
+    return speak1(text, mood, g, my);
+  }
+  function speak1(text, mood, g, my) {
     var parts = String(text || "").match(/[^.!?…]+[.!?…]*["»”]?\s*/g) || [String(text || "")], chunks = [], acc = "";
     // Azure limiti tejamli: birinchi gap alohida (tez eshitiladi), qolganlari 240 belgigacha bitta so'rovga birlashtiriladi
     for (var i = 0; i < parts.length; i++) {

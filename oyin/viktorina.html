@@ -957,8 +957,9 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <script src="ka-sertifikat.js?v=20261110a"></script>
 <script src="ka-kuvi.js?v=20261215a"></script>
 <script src="ka-xato.js?v=20261110a"></script>
-<script src="ka-ai.js?v=20261208"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-ai.js?v=20261216a"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-doska.js?v=20261205a"></script>
 <script>
 /*! Kuvonch Academy — Jonli viktorina (Kahoot uslubida): o'qituvchi ekrani + o'quvchi telefoni, PeerJS xona kodi orqali */
@@ -2490,11 +2491,18 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     H.endAt = cfg.limit ? Date.now() + cfg.limit * 60000 : 0; limStart();
     nextQuestion();
   }
+  // 🎵 fon musiqasi — faqat o'qituvchi ekranida, savollar ketayotganda (Kuvi ovozi bu sahifada o'zi bor: voice:false)
+  function musiqa(on) {
+    var O = window.kaOyin; if (!O) return;
+    if (!on) return O.stop();
+    O.mute(!cfg.sound); O.tugma($("#hs .ov-top"), $('[data-a="sound"]', $("#hs")), { kv: false }); O.start({ voice: false }); O.pause(!!H.paused);
+  }
   function nextQuestion() {
     if (!H) return;
     clearInterval(H.timer); autoClear();
     H.i++;
     if (H.i >= H.qs.length) return endGame();
+    musiqa(true);
     H.phase = "q"; H.qStart = Date.now(); if (H.frz) H.frz = H.qStart;
     if (H.qs[H.i].k) histMark(H.qs[H.i].k);
     hSave(true);
@@ -2775,7 +2783,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   function autoHold() { var a = H && H.auto; if (!a || !a.t) return; clearInterval(a.t); a.t = 0; a.left = Math.max(0, a.until - Date.now()); }
   function togglePause() {
     if (!H || !cfg.auto) return;
-    H.paused = !H.paused;
+    H.paused = !H.paused; if (window.kaOyin) kaOyin.pause(H.paused);
     if (H.paused) autoHold(); else autoRun();
     autoPaint();
     // telefonlarga ham: keyingi savolgacha qancha qoldi
@@ -2859,6 +2867,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   }
   function endGame() {
     if (!H) return;
+    musiqa(false);
     if (window.kaDoska) window.kaDoska.off();
     if (KC) KC.close();
     clearInterval(H.timer); autoClear();
@@ -3226,6 +3235,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
       else closeHost(true);
       return;
     }
+    musiqa(false);
     if (window.kaDoska) window.kaDoska.off();
     clearInterval(H.timer); clearInterval(H.netT); clearInterval(H.askT); clearInterval(H.limT); clearTimeout(H.saveT); autoClear(); var ha = $("#hAsk"); if (ha) ha.innerHTML = "";
     var hl = $("#hLim"); if (hl) hl.hidden = true; manClose();
@@ -3258,7 +3268,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     var b = e.target.closest("[data-a]"); if (!b || !H) return;
     var a = b.dataset.a;
     if (a === "exit") closeHost();
-    else if (a === "sound") { cfg.sound = !cfg.sound; b.textContent = cfg.sound ? "🔊" : "🔇"; saveCfg(); }
+    else if (a === "sound") { cfg.sound = !cfg.sound; b.textContent = cfg.sound ? "🔊" : "🔇"; saveCfg(); if (window.kaOyin) kaOyin.mute(!cfg.sound); }
     else if (a === "full") goFull(!fsEl());
     else if (a === "graph") openBoard();
     else if (a === "finish") finishNow();

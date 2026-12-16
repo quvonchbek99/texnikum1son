@@ -124,3 +124,18 @@
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();
+
+/* 🎵 Fon musiqasi va 🤖 Kuvi sharhlari: faqat jamoaviy o'yin shabloni (#sGame) bor fan sahifalarida — ka-oyin-ai.js */
+(function () {
+  try {
+    if (window.__kaOyinL) return; window.__kaOyinL = 1;
+    var me = document.currentScript && document.currentScript.src;
+    if (!me) { var ss = document.querySelectorAll('script[src*="statistika.js"]'); me = ss.length ? ss[ss.length - 1].src : ""; }
+    var go = function () {
+      if (window.kaOyin || !document.getElementById("sGame")) return;
+      var s = document.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-oyin-ai.js?v=20261216a"; s.async = true;
+      (document.head || document.documentElement).appendChild(s);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  } catch (e) {}
+})();

@@ -2530,5 +2530,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Yetti", "To'qqiz", "O'n bitta"],
     javob: 1,
     izoh: "O'n ikkitadan bo'ri olib ketgan uchtasini ayirsak, to'qqiz qo'y qoladi. Adashgan ikki qo'y qaytib kelgani uchun ular ham shu to'qqiz tarkibida, demak qo'rada to'qqizta qo'y bor."
+  },
+  {
+    id: "ez-308", mavzu: "mantiq", sarlavha: "Ovchi va uch qush",
+    matn: "Daraxt shoxida uch qush o'tirib, quyoshdan bahramand bo'lardi. Bir ovchi ularni ko'rib, miltiqni nishonga oldi va qushlardan biriga qarab otdi. O'q nishonga tegmadi, ammo otish ovozidan uchala qush ham qanot qoqib uchib ketdi.",
+    savol: "Ovchi otgandan keyin shoxda nechta qush qoldi?",
+    variantlar: ["Ikkitasi", "Hech biri", "Bittasi"],
+    javob: 1,
+    izoh: "O'q tegmagan bo'lsa ham, otish ovozi uchala qushni qo'rqitib yubordi va hammasi uchib ketdi. Shoxda ikkita qush qoldi deb o'ylash xato, chunki qolganlar ham qochib ketgan. Mantiqan shoxda hech qush qolmadi."
+  },
+  {
+    id: "ez-309", mavzu: "mehnat", sarlavha: "Tovuqlar va yomg'irli kun",
+    matn: "Ikki tovuq bir xil miqdorda don topdi. Birinchisi donini bir zumda yeb qo'ydi, ikkinchisi esa uni yig'ib, kunlarga yetadigan qilib saqladi. Ertasi kuni yomg'ir yog'di va tashqarida don topish mumkin bo'lmay qoldi.",
+    savol: "Yomg'irli kunda qaysi tovuq ovqatsiz qoldi?",
+    variantlar: ["Ikkinchi tovuq", "Birinchi tovuq", "Ikkalasi ham ovqatlandi"],
+    javob: 1,
+    izoh: "Birinchi tovuq donini darhol yeb tugatgan edi, shuning uchun yomg'irli kunda unda hech narsa qolmadi. Ikkinchi tovuq esa saqlagan donidan yedi."
   }
 ];

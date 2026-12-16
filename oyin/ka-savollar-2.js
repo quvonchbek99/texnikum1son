@@ -335,7 +335,7 @@
     var k = pick([0, 1]);
     if (k === 0) return { q: "Sistemani yeching: √x + √y = " + (u + v) + " ; √x − √y = " + (u - v) + "  (x, y ≥ 0). x ni toping.",
       a: u * u, hint: "son", w: nearW(u * u, 5, Math.max(4, u * 2)),
-      steps: ["√x = ((" + (u + v) + ") + (" + (u - v) + "))/2 = " + u, "x = " + u + "² = " + u * u] };
+      steps: ["√x = (" + (u + v) + (u < v ? " − " + (v - u) : " + " + (u - v)) + ")/2 = " + u, "x = " + u + "² = " + u * u] };
     return { q: "Sistemani yeching: √x + √y = " + (u + v) + " ; √x · √y = " + (u * v) + "  (x ≤ y). y ni toping.",
       a: Math.max(u, v) * Math.max(u, v), hint: "son", w: nearW(Math.max(u, v) * Math.max(u, v), 5, 6),
       steps: ["√x va √y — t² − " + (u + v) + "t + " + (u * v) + " = 0 tenglamaning ildizlari", "√x = " + Math.min(u, v) + ", √y = " + Math.max(u, v),
