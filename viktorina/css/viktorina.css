@@ -181,7 +181,7 @@ button.opt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .cards.one .card{flex-direction:row;align-items:center;gap:14px}
 .cards.one .card .ic{font-size:30px}
 .pk{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
-.pk input,.pk select{flex:1 1 240px;padding:12px 14px;border-radius:12px;border:1.5px solid #e3ded4;font:inherit;background:#fff;color:#1b1f27}
+.pk input,.pk select{flex:1 1 240px;min-width:0;max-width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e3ded4;font:inherit;background:#fff;color:#1b1f27}
 .pg{font-size:1.05em;margin:18px 0 8px;color:#3b1d0e}
 .pg small{background:#f6e6d3;color:#8a3a12;border-radius:999px;padding:2px 9px;font-size:.78em;margin-left:4px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}

@@ -157,7 +157,7 @@
     }
     btns.forEach(function (b) { if (!b.disabled) b.addEventListener("click", function () { show(b.getAttribute("data-sem")); }); });
     var want = q.get("sem"), ok = btns.filter(function (b) { return !b.disabled; }).map(function (b) { return b.getAttribute("data-sem"); });
-    show(ok.indexOf(want) >= 0 ? want : (box.getAttribute("data-def") || ok[0]));
+    var df = box.getAttribute("data-def"); show(ok.indexOf(want) >= 0 ? want : ok.indexOf(df) >= 0 ? df : ok[0]);
   });
 
   /* ---------- Qidiruv ---------- */

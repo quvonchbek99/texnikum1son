@@ -14,7 +14,7 @@
   PANELS.forEach(function (p) { var el = root.querySelector('[data-p="' + p + '"]'); if (el) EMPTY[p] = el.innerHTML; });
   var CACHE = null, cur = null, GEN = {};
 
-  function sem0() { var s = new URLSearchParams(location.search).get("sem"); return SEMS.indexOf(s) >= 0 ? s : (root.getAttribute("data-def") || SEMS[0]); }
+  function sem0() { var s = new URLSearchParams(location.search).get("sem"); var d = root.getAttribute("data-def"); return SEMS.indexOf(s) >= 0 ? s : SEMS.indexOf(d) >= 0 ? d : SEMS[0]; }
   function reset() {
     GEN = {}; window.t1Majmua = [];
     PANELS.forEach(function (p) { var el = root.querySelector('[data-p="' + p + '"]'); if (el) el.innerHTML = EMPTY[p]; var c = root.querySelector('[data-t="' + p + '"] .cnt'); if (c) c.textContent = ""; });
