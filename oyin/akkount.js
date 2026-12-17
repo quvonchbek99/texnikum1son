@@ -244,6 +244,10 @@
   .acc-toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-30px);z-index:4000;background:#ffd479;color:#2b1d00;font:800 16px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:all .25s;pointer-events:none}
   .acc-toast.on{opacity:1;transform:translate(-50%,0)}
   .acc-links{background:#0e1730;border:1px solid #243252;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}.acc-lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.acc-links .ig-in{background:#111a2e;border:1px solid #243252;color:#eef2ff;border-radius:8px;padding:6px 8px;width:130px;font-size:13px}
+  .acc-cal{display:flex;flex-direction:column;gap:8px}.acc-calh{display:flex;justify-content:space-between;align-items:center}.acc-calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.acc-calg.hd span{font-size:11px;color:#9fb0d0}
+  .acc-calg button{aspect-ratio:1;max-height:44px;width:100%;border-radius:10px;border:1px solid #243252;background:#0e1628;color:#9fb0d0;font:600 13px/1 inherit;cursor:pointer;padding:0}.acc-calg .a1,.acc-leg .a1{background:#1d3557;color:#dbe7ff}.acc-calg .a2,.acc-leg .a2{background:#167a5b;color:#fff;border-color:#167a5b}.acc-calg .a3,.acc-leg .a3{background:#10c98a;color:#04241a;border-color:#10c98a}.acc-calg .now{outline:2px solid #ffd479;outline-offset:1px}.acc-calg .sel{box-shadow:0 0 0 2px #fff inset}
+  .acc-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:middle}.acc-calday{display:flex;flex-direction:column;gap:6px;border-top:1px solid #243252;padding-top:8px}
+  .acc-week{background:#0e1628;border:1px solid #243252;border-radius:14px;padding:10px;margin:8px 0}.acc-wbs{display:flex;gap:6px;align-items:flex-end;height:104px}.acc-wb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:#9fb0d0;height:100%}.acc-wb i{display:block;width:70%;max-width:34px;border-radius:6px 6px 2px 2px;background:#243252}.acc-wb i.on{background:#10c98a}
   .acc-fixed{position:fixed;left:10px;top:8px;z-index:960;box-shadow:0 4px 14px rgba(0,0,0,.35);view-transition-name:ka-akkount}
   .acc-pw{display:flex;align-items:stretch;gap:6px;min-width:0}
   .acc-pw input{flex:1 1 auto;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.02em!important}
@@ -390,7 +394,9 @@
       '<div class="acc-alt"><span class="dim">yoki tez kirish:</span><div class="acc-btns">' +
       '<button class="acc-btn" type="button" data-a="google">🔵 Gmail</button>' +
       '<button class="acc-btn" type="button" data-a="email">✉️ Email</button>' +
-      '<button class="acc-btn" type="button" data-a="tg">✈️ Telegram</button></div></div>' +
+      '<button class="acc-btn" type="button" data-a="tg">✈️ Telegram</button>' +
+      '<button class="acc-btn" type="button" data-a="tel">📞 Telefon</button>' +
+      '<button class="acc-btn" type="button" data-a="fb">📘 Facebook</button></div></div>' +
       '<div class="acc-btns"><button class="acc-btn" type="button" data-a="skip">👤 Loginsiz davom etish</button></div>' +
       '<div class="acc-btns"><button type="button" class="acc-link" data-a="forgot">🔑 Parolni unutdingizmi? Tiklash</button></div>' +
       (memOnly ? '<div class="acc-banner">Brauzer ma\'lumot saqlashga ruxsat bermayapti (maxfiy oyna?). Akkount sahifa yopilguncha ishlaydi.</div>' : "") +
@@ -401,6 +407,14 @@
     var sk = $('[data-a="skip"]', card); if (sk) sk.onclick = function () { if (gate) skipGate(); else { close(); toast("👤 Loginsiz rejim: natijalar faqat shu qurilmada saqlanadi"); } };
     $('[data-a="email"]', card).onclick = function () { showEmail(); };
     $('[data-a="tg"]', card).onclick = function () { showTelegram(); };
+    $('[data-a="tel"]', card).onclick = function () { showPhone(); };
+    $('[data-a="fb"]', card).onclick = function () {
+      var b = this, t0 = b.textContent, say = function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; };
+      b.disabled = true; b.textContent = "Facebook oynasi…";
+      cloud().then(function (K) { if (!K) throw { code: "auth/network-request-failed" }; return K.facebookStart(); })
+        .then(function (info) { if (info.data) return login(adoptCloud(info.uid, info.data.name, info.data.group, info.data)); showGoogleNew(info); },
+          function (er) { b.disabled = false; b.textContent = t0; say(errHTML(er).replace("Google oynasi", "Facebook oynasi").replace("Gmail bilan kirish", "Facebook bilan kirish")); });
+    };
     $('[data-a="google"]', card).onclick = function () { googleFlow(this, "login", function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; }); };
     $('[data-a="forgot"]', card).onclick = function () { showRecover(); };
     $$(".acc-user", card).forEach(function (b) { b.onclick = function () { askPin(b.getAttribute("data-id")); }; });
@@ -667,8 +681,48 @@
     open();
   }
 
-  function provL(info) { return info && info.prov === "email" ? "✉️ Email" : info && info.prov === "telegram" ? "✈️ Telegram" : "🔵 Gmail"; }
-  function provN(info) { return info && info.prov === "email" ? "email" : info && info.prov === "telegram" ? "Telegram" : "Gmail"; }
+  var PROV = { email: ["✉️ Email", "email"], telegram: ["✈️ Telegram", "Telegram"], phone: ["📞 Telefon", "Telefon"], facebook: ["📘 Facebook", "Facebook"] };
+  function provL(info) { var p = info && PROV[info.prov]; return p ? p[0] : "🔵 Gmail"; }
+  function provN(info) { var p = info && PROV[info.prov]; return p ? p[1] : "Gmail"; }
+
+  // 📞 Telefon raqami orqali kirish: raqam → SMS kod
+  function showPhone() {
+    card.innerHTML = COVER +
+      '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:22px">📞 Telefon orqali kirish</h3>' +
+      '<div class="acc-banner">Telefon raqamingizni yozing — SMS orqali 6 xonali kod keladi. Parol kerak emas.</div>' +
+      '<form class="acc-form"><label>Telefon raqami<input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required value="+998 "></label>' +
+      '<label class="acc-kod" hidden>SMS kod<input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label>' +
+      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">Kod yuborish</button>' +
+      '<button class="acc-btn" type="button" data-a="again" hidden>Raqamni o\'zgartirish</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div>' +
+      '<div class="acc-rc"></div></form></div>';
+    var f = $("form", card), msg = $(".acc-msg", f), kodL = $(".acc-kod", f), go = $('[type="submit"]', f), again = $('[data-a="again"]', f), sent = false;
+    bindX();
+    $('[data-a="back"]', card).onclick = function () { showLogin(); };
+    again.onclick = function () { showPhone(); };
+    function fmt(v) { var d = String(v).replace(/\D/g, ""); if (d.length === 9) d = "998" + d; return d.length >= 10 && d.length <= 15 ? "+" + d : ""; }
+    f.onsubmit = async function (e) {
+      e.preventDefault(); go.disabled = true;
+      try {
+        var K = await cloud(); if (!K) throw { code: "auth/network-request-failed" };
+        if (!sent) {
+          var tel = fmt(f.tel.value); if (!tel) throw { code: "auth/invalid-phone-number" };
+          msg.className = "acc-msg ok"; msg.textContent = "SMS yuborilmoqda…";
+          var box = $(".acc-rc", f); box.innerHTML = "<div></div>";
+          await K.phoneSend(tel, box.firstChild);
+          sent = true; f.tel.readOnly = true; kodL.hidden = false; again.hidden = false; go.textContent = "Tasdiqlash";
+          msg.textContent = tel + " raqamiga kod yuborildi."; f.kod.required = true; f.kod.focus();
+        } else {
+          msg.className = "acc-msg ok"; msg.textContent = "Tekshirilmoqda…";
+          var info = await K.phoneConfirm(f.kod.value);
+          if (info.data) return login(adoptCloud(info.uid, info.data.name, info.data.group, info.data));
+          showGoogleNew(info);
+        }
+      } catch (er) { msg.className = "acc-msg"; msg.innerHTML = errHTML(er); }
+      go.disabled = false;
+    };
+    setTimeout(function () { f.tel.focus(); f.tel.setSelectionRange(9, 9); }, 50);
+    open();
+  }
   function showGoogleChoice(info, note) {
     if (info && info.prov && info.prov !== "google") return showGoogleNew(info);
     card.innerHTML = COVER +
@@ -854,8 +908,58 @@
   }
   function siteIdentity() { try { return JSON.parse(localStorage.getItem("mq_identity") || "null"); } catch (e) { return null; } }
 
+  // Kunlik faollik: har bir kun uchun yechilgan testlar soni (0 — faqat saytga kirilgan). Shu qurilmada saqlanadi.
+  function dayKey(t) { var d = t ? new Date(t) : new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function markDay(u, n) {
+    if (!u) return false;
+    var k = dayKey(), d = u.days && typeof u.days === "object" ? u.days : (u.days = {}), had = k in d;
+    d[k] = (d[k] | 0) + (n | 0);
+    var ks = Object.keys(d); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(function (x) { delete d[x]; });
+    return !had || !!n;
+  }
+  function daysOf(u) {
+    var o = {}, d = (u && u.days) || {};
+    Object.keys(d).forEach(function (k) { o[k] = d[k] | 0; });
+    var hc = {}; (u.history || []).forEach(function (r) { var k = dayKey(r.at); hc[k] = (hc[k] | 0) + 1; });
+    Object.keys(hc).forEach(function (k) { o[k] = Math.max(o[k] | 0, hc[k]); });
+    if (u.created) { var c = dayKey(u.created); if (!(c in o)) o[c] = 0; }
+    return o;
+  }
+  var calAt = null, calSel = "";
+  var OYLAR = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
+  function calHTML(u) {
+    var D = daysOf(u), y = calAt.getFullYear(), m = calAt.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), today = dayKey(), h = "", act = 0, tst = 0;
+    for (var i = 0; i < first; i++) h += "<i></i>";
+    for (var d = 1; d <= n; d++) {
+      var k = y + "-" + ("0" + (m + 1)).slice(-2) + "-" + ("0" + d).slice(-2), v = D[k], on = k in D;
+      if (on) { act++; tst += v; }
+      h += '<button type="button" data-d="' + k + '" class="' + (on ? (v >= 3 ? "a3" : v >= 1 ? "a2" : "a1") : "") + (k === today ? " now" : "") + (k === calSel ? " sel" : "") + '" title="' + (on ? (v ? v + " ta test" : "Saytga kirilgan") : "Faollik yo'q") + '">' + d + "</button>";
+    }
+    var day = "";
+    if (calSel) {
+      var hs = (u.history || []).filter(function (r) { return dayKey(r.at) === calSel; });
+      day = '<div class="acc-calday"><b>' + calSel.split("-").reverse().join(".") + "</b>" + (hs.length ? hs.map(function (r) { return '<div class="acc-row"><div class="grow"><div class="t">' + esc(r.test) + '</div><div class="d">' + new Date(r.at).toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" }) + " · " + r.correct + "/" + r.answered + ' to\'g\'ri</div></div><div class="c">+' + r.coins + " 🪙</div></div>"; }).join("") : '<div class="dim">' + (calSel in D ? (D[calSel] ? D[calSel] + " ta test yechilgan (tafsiloti saqlanmagan)." : "Bu kuni saytga kirilgan, test yechilmagan.") : "Bu kuni faollik yo'q.") + "</div>") + "</div>";
+    }
+    return '<div class="acc-cal"><div class="acc-calh"><button type="button" class="acc-btn sm" data-cal="-1" aria-label="Oldingi oy">‹</button><b>' + OYLAR[m] + " " + y + '</b><button type="button" class="acc-btn sm" data-cal="1" aria-label="Keyingi oy">›</button></div>' +
+      '<div class="acc-calg hd"><span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span></div><div class="acc-calg">' + h + "</div>" +
+      '<div class="dim" style="font-size:12px">Shu oyda: <b>' + act + "</b> kun faol, <b>" + tst + '</b> ta test. <span class="acc-leg"><i class="a1"></i>kirilgan <i class="a2"></i>1–2 test <i class="a3"></i>3+ test</span></div>' + day + "</div>";
+  }
+  function actHTML(u) {
+    var D = daysOf(u), ks = Object.keys(D).sort(), set = {}, DAY = 864e5; ks.forEach(function (k) { set[k] = 1; });
+    var t = new Date(); t.setHours(12, 0, 0, 0);
+    var cur = 0, x = +t; if (!set[dayKey(x)]) x -= DAY; while (set[dayKey(x)]) { cur++; x -= DAY; }
+    var best = 0, run = 0, prev = 0; ks.forEach(function (k) { var p = k.split("-"), v = +new Date(+p[0], p[1] - 1, +p[2], 12); run = prev && Math.round((v - prev) / DAY) === 1 ? run + 1 : 1; prev = v; if (run > best) best = run; });
+    var bars = "", mx = 1, wk = [], HN = ["Ya", "Du", "Se", "Ch", "Pa", "Ju", "Sh"];
+    for (var i = 6; i >= 0; i--) { var dd = new Date(+t - i * DAY), k = dayKey(+dd), v = D[k] | 0; wk.push([HN[dd.getDay()], v, k in D]); if (v > mx) mx = v; }
+    wk.forEach(function (w) { bars += '<div class="acc-wb"><span>' + (w[1] || "") + '</span><i class="' + (w[2] ? "on" : "") + '" style="height:' + (w[1] ? Math.max(12, Math.round(w[1] / mx * 64)) : w[2] ? 6 : 3) + 'px"></i><small>' + w[0] + "</small></div>"; });
+    var tot = 0; ks.forEach(function (k) { tot += D[k]; });
+    return '<div class="acc-stats"><div class="acc-stat"><b>🔥 ' + cur + '</b><span>Ketma-ket kun</span></div><div class="acc-stat"><b>' + best + '</b><span>Eng uzun seriya</span></div><div class="acc-stat"><b>' + ks.length + '</b><span>Faol kunlar</span></div><div class="acc-stat"><b>' + Math.max(tot, u.tests || 0) + "</b><span>Jami test</span></div></div>" +
+      '<div class="acc-week"><div class="dim" style="font-size:12px;margin-bottom:6px">So\'nggi 7 kun (yechilgan testlar)</div><div class="acc-wbs">' + bars + "</div></div>" +
+      '<div class="dim" style="font-size:12px">Oxirgi kirish: ' + (u.last ? new Date(u.last).toLocaleString("uz-UZ") : "—") + (u.created ? " · Hisob ochilgan: " + new Date(u.created).toLocaleDateString("uz-UZ") : "") + ". Faollik shu qurilmadagi brauzerda saqlanadi.</div>";
+  }
+
   function login(id) {
-    setCur(id); DB[id].last = Date.now(); save(); syncIdentity(); renderChip();
+    setCur(id); DB[id].last = Date.now(); markDay(DB[id], 0); save(); syncIdentity(); renderChip();
     toast("Xush kelibsiz, " + DB[id].name.split(" ")[0] + "! 👋");
     if (gate) { var g = gate; gate = null; close(); g(); } else showProfile();
   }
@@ -956,10 +1060,10 @@
       '<div class="acc-bar"><i style="width:' + pct + '%"></i></div></div>' +
       (u.cloud ? keysHTML(u.name, u.group, (keyGet(u.cloud) || {}).pw, { forget: 1 }) + '<div class="acc-btns"><button class="acc-btn sm" type="button" data-a="chpw">🔑 Parolni o\'zgartirish</button></div>' : "") +
       (u.cloud ? "" : '<div class="acc-banner">☁️ Akkaunt faqat shu qurilmada. <a href="#" data-a="tocloud" style="color:#ffd479;font-weight:700">Parol qo\'yib bulutga ulang</a> — tangalar yo\'qolmaydi, boshqa qurilmadan ham kirasiz.</div>') +
-      '<div class="acc-links"><div class="acc-lrow"><span>📧 Gmail <small class="dim">— parolni unutsangiz, shu orqali tiklaysiz</small></span><span class="g-st">…</span></div>' +
+      '<div class="acc-links"><div class="acc-lrow"><span>📧 <b>Gmail akkount</b> <small class="dim">— Gmail bilan kirish va parolni tiklash uchun</small></span><span class="g-st">…</span></div>' +
       '<div class="acc-lrow"><span>📸 Instagram</span><span><input class="ig-in" maxlength="30" placeholder="@foydalanuvchi" value="' + esc(u.instagram ? "@" + u.instagram : "") + '"> <button class="acc-btn ig-save" type="button" style="padding:6px 10px;font-size:12px">Saqlash</button></span></div>' +
       '<div class="acc-lmsg" style="font-size:12px;color:#9fb0d0"></div></div>' +
-      '<div class="acc-tabs"><button class="acc-tab" data-t="tarix" type="button">📜 Tarix</button><button class="acc-tab" data-t="reyting" type="button">🏆 Reyting</button></div>' +
+      '<div class="acc-tabs"><button class="acc-tab" data-t="tarix" type="button">📜 Tarix</button><button class="acc-tab" data-t="kalendar" type="button">📅 Kalendar</button><button class="acc-tab" data-t="faollik" type="button">🔥 Faollik</button><button class="acc-tab" data-t="reyting" type="button">🏆 Reyting</button></div>' +
       '<div class="acc-list"></div>' +
       '<div class="acc-btns"><button class="acc-btn" type="button" data-a="edit">✏️ Tahrirlash / rasm</button><button class="acc-btn" type="button" data-a="switch">🔄 Boshqa akkount</button>' +
       '<button class="acc-btn" type="button" data-a="logout">🚪 Chiqish</button><button class="acc-btn danger" type="button" data-a="del">🗑 O\'chirish</button></div>' +
@@ -971,6 +1075,15 @@
       list.innerHTML = h.length ? h.map(function (r) {
         return '<div class="acc-row"><div class="grow"><div class="t">' + esc(r.test) + '</div><div class="d">' + new Date(r.at).toLocaleString("uz-UZ") + " · " + r.correct + "/" + r.answered + ' to\'g\'ri</div></div><div class="c">+' + r.coins + " 🪙</div></div>";
       }).join("") : '<div class="acc-empty">Hali test yechilmagan. Mavzudagi testni oching — har bir to\'g\'ri javob +' + COIN_PER_CORRECT + " 🪙.</div>";
+    } else if (tab === "kalendar") {
+      if (!calAt) { calAt = new Date(); calAt.setDate(1); }
+      (function draw() {
+        list.innerHTML = calHTML(u);
+        $$("[data-cal]", list).forEach(function (b) { b.onclick = function () { calAt = new Date(calAt.getFullYear(), calAt.getMonth() + (+b.getAttribute("data-cal")), 1); draw(); }; });
+        $$("[data-d]", list).forEach(function (b) { b.onclick = function () { calSel = calSel === b.getAttribute("data-d") ? "" : b.getAttribute("data-d"); draw(); }; });
+      })();
+    } else if (tab === "faollik") {
+      list.innerHTML = actHTML(u);
     } else if (u.cloud) {
       list.innerHTML = '<div class="acc-empty">Reyting yuklanmoqda…</div>';
       cloud().then(function (K) { return K ? K.session().then(function () { return K.top(50); }) : null; }).then(function (rows) {
@@ -1013,10 +1126,10 @@
       var st = $(".g-st", card), lm = $(".acc-lmsg", card), ig = $(".ig-in", card);
       function say(t) { lm.textContent = t || ""; }
       function paintG(email) {
-        if (!u.cloud) { st.innerHTML = '<small style="color:#9fb0d0">avval bulutga ulang (parol)</small>'; return; }
+        if (!u.cloud) { st.innerHTML = '<button class="acc-btn primary g-cl" type="button" style="padding:6px 10px;font-size:12px">🔵 Gmail qo\'shish</button>'; $(".g-cl", card).onclick = function () { say("Gmail qo'shish uchun avval hisobga parol qo'ying — keyin shu yerda «Gmail qo'shish» ishlaydi."); setTimeout(function () { showForm(curId()); }, 1400); }; return; }
         if (email) { st.innerHTML = '<b style="color:#10a37f">✔ ' + esc(email) + '</b> <button class="acc-btn g-un" type="button" style="padding:6px 10px;font-size:12px">Uzish</button>';
           $(".g-un", card).onclick = async function () { try { var K = await cloud(); await K.unlinkGoogle(); paintG(null); say("Gmail uzildi."); } catch (er) { say(window.kaCloud ? window.kaCloud.uzError(er) : "Xatolik"); } }; }
-        else { st.innerHTML = '<button class="acc-btn primary g-ln" type="button" style="padding:6px 10px;font-size:12px">🔵 Gmail ulash</button>';
+        else { st.innerHTML = '<button class="acc-btn primary g-ln" type="button" style="padding:6px 10px;font-size:12px">🔵 Gmail qo\'shish</button>';
           $(".g-ln", card).onclick = async function () { say("Google oynasi ochilmoqda…"); try { var K = await cloud(); var em = await K.linkGoogle(); paintG(em); say("Gmail ulandi ✅ — endi «Gmail bilan kirish» ishlaydi."); } catch (er) { say(window.kaCloud ? window.kaCloud.uzError(er) : "Xatolik"); } }; }
       }
       paintG(null);
@@ -1067,7 +1180,7 @@
     var s = session; session = null;
     var u = s.user && DB[s.user];
     if (!u || !s.n) return;
-    u.tests = (u.tests || 0) + 1;
+    u.tests = (u.tests || 0) + 1; markDay(u, 1);
     u.history = (u.history || []).concat([{ test: s.title, at: Date.now(), answered: s.n, correct: s.correct, coins: s.coins }]).slice(-60);
     save();
   }
@@ -1173,6 +1286,7 @@
       return true;
     }
   };
+  (function () { var u = me(); if (u && markDay(u, 0)) saveLocal(); })();
   renderChip();
   // Silliq va tez o'tish: havola ustiga borganda (yoki bosilganda) keyingi sahifa oldindan yuklanadi
   try {

@@ -63,6 +63,12 @@
     if (c === "email-band") return "Bu email bilan akkount allaqachon bor. «Kirish»ni tanlang yoki «Parolni unutdim» bosing.";
     if (c === "email-xato") return "Email yoki parol noto'g'ri.";
     if (c === "auth/invalid-email") return "Email manzili noto'g'ri yozilgan.";
+    if (c === "auth/invalid-phone-number" || c === "auth/missing-phone-number") return "Telefon raqami noto'g'ri. Masalan: +998 90 123 45 67.";
+    if (c === "auth/invalid-verification-code" || c === "auth/missing-verification-code") return "SMS kod noto'g'ri. Qayta tekshirib yozing.";
+    if (c === "auth/code-expired") return "SMS kod eskirgan — kodni qayta so'rang.";
+    if (c === "auth/quota-exceeded" || c === "auth/billing-not-enabled") return "SMS yuborish hozircha ishlamayapti (Firebase'da SMS limiti yoki to'lov tarifi yoqilmagan). Boshqa usul bilan kiring.";
+    if (c === "auth/captcha-check-failed") return "Robot tekshiruvidan o'tmadi. Sahifani yangilab, qayta urinib ko'ring.";
+    if (c === "auth/account-exists-with-different-credential") return "Bu Facebook'dagi email bilan boshqa usulda (masalan Gmail) akkount ochilgan. O'sha usul bilan kiring.";
     if (c === "tg-off") return "Telegram orqali kirish tez orada ishga tushadi. Hozircha boshqa usulni tanlang.";
     if (c === "tg-eski") return "Telegram tasdig'i eskirgan — qayta bosing.";
     if (c === "tg-fail") return "Telegram orqali kirib bo'lmadi. Qayta urinib ko'ring.";
@@ -111,6 +117,7 @@
   // Profilni serverga yozish. Qoida: tanga bir yozuvda ko'pi bilan +200 va yozuvlar orasida 2 soniya,
   // shuning uchun katta o'sish bo'laklarga bo'linadi.
   var cloudState = null;   // serverda hozir turgan qiymatlar
+  var phV = null, phC = null; // telefon: reCAPTCHA va SMS tasdig'i
   var pendingG = null;     // profili yo'q Gmail kirishi: { cred, uid } — mavjud akkountga ulash uchun
   function pwEmail(u) { var p = ((u && u.providerData) || []).filter(function (x) { return x.providerId === "password"; })[0]; return p ? p.email : null; }
   function gInfo(u) { var g = ((u && u.providerData) || []).filter(function (x) { return x.providerId === "google.com"; })[0]; return g || null; }
@@ -258,6 +265,13 @@
 
   window.kaCloud = {
     ready: function () { return load().then(function () { return true; }, function () { return false; }); },
+    // Onlayn kurs: o'qituvchi darsga kirgan o'quvchining profilini tekshiradi (qoidalar faqat o'qituvchi va adminga ruxsat beradi)
+    profil: async function (uid) {
+      var c = await load(); await c.auth.authStateReady();
+      if (!/^[A-Za-z0-9]{1,128}$/.test(String(uid))) return null;
+      var s = await c.F.getDoc(c.F.doc(c.db, "users", String(uid)));
+      return s.exists() ? { name: s.data().name || "", group: s.data().group || "" } : null;
+    },
     ochOquvchi: ochOquvchi,   // {name, group, pw, av, jins} -> {uid, holat: "yangi"|"bor"}
     ballOquvchi: ballOquvchi, // ({name, group, pw}, {coins, correct, answered, total, topic})
     uzError: uzError,
@@ -320,6 +334,29 @@
       pendingG = info.data ? null : { cred: c.A.GoogleAuthProvider.credentialFromResult(r), uid: r.user.uid };
       info.prov = "google";
       return info;
+    },
+    // ---- Facebook orqali kirish (ism Facebook profilidan olinadi) ----
+    facebookStart: async function () {
+      var c = await load(), pr = new c.A.FacebookAuthProvider();
+      var r = await c.A.signInWithPopup(c.auth, pr);
+      window.__kaCloudAuth = c.auth; cloudState = null; pendingG = null;
+      var snap = await c.F.getDoc(c.F.doc(c.db, "users", r.user.uid)), nm = r.user.displayName || "";
+      return { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: r.user.email || nm || "Facebook", gname: nm, hasPw: !!pwEmail(r.user), prov: "facebook" };
+    },
+    // ---- Telefon raqami + SMS kod ----
+    phoneSend: async function (phone, el) {
+      var c = await load();
+      if (phV) { try { phV.clear(); } catch (e) {} phV = null; }
+      try { c.A.useDeviceLanguage(c.auth); } catch (e0) {}
+      phV = new c.A.RecaptchaVerifier(c.auth, el, { size: "invisible" });
+      phC = await c.A.signInWithPhoneNumber(c.auth, phone, phV);
+    },
+    phoneConfirm: async function (code) {
+      if (!phC) throw { code: "auth/code-expired" };
+      var c = await load(), r = await phC.confirm(String(code || "").trim());
+      phC = null; window.__kaCloudAuth = c.auth; cloudState = null; pendingG = null;
+      var snap = await c.F.getDoc(c.F.doc(c.db, "users", r.user.uid));
+      return { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: r.user.phoneNumber || "", gname: r.user.displayName || "", hasPw: !!pwEmail(r.user), prov: "phone" };
     },
     // ---- Haqiqiy email + parol (Gmail bo'lishi shart emas) ----
     emailStart: async function (email, pw, create) {
