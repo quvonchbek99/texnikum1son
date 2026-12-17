@@ -77,7 +77,7 @@ for _k, _v in STATIK.items():
     RTR_ALL[_fn] = (_k, json.load(open(os.path.join(sys.argv[2], _fn), encoding="utf-8")))
 
 # ---------- Sahifa qolipi ----------
-NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("avtotest/", "Avtotest"), ("eski/", "Eski versiya")]
+NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("avtotest/", "Avtotest"), ("avtotestonline/", "Avtotest online"), ("eski/", "Eski versiya")]
 
 def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_root=False, body_cls=""):
     depth = path.count("/")
@@ -628,6 +628,7 @@ def data_files():
     Q.append({"k": "m", "t": "Yo‘l harakati qoidalari 2026", "s": "Qoidalar, yo‘l belgilari, chiziqlar, jarimalar (o‘zbekcha, lotin/kirill)", "u": "yhq/"})
     Q.append({"k": "m", "t": "Fan viktorinasi", "s": "Har bir fan o‘z savollari bilan: jonli viktorina, arqon tortish, yakka test, test varaqasi", "u": "viktorina/"})
     Q.append({"k": "m", "t": "Yo‘l harakati viktorinasi", "s": "Kahoot uslubidagi jonli, jamoaviy va yakka o‘yinlar", "u": "yhq/viktorina.html"})
+    Q.append({"k": "m", "t": "Avtotest online — YHQ 2026 kursi", "s": "31 mavzu: dars va test, 40 bilet, yakuniy imtihon; ustoz natijalarni ko‘rib boradi", "u": "avtotestonline/"})
     Q.append({"k": "m", "t": "Avtotest — YHQ Test 2026", "s": "Haydovchilik imtihoni biletlari: 40 bilet, 1272 savol, imtihon rejimi, avtodrom simulyatori, AI xulosa", "u": "avtotest/"})
     json.dump(Q, open(os.path.join(OUT, "data", "qidiruv.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if RTR_ALL:
@@ -636,7 +637,7 @@ def data_files():
             json.dump(_D, open(os.path.join(OUT, "data", "rtr", _fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 def extras():
-    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "avtotest/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
+    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "avtotest/", "avtotestonline/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMEN}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /kabinet/\nDisallow: /admin/\nDisallow: /eski/\nDisallow: /oyin/\nSitemap: {DOMEN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("texnikum1son.uz\n")
