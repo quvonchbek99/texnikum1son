@@ -2578,5 +2578,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u qisqa yo'lda loyga botib qolgan edi", "Chunki u uzun yo'lni tanlagan edi", "Chunki shahar haqiqatan ham juda uzoq edi"],
     javob: 0,
     izoh: "Qisqa yo'l tezroq ko'rinsa ham, unda to'siq va xavf bor edi. Yo'l tanlashda faqat masofani emas, yo'ldagi to'siqlarni ham hisobga olish kerak."
+  },
+  {
+    id: "ez-314", mavzu: "idrok", sarlavha: "Yulduzlarga qaragan olim",
+    matn: "Bir olim kechasi yulduzlarni kuzatish uchun boshini ko'tarib, osmonga tikilib yurardi. U yo'lga qaramay ketayotib, ochiq turgan quduqqa tushib ketdi. Qichqirig'ini eshitib kelgan bir ayol uni quduqdan tortib chiqardi.",
+    savol: "Olim nega quduqqa tushib ketdi?",
+    variantlar: ["Chunki u yo'lga emas, faqat osmonga qarab yurgan edi", "Chunki uni ayol itarib yuborgan edi", "Chunki u quduqni ataylab qidirgan edi"],
+    javob: 0,
+    izoh: "Olim diqqatini faqat uzoqdagi narsalarga qaratgani uchun yonidagi xavfni sezmadi. Uzoqqa intilish yaxshi, lekin oyoq ostidagi yo'lga ham e'tibor berish kerak."
+  },
+  {
+    id: "ez-315", mavzu: "tanlov", sarlavha: "Cho'chqa va daryo",
+    matn: "Tog'dan oqib kelgan toza daryo bo'yida cho'chqa loyga botib, quyosh ostida yotardi. Shu payt daryodan qaytayotgan bir dehqon unga yaqinlashib: \"Daryoga tushib yuvinsang, badaning toza bo'lar edi\", dedi. Cho'chqa esa boshini ham ko'tarmay javob berdi: \"Menga loy yoqadi, toza yurish esa zerikarli.\" Shunday qilib, u kun bo'yi o'sha loyda yotib qoldi.",
+    savol: "Cho'chqa nega daryoda yuvinmadi?",
+    variantlar: ["Chunki daryo juda sayoz edi", "Chunki u loyda yotishni afzal ko'rardi", "Chunki dehqon uni daryoga tushirmoqchi edi"],
+    javob: 1,
+    izoh: "Cho'chqa o'zi xohlagan narsani tanladi: loyda yotishni toza bo'lishdan afzal ko'rdi. Daryoning sayozligi yoki dehqonning niyati haqida hikoyada hech narsa aytilmagan, demak ular sabab emas."
   }
 ];
