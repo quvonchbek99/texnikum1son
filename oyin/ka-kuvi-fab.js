@@ -41,7 +41,9 @@
     ".kvdot{position:fixed;z-index:939;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#e0fffb 0,#5eead4 45%,rgba(45,212,191,0) 72%);box-shadow:0 0 8px 2px rgba(94,234,212,.55);animation:kvDot 1.8s ease-out forwards}" +
     "@keyframes kvDot{0%{opacity:.95;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,14px)) scale(.25)}}" +
     "@media (prefers-reduced-motion:reduce){.kvfab,.kvfab *{animation:none!important;transition:none!important}.kvdot{display:none}}" +
+    ".kvfab.kv-yuq{bottom:calc(168px + env(safe-area-inset-bottom,0px))}.kvtip.kv-yuq{bottom:calc(198px + env(safe-area-inset-bottom,0px))}html.ka-oyinda .kvfab,html.ka-oyinda .kvtip,html.ka-oyinda .kvdot{display:none!important}" +
     ".kvtip{position:fixed;right:96px;bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:940;background:#fff;color:#1d2230;font:700 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:8px 12px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:220px;transition:opacity .4s}" +
+    "@media (max-width:640px){.kvfab{width:58px;height:74px;right:6px}.kvfab svg{width:58px;height:74px}.kvtip{display:none}}" + // telefonda salomlashuv oynasi asosiy tugmalarni yopmasin
     ".kvtip:after{content:'';position:absolute;right:-6px;bottom:12px;border:6px solid transparent;border-right:0;border-left-color:#fff}.kvtip button{border:0;background:none;color:#6b7280;font:600 12px sans-serif;cursor:pointer;padding:2px 0 0;display:block}" +
     ".kvov{position:fixed;inset:0;z-index:3600;background:rgba(10,12,20,.5);display:flex;align-items:flex-end;justify-content:center}" +
     ".kvov .bx{position:relative;width:min(560px,100%);height:min(88vh,780px);background:#f4f2ee;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35)}" +
@@ -125,7 +127,7 @@
   }
   function trail(t) {
     rafId = requestAnimationFrame(trail);
-    if (!b || document.hidden || !document.body.contains(b)) return;
+    if (!b || document.hidden || window.innerWidth < 640 || /ka-oyinda|kv-oyinda|ka-sust/.test(document.documentElement.className) || !document.body.contains(b)) return; // telefonda va o'yin paytida iz qoldirmaydi
     var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .9;
     var moved = Math.abs(x - cur.x) + Math.abs(y - cur.y); cur.x = x; cur.y = y;
     if (t - last < (moved > .3 ? 90 : 520)) return; last = t;
@@ -153,11 +155,12 @@
     b = document.createElement("button"); b.type = "button"; b.className = "kvfab"; b.setAttribute("aria-label", "Kuvi — ovozli AI ustoz bilan gaplashish");
     b.title = "Kuvi — ovozli AI ustoz";
     paint("happy"); document.body.appendChild(b);
+    var yuq = document.querySelector(".ka-fab") ? " kv-yuq" : ""; b.className += yuq; // «Grafik / Mavzular» tugmalari bor sahifada — ularning ustida turadi
     setTimeout(blink, 2500);
     if (!RM) { rafId = requestAnimationFrame(trail); setTimeout(wander, 3000); setInterval(function () { if (!document.hidden) wander(); }, 7000); }
     var day = new Date().toISOString().slice(0, 10), seen = ""; try { seen = localStorage.getItem("ka.kuvi.fab.tip") || ""; } catch (e) {}
     if (seen !== day) {
-      var tip = document.createElement("div"); tip.className = "kvtip"; tip.innerHTML = "Salom! Men Kuvi 🙂 Savol bormi? Bosing — gaplashamiz!<button type=\"button\">Bugun yashirish</button>";
+      var tip = document.createElement("div"); tip.className = "kvtip" + yuq; tip.innerHTML = "Salom! Men Kuvi 🙂 Savol bormi? Bosing — gaplashamiz!<button type=\"button\">Bugun yashirish</button>";
       document.body.appendChild(tip);
       tip.querySelector("button").onclick = function () { try { localStorage.setItem("ka.kuvi.fab.off", day); } catch (e) {} tip.remove(); b.remove(); cancelAnimationFrame(rafId); };
       setTimeout(function () { tip.style.opacity = "0"; setTimeout(function () { tip.remove(); }, 500); }, 7000);

@@ -16,7 +16,7 @@
   var KSRC = (document.currentScript && document.currentScript.src) || "";
   function sozYukla() {
     if (window.KuviSoz) { sozOl(); return; }
-    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261215a"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
+    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261217d"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
   }
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -177,10 +177,10 @@
   /* ---------- Erkalash so'zlari (o'g'il / qiz / noma'lum) ---------- */
   var PET = {
     boy: ["akam", "ukam", "polvonim", "botirim", "chempionim", "yulduzim", "aqllivoy", "poponam", "jonim", "asalim", "qo'zichog'im", "toychog'im", "do'mbog'im", "shunqorim", "kichkina Al-Xorazmiy", "professorim",
-      "qo'rqmasim", "qo'zivoy", "bahodirim", "arslonim", "o'g'lonim", "mard o'g'lonim"],
+      "qo'rqmasim", "qo'zivoy", "bahodirim", "arslonim", "o'g'lonim", "mard o'g'lonim", "lochinim", "bo'talog'im", "azizim", "qadrdonim", "oltinim"],
     girl: ["opajon", "singlim", "kampirim", "malikam", "gulim", "yulduzim", "asalim", "jonim", "poponam", "qo'zichog'im", "aqlli qizim", "kichkina olimam", "do'mbog'im", "chempionim", "shakarim",
-      "opajonim", "oppoq qizim", "oyimqiz", "lolam", "farishtam", "kampirjonim"],
-    x: ["poponam", "jonim", "asalim", "yulduzim", "do'stim", "chempionim", "aqllim", "qo'zichog'im", "ajoyib bolam", "do'mbog'im", "kichkina daho"]
+      "opajonim", "oppoq qizim", "oyimqiz", "lolam", "farishtam", "kampirjonim", "shirinim", "oppog'im", "quyoshim", "ko'zim nuri", "aqlliginam", "azizim"],
+    x: ["poponam", "jonim", "asalim", "yulduzim", "do'stim", "chempionim", "aqllim", "qo'zichog'im", "ajoyib bolam", "do'mbog'im", "kichkina daho", "shirinim", "oppog'im", "azizim", "qadrdonim", "quyoshim", "oltinim", "bilimdonim", "zukkoginam"]
   };
   // Ingliz va rus tili rejimida — o'sha tildagi erkalash so'zlari (qo'shtirnoq ichida — o'z tilidagi ovozda o'qiladi)
   var PET_EN = ["superstar", "champ", "buddy", "sweetie", "smarty", "rockstar", "my little genius"];
@@ -287,7 +287,7 @@
   /* 🗂 SO'ZLAR — Kuvi ishlatadigan so'zlar ro'yxati (AI ustoz, Kuvi AI va viktorina uchun bitta joyda) */
   var SOZ = {
     maqtov: ["barakalla", "ofarin", "qoyil", "ajoyib", "zo'r", "yashavor", "mukammal", "a'lo", "daho", "bilimdon", "chempion", "aqlli", "chaqqon", "zehnli", "uddaburon"],
-    erkalash: ["poponam", "jonim", "asalim", "yulduzim", "chempionim", "qo'zichog'im", "do'mbog'im", "akam", "ukam", "polvonim", "botirim", "opajon", "singlim", "kampirim", "malikam", "gulim", "toychog'im", "shunqorim"],
+    erkalash: ["poponam", "jonim", "asalim", "yulduzim", "chempionim", "qo'zichog'im", "do'mbog'im", "akam", "ukam", "polvonim", "botirim", "opajon", "singlim", "kampirim", "malikam", "gulim", "toychog'im", "shunqorim", "shirinim", "oppog'im", "azizim", "qadrdonim", "quyoshim", "oltinim", "arslonim", "lochinim", "bahodirim", "bo'talog'im", "kenjatoyim", "zukkoginam", "aqlliginam", "bilimdonim", "ko'zim nuri", "mehribonim"],
     tegajoq: ["Voy-bo'y, bu safar shoshib qoldik-ku!", "Hay-hay, savolni oxirigacha o'qidikmi?", "Bu savol ayyor ekan — yana bir qaraylik!", "Miyani bir charxlab olamiz!"], // hazil gaplar — laqabsiz, haqoratsiz
     dalda: ["xafa bo'lma", "hech qisi yo'q", "qo'rqma", "keyingisini topasan", "birga topamiz", "yana bir urin", "sen uddalaysan", "xato — bilimning birinchi qadami"],
     undov: ["Voy!", "Voy-bo'y!", "Ha-ha!", "Hay-hay!", "Ey!", "Uhu-uhu!", "Ana!", "Qarang-a!", "Ie!", "Oho!"]
@@ -487,6 +487,7 @@
   // u ham bo'lmasa — turkcha yoki ruscha qurilma ovozi bilan
   var lastCancel = 0;
   function say(text, mood, pref, onend) {
+    if (text && window.KuviSoz && KuviSoz.tozala) text = KuviSoz.tozala(text); // laqab va haqorat hech qachon aytilmaydi
     if (!text) { if (onend) onend(); return; }
     var src = vsrc(), sy = window.speechSynthesis, pr0 = pros(mood, pref);
     // gap to'liq Kuvi ovoz kutubxonasida bo'lsa — Azure'siz, saytning o'zidan (limit va internet tezligiga bog'liq emas)

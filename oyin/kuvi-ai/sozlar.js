@@ -18,16 +18,17 @@
  *  ES5 — eski telefonlarda ham ishlaydi.
  */
 window.KUVI_SOZLAR = {
-  v: "2026-12-08",
+  v: "2026-12-17",
   maqtov: ["barakalla", "ofarin", "qoyil", "ajoyib", "zo'r", "yashavor", "mukammal", "a'lo", "daho", "bilimdon", "chempion", "aqlli", "chaqqon", "zehnli", "uddaburon"],
-  erkalash: ["poponam", "jonim", "asalim", "yulduzim", "chempionim", "qo'zichog'im", "do'mbog'im", "akam", "ukam", "polvonim", "botirim", "opajon", "singlim", "kampirim", "malikam", "gulim", "toychog'im", "shunqorim", "do'stim"],
+  erkalash: ["poponam", "jonim", "asalim", "yulduzim", "chempionim", "qo'zichog'im", "do'mbog'im", "akam", "ukam", "polvonim", "botirim", "opajon", "singlim", "kampirim", "malikam", "gulim", "toychog'im", "shunqorim", "do'stim",
+    "shirinim", "oppog'im", "azizim", "qadrdonim", "quyoshim", "oltinim", "arslonim", "lochinim", "bahodirim", "bo'talog'im", "kenjatoyim", "zukkoginam", "aqlliginam", "bilimdonim", "ko'zim nuri", "mehribonim"],
   tegajoq: ["Voy-bo'y, bu safar shoshib qoldik-ku!", "Hay-hay, savolni oxirigacha o'qidikmi?", "Bu savol ayyor ekan — yana bir qaraylik!", "Miyani bir charxlab olamiz!", "Kalkulyatorim ham hayron qoldi!",
-    "Oho, bu javob boshqa savolniki ekan!", "Shoshma-shoshma, bir nafas olib, qayta o'ylaymiz.", "Voy, simlarim chigallashib ketdi — birga yechamiz!"],
+    "Oho, bu javob boshqa savolniki ekan!", "Shoshma-shoshma, bir nafas olib, qayta o'ylaymiz.", "Voy, simlarim chigallashib ketdi — birga yechamiz!", "Voy xumpar-ey, sal shoshib qolding-ku!"],
   dalda: ["xafa bo'lma", "hech qisi yo'q", "qo'rqma", "keyingisini topasan", "birga topamiz", "yana bir urin", "sen uddalaysan", "xato — bilimning birinchi qadami", "keyingisida albatta uddalaymiz"],
   undov: ["Voy!", "Voy-bo'y!", "Ha-ha!", "Hay-hay!", "Ey!", "Ana!", "Qarang-a!", "Ie!", "Oho!"],
   gaplar: ["Bu savol sizni yengdi... hozircha! Keyingisida albatta uddalaymiz.", "Xato — bilimning birinchi qadami, qani, yana bir urinib ko'ramiz!"],
   taqiq: ["qasos", "o'ch olamiz", "o'ch olaman", "o'ch olish", "jazolayman", "uraman", "o'ldiraman", "yo'q qilaman",
-    "ahmoq", "jinni", "nodon", "befarosat", "la'nat", "tentak", "xumpar", "eshakvoy", "qovoq kalla", "tarvuz kalla", "qovun kalla", "oshqovoq kalla", "qovunjon",
+    "ahmoq", "jinni", "nodon", "befarosat", "la'nat", "tentak", "eshakvoy", "eshshakvoy", "eshshak", "eshak voy", "qovoq kalla", "tarvuz kalla", "qovun kalla", "oshqovoq kalla", "qovunjon",
     "laqma", "landovur", "mijg'ov", "uyquchi", "galvars", "kallavaram", "aqlsiz", "ovsar",
     "silly goose", "pumpkin head", "noodle brain", "sleepyhead", "тыковка", "растеряшка", "голова садовая", "дурак", "идиот"]
 };
@@ -54,17 +55,20 @@ window.KUVI_SOZLAR = {
   var QASOS_R = new RegExp(OLD + "(?:я\\s+|мы\\s+)?(?:отомщу|отомстим)" + SON, "gi");                                  // отомщу, отомстим
   var QASOS_E = /\b(?:(?:get|take|have|taking|getting)\s+(?:my|our|your|sweet|some)?\s*revenge|revenge\s+time)\b/gi;
   // 2) har doim haqorat bo'ladigan laqablar — qayerda uchrasa ham olib tashlanadi
-  var LAQAB = ["qovoq\\s*kalla", "tarvuz\\s*kalla", "qovun\\s*kalla", "oshqovoq\\s*kalla", "sho'rva\\s*kalla", "bo'sh\\s*kalla", "kalla\\s*qovoq", "eshak\\s*miya", "tovuq\\s*miya",
-    "eshakvoy", "tentakvoy", "ahmoqvoy", "xumparvoy", "xumpar", "qovunjon", "oshqovoqcha", "oshqovoqvoy", "laqmajon", "laqmavoy", "mijg'ovvoy", "landovurvoy", "uyquchivoy",
+  // «eshak»ning barcha yozilishi: eshak, eshshak, eshhak, eshaak…
+  var ESH = "e(?:s+h+)+a+k+";
+  var LAQAB = ["qovoq\\s*kalla", "tarvuz\\s*kalla", "qovun\\s*kalla", "oshqovoq\\s*kalla", "sho'rva\\s*kalla", "bo'sh\\s*kalla", "kalla\\s*qovoq", ESH + "\\s*miya", "tovuq\\s*miya",
+    ESH + "\\s*-?\\s*(?:voy|boy|toy|vachcha|jon)", "tentakvoy", "ahmoqvoy", "qovunjon", "oshqovoqcha", "oshqovoqvoy", "laqmajon", "laqmavoy", "mijg'ovvoy", "landovurvoy", "uyquchivoy",
     "galvars", "kallavaram", "kaltafahm", "esipast", "pandavaqi", "ovsar"];
   var LAQAB_RX = rx("\\b(?:" + LAQAB.join("|") + ")(lar)?(?:jon|voy|cha)?(?:im|ing|ingiz|imiz|ginam)?(?:jon)?(?:im)?" + KEYIN);
   var LAQAB_X = /\b(?:silly\s+goose|pumpkin\s*head|noodle\s*brain|sleepy\s*head|dumb\s*head|bird\s*brain)s?\b/gi;
   var LAQAB_R = new RegExp(OLD + "(?:тыковка|голова\\s+садовая|растеряшка|балда|балбес|тупица|бестолочь)" + SON, "gi"); // тыковка, голова садовая, растеряшка, балда, балбес, тупица, бестолочь
+  var LAQAB_K = new RegExp(OLD + "(?:эш+ак\\s*-?\\s*(?:вой|бой|той|вачча|жон)[" + KR + "]*)" + SON, "gi"); // эшаквой, эшшаквой
   // 3) oddiy ma'nosi ham bor so'zlar (eshak — hayvon, qovun — poliz ekini, ahmoq — ertakdagi sifat): faqat ODAMGA QARATILGANDA olib tashlanadi
-  var HAYVON = "eshak|ho'kiz|mol|cho'chqa|to'ng'iz|maymun|it|tuya|qovun|tarvuz|oshqovoq|qovoq|sholg'om|turp";
+  var HAYVON = ESH + "|ho'kiz|mol|cho'chqa|to'ng'iz|maymun|it|tuya|qovun|tarvuz|oshqovoq|qovoq|sholg'om|turp";
   var SIFAT = "ahmoq|jinni|tentak|nodon|befarosat|laqma|landovur|mijg'ov|uyquchi|dangasa|yalqov|anqov|bekorchi|aqlsiz";
   var QAR = HAYVON + "|" + SIFAT;
-  var UNDOV = "ey|hoy|voy|hay|eh|ie|obbo";
+  var UNDOV = "he+y|ey|hoy|voy|hay|eh|ie|obbo";
   var QOSH = "(lar)?(?:jon|voy|cha)?(?:im|ing|ginam)?(?:jon)?(?:im)?";
   var EY = "-\\s*(?:ey|a|ku|da|yu)" + KEYIN;
   var OXIR = "(?=\\s*(?:" + EY + "|[,!?.\\u2026;:\\)]|$))", QATTIQ = "(?=\\s*(?:" + EY + "|[!?]|$))";
@@ -102,6 +106,7 @@ window.KUVI_SOZLAR = {
     t = t.replace(SOKISH, "…").replace(SOKISH_R, function (m, a) { return a + "…"; });
     t = t.replace(LAQAB_RX, function (m, kop) { return bosh(m, dost(kop)); })
       .replace(LAQAB_X, function (m) { return bosh(m, "my friend"); })
+      .replace(LAQAB_K, function (m, a) { return a + "дўстим"; })
       .replace(LAQAB_R, function (m, a) { return a + "дружок"; });
     t = t.replace(QAR1, function (m, u, b, kop) { return u + b + dost(kop); })
       .replace(QAR4a, function (m, s, kop) { return s + " " + dost(kop); })
@@ -113,6 +118,7 @@ window.KUVI_SOZLAR = {
       .replace(QAR5, function (m, a, kop) { return a + bosh(m.slice(a.length), dost(kop)); })
       .replace(QAR_E, function (m) { return bosh(m, "you can do it"); })
       .replace(QAR_R, function (m, a, ty) { return a + ty + (/^в/i.test(ty) ? " справитесь" : " справишься"); });
+    t = t.replace(/(^|[^a-z])he+y[,!]?\s+(do.?stim|do.?stlarim)/gi, function (m, a, d) { return a + d.charAt(0).toUpperCase() + d.slice(1); });
     return t;
   }
   // matnda filtr olib tashlaydigan narsa bormi (tayyor gaplarni saralash uchun)
@@ -159,9 +165,9 @@ window.KUVI_SOZLAR = {
   // 🚫 odob qoidasi — har qanday tizim matniga qo'shiladi (hazil yoqilgan-yoqilmaganidan qat'i nazar)
   function odob() {
     return "- QAT'IY TAQIQ (hazilda ham, o'quvchi o'zi so'rasa ham): 1) so'kinma, qo'pol va haqoratli so'z ishlatma; 2) o'quvchiga laqab qo'yma, uni hayvon, sabzavot yoki narsaga o'xshatma " +
-      "(«qovoq kalla», «oshqovoq», «qovun», «xumpar», «eshak», «tentak», «ahmoq», «dangasa», «uyquchi» va shunga o'xshash so'zlar — mumkin emas; ingliz va rus tilida ham); " +
+      "(«qovoq kalla», «oshqovoq», «qovun», «eshak», «tentak», «ahmoq», «dangasa», «uyquchi» va shunga o'xshash so'zlar — mumkin emas; ingliz va rus tilida ham); " +
       "3) «qasos olaman», «qasos olamiz», «o'ch olaman» va shu ma'nodagi gaplarni aytma — o'rniga «yana urinib ko'ramiz», «keyingisida albatta uddalaymiz» de; " +
-      "4) qo'rqitma, tahdid qilma. O'quvchi so'kinsa yoki so'kinishni so'rasa — xotirjam, hurmat bilan rad et va darsga qayt. Hazil faqat mehrli bo'lsin: vaziyat, javob yoki o'zing ustidan kul.";
+      "4) qo'rqitma, tahdid qilma. O'quvchi so'kinsa yoki so'kinishni so'rasa — xotirjam, hurmat bilan rad et va darsga qayt. Istisno: «xumpar» — faqat mehr bilan, o'quvchi topqirlik qilganda va kamdan-kam. Hazil faqat mehrli bo'lsin: vaziyat, javob yoki o'zing ustidan kul.";
   }
   window.KuviSoz = { turlar: TUR, royxat: royxat, saqla: saqla, qosh: qosh, taqiqmi: taqiqmi, suz: suz, qoida: qoida, odob: odob, tozala: tozala, yomonmi: yomonmi };
 })();

@@ -39,6 +39,7 @@
   // ochilgandan keyingi muddat (3-daraja)
   var OPEN = { ym1: [["Sut", 3], ["Kefir", 3], ["Smetana", 5]], ym2: [["Shokolad", 30], ["Pechenye", 30]], ym3: [["Kolbasa", 5], ["Sosiska", 3]], ym4: [["Meva sharbati", 2], ["Mineral suv", 3], ["Go'sht konservasi", 2]], ym5: [["Ko'z tomchisi", 28], ["Yo'tal siropi", 30], ["Yuz kremi", 180]] };
 
+  function yo(n) { return n < 12 ? "Muddat " + n + " oy" : n + " oy = " + Math.floor(n / 12) + " yil" + (n % 12 ? " " + (n % 12) + " oy" : ""); }
   function gen(id, L) {
     var c = T[id], k, pr, prod, end;
     var dayP = c.p.filter(function (x) { return x[2] === "kun" && x[1] <= 10; });
@@ -78,7 +79,7 @@
         pr = pick(monP); prod = D(R(2025, 2026), R(0, 11), R(1, 28)); end = addM(prod, pr[1]);
         return Q(pr[0] + " " + full(prod) + " da ishlab chiqarilgan. Yaroqlilik muddati — " + pr[1] + " oy. Qaysi sanagacha yaroqli?",
           full(end), [full(addM(prod, pr[1] - 1)), full(addM(prod, pr[1] + 1)), full(addD(end, -1)), full(addM(prod, pr[1] * 2 > 60 ? pr[1] + 12 : pr[1] * 2))],
-          [pr[1] + " oy = " + Math.floor(pr[1] / 12) + " yil " + (pr[1] % 12) + " oy", full(prod) + " + " + pr[1] + " oy = " + full(end)], "sana");
+          [yo(pr[1]), full(prod) + " + " + pr[1] + " oy = " + full(end)], "sana");
       }
       if (!anyD.length && k <= 2) { // oylik mahsulotlar: muddatning necha foizi o'tdi
         pr = pick(monP); var Nm = pr[1], gm = []; for (var j = 1; j < Nm; j++) if ((j * 100) % Nm === 0) gm.push(j); var pm = pick(gm), pc = pm * 100 / Nm;
@@ -93,7 +94,7 @@
           [OY[mm] + " oyida " + last + " kun bor", "Oy oxirigacha: " + (last - prod.getUTCDate()) + " kun, qolgani: " + (pr[1] - (last - prod.getUTCDate())) + " kun", "Javob: " + short(end)], "sana");
       }
       if (k === 2) { // necha foizi o'tdi
-        pr = pick(anyD.filter(function (x) { return x[1] >= 4; }).concat([[anyD[0][0], 20, "kun"]])); var N = pr[1], ps;
+        pr = pick(anyD.filter(function (x) { return x[1] % 5 === 0 || x[1] === 14; })); var N = pr[1], ps;
         var good = []; for (var i = 1; i < N; i++) if ((i * 100) % N === 0) good.push(i); ps = good.length ? pick(good) : 1; var pct = Math.round(ps * 100 / N);
         prod = D(2026, R(0, 11), R(1, 20));
         return Q(pr[0] + "ning yaroqlilik muddati " + N + " kun. U " + short(prod) + " kuni ishlab chiqarilgan. " + short(addD(prod, ps)) + " kuni muddatning necha foizi o'tgan bo'ladi?",
@@ -103,10 +104,11 @@
       // ikki mahsulotdan qaysi biri oldin
       var a1 = pick(c.p), a2 = pick(c.p.filter(function (x) { return x !== a1; }));
       var p1 = D(2026, R(0, 11), R(1, 28)), p2 = addD(p1, R(-20, 20));
-      var e1 = a1[2] === "kun" ? addD(p1, a1[1]) : addM(p1, a1[1]), e2 = a2[2] === "kun" ? addD(p2, a2[1]) : addM(p2, a2[1]);
-      if (diff(e1, e2) === 0) e2 = addD(e2, 1);
+      function tugash(a, p) { return a[2] === "kun" ? addD(p, a[1]) : addM(p, a[1]); }
+      var e1 = tugash(a1, p1), e2 = tugash(a2, p2);
+      while (diff(e1, e2) === 0) { p2 = addD(p2, 1); e2 = tugash(a2, p2); } // bir kunda tugasa, ikkinchisining sanasi ham suriladi
       var first = diff(e1, e2) > 0 ? a1[0] : a2[0];
-      return Q("Muzlatgichda: " + a1[0] + " (ishlab chiqarilgan " + full(p1) + ", muddati " + a1[1] + " " + a1[2] + ") va " + a2[0] + " (" + full(p2) + ", " + a2[1] + " " + a2[2] + "). Qaysi birining muddati oldin tugaydi?",
+      return Q((id === "ym4" || id === "ym5" ? "Javonda: " : id === "ym2" ? "Oshxonada: " : "Muzlatgichda: ") + a1[0] + " (ishlab chiqarilgan " + full(p1) + ", muddati " + a1[1] + " " + a1[2] + ") va " + a2[0] + " (" + full(p2) + ", " + a2[1] + " " + a2[2] + "). Qaysi birining muddati oldin tugaydi?",
         first, [first === a1[0] ? a2[0] : a1[0], "Ikkalasi bir kunda", "Aniqlab bo'lmaydi"],
         [a1[0] + ": " + full(e1), a2[0] + ": " + full(e2), "Oldin tugaydi: " + first], "nomi");
     }

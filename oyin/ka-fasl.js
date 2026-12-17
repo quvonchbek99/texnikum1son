@@ -95,6 +95,7 @@
     ".fasl-zarra{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;z-index:0}",
     ".fasl-zarra span{position:absolute;top:0;left:var(--x);font-size:var(--s);line-height:1;opacity:0;color:var(--fasl-c);will-change:transform,opacity;animation:var(--an) var(--d) linear var(--w) infinite}",
     "html[data-fasl=yoz] .fasl-zarra span{color:var(--fasl-a);text-shadow:0 0 6px var(--fasl-a)}",
+    "html.ka-oyinda .fasl-zarra,html.ka-oyinda .ka-qor,html.ka-oyinda .ka-uyum,html.ka-oyinda .kyy-fon,html.ka-oyinda .kyy-don,html.ka-oyinda .kyy-gul,html.ka-oyinda .kyy-tug,html.kv-oyinda .kyy-fon,html.kv-oyinda .kyy-don,html.kv-oyinda .kyy-gul,html.kv-oyinda .kyy-tug,html.kv-oyinda .ka-qor,html.kv-oyinda .ka-uyum,html.kv-oyinda .fasl-zarra{display:none!important}",
     "@keyframes fasl-tush{0%{opacity:0;transform:translate3d(0,-22px,0) rotate(0)}12%{opacity:.6}85%{opacity:.45}100%{opacity:0;transform:translate3d(var(--dx),var(--h),0) rotate(var(--r))}}",
     "@keyframes fasl-chayqal{0%{opacity:0;transform:translate3d(0,-22px,0) rotate(0)}12%{opacity:.65}30%{transform:translate3d(calc(var(--dx) * .6),calc(var(--h) * .3),0) rotate(calc(var(--r) * .3))}55%{transform:translate3d(calc(var(--dx) * -.4),calc(var(--h) * .55),0) rotate(calc(var(--r) * -.2))}85%{opacity:.45}100%{opacity:0;transform:translate3d(var(--dx),var(--h),0) rotate(var(--r))}}",
     "@keyframes fasl-uch{0%{opacity:0;transform:translate3d(0,var(--h),0) scale(.6)}20%{opacity:.9}50%{transform:translate3d(calc(var(--dx) * .5),calc(var(--h) * .5),0) scale(1.1)}80%{opacity:.5}100%{opacity:0;transform:translate3d(var(--dx),-10px,0) scale(.5)}}",
@@ -170,7 +171,7 @@
     if (window.__kaKuviFabL) return; window.__kaKuviFabL = 1;
     var me = document.currentScript && document.currentScript.src;
     if (!me) { var ss = document.querySelectorAll('script[src*="statistika.js"],script[src*="ka-fasl.js"]'); me = ss.length ? ss[ss.length - 1].src : ""; }
-    var s = document.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-kuvi-fab.js?v=20261205a"; s.async = true;
+    var s = document.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-kuvi-fab.js?v=20261217d"; s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();

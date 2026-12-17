@@ -217,6 +217,7 @@
   // ~30 kadr/s: keyingi kadr taymer bilan so'raladi — brauzer sahifani sekundiga 60 marta yangilamaydi
   function kadr(t) {
     raf = 0;
+    if (sinfBor("ka-oyinda") || sinfBor("kv-oyinda")) { oldingi = 0; tm = setTimeout(navbat, 1500); return; } // to'liq ekranli o'yin ustida qor chizilmaydi (kompyuter qotmasin)
     var dt = oldingi ? Math.min((t - oldingi) / 1000, .1) : 0; oldingi = t;
     chiz(dt);
     tm = setTimeout(navbat, 24);
@@ -523,4 +524,10 @@
   }
   // sahifa tayyor bo'lgach: o'z uslubi qo'llangan fonni o'qib, keyin bezaymiz
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boshla); else boshla();
+  // 2026-12-17: dekabr–yanvarda Yangi yil bezagi (gulchambar, nurlar, tekstura, 🎵 kuylar) — ka-yangi-yil.js
+  if (oy === 12 || oy === 1) {
+    var yyS = D.querySelector('script[src*="ka-qish.js"]'), yy = D.createElement("script");
+    yy.src = (yyS ? yyS.getAttribute("src").replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-yangi-yil.js?v=1"; yy.async = true;
+    D.head.appendChild(yy);
+  }
 })();

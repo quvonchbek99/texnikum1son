@@ -197,7 +197,9 @@
     var A = String(p.a), AK = eqKey(A), seen = {}, out = [];
     seen[AK] = 1;
     (p.w || []).forEach(function (w) {
-      var s = typeof w === "number" && isFinite(w) && Math.round(w) !== w ? String(Math.round(w * 100) / 100) : String(w), k = eqKey(s);
+      var s = typeof w === "number" && isFinite(w) && Math.round(w) !== w ? String(Math.round(w * 100) / 100) : String(w);
+      s = s.replace(/\d+\.\d{4,}/g, function (x) { return String(+(+x).toPrecision(3)); }); // 0.14285714… → 0.143
+      var k = eqKey(s);
       if (s === A || s === "" || s === "NaN" || s === "undefined" || seen[k]) return;
       seen[k] = 1; out.push(s);
     });
@@ -206,7 +208,7 @@
       if (!isNaN(base) && /^-?\d+(\.\d+)?$/.test(A)) {
         nearW(base, 6).forEach(function (v) {
           if (base > 0 && v <= 0) return; // musbat kattalik uchun manfiy variant bermaymiz
-          var s = String(v), k = eqKey(s); if (out.length >= 5 || s === A || seen[k]) return; seen[k] = 1; out.push(s);
+          v = Math.round(v * 10000) / 10000; var s = String(v), k = eqKey(s); if (out.length >= 5 || s === A || seen[k]) return; seen[k] = 1; out.push(s);
         });
       }
     }

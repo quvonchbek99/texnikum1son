@@ -21,7 +21,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-15e";
+  var VER = "2026-12-17d";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -312,6 +312,8 @@
     // 🧠🧠 (lv 2) — «to'liq chuqur o'ylash»: server avval yechadi, keyin mustaqil tekshiradi, xato bo'lsa tuzatadi
     var body = { messages: msgs, deep: lv > 0, chuqur: lv > 1, effort: lv > 1 ? "high" : lv ? "medium" : "low", max: o.max || (lv > 1 ? 6000 : lv ? 4000 : 1600), fikr: lv > 0 || !!o.fikr, stream: true };
     var mv = o.miya !== undefined ? o.miya : miya(); if (mv) body.miya = mv; // tanlangan AI birinchi sinaladi
+    if (o.model) { body.model = o.model; delete body.miya; } // aniq model (server ro'yxatidan); band bo'lsa xato qaytadi — zaxiraga so'ragan joy o'tkazadi
+    if (o.effort) body.effort = o.effort;
     // 📷 rasmdagi masala: {mime, b64} — server rasm o'qiydigan miyaga beradi (javob oqimsiz keladi)
     if (o.rasm && o.rasm.b64) { body.rasm = o.rasm; body.stream = false; body.chuqur = false; }
     if (!window.fetch) return Promise.reject(new Error("brauzer eski"));
@@ -703,34 +705,126 @@
     };
   }
   /* ---------- 🔊 Ovoz: javobni o'qib berish va 🎤 gapirib so'rash (Kuvi serveri: /tts, /gstt) ---------- */
-  var audio = null;
-  function oqib(t, o) {
-    o = o || {};
-    if (audio) { try { audio.pause(); } catch (e) {} var eski = audio; audio = null; if (eski.kvMatn === t) return Promise.resolve("stop"); }
-    return fetch(server() + "/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: String(t).slice(0, 4000), md: true, lang: o.til || "uz", g: o.g || "f", mood: o.mood || "neutral" }) })
-      .then(function (r) { if (!r.ok) throw new Error(xato(r.status)); return r.blob(); })
-      .then(function (b) { var a = new Audio(URL.createObjectURL(b)); a.kvMatn = t; audio = a; a.onended = function () { if (audio === a) audio = null; }; return a.play(); });
+  var audio = null, oCtx = null;
+  function aCtx() {
+    if (window.kaAI && kaAI.actx) { var k = kaAI.actx(); if (k) return k; }
+    if (!oCtx) { try { oCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (oCtx.state === "suspended") { try { oCtx.resume(); } catch (e) {} }
+    return oCtx;
   }
-  // mikrofon: tingla() → {toxtat: fn}; toxtatilganda onMatn(matn) chaqiriladi
+  function ochOvoz(ac, ab) { return new Promise(function (ok, no) { ac.decodeAudioData(ab, ok, no); }); }
+  // server bitta so'rovda 600 belgigacha o'qiydi — uzun matn gap (yoki qator) chegarasida bo'linadi; $…$ formula ichidan bo'linmaydi
+  function bolGap(t, n) {
+    var out = [], acc = ""; n = n || 420;
+    String(t).split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/).forEach(function (q, i) {
+      (i % 2 ? [q] : q.match(/[^.!?…\n]+(?:[.!?…\n]+|$)(?:\s+|$)?|[.!?…\n]+\s*|\s+/g) || []).forEach(function (g) {
+        if (acc.length + g.length > n && acc.trim()) { out.push(acc.trim()); acc = ""; }
+        acc += g;
+      });
+    });
+    if (acc.trim()) out.push(acc.trim());
+    return out;
+  }
+  // ovozchi: gaplarni navbat bilan uzilishsiz o'qiydi. qosh(matn) — navbatga; tugat() — hammasi o'qilganda bajariladi; toxta()
+  function ovozchi(o) {
+    o = o || {}; var nav = [], chal = false, yopiq = false, oxir = false, src = null, hal = null, rad = null, xat = null, R;
+    var va = new Promise(function (a, b) { hal = a; rad = b; }); va["catch"](function () {});
+    function ol(t) {
+      var ac = aCtx(); if (!ac) return Promise.reject(new Error("brauzerda ovoz yo‘q"));
+      return fetch(server() + "/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t, md: true, lang: o.til || "uz", g: o.g || "f", mood: o.mood || "neutral" }) })
+        .then(function (r) { if (!r.ok) throw new Error(xato(r.status)); return r.arrayBuffer(); }).then(function (ab) { return ochOvoz(ac, ab); });
+    }
+    function tay(x) { if (x && !x.p) { x.p = ol(x.t); x.p["catch"](function () {}); } }
+    function yur() {
+      if (chal || yopiq) return;
+      var x = nav.shift(); if (!x) { if (oxir) { yopiq = true; hal(); } return; }
+      chal = true; tay(x); tay(nav[0]);
+      x.p.then(function (b) {
+        if (yopiq) return; var ac = aCtx(), done = false;
+        src = ac.createBufferSource(); src.buffer = b; src.connect(window.kaAI && kaAI.chiqish ? kaAI.chiqish(ac) : ac.destination);
+        function end() { if (done) return; done = true; src = null; chal = false; yur(); }
+        src.onended = end; setTimeout(end, b.duration * 1000 + 1500); src.start(); R.boshlandi = true; if (o.onBoshla) { var f = o.onBoshla; o.onBoshla = null; f(); }
+      })["catch"](function (e) { xat = e; R.xato = e; chal = false; if (!/matn yo/.test(String(e && e.message))) { if (!R.boshlandi) nav = []; } yur(); });
+    }
+    R = {
+      qosh: function (t) { if (yopiq) return; t = toz(String(t || "").replace(MOODS, "")); bolGap(t).forEach(function (g) { if (/[0-9A-Za-zÀ-ÿʻʼЀ-ӿ]/.test(g)) nav.push({ t: g }); }); if (chal) tay(nav[0]); yur(); },
+      tugat: function () { oxir = true; yur(); return va; },
+      toxta: function () { if (yopiq) return; yopiq = true; nav = []; if (src) try { src.stop(); } catch (e) {} hal(); },
+      xato: null, boshlandi: false
+    };
+    return R;
+  }
+  // 🔊 javobni to'liq o'qiydi; ovoz boshlanganda bajariladi. O'sha matnga qayta bosilsa — to'xtaydi
+  function oqib(t, o) {
+    o = o || {}; t = String(t || "");
+    if (audio) { var eski = audio; audio = null; eski.v.toxta(); if (eski.t === t) return Promise.resolve("stop"); }
+    return new Promise(function (ok, no) {
+      var v = ovozchi({ til: o.til, g: o.g, mood: o.mood, onBoshla: ok }), men = { t: t, v: v }; audio = men;
+      v.qosh(t); v.tugat().then(function () { if (audio === men) audio = null; if (v.boshlandi) ok(); else if (v.xato) no(v.xato); else ok("stop"); });
+    });
+  }
+  /* 🎤 nutq → matn: avval Azure (o'zbekchani aniq yozadi), band yoki limiti tugagan bo'lsa — Groq Whisper */
+  var azTinch = 0, NUTQ = { uz: "uz-UZ", ru: "ru-RU", en: "en-US" };
+  function wav16(blob) {
+    var ac = aCtx(); if (!ac || !blob.arrayBuffer) return Promise.reject(new Error("wav"));
+    return blob.arrayBuffer().then(function (ab) { return ochOvoz(ac, ab); }).then(function (b) {
+      var n = Math.min(Math.ceil(b.duration * 16000), 16000 * 58), oc = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, n, 16000), s = oc.createBufferSource();
+      s.buffer = b; s.connect(oc.destination); s.start();
+      return new Promise(function (ok, no) { oc.oncomplete = function (e) { ok(e.renderedBuffer); }; var p = oc.startRendering(); if (p && p.then) p.then(ok, no); });
+    }).then(function (r) {
+      var d = r.getChannelData(0), n = d.length, v = new DataView(new ArrayBuffer(44 + n * 2)), i, mx = 0;
+      function w(k, t) { for (var j = 0; j < t.length; j++) v.setUint8(k + j, t.charCodeAt(j)); }
+      for (i = 0; i < n; i++) mx = Math.max(mx, Math.abs(d[i]));
+      var kuch = mx > .003 ? Math.min(6, .85 / mx) : 1; // uzoqdan gapirilganda ham tanisin
+      w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+      for (i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i] * kuch)) * 32767, true);
+      return v.buffer;
+    });
+  }
+  function jsonOl(r) { return r.json()["catch"](function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(xato(r.status, j.error)); e.status = r.status; throw e; } return j; }); }
+  function tani(blob, til) {
+    til = NUTQ[til] ? til : "uz";
+    function groq() { return fetch(server() + "/gstt?lang=" + NUTQ[til] + (til === "uz" ? "&auto=1" : ""), { method: "POST", headers: { "Content-Type": blob.type }, body: blob }).then(jsonOl).then(function (j) { return { matn: String(j.text || "").trim(), kim: "groq" }; }); }
+    if (azTinch > Date.now()) return groq();
+    return wav16(blob).then(function (w) { return fetch(server() + "/stt?lang=" + NUTQ[til], { method: "POST", headers: { "Content-Type": "audio/wav" }, body: w }); }).then(jsonOl)
+      .then(function (j) { return { matn: String(j.text || "").trim(), kim: "azure" }; }, function (e) { if (e && e.status) azTinch = Date.now() + (e.status === 429 ? 15000 : 600000); return groq(); });
+  }
+  // mikrofon: tingla() → {toxtat, bekor}; gap tugagach onMatn(matn) chaqiriladi. avto: true — jimlikni o'zi sezib to'xtaydi (gap bo'lmasa — onMatn(""))
   function tingla(o) {
     o = o || {};
     if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.reject(new Error("brauzer mikrofonni qo‘llamaydi"));
-    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+    var ac = aCtx(), tirik = o.oqim && o.oqim.getTracks().some(function (t) { return t.readyState === "live"; });
+    if (window.kaAI && kaAI.recording) kaAI.recording(true);
+    return (tirik ? Promise.resolve(o.oqim) : navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })).then(function (st) {
+      if (o.onOqim) o.onOqim(st);
       var tur = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"].filter(function (x) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x); })[0] || "";
-      var rec = new MediaRecorder(st, tur ? { mimeType: tur } : undefined), bol = [], t0 = Date.now();
+      var rec = new MediaRecorder(st, tur ? { mimeType: tur } : undefined), bol = [], t0 = Date.now(), bekor = false, gapirdi = !o.avto, iv = 0, ms = null;
+      function toxta() { clearTimeout(tm); clearInterval(iv); if (ms) { try { ms.disconnect(); } catch (e) {} ms = null; } if (rec.state === "recording") rec.stop(); }
       rec.ondataavailable = function (e) { if (e.data && e.data.size) bol.push(e.data); };
       rec.onstop = function () {
-        st.getTracks().forEach(function (x) { x.stop(); });
+        if (!o.onOqim) st.getTracks().forEach(function (x) { x.stop(); });
+        if (window.kaAI && kaAI.recording) kaAI.recording(false);
+        if (bekor) return;
         var b = new Blob(bol, { type: (rec.mimeType || tur || "audio/webm").split(";")[0] });
-        if (Date.now() - t0 < 600 || !b.size) { if (o.onMatn) o.onMatn(""); return; }
-        fetch(server() + "/gstt?auto=1", { method: "POST", headers: { "Content-Type": b.type }, body: b })
-          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(xato(r.status, j.error)); return j; }); })
-          .then(function (j) { if (o.onMatn) o.onMatn(String(j.text || "").trim()); }, function (e) { if (o.onXato) o.onXato(e); });
+        if (!gapirdi || Date.now() - t0 < 600 || !b.size) { if (o.onMatn) o.onMatn(""); return; }
+        if (o.onTugadi) o.onTugadi();
+        tani(b, o.til).then(function (r) { if (o.onMatn) o.onMatn(r.matn, r.kim); }, function (e) { if (o.onXato) o.onXato(e); });
       };
       rec.start();
-      var tm = setTimeout(function () { if (rec.state === "recording") rec.stop(); }, 55000); // server 60 soniyagacha qabul qiladi
-      return { toxtat: function () { clearTimeout(tm); if (rec.state === "recording") rec.stop(); } };
-    });
+      var tm = setTimeout(toxta, 55000); // server 60 soniyagacha qabul qiladi
+      if (o.avto && ac) {
+        var an = ac.createAnalyser(), buf = new Float32Array(1024), fon = .004, baland = 0, oxirgi = 0, nn = 0;
+        an.fftSize = 1024; ms = ac.createMediaStreamSource(st); ms.connect(an);
+        iv = setInterval(function () {
+          an.getFloatTimeDomainData(buf); var e = 0, i, h = Date.now(); for (i = 0; i < 1024; i++) e += buf[i] * buf[i]; e = Math.sqrt(e / 1024);
+          var ch = Math.max(.01, Math.min(.06, fon * 3)); nn++;
+          if (e > ch) { baland++; if (baland >= 4) { gapirdi = true; } if (gapirdi) oxirgi = h; } else { baland = Math.max(0, baland - 1); fon = fon * .95 + e * .05; }
+          if (o.onDaraja) o.onDaraja(Math.min(1, e * 8));
+          if (gapirdi && h - oxirgi > (o.jimlik || 1500)) toxta(); else if (!gapirdi && h - t0 > 10000) toxta();
+        }, 50);
+      }
+      return { toxtat: function () { if (o.avto && Date.now() - t0 > 900) gapirdi = true; toxta(); }, bekor: function () { bekor = true; toxta(); } };
+    }, function (e) { if (window.kaAI && kaAI.recording) kaAI.recording(false); throw e; });
   }
   // 📷 rasm fayli → {mime, b64}; katta rasm 1600 px gacha kichraytiriladi
   function rasmOl(file) {
@@ -772,8 +866,8 @@
   window.KuviAI = {
     v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
-    fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, tingla: tingla, rasmOl: rasmOl,
+    fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, ovozchi: ovozchi, tani: tani, tingla: tingla, rasmOl: rasmOl,
     baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba }, savolTuri: savolTuri, atamaTuz: atamaTuz,
-    _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato, bolak: bolak }
+    _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato, bolak: bolak, bolGap: bolGap }
   };
 })();

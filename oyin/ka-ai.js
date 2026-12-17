@@ -239,12 +239,44 @@
     cache[k]["catch"](function (e) { delete cache[k]; fail(e); });
     return cache[k];
   }
+  /* ---- 📢 AI ovozini kuchaytirish: 1× … 3×. Kompressor baland joyda ovoz xirillashiga yo'l qo'ymaydi ---- */
+  var KUCH = [1, 1.5, 2, 3], OUTS = [], KBTN = [];
+  function kuch() { var v = +lsGet("ka.ovoz.kuch", 1.5); return v >= 1 && v <= 3 ? v : 1.5; }
+  // shu AudioContext uchun chiqish tuguni (ai-ustoz va kuvi-ai ham shundan foydalanadi)
+  function chiqish(ac) {
+    for (var i = 0; i < OUTS.length; i++) if (OUTS[i].ac === ac) return OUTS[i].g;
+    try {
+      var g = ac.createGain(), c = ac.createDynamicsCompressor(), h = ac.createGain(), w = ac.createWaveShaper(), eg = new Float32Array(1025), j, x;
+      for (j = 0; j < 1025; j++) { x = j / 512 - 1; eg[j] = Math.abs(x) < .8 ? x : (x < 0 ? -1 : 1) * (.8 + .17 * Math.tanh((Math.abs(x) - .8) / .17)); } w.curve = eg; // cho'qqilarni yumshoq kesadi
+      c.threshold.value = -5; c.knee.value = 4; c.ratio.value = 20; c.attack.value = .001; c.release.value = .12; h.gain.value = .86;
+      g.gain.value = kuch(); g.connect(c); c.connect(h); h.connect(w); w.connect(ac.destination);
+      OUTS.push({ ac: ac, g: g }); return g;
+    } catch (e) { return ac.destination; }
+  }
+  function kuchYoz() { var t = String(kuch()).replace(".", ","); KBTN.forEach(function (b) { b.innerHTML = '📢<small style="font-size:.62em;font-weight:800;margin-left:3px">' + t + "×</small>"; b.setAttribute("aria-label", "AI ovozi balandligi: " + t + "×. Bossangiz o'zgaradi"); b.title = "AI ovozi: " + t + "×"; }); }
+  function kuchQoy(v) {
+    lsSet("ka.ovoz.kuch", Math.max(1, Math.min(3, +v || 1.5)));
+    OUTS.forEach(function (o) { try { o.g.gain.setTargetAtTime(kuch(), o.ac.currentTime, .03); } catch (e) { o.g.gain.value = kuch(); } });
+    kuchYoz(); return kuch();
+  }
+  // tugma: har bosilganda 1× → 1,5× → 2× → 3× → 1×; yangi balandlikda namuna gap aytadi
+  function kuchTugma(b) {
+    if (!b || KBTN.indexOf(b) >= 0) return b;
+    KBTN.push(b); kuchYoz();
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); var k = kuch(), n = KUCH.filter(function (x) { return x > k + .01; })[0] || KUCH[0];
+      actx(); kuchQoy(n); try { b.blur(); } catch (x) {}
+      try { if (window.kaYuz && kaYuz.say) kaYuz.say("Barakalla!", "happy"); else speak("Barakalla!", "happy", "f")["catch"](function () {}); } catch (x) {}
+    });
+    return b;
+  }
+  function odob(t) { return window.KuviSoz && KuviSoz.tozala && t ? KuviSoz.tozala(t) : t; }
   var cur = null;
   function play(buf) {
     return new Promise(function (res) {
       var ac = actx(); if (!ac) { res(); return; }
       stop();
-      var src = ac.createBufferSource(), done = false; src.buffer = buf; src.connect(ac.destination); cur = src;
+      var src = ac.createBufferSource(), done = false; src.buffer = buf; src.connect(chiqish(ac)); cur = src;
       function end() { if (done) return; done = true; if (cur === src) cur = null; res(); }
       src.onended = end; setTimeout(end, buf.duration * 1000 + 1500);
       try { src.start(0); } catch (e) { end(); }
@@ -254,7 +286,7 @@
   var gen = 0;
   // Gapni bulut ovozida aytadi; uzun matnni gaplarga bo'lib, hammasini birdaniga tayyorlaydi (uzilishsiz)
   function speak(text, mood, g) {
-    var my = ++gen; stop();
+    var my = ++gen; stop(); text = odob(text);
     // kutubxona ro'yxati hali yuklanmagan bo'lsa — qisqa kutamiz: tayyor gaplar Azure'ga bog'liq bo'lib qolmasin
     if (!LIB.map && !LIB.tried && window.fetch) return Promise.race([libLoad(), later(2500)]).then(function () { LIB.tried = 1; if (my === gen) return speak1(text, mood, g, my); });
     return speak1(text, mood, g, my);
@@ -300,5 +332,5 @@
   setTimeout(function () { refreshPro(); }, 1200);
   // sahifaga qaytganda (masalan, Pro olingach) holatni yangilaymiz
   try { document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshPro(); }); } catch (e) {}
-  window.kaAI = { libSplit: libSplit, libBuf: libBuf, libUrl: libUrl, libLoad: libLoad, libReady: function () { return !!LIB.map; }, unmute: unmute, recording: recording, ios: IOS, uzOrth: uzOrth, azOn: azOn, azTTS: azTTS, azSTT: azSTT, azFail: azFail, azUrl: azUrl, limits: limits, left: left, isPro: isPro, isAdmin: isAdmin, isOpen: isOpen, refreshPro: refreshPro, trial: trial, LIM: LIM, txtInc: function () { inc("ka.ai.day"); }, waitMs: waitMs, text: text, load: load, tts: tts, speak: speak, stop: cancel, play: play, actx: actx, usable: usable, state: S };
+  window.kaAI = { chiqish: chiqish, kuch: kuch, kuchQoy: kuchQoy, kuchTugma: kuchTugma, libSplit: libSplit, libBuf: libBuf, libUrl: libUrl, libLoad: libLoad, libReady: function () { return !!LIB.map; }, unmute: unmute, recording: recording, ios: IOS, uzOrth: uzOrth, azOn: azOn, azTTS: azTTS, azSTT: azSTT, azFail: azFail, azUrl: azUrl, limits: limits, left: left, isPro: isPro, isAdmin: isAdmin, isOpen: isOpen, refreshPro: refreshPro, trial: trial, LIM: LIM, txtInc: function () { inc("ka.ai.day"); }, waitMs: waitMs, text: text, load: load, tts: tts, speak: speak, stop: cancel, play: play, actx: actx, usable: usable, state: S };
 })();

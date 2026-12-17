@@ -955,10 +955,10 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <script src="ka-kirish.js?v=20261122a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script src="ka-sertifikat.js?v=20261110a"></script>
-<script src="ka-kuvi.js?v=20261215a"></script>
+<script src="ka-kuvi.js?v=20261217d"></script>
 <script src="ka-xato.js?v=20261110a"></script>
-<script src="ka-ai.js?v=20261216a"></script>
-<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-ai.js?v=20261217a"></script>
+<script src="ka-oyin-ai.js?v=20261217d"></script>
 <script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-doska.js?v=20261205a"></script>
 <script>
@@ -1316,11 +1316,11 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     if (!cfg.sound) return;
     try {
       if (!getAC()) return;
-      var seq = { ok: [[660, .09], [880, .14]], bad: [[220, .18], [160, .22]], tick: [[1000, .03]], pop: [[520, .05], [780, .06]], box: [[523, .07], [659, .07], [784, .07], [1047, .22]], gold: [[784, .08], [988, .08], [1175, .08], [1568, .3]], start: [[392, .1], [523, .1], [659, .16]], reveal: [[600, .08], [900, .12]], win: [[523, .12], [659, .12], [784, .12], [1046, .35]] }[kind] || [];
+      var seq = { ok: [[660, .09], [880, .14]], bad: [[523, .14], [440, .28]], tick: [[1000, .03]], pop: [[520, .05], [780, .06]], box: [[523, .07], [659, .07], [784, .07], [1047, .22]], gold: [[784, .08], [988, .08], [1175, .08], [1568, .3]], start: [[392, .1], [523, .1], [659, .16]], reveal: [[600, .08], [900, .12]], win: [[523, .12], [659, .12], [784, .12], [1046, .35]] }[kind] || [];
       var t = AC.currentTime;
       seq.forEach(function (s) {
         var o = AC.createOscillator(), g = AC.createGain();
-        o.type = kind === "bad" ? "sawtooth" : "triangle"; o.frequency.value = s[0];
+        o.type = kind === "bad" ? "sine" : "triangle"; o.frequency.value = s[0];
         g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + s[1]);
         o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + s[1] + .02); t += s[1] * .9;
       });
@@ -1891,13 +1891,12 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   function loadBase() {
     if (baseReady) return baseReady;
     var mark = { "ka-savollar-fanlar.js": "m1", "ka-fan-tabiiy.js": "f1", "ka-fan-ijtimoiy.js": "b1", "ka-fan-maktab.js": "ad1", "ka-grafik.js": "gf1", "ka-fan-zakovat.js": "zk1", "ka-savol-dlk.js": "dl1", "ka-savol-muddat.js": "ym1" };
-    baseReady = GEN_FILES.reduce(function (p, f) {
-      return p.then(function () {
-        if (mark[f] && window.kaSavol && window.kaSavol.has(mark[f])) return;
-        // internet sekin bo'lsa ham bitta fayl hammasini to'xtatib qo'ymasin (15 soniyadan keyin keyingisiga o'tamiz)
-        return new Promise(function (res) { var s = document.createElement("script"); s.src = f + "?v=20261107b"; s.onload = res; s.onerror = res; setTimeout(res, 15000); document.head.appendChild(s); });
-      });
-    }, Promise.resolve());
+    // 2026-12-17: fayllar endi PARALLEL yuklanadi (oldin birin-ketin — telefonda "Tayyorlanmoqda…" uzoq qotardi).
+    // async=false — yuklanish parallel, lekin bajarilish tartibi GEN_FILES dagidek saqlanadi.
+    baseReady = Promise.all(GEN_FILES.map(function (f) {
+      if (mark[f] && window.kaSavol && window.kaSavol.has(mark[f])) return null;
+      return new Promise(function (res) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261107b"; s.onload = res; s.onerror = res; setTimeout(res, 20000); document.head.appendChild(s); });
+    }));
     return baseReady;
   }
   // generatorlar + tanlangan fanlarning lug'at fayllari (ingliz/rus tili) — faqat kerak bo'lganda
@@ -4145,7 +4144,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     if (P) { clearInterval(P.timer); clearInterval(P.nxT); clearTimeout(P.reT); stopResend(); }
     var me = P = { code: code, name: name, sg: sg, tok: tok, conn: null, out: [], cur: null, answered: false, score: re ? re.score || 0 : 0, timer: 0, nxT: 0, reT: 0, ended: false, tries: re ? re.tries || 0 : 0, claim: claim, lastHost: Date.now() };
     if (re && re.keep) ["inGame", "started", "revI", "holdI", "cur", "correct", "streak", "full"].forEach(function (k) { if (re.keep[k] != null && me[k] == null) me[k] = re.keep[k]; });
-    $("#ps").classList.add("on"); document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
+    $("#ps").classList.add("on"); if (window.kaOyin && kaOyin.yengil) kaOyin.yengil(true); document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
     $("#pTitle").innerHTML = '<span class="netd re" id="pNet" title="Ulanmoqda…"></span>⚡ ' + esc(code); pScore(me.score);
     wakeOn();
     pView('<div class="spin"></div><h2>' + (re ? "Qayta ulanmoqda…" : "Ulanmoqda…") + "</h2><p>Xona: <b>" + esc(code) + "</b></p>" +
@@ -4585,7 +4584,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     if (P) { clearInterval(P.timer); clearInterval(P.nxT); clearTimeout(P.reT); stopResend(); try { if (P.conn) P.conn.close(); } catch (e) {} }
     var pw = $("#pWait"); if (pw) pw.hidden = true;
     guardStop(); P = null; refitFn = null; wakeOff();
-    $("#ps").classList.remove("on"); document.documentElement.style.overflow = ""; document.body.style.overflow = ""; $("#pBody").innerHTML = "";
+    $("#ps").classList.remove("on"); if (window.kaOyin && kaOyin.yengil) kaOyin.yengil(false); document.documentElement.style.overflow = ""; document.body.style.overflow = ""; $("#pBody").innerHTML = "";
   }
   /* ================= CHIQIB KETISH NAZORATI (o'quvchi telefoni) =================
      Viktorina paytida o'quvchi boshqa ilovaga/varaqqa o'tsa yoki ekranni o'chirsa:

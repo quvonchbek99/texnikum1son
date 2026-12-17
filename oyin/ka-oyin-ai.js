@@ -157,7 +157,7 @@
   var hooked = false;
   function kuvi() {
     if (!W.Promise) return { then: function () {} };
-    return Promise.all([W.kaYuz ? 1 : js("ka-kuvi.js?v=20261215e"), W.kaAI ? 1 : js("ka-ai.js?v=20261216a")]).then(function () {
+    return Promise.all([W.kaYuz ? 1 : js("ka-kuvi.js?v=20261217d"), W.kaAI ? 1 : js("ka-ai.js?v=20261217a")]).then(function () {
       if (!hooked && W.kaYuz) {
         hooked = true; var s0 = kaYuz.say;
         kaYuz.say = function (t, m, g, cb) { var off = duckOn(); return s0.call(kaYuz, t, m, g, function () { off(); if (cb) cb(); }); };
@@ -306,25 +306,45 @@
       mk("kv", "🤖", "Kuvi sharhlari");
       if (BAR && !bar) { bar = D.createElement("span"); bar.className = "kao bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = '<div class="kao-f"></div><div class="kao-b"></div>'; bar.hidden = true; el.insertBefore(bar, before); mood0 = ""; if (S.on) seen(); }
     }
+    // 📢 AI ovozini kuchaytirish (tor ekranda joy yo'q — u yerda telefon tugmasi bor)
+    if (o.kuch !== false && W.innerWidth >= 700) {
+      var kb = D.createElement("button"); kb.type = "button"; kb.className = cls; kb.setAttribute("data-kuch", "1"); kb.textContent = "📢"; kb.style.cssText = "width:auto;min-width:44px;padding-left:9px;padding-right:9px;white-space:nowrap"; el.insertBefore(kb, before);
+      kuvi().then(function () { if (W.kaAI && kaAI.kuchTugma) kaAI.kuchTugma(kb); else kb.remove(); });
+      var hb = D.createElement("button"); hb.type = "button"; hb.className = cls; hb.setAttribute("data-hazil", "1"); hb.textContent = "😂"; el.insertBefore(hb, before);
+      js("ka-kulgi.js?v=20261217c").then(function () { kaKulgi.tugma(hb); }, function () { hb.remove(); });
+    }
     draw();
+  }
+
+  /* ---------------- yengil rejim: to'liq ekranli o'yinda orqa fon bezaklari to'xtaydi; kompyuter sust bo'lsa og'ir effektlar ham ----------------
+     html.ka-oyinda — qor va barg animatsiyasi yo'q (ka-fasl.js, ka-qish.js);  html.ka-sust — 3D pol, xiralashtirish va katta soyalar yo'q */
+  var ylT = 0;
+  function yengil(on) {
+    var H = D.documentElement; H.classList.toggle("ka-oyinda", !!on); clearTimeout(ylT);
+    if (!on || H.classList.contains("ka-sust")) return;
+    if (!D.getElementById("kao-sust")) { var st = D.createElement("style"); st.id = "kao-sust"; st.textContent = "html.ka-sust *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.ka-sust .ov.d3::before{animation:none!important}"; D.head.appendChild(st); }
+    ylT = setTimeout(function olch() { // 2,5 soniya kadrlarni sanaymiz: sekundiga 32 tadan kam bo'lsa — yengil ko'rinish
+      var n = 0, t0 = performance.now();
+      (function k(t) { if (!H.classList.contains("ka-oyinda")) return; if (D.hidden) { ylT = setTimeout(olch, 4000); return; } n++; if (t - t0 < 2500) return W.requestAnimationFrame(k); if (n / ((t - t0) / 1000) < 32) H.classList.add("ka-sust"); })(t0);
+    }, 4000);
   }
 
   /* ---------------- asosiy ---------------- */
   function start(o) {
-    o = o || {}; if (phone()) return;
+    o = o || {}; yengil(true); if (phone()) return;
     var was = S.on; S.on = true; S.paused = false; S.voice = o.voice !== false; S.music = o.music !== false;
     if (!was) { last = {}; endAt = 0; }
     var ended = S.ended; S.ended = false; tense(false);
     if (S.rest) unrest(); else musSync(); gesture(); seen();
     if ((!was || ended) && o.greet !== false) comment("start", {});
   }
-  function stop() { S.on = false; S.paused = false; S.rest = false; S.ended = false; clearTimeout(restT); tense(false); hush(); musSync(); seen(); }
+  function stop() { yengil(false); if (W.kaKulgi) kaKulgi.toxta(); S.on = false; S.paused = false; S.rest = false; S.ended = false; clearTimeout(restT); tense(false); hush(); musSync(); seen(); }
   function pause(p) { p = !!p; if (S.paused === p) return; S.paused = p; if (p) hush(); if (S.on) musSync(); }
   function mute(m) { S.muted = !!m; if (m) hush(); musSync(); if (!m) gesture(); }
   function ev(kind, d) {
     if (!S.on || S.paused || phone()) return;
     d = d || {}; if (!PR[kind]) return;
-    if (kind === "win" || kind === "draw") { if (S.ended) return; S.ended = true; S.endT = Date.now(); tense(false); flourish(false); }
+    if (kind === "win" || kind === "draw") { if (S.ended) return; S.ended = true; S.endT = Date.now(); tense(false); flourish(false); if (kind === "win" && S.kv && !S.muted && W.kaKulgi) kaKulgi.zal(); }
     else if (kind === "fin" || kind === "pick") flourish(true);
     else { if (S.ended && Date.now() - S.endT < 2500) return; S.ended = false; if (S.rest && !restSmall()) unrest(); }
     if (kind === "last30") tense(true);
@@ -364,7 +384,7 @@
   // tushuntirish oynasi yopildi — gapni to'xtatamiz
   function jim() { txN++; if (txOn) { txOn = false; hush(); } }
 
-  W.kaOyin = { start: safe(start), stop: safe(stop), pause: safe(pause), ev: safe(ev), mute: safe(mute), tugma: safe(tugma), tushuntir: safe(tushuntir), jim: safe(jim),
+  W.kaOyin = { yengil: safe(yengil), duck: duckOn, muted: function () { return !!S.muted; }, start: safe(start), stop: safe(stop), pause: safe(pause), ev: safe(ev), mute: safe(mute), tugma: safe(tugma), tushuntir: safe(tushuntir), jim: safe(jim),
     _t: { S: S, T: T, stat: stat, line: line, inLib: inLib, ac: function () { return ac; }, mus: function () { return mus; }, out: function () { return master; },
       render: function (sec, tn) { var o = new (W.OfflineAudioContext || W.webkitOfflineAudioContext)(1, 44100 * sec, 44100), g = o.createGain(); g.gain.value = VOL; g.connect(o.destination); var m = new Mus(o, g); m.tense = !!tn; m.until(sec); return o.startRendering(); },
       renderWin: function () { var o = new (W.OfflineAudioContext || W.webkitOfflineAudioContext)(1, 44100 * 4, 44100), g = o.createGain(); g.gain.value = VOL * 1.5; g.connect(o.destination); new Mus(o, g).win(.05); return o.startRendering(); } } };

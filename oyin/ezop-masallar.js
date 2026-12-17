@@ -2546,5 +2546,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Ikkinchi tovuq", "Birinchi tovuq", "Ikkalasi ham ovqatlandi"],
     javob: 1,
     izoh: "Birinchi tovuq donini darhol yeb tugatgan edi, shuning uchun yomg'irli kunda unda hech narsa qolmadi. Ikkinchi tovuq esa saqlagan donidan yedi."
+  },
+  {
+    id: "ez-310", mavzu: "tadbir", sarlavha: "Ariq va ikki baliq",
+    matn: "Ariqdagi suv kundan-kunga kamayib borardi. Ikki baliq buni sezdi. Birinchisi \"Yomg'ir yog'adi, suv o'zi ko'payadi\", deb joyida kutib yotdi. Ikkinchisi esa darhol oqimga qarab, suvi mo'l daryo tomon suzib ketdi. Oradan ko'p o'tmay ariq butunlay quridi.",
+    savol: "Ariq quriganda qaysi baliq omon qolgan?",
+    variantlar: ["Yomg'irni kutgan baliq", "Daryoga suzib ketgan baliq", "Ikkalasi ham omon qolgan"],
+    javob: 1,
+    izoh: "Ariq butunlay qurigach, yomg'ir kelishini kutgan baliq halok bo'ldi. Vaqtida harakat qilib daryoga ketgan baliq esa suvli joyda omon qoldi."
   }
 ];
