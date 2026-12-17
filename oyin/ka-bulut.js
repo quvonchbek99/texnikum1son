@@ -723,6 +723,14 @@
       out.sort(function (a, b) { return (b.at ? b.at.getTime() : 0) - (a.at ? a.at.getTime() : 0); });
       return out;
     },
+    // Bitta kurs natijalari (mavzu nomi shu so'z bilan boshlanadiganlar) — o'qituvchi va admin uchun
+    listResultsPrefix: async function (prefix, n) {
+      var c = await load(), p = String(prefix || "");
+      var q = c.F.query(c.F.collection(c.db, "results"), c.F.where("topic", ">=", p), c.F.where("topic", "<", p + "\uf8ff"), c.F.limit(n || 2000));
+      var s = await c.F.getDocs(q), out = [];
+      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); });
+      return out;
+    },
     listResults: async function (n) {
       var c = await load();
       var q = c.F.query(c.F.collection(c.db, "results"), c.F.orderBy("at", "desc"), c.F.limit(n || 500));

@@ -2570,5 +2570,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["U ayiqqa qarshi jang qildi", "U o'zini o'likdek tutib, jim yotdi", "U ayiqni chaqirib, daraxt tomon qochdi"],
     javob: 1,
     izoh: "Ikkinchi sayohatchi harakatsiz yotib, ayiqning e'tiborini o'ziga tortmadi. Katta xavf oldida ahvolni o'ylab, sokin qolish ba'zan kuch ishlatishdan foydaliroq bo'ladi."
+  },
+  {
+    id: "ez-313", mavzu: "ehtiyotkorlik", sarlavha: "Botqoqli qisqa yo'l",
+    matn: "Quyon shaharga ikki yo'l bilan borishi mumkin edi. Birinchisi qisqa edi, lekin o'rtasida loyli botqoq bor edi; ikkinchisi uzun bo'lsa ham quruq va tekis edi. Quyon shoshib qisqa yo'lni tanladi, loyga botib qoldi va zo'rg'a chiqib oldi. Uning do'sti esa uzun yo'ldan borib, undan ancha oldin shaharga yetdi.",
+    savol: "Quyon nega do'stidan keyin yetib keldi?",
+    variantlar: ["Chunki u qisqa yo'lda loyga botib qolgan edi", "Chunki u uzun yo'lni tanlagan edi", "Chunki shahar haqiqatan ham juda uzoq edi"],
+    javob: 0,
+    izoh: "Qisqa yo'l tezroq ko'rinsa ham, unda to'siq va xavf bor edi. Yo'l tanlashda faqat masofani emas, yo'ldagi to'siqlarni ham hisobga olish kerak."
   }
 ];
