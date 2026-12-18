@@ -2602,5 +2602,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u qo'shnisi bilan bahslashmoqchi edi", "Chunki qisqa yomg'ir tuproqni yetarli ho'llamagan edi", "Chunki bog'ni suv bilan to'ldirish kerak edi"],
     javob: 1,
     izoh: "Yomg'ir yog'gani bilan u tuproqning ichigacha yetmagan edi. Qarab ko'rmasdan xulosa chiqarish o'rniga, chol haqiqatni o'z ko'zi bilan tekshirdi."
+  },
+  {
+    id: "ez-317", mavzu: "mantiq", sarlavha: "Olma daraxti va bola",
+    matn: "Bog'bon har kuni olma daraxtining tagini supurib, yerga tushgan mevalarni yig'ardi. Bir kuni bola daraxtga chiqib, eng baland shoxdagi olmani uzish uchun shoxni chayqatdi. Bog'bon uni to'xtatib dedi: \"Shoxni sindirsang, daraxt yaralanadi va keyingi yil hosil bermaydi.\" Bola shoxni qo'yib, pastda yerga tushgan olmalarni terishga rozi bo'ldi.",
+    savol: "Bog'bon nega bolani shoxni chayqatishdan to'xtatdi?",
+    variantlar: ["Chunki bola olmani o'g'irlashga harakat qilayotgan edi", "Chunki shox sinsa, daraxt keyingi yil hosil bermasligi mumkin edi", "Chunki olmalar hali pishmagan edi"],
+    javob: 1,
+    izoh: "Shoxni sindirish daraxtga zarar yetkazadi va keyingi yilgi hosilni yo'qotadi. Bog'bon bir dona olma uchun kelajakdagi hosilni xavf ostiga qo'ymadi. Qisqa muddatli foyda uchun uzoq muddatli zararni hisobga olish kerak."
   }
 ];
