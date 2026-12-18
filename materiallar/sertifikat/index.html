@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sertifikatni tekshirish · Toshkent tuman 1-son texnikumi e-bazasi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo-48.png" type="image/png">
+<style>
+body{margin:0;font:16px/1.5 "Noto Sans",Segoe UI,Arial,sans-serif;background:#f3f5fa;color:#142450}
+.k{max-width:640px;margin:40px auto;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(20,36,80,.1);padding:28px}
+.k img{display:block;margin:0 auto 8px;width:72px}h1{text-align:center;font-size:22px;margin:4px 0 18px}
+form{display:flex;gap:8px}input{flex:1;padding:10px;border:1px solid #c9d1e3;border-radius:8px;font-size:16px}
+button{padding:10px 16px;border:0;border-radius:8px;background:#142450;color:#fff;font-size:16px;cursor:pointer}
+.ok{margin-top:20px;border-left:5px solid #1d8455;background:#e8f6ef;padding:14px 16px;border-radius:8px}
+.no{margin-top:20px;border-left:5px solid #be3a2b;background:#fbe9e6;padding:14px 16px;border-radius:8px}
+dt{font-weight:600;margin-top:6px}dd{margin:0}a{color:#2b4a9e}.f{text-align:center;font-size:13px;opacity:.7;margin-top:22px}
+</style></head><body>
+<div class="k"><img src="/assets/logo-96.png" alt=""><h1>Toshkent tuman 1-son texnikumi<br>sertifikatni tekshirish</h1>
+<form id="f"><input id="i" placeholder="Sertifikat raqami, masalan T1-RTR-2026-001" aria-label="Sertifikat raqami"><button>Tekshirish</button></form>
+<div id="n"></div>
+<p class="f"><a href="/">texnikum1son.uz</a> — Toshkent tuman 1-son texnikumi e-bazasi</p></div>
+<script>
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function tek(id){id=(id||"").trim().toUpperCase();if(!id)return;document.getElementById("i").value=id;
+fetch("royxat.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var s=d[id],n=document.getElementById("n");
+if(!s){n.innerHTML='<div class="no"><b>Bunday raqamli sertifikat topilmadi.</b><br>Raqamni tekshirib qayta kiriting.</div>';return}
+n.innerHTML='<div class="ok"><b>✓ Sertifikat haqiqiy</b><dl><dt>Raqami</dt><dd>'+esc(id)+'</dd><dt>Egasi</dt><dd>'+esc(s.ism)+'</dd><dt>Lavozimi</dt><dd>'+esc(s.lavozim)+'</dd><dt>Raqamli ta’lim resursi</dt><dd>'+esc(s.resurs)+'</dd><dt>Fan</dt><dd>'+esc(s.fan)+'</dd><dt>Berilgan sana</dt><dd>'+esc(s.sana)+'</dd></dl><p><a href="'+esc(s.havola)+'">Resursni saytda ko‘rish</a> · <a href="'+esc(s.pdf)+'">PDF</a></p></div>'})}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();tek(document.getElementById("i").value)};
+tek(new URLSearchParams(location.search).get("id"));
+</script></body></html>
