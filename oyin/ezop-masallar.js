@@ -2594,5 +2594,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki daryo juda sayoz edi", "Chunki u loyda yotishni afzal ko'rardi", "Chunki dehqon uni daryoga tushirmoqchi edi"],
     javob: 1,
     izoh: "Cho'chqa o'zi xohlagan narsani tanladi: loyda yotishni toza bo'lishdan afzal ko'rdi. Daryoning sayozligi yoki dehqonning niyati haqida hikoyada hech narsa aytilmagan, demak ular sabab emas."
+  },
+  {
+    id: "ez-316", mavzu: "mantiq", sarlavha: "Qisqa yomg'ir",
+    matn: "Qishloqda bir chol bog'dagi daraxtlarni har kuni qo'li bilan sug'orardi. Bir kuni tongda qisqa yomg'ir yog'di-yu, tez to'xtab qoldi. Qo'shnisi kulib dedi: \"Yomg'ir yog'di-ku, endi suv quyishning nima keragi bor?\" Chol esa daraxtlarning tagiga qarab, tuproq hali quruqligini ko'rdi.",
+    savol: "Chol nega bog'ni sug'orishni davom ettirdi?",
+    variantlar: ["Chunki u qo'shnisi bilan bahslashmoqchi edi", "Chunki qisqa yomg'ir tuproqni yetarli ho'llamagan edi", "Chunki bog'ni suv bilan to'ldirish kerak edi"],
+    javob: 1,
+    izoh: "Yomg'ir yog'gani bilan u tuproqning ichigacha yetmagan edi. Qarab ko'rmasdan xulosa chiqarish o'rniga, chol haqiqatni o'z ko'zi bilan tekshirdi."
   }
 ];
