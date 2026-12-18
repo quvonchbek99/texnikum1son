@@ -86,7 +86,7 @@ def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_ro
     full_title = f"{title} · {NOM} e-bazasi" if title != NOM else f"Fanlar — {NOM} e-bazasi"
     canon = DOMEN + "/" + re.sub(r"index\.html$", "", path)
     def _v(s):  # lab-3d.js tez-tez yangilanadi: versiya fayl mazmunidan olinadi (brauzer keshi eskirib qolmasin)
-        if s not in ("lab-3d.js", "kasb-xarita.js", "lab.js", "rtr.js"): return "3"
+        if s not in ("lab-3d.js", "kasb-xarita.js", "lab.js", "rtr.js", "yongin.js"): return "3"
         import hashlib; return hashlib.md5(open(os.path.join(SRC, "assets", s), "rb").read()).hexdigest()[:8]
     sc = "".join(f'<script src="{R}assets/{s}?v={_v(s)}" defer></script>' for s in ("sayt.js",) + tuple(scripts))
     html = f"""<!doctype html>
@@ -383,6 +383,7 @@ YX_CSS = """<style>
 .yx-m.u{background:var(--tint);justify-self:end;white-space:pre-wrap}.yx-m.a{background:var(--card);border:1px solid var(--line)}
 .yx-tez{margin:6px 0 10px}.yx-tez .chip{cursor:pointer;border:1px solid var(--line);font:13.5px var(--body)}
 .yx-af{display:flex;gap:8px;align-items:flex-end}.yx-af textarea{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px var(--body);resize:vertical}
+.yx-mdl{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
 .yx-gout{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid #9b72cb;border-radius:var(--r-s);padding:10px 16px}.yx-wait{color:var(--muted)}
 @media print{.top,.foot,.hero,.yx-tabs,.yx-btns,.yx-del,.yx-ai,.kv-fab{display:none!important}.yx-t{font-size:12px}}
 </style>"""

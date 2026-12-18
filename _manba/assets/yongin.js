@@ -249,7 +249,7 @@
       '<div id="yx-log" class="yx-log"></div><div class="chips yx-tez">' +
       ["Yong‘in xavfsizligi bo‘yicha mas’ul tayinlash haqida buyruq loyihasini yoz", "Evakuatsiya mashqi stsenariysini tuz", "O‘quvchilar uchun 10 daqiqalik yo‘riqnoma matni", "Ustaxonada payvand ishlari uchun qanday talablar bor?", "O‘t o‘chirgich turlari va qaysi yong‘inga qaysi biri?"]
         .map(function (t) { return '<button class="chip" type="button">' + t + "</button>"; }).join("") +
-      '</div><form id="yx-af" class="yx-af"><textarea id="yx-aq" rows="2" placeholder="Savolingizni yozing…" required></textarea><button class="btn sm">Yuborish</button></form><p class="small muted">Javoblarni Google Gemini tayyorlaydi; rasmiy hujjat sifatida ishlatishdan oldin tekshiring.</p></div>';
+      '</div><form id="yx-af" class="yx-af"><textarea id="yx-aq" rows="2" placeholder="Savolingizni yozing…" required></textarea><button class="btn sm">Yuborish</button></form><p class="small muted">Javoblarni Google Gemini tayyorlaydi (Gemini band bo‘lsa — Kuvi serveri); rasmiy hujjat sifatida ishlatishdan oldin tekshiring.</p></div>';
     var L = document.getElementById("yx-log");
     CHAT.forEach(function (m) { qator(L, m.r, m.t); });
     V.querySelector(".yx-tez").onclick = function (ev) { var b = ev.target.closest("button"); if (b) { document.getElementById("yx-aq").value = b.textContent; so(); } };
@@ -277,14 +277,29 @@
     if (ul) out.push("</ul>");
     return out.join("");
   }
+  /* Gemini: avval Firebase AI Logic (t1Bulut.ai), u ishlamasa — Kuvi serveri (miya: gemini; serverda Gemini kaliti bo'lmasa boshqa model javob beradi). */
+  var KUVI = "https://kuvi-ovoz.quvonchmash12.workers.dev/chat";
+  function firebaseGemini(prompt) {
+    if (!window.t1Bulut) return Promise.reject(new Error("modul yo'q"));
+    return Promise.race([window.t1Bulut.ai(prompt, { sys: SYS }).then(function (t) { return { t: t, m: "Google Gemini" }; }),
+      new Promise(function (_, rej) { setTimeout(function () { rej(new Error("vaqt tugadi")); }, 25000); })]);
+  }
+  function serverAI(prompt) {
+    return fetch(KUVI, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "system", content: SYS }, { role: "user", content: prompt.slice(-7800) }], miya: "gemini", stream: false, max: 1800, effort: "low" }) })
+      .then(function (r) { if (!r.ok) throw new Error("server " + r.status); return r.json(); })
+      .then(function (j) {
+        var t = String(j.text || "").replace(/<think>[\s\S]*?<\/think>/g, "").trim(); if (!t) throw new Error("bo'sh javob");
+        var m = String(j.model || ""); return { t: t, m: /gemini/i.test(m) ? "Google Gemini" : "Kuvi serveri" + (m ? " · " + m.split("/").pop() : "") };
+      });
+  }
   function gemini(prompt, node, done) {
     node.innerHTML = '<p class="yx-wait">✨ Gemini o‘ylayapti…</p>';
-    if (!window.t1Bulut) { node.innerHTML = '<p class="yx-warn">Gemini moduli yuklanmadi. Sahifani yangilang.</p>'; return; }
-    window.t1Bulut.ai(prompt, { sys: SYS }).then(function (t) {
-      node.innerHTML = '<div class="yx-gout">' + md(t) + "</div>"; if (done) done(t);
+    firebaseGemini(prompt)["catch"](function () { return serverAI(prompt); }).then(function (r) {
+      node.innerHTML = '<div class="yx-gout">' + md(r.t) + '<div class="yx-mdl">' + esc(r.m) + "</div></div>"; if (done) done(r.t);
       var L = document.getElementById("yx-log"); if (L) L.scrollTop = L.scrollHeight;
     })["catch"](function (e) {
-      node.innerHTML = '<p class="yx-warn">Gemini javob bermadi: ' + esc(window.t1Bulut.uzXato ? window.t1Bulut.uzXato(e) : e) + "</p>";
+      node.innerHTML = '<p class="yx-warn">AI javob bermadi (' + esc(e && e.message || e) + "). Internetni tekshirib, qayta urinib ko‘ring.</p>";
     });
   }
 
