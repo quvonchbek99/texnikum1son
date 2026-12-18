@@ -77,7 +77,7 @@ for _k, _v in STATIK.items():
     RTR_ALL[_fn] = (_k, json.load(open(os.path.join(sys.argv[2], _fn), encoding="utf-8")))
 
 # ---------- Sahifa qolipi ----------
-NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("avtotest/", "Avtotest"), ("avtotestonline/", "Avtotest online"), ("eski/", "Eski versiya")]
+NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Avtotest"), ("avtotestonline/", "Avtotest online"), ("eski/", "Eski versiya")]
 
 def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_root=False, body_cls=""):
     depth = path.count("/")
@@ -110,7 +110,7 @@ def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_ro
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="{R}assets/sayt.css?v=5">
+<link rel="stylesheet" href="{R}assets/sayt.css?v=6">
 <script>(function(){{var m=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*6e4).getMonth(),q=new URLSearchParams(location.search).get('fasl');document.documentElement.setAttribute('data-fasl',/^(kuz|qish|bahor|yoz)$/.test(q||'')?q:(m==11||m<2?'qish':m<5?'bahor':m<8?'yoz':'kuz'));}})();</script>
 </head>
 <body data-root="{R}"{f' class="{body_cls}"' if body_cls else ""}>
@@ -345,6 +345,56 @@ def kasb_xarita():
     b += """<section class="blk"><div class="wrap"><div id="kx"><noscript><p class="note">Xaritani ko‘rish uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript></div>
 <div class="note" style="margin-top:16px"><b>Qanday o‘qiladi?</b> «Maosh» rejimida kasb guruhini tanlang — to‘q rangli davlatlarda shu guruh ko‘proq maosh oladi. «Kasb ulushi» rejimida kasbni tanlang — to‘q rangli davlatlarda band aholining kattaroq qismi shu kasbda ishlaydi. Davlatni bosing — o‘ng tomonda batafsil ma’lumot chiqadi. Maosh dollarda berilgan, lekin narxlar har davlatda har xil: yuqori maosh har doim ham yuqori turmush darajasini bildirmaydi.</div></div></section>"""
     page("kasblar/index.html", "Kasblar xaritasi", "Dunyo va O‘zbekiston bo‘yicha kasblar xaritasi: qaysi davlatda qaysi kasb ko‘p, qayerda maosh yuqori — rasmiy statistika asosida. " + NOM + ".", b, active="kasblar/", scripts=("kasb-xarita.js", "t1-kuvi.js"))
+YX_CSS = """<style>
+.yx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;position:sticky;top:64px;z-index:5;background:var(--bg);padding:8px 0}
+.yx-tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font:600 14.5px var(--body);cursor:pointer;color:var(--ink)}
+.yx-tabs button[aria-selected=true]{background:#c0392b;border-color:#c0392b;color:#fff}
+.yx-h{font-family:var(--head);font-size:22px;margin:30px 0 12px}
+.yx-alarm{background:#fdecea;border:2px solid #c0392b;border-radius:var(--r);padding:14px 18px;font-size:16px}
+.yx-alarm a{color:#c0392b;font-weight:800;font-size:20px}
+.yx-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.yx-steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative}
+.yx-steps li:before{content:counter(s);position:absolute;top:-10px;left:14px;background:#c0392b;color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.yx-steps b{display:block;margin:6px 0 4px}.yx-steps span{font-size:14.5px;color:var(--muted)}
+.yx-g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:16px}
+.yx-g4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.yx-g4 p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+.yx-g5{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.yx-k{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}.yx-k i{font-style:normal;background:var(--tint);color:var(--a);font-weight:700;border-radius:8px;padding:2px 9px;margin-right:6px}.yx-k span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.yx-idea{font-weight:600;margin:14px 0 0;color:#c0392b}
+.yx-ol{margin:6px 0 0;padding-left:20px}.yx-ol li{margin:4px 0}
+.yx-warn{color:#c0392b;font-weight:600}
+.yx-t{width:100%;border-collapse:collapse;font-size:14.5px}.yx-t th,.yx-t td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.yx-t th{background:var(--tint);font-size:13.5px}
+.yx-chk td:nth-child(3),.yx-chk td:nth-child(4){text-align:center}.yx-chk input[type=radio]{width:20px;height:20px;accent-color:var(--a)}
+.yx-chk td input:not([type]){width:100%;min-width:140px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;font:inherit}
+.yx-form{display:grid;gap:14px;margin-top:14px}.yx-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.yx-row label{display:grid;gap:4px;font-size:14px;font-weight:600}.yx-row input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:15px var(--body);background:var(--card)}
+.yx-btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.yx-stat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.yx-stat div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}.yx-stat b{font-size:28px;display:block;font-family:var(--head)}.yx-stat span{font-size:13.5px;color:var(--muted)}
+.yx-red,.yx-red b{color:#c0392b!important}.yx-okt{color:#1e8449;font-weight:600}
+.yx-kam{display:block;font-size:13.5px;margin:3px 0;color:#c0392b}.yx-kam.ok{color:#1e8449;text-decoration:line-through}.yx-kam small{text-decoration:none}
+.yx-del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px}
+.yx-tst{max-width:720px}.yx-tst label{display:grid;gap:4px;font-weight:600;font-size:14px}.yx-tst input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:15px var(--body)}
+.yx-var{display:grid;gap:8px}.yx-var button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;font:15px var(--body);cursor:pointer;color:var(--ink)}
+.yx-var button:hover:not(:disabled){border-color:var(--a)}.yx-var button.ok{background:#e8f6ee;border-color:#1e8449}.yx-var button.no{background:#fdecea;border-color:#c0392b}
+.yx-big{font-size:34px;font-weight:700;font-family:var(--head);margin:6px 0}
+.yx-ai{max-width:860px}.yx-aih{display:flex;gap:12px;align-items:center;margin-bottom:12px}.yx-gem{font-size:26px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);color:#fff}
+.yx-log{max-height:460px;overflow:auto;display:grid;gap:10px;margin-bottom:10px}
+.yx-m{padding:10px 14px;border-radius:12px;font-size:15px;max-width:92%}.yx-m p{margin:4px 0}.yx-m ul{margin:4px 0;padding-left:20px}
+.yx-m.u{background:var(--tint);justify-self:end;white-space:pre-wrap}.yx-m.a{background:var(--card);border:1px solid var(--line)}
+.yx-tez{margin:6px 0 10px}.yx-tez .chip{cursor:pointer;border:1px solid var(--line);font:13.5px var(--body)}
+.yx-af{display:flex;gap:8px;align-items:flex-end}.yx-af textarea{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px var(--body);resize:vertical}
+.yx-gout{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid #9b72cb;border-radius:var(--r-s);padding:10px 16px}.yx-wait{color:var(--muted)}
+@media print{.top,.foot,.hero,.yx-tabs,.yx-btns,.yx-del,.yx-ai,.kv-fab{display:none!important}.yx-t{font-size:12px}}
+</style>"""
+
+def yongin():
+    """Yong'in xavfsizligi: qoidalar, oylik ichki tekshiruv (nazorat varaqasi + elektron jurnal), test, Gemini yordamchi — assets/yongin.js."""
+    R = "../"
+    b = hero("", "Yong‘in xavfsizligi", "Yong‘in xavfsizligi talablariga rioya etilishini ichki tekshirish tizimi: qoidalar, oylik nazorat varaqasi, elektron jurnal, xodim va o‘quvchilar uchun test hamda Gemini yordamchi.",
+             crumbs=[("Fanlar", R), ("Yong‘in xavfsizligi", None)])
+    b += YX_CSS + '<section class="blk"><div class="wrap"><div id="yx"><noscript><p class="note">Bo‘limdan foydalanish uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript></div></div></section>'
+    page("yongin/index.html", "Yong‘in xavfsizligi", "Yong‘in xavfsizligi talablariga rioya etilishini ichki tekshirish: qoidalar, oylik nazorat varaqasi, elektron jurnal, test va Gemini yordamchi. " + NOM + ".", b, active="yongin/", scripts=("bulut.js", "yongin.js"))
+
 def lab_katalog():
     R = "../"
     nj = sum(len(L["jihozlar"]) for k, L in LABS.items() if not L.get("_hub")); ns = sum(len(L["sim"]) for k, L in LABS.items() if not L.get("_hub"))
@@ -460,7 +510,7 @@ def bosh():
     extra = (f'<p class="lead">Kasbiy fanlar har bir mutaxassislik bo‘yicha alohida, umumta’lim fanlari esa hammasi uchun bitta. Har bir fan: TMR, texnologik xaritalar, ma’ruzalar va o‘quv-uslubiy majmua.</p>'
              f'<div class="fq"><label for="fq" class="sr">Fanni qidirish</label>'
              f'<input type="search" id="fq" class="q-big" placeholder="Fan, mavzu yoki mutaxassislik nomi…" autocomplete="off"></div>'
-             + (f'<div class="chips" style="margin-top:14px"><a class="chip" href="lab/">🔬 Virtual laboratoriyalar — {len([1 for L in LABS.values() if not L.get("_hub")])} ta</a><a class="chip" href="kasblar/">🌍 Kasblar xaritasi</a><a class="chip" href="viktorina/">🎯 Fan viktorinasi</a><a class="chip" href="oyinlar/">🎮 Sinf o‘yinlari</a><a class="chip" href="yhq/">🚦 Yo‘l harakati qoidalari 2026</a><a class="chip" href="avtotest/">🚗 Avtotest — imtihon biletlari</a></div>' if LABS else ""))
+             + (f'<div class="chips" style="margin-top:14px"><a class="chip" href="lab/">🔬 Virtual laboratoriyalar — {len([1 for L in LABS.values() if not L.get("_hub")])} ta</a><a class="chip" href="kasblar/">🌍 Kasblar xaritasi</a><a class="chip" href="viktorina/">🎯 Fan viktorinasi</a><a class="chip" href="oyinlar/">🎮 Sinf o‘yinlari</a><a class="chip" href="yhq/">🚦 Yo‘l harakati qoidalari 2026</a><a class="chip" href="yongin/">🔥 Yong‘in xavfsizligi</a><a class="chip" href="avtotest/">🚗 Avtotest — imtihon biletlari</a></div>' if LABS else ""))
     b = hero("", "Fanlar", "", extra=extra, small=False, fasl=True)
     seg = (f'<button type="button" data-tf="" aria-pressed="true">Hammasi</button>'
            f'<button type="button" data-tf="kasbiy" aria-pressed="false">Kasbiy fanlar <span>{nk}</span></button>'
@@ -626,6 +676,7 @@ def data_files():
         for j in L["jihozlar"]:
             Q.append({"k": "m", "t": f'{j.get("e", "")} {j["nomi"]}'.strip(), "s": "Virtual laboratoriya · " + L["nomi"], "u": f'lab/{lid}/#j-{j["id"]}'})
     Q.append({"k": "m", "t": "Yo‘l harakati qoidalari 2026", "s": "Qoidalar, yo‘l belgilari, chiziqlar, jarimalar (o‘zbekcha, lotin/kirill)", "u": "yhq/"})
+    Q.append({"k": "m", "t": "Yong‘in xavfsizligi — ichki tekshiruv", "s": "Qoidalar, oylik nazorat varaqasi, elektron jurnal, test va Gemini yordamchi", "u": "yongin/"})
     Q.append({"k": "m", "t": "Fan viktorinasi", "s": "Har bir fan o‘z savollari bilan: jonli viktorina, arqon tortish, yakka test, test varaqasi", "u": "viktorina/"})
     Q.append({"k": "m", "t": "Yo‘l harakati viktorinasi", "s": "Kahoot uslubidagi jonli, jamoaviy va yakka o‘yinlar", "u": "yhq/viktorina.html"})
     Q.append({"k": "m", "t": "Avtotest online — YHQ 2026 kursi", "s": "31 mavzu: dars va test, 40 bilet, yakuniy imtihon; ustoz natijalarni ko‘rib boradi", "u": "avtotestonline/"})
@@ -637,7 +688,7 @@ def data_files():
             json.dump(_D, open(os.path.join(OUT, "data", "rtr", _fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 def extras():
-    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "avtotest/", "avtotestonline/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
+    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMEN}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /kabinet/\nDisallow: /admin/\nDisallow: /eski/\nDisallow: /oyin/\nSitemap: {DOMEN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("texnikum1son.uz\n")
@@ -649,7 +700,7 @@ def extras():
     open(os.path.join(OUT, "assets", "logo.svg"), "w", encoding="utf-8").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("var(--a)", "#b5541b"))
 
 ustaxonalar()
-bosh(); oyinlar(); yonaltirish(); kabinet(); admin(); xato404()
+bosh(); oyinlar(); yongin(); yonaltirish(); kabinet(); admin(); xato404()
 if LABS:
     lab_katalog()
     kasb_xarita()
