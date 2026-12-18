@@ -9,6 +9,9 @@
  *  4. «Deploy» → Google ruxsat so'raydi (Drive va tashqi so'rovlar) → ruxsat bering.
  *  5. Chiqqan «Web app URL» (…/exec) ni nusxalang va saytdagi Admin panel → «Fayllar ombori» ga qo'ying.
  *
+ * O'quvchilar sahifasi (oquvchi/) mustaqil ishlarni kirishsiz «mustaqil» amali bilan yuboradi;
+ * ularning ro'yxati va baholash faqat o'qituvchi/admin tokeni bilan.
+ *
  * Xavfsizlik: har bir yuklash o'qituvchining Firebase kirish tokeni bilan tekshiriladi —
  * faqat admin tasdiqlagan o'qituvchilar (t1_oqituvchilar/{uid}.holat == "tasdiqlangan") yoki adminlar fayl yuklay oladi.
  * Fayllar «havolasi borlar ko'ra oladi» rejimida saqlanadi (saytda ko'rsatish uchun).
@@ -29,7 +32,10 @@ function doGet() {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d.amal === 'mustaqil') return javob(mustaqil(d));          // o'quvchi: kirishsiz topshiradi
     var u = tekshir(d.token);
+    if (d.amal === 'mustaqil_royxat') return javob(mustaqilRoyxat(d, u));
+    if (d.amal === 'mustaqil_baho') return javob(mustaqilBaho(d, u));
     if (d.amal === 'yukla') return javob(yukla(d, u));
     if (d.amal === 'ochir') return javob(ochir(d, u));
     if (d.amal === 'boshla') return javob(boshla(d, u));
@@ -142,6 +148,62 @@ function agentIshga(d, u) {
   if (c !== 204) return { ok: false, xato: 'GitHub agentni ishga tushirmadi (' + c + ')' };
   kesh.put('ag_dispatch', '1', 60);
   return { ok: true, ishga: true };
+}
+
+/* ================= O'quvchilar: mustaqil ishlar =================
+ * Saytdagi «O‘quvchilar» sahifasi (oquvchi/) kirishsiz yuboradi. Fayl Drive'da:
+ *   «texnikum1son — e-baza fayllari / Mustaqil ishlar / <guruh> / <fan> / <o'quvchi> — <mavzu>.<ext>»
+ * Fayl havolasi faqat kabinetga kirgan o'qituvchilarga ko'rsatiladi (o'quvchi sahifasida havola chiqmaydi).
+ */
+var MI_MAX = 20 * 1024 * 1024;
+var MI_TUR = /\.(docx?|pdf|pptx?|xlsx?|odt|odp|ods|rtf|txt|jpe?g|png|webp|heic|zip|rar|7z|mp4|mp3)$/i;
+function miPapka() { return ichkari(ildiz(), 'Mustaqil ishlar'); }
+function mustaqil(d) {
+  var guruh = toza(d.guruh || ''), fan = toza(d.fan_nomi || d.fan || ''), ism = toza(d.oquvchi || ''), mv = toza(d.mavzu || '');
+  if (!/^\d{2}-\d{2}$/.test(guruh)) throw new Error('Guruh noto‘g‘ri');
+  if (fan.length < 2 || ism.length < 5 || mv.length < 2) throw new Error('Fan, ism-familiya va mavzuni to‘ldiring');
+  if (!d.b64) throw new Error('Fayl bo‘sh');
+  var nom = String(d.nom || 'fayl');
+  if (!MI_TUR.test(nom)) throw new Error('Bu turdagi faylni yuklab bo‘lmaydi');
+  var kesh = CacheService.getScriptCache(), k = 'mi_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, guruh + '|' + ism.toLowerCase()));
+  var n = Number(kesh.get(k) || 0); if (n >= 10) throw new Error('Juda ko‘p yuborildi — 10 daqiqadan keyin urinib ko‘ring');
+  var bayt = Utilities.base64Decode(d.b64);
+  if (bayt.length > MI_MAX) throw new Error('Fayl 20 MB dan katta');
+  var ext = (nom.match(/\.[a-z0-9]+$/i) || [''])[0].toLowerCase();
+  var papka = ichkari(ichkari(miPapka(), guruh), fan);
+  var raqam = 'MI-' + Utilities.formatDate(new Date(), 'Asia/Tashkent', 'yyMMdd') + '-' + Math.floor(1000 + Math.random() * 9000);
+  var fayl = papka.createFile(Utilities.newBlob(bayt, d.mime || 'application/octet-stream', toza(ism + ' — ' + mv).slice(0, 110) + ext));
+  fayl.setDescription(JSON.stringify({ t: 'mustaqil', raqam: raqam, guruh: guruh, fan: fan, fan_id: String(d.fan || ''), oquvchi: ism, mavzu: mv, izoh: toza(d.izoh || ''), asl: nom, vaqt: new Date().toISOString() }));
+  fayl.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); // havola faqat kabinetdagi o'qituvchilarga ko'rsatiladi
+  kesh.put(k, String(n + 1), 600);
+  return { ok: true, raqam: raqam };
+}
+function miMeta(f) { try { var m = JSON.parse(f.getDescription() || '{}'); return m.t === 'mustaqil' ? m : null; } catch (e) { return null; } }
+/** O'qituvchi/admin: topshirilgan ishlar ro'yxati (guruh va fan bo'yicha filtr) */
+function mustaqilRoyxat(d, u) {
+  var out = [], gF = d.guruh ? toza(d.guruh) : '', fF = d.fan_nomi ? toza(d.fan_nomi) : '';
+  var gi = miPapka().getFolders();
+  while (gi.hasNext()) {
+    var gp = gi.next(); if (gF && gp.getName() !== gF) continue;
+    var fi = gp.getFolders();
+    while (fi.hasNext()) {
+      var fp = fi.next(); if (fF && fp.getName() !== fF) continue;
+      var it = fp.getFiles();
+      while (it.hasNext()) {
+        var f = it.next(), m = miMeta(f); if (!m) continue;
+        out.push({ id: f.getId(), url: f.getUrl(), hajm: f.getSize(), raqam: m.raqam, guruh: m.guruh, fan: m.fan, oquvchi: m.oquvchi, mavzu: m.mavzu, izoh: m.izoh, asl: m.asl, vaqt: m.vaqt, baho: m.baho || '', baho_izoh: m.baho_izoh || '' });
+      }
+    }
+  }
+  out.sort(function (a, b) { return a.vaqt < b.vaqt ? 1 : -1; });
+  return { ok: true, ishlar: out.slice(0, 500) };
+}
+/** O'qituvchi baho va izoh qo'yadi (fayl tavsifida saqlanadi) */
+function mustaqilBaho(d, u) {
+  var f = DriveApp.getFileById(d.id), m = miMeta(f); if (!m) throw new Error('Bu mustaqil ish emas');
+  m.baho = String(d.baho || '').slice(0, 3); m.baho_izoh = toza(d.baho_izoh || ''); m.baholagan = u.uid;
+  f.setDescription(JSON.stringify(m));
+  return { ok: true };
 }
 
 function ochir(d, u) {

@@ -152,9 +152,41 @@
       '<div id="ag-jar" style="margin-top:12px" hidden><div class="prog"><i></i></div><p class="small" data-agm style="margin-top:6px"></p></div>' +
       '<h3 style="margin-top:18px">Agent navbati</h3><div id="ag-list"><p class="muted">Yuklanmoqda…</p></div></section>' +
       '<section class="card" id="s3" style="margin-top:16px" hidden></section>' +
-      '<section class="card" id="s4" style="margin-top:16px"><h2>Mening materiallarim</h2><div id="mening"><p class="muted">Yuklanmoqda…</p></div></section>';
+      '<section class="card" id="s4" style="margin-top:16px"><h2>Mening materiallarim</h2><div id="mening"><p class="muted">Yuklanmoqda…</p></div></section>' +
+      '<section class="card" id="s5" style="margin-top:16px"><h2>O‘quvchilarning mustaqil ishlari</h2><p class="small muted">O‘quvchilar <a href="' + ROOT + 'oquvchi/">«O‘quvchilar»</a> sahifasidan topshirgan ishlar. Guruh va fanni tanlab ko‘ring, baho qo‘ying.</p>' +
+      '<div class="toolbar"><select id="mi-g"><option value="">Barcha guruhlar</option></select><input type="text" id="mi-f" placeholder="Fan nomi (ixtiyoriy)" list="mi-fl" style="min-width:220px"><datalist id="mi-fl"></datalist><button class="btn sm" id="mi-k">Ko‘rsatish</button></div><div id="mi-list" style="margin-top:10px"></div></section>';
     $("#chiq").addEventListener("click", chiqish);
-    tanlov(); dropzona(); mening(); agentBolim();
+    tanlov(); dropzona(); mening(); agentBolim(); mustaqilBolim();
+  }
+
+  /* ================= O'quvchilarning mustaqil ishlari ================= */
+  function mustaqilBolim() {
+    var gs = $("#mi-g"), fl = $("#mi-fl"), L = $("#mi-list"); if (!gs) return;
+    gs.innerHTML += (MAL.guruhlar || []).map(function (g) { return '<option value="' + esc(g.g) + '">' + esc(g.g) + "</option>"; }).join("");
+    var nomlar = {}; MAL.yonalishlar.forEach(function (y) { y.fanlar.forEach(function (f) { nomlar[f.nomi] = 1; }); });
+    fl.innerHTML = Object.keys(nomlar).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
+    $("#mi-k").addEventListener("click", function () {
+      if (!SOZ.drive_url) { L.innerHTML = '<p class="note bad">Fayllar ombori ulanmagan.</p>'; return; }
+      L.innerHTML = '<p class="muted">Yuklanmoqda…</p>';
+      USER.getIdToken().then(function (t) { return agPost({ amal: "mustaqil_royxat", token: t, guruh: gs.value, fan_nomi: $("#mi-f").value.trim() }); }).then(function (j) {
+        var I = j.ishlar || [];
+        if (!I.length) { L.innerHTML = '<p class="muted">Topshirilgan ish yo‘q.</p>'; return; }
+        L.innerHTML = '<p class="small">Jami: <b>' + I.length + '</b></p><div class="tbl-w"><table><thead><tr><th>Sana</th><th>Guruh</th><th>Fan</th><th>O‘quvchi</th><th>Mavzu</th><th>Fayl</th><th>Baho</th></tr></thead><tbody>' +
+          I.map(function (x, i) {
+            return "<tr><td class=small>" + esc(new Date(x.vaqt).toLocaleString("uz-UZ")) + "<br><span class=muted>" + esc(x.raqam) + "</span></td><td>" + esc(x.guruh) + "</td><td>" + esc(x.fan) + "</td><td><b>" + esc(x.oquvchi) + "</b>" + (x.izoh ? '<br><span class="small muted">' + esc(x.izoh) + "</span>" : "") + "</td><td>" + esc(x.mavzu) +
+              '</td><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.asl || "Ochish") + '</a><br><span class="small muted">' + kb(x.hajm) + "</span></td>" +
+              '<td><select data-mb="' + i + '"><option value="">—</option>' + ["5", "4", "3", "2"].map(function (b) { return "<option" + (x.baho === b ? " selected" : "") + ">" + b + "</option>"; }).join("") + "</select></td></tr>";
+          }).join("") + "</tbody></table></div>";
+        $$("[data-mb]", L).forEach(function (s) {
+          s.addEventListener("change", function () {
+            var x = I[+s.getAttribute("data-mb")]; s.disabled = true;
+            USER.getIdToken().then(function (t) { return agPost({ amal: "mustaqil_baho", token: t, id: x.id, baho: s.value }); })
+              .then(function () { x.baho = s.value; }, function (e) { alert("Baho saqlanmadi: " + xato(e)); })
+              .then(function () { s.disabled = false; });
+          });
+        });
+      })["catch"](function (e) { L.innerHTML = '<p class="note bad">' + esc(xato(e)) + (/Noma.lum amal/.test(String(e && e.message)) ? " — Drive skriptini yangilash kerak (_manba/sozlash/drive-yuklash.gs)." : "") + "</p>"; });
+    });
   }
 
   function tanlov() {

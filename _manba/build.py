@@ -77,7 +77,7 @@ for _k, _v in STATIK.items():
     RTR_ALL[_fn] = (_k, json.load(open(os.path.join(sys.argv[2], _fn), encoding="utf-8")))
 
 # ---------- Sahifa qolipi ----------
-NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Avtotest"), ("avtotestonline/", "Avtotest online"), ("eski/", "Eski versiya")]
+NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Avtotest"), ("avtotestonline/", "Avtotest online"), ("oquvchi/", "O‘quvchilar"), ("eski/", "Eski versiya")]
 
 def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_root=False, body_cls=""):
     depth = path.count("/")
@@ -616,6 +616,12 @@ def kabinet():
     b += '<section class="blk"><div class="wrap"><div id="kabinet"></div></div></section>'
     page("kabinet/index.html", "O‘qituvchi kabineti", "O‘qituvchilar uchun kirish va materiallarni joylash.", b, scripts=("bulut.js", "kabinet.js", "t1-kuvi.js"), noindex=True)
 
+def oquvchi():
+    R = "../"
+    b = hero("", "O‘quvchilar uchun", "Mustaqil ishingizni shu yerdan topshiring: guruhingiz, fan va ismingizni tanlang, faylni yuklang — u o‘qituvchingizga boradi.", crumbs=[("Fanlar", R), ("O‘quvchilar", None)])
+    b += '<section class="blk"><div class="wrap"><div id="oquvchi"><p class="muted">Yuklanmoqda…</p></div></div></section>'
+    page("oquvchi/index.html", "O‘quvchilar — mustaqil ish topshirish", "Toshkent tuman 1-son texnikumi o‘quvchilari uchun: mustaqil ishni fan va guruh bo‘yicha topshirish. " + NOM + ".", b, active="oquvchi/", scripts=("oquvchi.js", "t1-kuvi.js"))
+
 def admin():
     R = "../"
     b = hero("", "Admin panel", "", crumbs=[("Fanlar", R), ("Admin panel", None)])
@@ -632,6 +638,7 @@ def data_files():
     FK = ("id", "nomi", "toifa", "jami_soat", "auditoriya_soat_taxminiy")
     site = {"yonalishlar": [dict({k: UMY[k] for k in ("id", "qisqa", "mutaxassislik", "kod", "hozirgi_kurs", "talim_shakli")}, fanlar=[{k: f[k] for k in FK} for f in UMF])]
             + [dict({k: y[k] for k in ("id", "mutaxassislik", "kod", "hozirgi_kurs", "talim_shakli")}, qisqa=ynom(y), fanlar=[{k: f[k] for k in FK} for f in y["fanlar"] if f["toifa"] != "umumtalim"]) for y in YS]}
+    site["guruhlar"] = [{"g": g["guruh"], "y": g["yonalish_id"]} for g in sorted(G, key=lambda g: g["guruh"])]
     json.dump(site, open(os.path.join(OUT, "data", "malumot.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     Q = []
     for y in YS:
@@ -689,7 +696,7 @@ def data_files():
             json.dump(_D, open(os.path.join(OUT, "data", "rtr", _fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 def extras():
-    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
+    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/", "oquvchi/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMEN}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /kabinet/\nDisallow: /admin/\nDisallow: /eski/\nDisallow: /oyin/\nSitemap: {DOMEN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("texnikum1son.uz\n")
@@ -701,7 +708,7 @@ def extras():
     open(os.path.join(OUT, "assets", "logo.svg"), "w", encoding="utf-8").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("var(--a)", "#b5541b"))
 
 ustaxonalar()
-bosh(); oyinlar(); yongin(); yonaltirish(); kabinet(); admin(); xato404()
+bosh(); oyinlar(); yongin(); yonaltirish(); kabinet(); oquvchi(); admin(); xato404()
 if LABS:
     lab_katalog()
     kasb_xarita()
