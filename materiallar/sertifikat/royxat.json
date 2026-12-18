@@ -1,1 +1,56 @@
-{"T1-RTR-2026-001": {"ism": "Yo‘ldasheva Farangiz Ulug‘bek qizi", "lavozim": "Ingliz tili fani o‘qituvchisi", "resurs": "Ingliz tili fani bo‘yicha raqamli ta’lim resursi (tarqatma materiallar, 9 ta ish varag‘i)", "fan": "Chet tili (ingliz tili)", "sana": "18.12.2026", "havola": "/yonalish/umumtalim/fan/chet-tili-ingliz-tili/", "pdf": "/fayl/ingliz-tili-tarqatma-yoldasheva-2026.pdf"}}
+{
+ "T1-RTR-2026-001": {
+  "ism": "Yo‘ldasheva Farangiz Ulug‘bek qizi",
+  "lavozim": "Ingliz tili fani o‘qituvchisi",
+  "resurs": "Ingliz tili fani bo‘yicha raqamli ta’lim resursi (tarqatma materiallar, 9 ta ish varag‘i)",
+  "fan": "Chet tili (ingliz tili)",
+  "sana": "18.12.2026",
+  "havola": "/yonalish/umumtalim/fan/chet-tili-ingliz-tili/?sem=1#amaliy",
+  "pdf": "/fayl/ingliz-tili-tarqatma-yoldasheva-2026.pdf"
+ },
+ "T1-RTR-2026-002": {
+  "ism": "Rahmatova Nilufar Bahodirovna",
+  "lavozim": "Maxsus fan o‘qituvchisi",
+  "resurs": "«Zamonaviy tikuv jihozlari» (UKM.4) raqamli ta’lim resursi",
+  "fan": "Zamonaviy tikuv jihozlari",
+  "sana": "18.12.2026",
+  "havola": "/yonalish/moda-tikuv-texnologiyasi/fan/zamonaviy-tikuv-jihozlari/",
+  "pdf": "/materiallar/zamonaviy-tikuv-jihozlari/"
+ },
+ "T1-RTR-2026-003": {
+  "ism": "Mahmudova Shaxnoza Rashid qizi",
+  "lavozim": "O‘qituvchisi",
+  "resurs": "Multimedia va animatsiya texnologiyalari — o‘quv-uslubiy majmua (192 bet)",
+  "fan": "Multimedia va animatsiya texnologiyalari",
+  "sana": "18.12.2026",
+  "havola": "/yonalish/grafik-dizayn-texnologiyasi/fan/multimedia-va-animatsiya-texnologiyalari/",
+  "pdf": "/fayl/multimedia-animatsiya-2026.pdf"
+ },
+ "T1-RTR-2026-004": {
+  "ism": "Abdullayeva Sh.",
+  "lavozim": "O‘qituvchisi",
+  "resurs": "Avtomobil tuzilishi — o‘quv amaliyoti o‘qitish materiallari (170 bet)",
+  "fan": "Avtomobil tuzilishi",
+  "sana": "18.12.2026",
+  "havola": "/yonalish/avtomobillar-servisi/fan/avtomobil-tuzilishi/",
+  "pdf": "/fayl/avtomobil-tuzilishi-2026.pdf"
+ },
+ "T1-RTR-2026-005": {
+  "ism": "Ibragimova Saboxat Tursunovna",
+  "lavozim": "O‘qituvchisi",
+  "resurs": "Milliy va sharq shirinliklari qandolatchiligi — o‘quv-uslubiy majmua (193 bet)",
+  "fan": "Milliy va sharq shirinliklari qandolatchiligi",
+  "sana": "18.12.2026",
+  "havola": "/yonalish/oshpaz/fan/milliy-va-sharq-shirinliklari-qandolatchiligi/",
+  "pdf": "/fayl/milliy-sharq-shirinliklari-2026.pdf"
+ },
+ "T1-RTR-2026-006": {
+  "ism": "Igamberdiyeva Sayyora Xakimovna",
+  "lavozim": "O‘qituvchisi",
+  "resurs": "Biznes asoslari — o‘qitish materiallari (467 bet)",
+  "fan": "Biznes asoslari",
+  "sana": "18.12.2026",
+  "havola": "/yonalish/avto-tamirlash-or0005/fan/biznes-asoslari/",
+  "pdf": "/fayl/biznes-asoslari-2026.pdf"
+ }
+}
