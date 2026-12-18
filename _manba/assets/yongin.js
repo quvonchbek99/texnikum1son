@@ -52,7 +52,7 @@
   ];
 
   /* ---------- Bo'limlar ---------- */
-  var TABS = [["qoida", "🔥 Qoidalar"], ["tekshir", "📋 Ichki tekshiruv"], ["jurnal", "📒 Jurnal"], ["test", "✅ Test"], ["ai", "✨ Gemini yordamchi"]];
+  var TABS = [["qoida", "🔥 Asosiy"], ["vaziyat", "🖼 Vaziyatlar"], ["jihoz", "🧯 Jihozlar"], ["oila", "👨‍👩‍👧 Bola va oila"], ["murojaat", "📞 Kimga murojaat"], ["tekshir", "📋 Ichki tekshiruv"], ["jurnal", "📒 Jurnal"], ["test", "✅ Test"], ["ai", "✨ Gemini yordamchi"]];
   var cur = (location.hash || "").replace("#", "");
   if (!TABS.some(function (t) { return t[0] === cur; })) cur = "qoida";
 
@@ -66,21 +66,22 @@
   });
   function show() {
     [].forEach.call(root.querySelectorAll(".yx-tabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-t") === cur ? "true" : "false"); });
-    ({ qoida: qoida, tekshir: tekshir, jurnal: jurnal, test: test, ai: aiView })[cur]();
+    var a = root.querySelector('.yx-tabs button[aria-selected="true"]'); if (a && a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+    ({ qoida: qoida, vaziyat: vaziyat, jihoz: jihoz, oila: oila, murojaat: murojaat, tekshir: tekshir, jurnal: jurnal, test: test, ai: aiView })[cur]();
   }
 
   /* ---------- 1. Qoidalar ---------- */
   function qoida() {
     V.innerHTML =
-      '<div class="yx-alarm"><b>Yong‘in chiqsa:</b> <a href="tel:101">101</a> yoki <a href="tel:112">112</a> ga qo‘ng‘iroq qiling. Manzil: Toshkent tumani, Ko‘ksaroy, Shifobaxsh suvlar ko‘chasi, 169 — 1-son texnikum.</div>' +
+      '<div class="yx-alarm"><b>Yong‘in chiqsa:</b> <a href="tel:101">101</a> yoki <a href="tel:112">112</a> ga qo‘ng‘iroq qiling. Manzilni, nima yonayotganini va odam bor-yo‘qligini ayting.</div>' +
       '<h2 class="yx-h">Yong‘in chiqsa: harakat tartibi</h2><ol class="yx-steps">' +
       [["Signal bering", "Yong‘in signal tugmasini bosing, 101 (yoki 112) ga qo‘ng‘iroq qiling: manzil, nima yonayotgani, odamlar bormi."],
        ["Odamlarni olib chiqing", "Evakuatsiya rejasi bo‘yicha chiqaring, liftdan foydalanmang. Guruh rahbari o‘quvchilarni ro‘yxat bo‘yicha sanaydi."],
        ["Elektrni o‘chiring", "Xona yoki qavat elektr ta’minotini uzing."],
        ["Kichik yong‘inni o‘chiring", "O‘t o‘chirgich, yong‘in krani yoki qum bilan — faqat xavfsiz bo‘lsa va orqangizda chiqish yo‘li ochiq bo‘lsa."],
        ["Qutqaruvchilarni kutib oling", "Yong‘in joyi va binoda qolganlar haqida FVBga ayting."]]
-        .map(function (s) { return "<li><b>" + s[0] + "</b><span>" + s[1] + "</span></li>"; }).join("") + "</ol>" +
-      '<div class="yx-g2"><div class="card"><h3>O‘t o‘chirgichdan foydalanish</h3><ol class="yx-ol"><li>Plombani (chekani) sug‘urib oling</li><li>Shlangni olov asosiga qarating</li><li>Dastagini bosing</li><li>Olov asosiga u yoq-bu yoqqa sepib turing</li></ol><p class="yx-warn">⚠ Kuchlanish ostidagi elektr jihozlarini suv bilan o‘chirmang!</p></div>' +
+        .map(function (s, i) { return '<li><div class="yx-im">' + IMG(["signal", "evak", "elektr", "ochirgich", "mashina"][i]) + "</div><b>" + s[0] + "</b><span>" + s[1] + "</span></li>"; }).join("") + "</ol>" +
+      '<div class="yx-g2"><div class="card"><h3>O‘t o‘chirgichdan foydalanish</h3><div class="yx-p4 sm">' + [["p1", "Plombani sug‘uring"], ["p2", "Asosiga qarating"], ["p3", "Dastagini bosing"], ["p4", "U yoq-bu yoqqa seping"]].map(function (x, i) { return "<figure>" + IMG(x[0]) + "<figcaption>" + (i + 1) + ". " + x[1] + "</figcaption></figure>"; }).join("") + '</div><p class="yx-warn">⚠ Kuchlanish ostidagi elektr jihozlarini suv bilan o‘chirmang!</p></div>' +
       '<div class="card"><h3>Tutun va olov ichida</h3><ul class="yx-ol"><li>Engashib yuring — pastda havo tozaroq</li><li>Og‘iz-burunni ho‘l mato bilan to‘sing</li><li>Eshikni ochishdan oldin qo‘l orqasi bilan tekshiring: issiq bo‘lsa ochmang</li><li>Kiyimga o‘t tushsa — yugurmang: yotib, dumalang</li><li>Yig‘ilish joyiga boring va o‘zingizni sanoqdan o‘tkazing</li></ul></div></div>' +
       '<h2 class="yx-h">Ichki tekshirish qanday ishlaydi?</h2><div class="yx-g5">' +
       [["Kim?", "Har bir bino, ustaxona va laboratoriyaga buyruq bilan mas’ul biriktiriladi"],
@@ -102,6 +103,95 @@
       '<h2 class="yx-h">Me’yoriy-huquqiy asos</h2><ul class="yx-ol"><li>«Yong‘in xavfsizligi to‘g‘risida»gi Qonun, 30.09.2009, O‘RQ-226</li><li>VM «Yong‘in xavfsizligi qoidalarini tasdiqlash to‘g‘risida»gi qarori, 20.10.2020, 649-son (6-band — rahbar majburiyatlari; 395–407-bandlar — laboratoriya va o‘quv binolari)</li><li>VM «Davlat yong‘in nazorati to‘g‘risidagi nizom», 04.10.2013, 272-son (23.11.2023 dagi 615-son tahririda)</li><li>ShNQ 2.01.02-04 «Bino va inshootlarning yong‘in xavfsizligi»</li></ul>';
   }
 
+  /* ---------- Vaziyatlar, jihozlar, bola-oila, murojaat (rasmlar: yongin-rasm.js) ---------- */
+  var IMG = function (k) { return (window.YXR && window.YXR[k]) || ""; };
+  var VAZ = [
+    ["signal", "Yong‘inni sezdingiz", ["Signal tugmasini bosing", "101 yoki 112 ga qo‘ng‘iroq qiling: manzil, nima yonayapti, ichkarida odam bormi", "Atrofdagilarga baland ovozda «Yong‘in!» deb ayting"], ["«O‘zim o‘chiraman» deb xabar berishni kechiktirmang", "Vahima qilmang, baqirib yugurmang", "Qutqaruvchi so‘ramaguncha go‘shakni qo‘ymang"]],
+    ["evak", "Binodan chiqish (evakuatsiya)", ["Evakuatsiya rejasidagi yo‘l bilan, zinadan chiqing", "O‘qituvchi guruhini sanab olib chiqadi", "Kichiklar va nogironligi bor odamlarga yordam bering"], ["Liftga minmang — tok o‘chsa, ichida qolasiz", "Narsa yig‘ish uchun orqaga qaytmang", "Itarishmang, zinada yugurmang"]],
+    ["elektr", "Elektr bilan bog‘liq yong‘in", ["Elektr shitidan xona yoki qavatni uzing", "O‘chirish uchun kukunli (OP) yoki karbonatli (OU) o‘t o‘chirgich oling"], ["Tok ostidagi jihozga suv sepmang", "Uchqun chiqayotgan simga qo‘l tekkizmang"]],
+    ["ochirgich", "Kichik yong‘inni o‘chirish", ["Chiqish yo‘li orqangizda qolsin", "2–3 metr naridan, olov ASOSIGA seping", "O‘chgach ham kuzating — qayta yonishi mumkin"], ["Olov tepasiga sepmang", "Olov katta bo‘lsa yoki tutun ko‘p bo‘lsa urinmang — chiqib keting", "Ishlatilgan o‘t o‘chirgichni joyiga indamay qo‘ymang — mas’ulga ayting"]],
+    ["tutun", "Yo‘lakda tutun", ["Engashib yoki emaklab yuring — pastda havo toza", "Og‘iz-burunni ho‘l mato bilan to‘sing", "Devor bo‘ylab chiqish tomon yuring"], ["Tik turib yugurmang", "Tutun to‘la xonaga kirmang", "Shkaf yoki parta ostiga yashirinmang — sizni topa olmaydi"]],
+    ["eshik", "Yopiq eshik oldida", ["Eshik va dastani qo‘l orqasi bilan tekshiring", "Sovuq bo‘lsa, ehtiyot bo‘lib sekin oching"], ["Issiq eshikni ochmang — ortida olov bor", "Eshik ortidan tutun kelsa, darhol yoping"]],
+    ["dumala", "Kiyimga o‘t tushsa", ["To‘xta — yot — yuzni qo‘l bilan yop — dumala", "Boshqa odamni kigiz yoki adyol bilan o‘rang"], ["Yugurmang — havo olovni kuchaytiradi", "Teriga yopishgan kiyimni yulib olmang"]],
+    ["rozetka", "Rozetka va uzaytirgich", ["Bitta rozetkaga bitta kuchli jihoz", "Qizigan vilka yoki uchqun ko‘rsangiz — darhol uzing va xabar bering"], ["Uzaytirgichni uzaytirgichga ulamang", "Simni gilam yoki eshik ostidan o‘tkazmang", "Qo‘lbola isitgich ishlatmang, qarovsiz qoldirmang"]],
+    ["lab", "Laboratoriyada", ["Yonuvchi suyuqlik — yopiq idishda, maxsus shkafda", "Ish oxirida hammasini joyiga qo‘ying"], ["Spirtovka yonida suyuqlik quymang", "Yonuvchi suyuqlikni lavaboga to‘kmang", "Yonib turgan spirtovkani qoldirib ketmang"]],
+    ["payvand", "Payvand va olovli ishlar", ["Faqat ruxsatnoma bilan ishlang", "Atrofdagi yonuvchi narsalarni olib qo‘ying", "Yoningizda o‘t o‘chirgich bo‘lsin, ishdan keyin joyni tekshiring"], ["Ruxsatsiz payvand qilmang", "Gaz ballonlarini olov yonida qoldirmang", "Moyli qo‘l bilan kislorod ballonini ushlamang"]],
+    ["qolib", "Xonada qolib ketsangiz", ["Eshikni yoping, tagiga ho‘l mato qo‘ying", "101 ga qayerdaligingizni ayting", "Derazadan mato silkitib belgi bering"], ["Yuqori qavatdan sakramang", "Yashirinmang — qutqaruvchilar topishi kerak"]],
+    ["yigilish", "Yig‘ilish joyida", ["Belgilangan joyga boring va o‘qituvchiga ko‘rining", "Kim yo‘qligini darhol ayting"], ["Binoga qaytmang", "Ruxsatsiz uyga ketmang — sizni ichkarida deb qidirishadi"]],
+    ["mashina", "O‘t o‘chirish mashinasi kelganda", ["Darvozani oching, mashinani kutib oling", "Yong‘in joyi va qolgan odamlar haqida ayting"], ["Yo‘l va darvozani mashina bilan to‘smang", "Tomosha uchun to‘planmang, ishga xalaqit bermang"]]
+  ];
+  var JIH = [
+    ["turlar", "O‘t o‘chirgich", "Boshlanayotgan kichik yong‘inni o‘chirish uchun.",
+      ["Plombani sug‘uring", "Shlangni olov asosiga qarating", "Dastagini bosing", "U yoq-bu yoqqa seping"],
+      ["Suvli yoki ko‘pikli o‘t o‘chirgichni elektrga ishlatmang", "Karbonatli (OU) o‘t o‘chirgich shoxini yalang qo‘l bilan ushlamang — sovuqdan kuydiradi", "Eshik tirgovichi yoki o‘yinchoq qilmang"],
+      "Bosim ko‘rsatkichi yashilda, plomba butun, muddati o‘tmagan, ko‘rinadigan joyda"],
+    ["kran", "Yong‘in krani (PK)", "Bino ichidagi suv tarmog‘i — kattaroq yong‘inni o‘chirish uchun.",
+      ["Shkafni oching", "Shlangni burmasdan yoying", "Stvolni olovga qarating", "Ventilni oching — 2 kishi bilan ishlang"],
+      ["Tok bor joyda ishlatmang", "Shlangni pol yuvish yoki gul sug‘orishga olmang", "Shkafni qulflamang va to‘smang"],
+      "Shlang butun, stvol joyida, shkaf ochiladi"],
+    ["gidrant", "Gidrant (PG)", "Ko‘chadagi suv nuqtasi — o‘t o‘chirish mashinasi uchun.",
+      ["Uni faqat FVV xodimlari ochadi", "Joyini «PG» belgisi ko‘rsatadi"],
+      ["Oldiga mashina qo‘ymang", "Qor, axlat yoki qurilish materiali bilan to‘smang", "Undan xo‘jalik uchun suv olmang"],
+      "Yo‘l ochiq, belgi ko‘rinib turadi"],
+    ["shit", "Yong‘in shiti va qum", "Chelak, bolta, belkurak, ilmoq va qum — kichik olovni ko‘mish uchun.",
+      ["Yerdagi yoki to‘kilgan suyuqlikdagi olovni qum bilan ko‘ming", "Asboblarni darhol olib, keyin joyiga qaytaring"],
+      ["Asboblarni xo‘jalik ishlariga olmang", "Qum yashigiga axlat tashlamang"],
+      "Hamma asbob joyida, qum quruq"],
+    ["kigiz", "Yong‘in kigizi (yopinchiq)", "Idishdagi yog‘ yoki kiyimdagi kichik olovni bo‘g‘ish uchun.",
+      ["Lentalarni tortib oling", "Qo‘lingizni kigiz bilan himoyalab, olovni yoping", "Gaz yoki tokni o‘chiring, sovuguncha olmang"],
+      ["Yonayotgan yog‘ga suv sepmang — portlab sachraydi", "Ishlatilgan kigizni qayta ilmang"],
+      "Oshxona va laboratoriyada, qo‘l yetadigan joyda"],
+    ["datchik", "Datchik va signal tugmasi", "Tutunni sezib, hammani ogohlantiradi.",
+      ["Yong‘in ko‘rsangiz, signal tugmasini bosing", "Datchik oyiga bir marta sinab ko‘riladi"],
+      ["Datchikni yopmang, bo‘yamang, olib qo‘ymang", "Hazil uchun tugmani bosmang — bu yolg‘on chaqiruv"],
+      "Chirog‘i yonadi, sinovda ovoz chiqadi"],
+    ["evak", "Evakuatsiya rejasi va «Chiqish» belgilari", "Qayerdan chiqishni ko‘rsatadi.",
+      ["Har qavatdagi rejani bir marta o‘qib chiqing", "Yashil belgilar bo‘yicha yuring"],
+      ["Belgini yopmang, olib tashlamang", "Zaxira chiqishni qulflamang, narsa bilan to‘smang"],
+      "Reja ko‘rinadigan joyda, belgilar yonadi"],
+    ["kuyish", "Birinchi yordam qutisi", "Kuyish va jarohatda birinchi yordam uchun.",
+      ["Kuygan joyni 15–20 daqiqa sovuq suvda tuting", "Toza mato bilan yoping, og‘ir bo‘lsa — 103"],
+      ["Moy, yog‘ yoki tish pastasi surmang", "Pufakchalarni yormang, muz qo‘ymang"],
+      "Har bir ustaxona va laboratoriyada, dorilar muddati o‘tmagan"]
+  ];
+  var OILA = [
+    ["gugurt", "Bolalar va olov", ["Gugurt va zajigalkani bola yetolmaydigan joyda saqlang", "Bolaga 101 va uy manzilini yodlating", "«Yong‘inda yashirinma — chiq va katta odamga ayt» deb o‘rgating"], ["Bolani plita yoki isitgich yonida qarovsiz qoldirmang", "Olov bilan o‘ynashga yo‘l qo‘ymang"]],
+    ["uy", "Oila rejasi", ["Uydan ikki chiqish yo‘lini belgilang", "Tashqarida uchrashuv joyini kelishib oling", "Uyda tutun datchigi va kichik o‘t o‘chirgich bo‘lsin"], ["Kechasi isitgich va jihozlarni yoqiq qoldirmang", "Yong‘in paytida uy hayvoni yoki narsa uchun qaytmang"]],
+    ["gaz", "Gaz hidi kelsa", ["Gaz kranini yoping", "Deraza va eshiklarni oching", "Tashqariga chiqib, 104 ga qo‘ng‘iroq qiling"], ["Chiroq yoki jihozni yoqmang, o‘chirmang", "Gugurt chaqmang", "Uy ichidan telefon qilmang"]],
+    ["kuyish", "Kuyganda", ["15–20 daqiqa sovuq oqar suv", "Toza, nam mato bilan yoping", "Bola yoki og‘ir kuyish — darhol 103"], ["Moy, yog‘, tish pastasi surmang", "Pufakchalarni yormang"]]
+  ];
+  function ro(a, cls) { return '<ul class="' + cls + '">' + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
+  function vzCard(v) {
+    return '<article class="card yx-vc"><div class="yx-im">' + IMG(v[0]) + '</div><h3>' + v[1] + '</h3><div class="yx-ql"><b class="yx-ok">✅ Nima qilish kerak</b>' + ro(v[2], "yx-ha") +
+      '<b class="yx-no">⛔ Nima qilmaslik kerak</b>' + ro(v[3], "yx-yoq") + "</div></article>";
+  }
+  function vaziyat() {
+    V.innerHTML = '<p class="yx-lead">Har bir holat uchun: nima qilish va nima qilmaslik kerak. Rasmni o‘quvchilarga ko‘rsatib tushuntiring.</p><div class="yx-vz">' + VAZ.map(vzCard).join("") + "</div>";
+  }
+  function jihoz() {
+    V.innerHTML = '<p class="yx-lead">Texnikumdagi yong‘inga qarshi jihozlar: nima uchun kerak, qanday ishlatiladi, nima qilish mumkin emas va qanday tekshiriladi.</p>' +
+      '<div class="card yx-pass"><h3>O‘t o‘chirgichdan foydalanish — 4 qadam</h3><div class="yx-p4">' +
+      [["p1", "1. Plombani sug‘uring"], ["p2", "2. Olov asosiga qarating"], ["p3", "3. Dastagini bosing"], ["p4", "4. U yoq-bu yoqqa seping"]]
+        .map(function (s) { return "<figure>" + IMG(s[0]) + "<figcaption>" + s[1] + "</figcaption></figure>"; }).join("") + "</div></div>" +
+      '<div class="yx-vz">' + JIH.map(function (j) {
+        return '<article class="card yx-vc"><div class="yx-im">' + IMG(j[0]) + "</div><h3>" + j[1] + '</h3><p class="yx-nima">' + j[2] + '</p><div class="yx-ql"><b class="yx-ok">🛠 Qanday ishlatiladi</b>' + ro(j[3], "yx-ha yx-num") +
+          '<b class="yx-no">⛔ Mumkin emas</b>' + ro(j[4], "yx-yoq") + '<p class="yx-tk"><b>🔎 Tekshirish:</b> ' + j[5] + "</p></div></article>";
+      }).join("") + "</div>";
+    numerate();
+  }
+  function numerate() { [].forEach.call(V.querySelectorAll(".yx-num"), function (u) { u.outerHTML = "<ol class=\"yx-ha\">" + u.innerHTML + "</ol>"; }); }
+  function oila() {
+    V.innerHTML = '<p class="yx-lead">Bu qism o‘quvchilar va ularning oilasi uchun: uyda ham xuddi shunday qoidalar.</p><div class="yx-vz">' + OILA.map(vzCard).join("") + "</div>" +
+      '<div class="card yx-pass"><h3>Uyda har oy 5 daqiqa tekshiring</h3><ul class="yx-ha"><li>Tutun datchigi ovoz beradimi?</li><li>Rozetkalar qizimayaptimi, simlar butunmi?</li><li>Gaz kranlari yopiqmi, hid yo‘qmi?</li><li>Chiqish yo‘lida narsa to‘siq emasmi?</li><li>Oila a’zolari 101 va uchrashuv joyini biladimi?</li></ul></div>';
+  }
+  function murojaat() {
+    var T = [["101", "Yong‘in xavfsizligi xizmati", "Yong‘in, tutun, odam qolib ketsa", "#d63a2c"], ["112", "Yagona favqulodda xizmat", "Qaysi raqamga qilishni bilmasangiz", "#2f6fb5"], ["103", "Tez tibbiy yordam", "Kuyish, zaharlanish, jarohat", "#2e9e5b"], ["104", "Gaz xizmati", "Gaz hidi, gaz quvuri shikasti", "#f39c12"], ["102", "Ichki ishlar (politsiya)", "Qasddan o‘t qo‘yish, tartibbuzarlik", "#34495e"]];
+    V.innerHTML = '<p class="yx-lead">Favqulodda raqamlarga qo‘ng‘iroq bepul, mobil telefondan ham ishlaydi.</p><div class="yx-tels">' +
+      T.map(function (t) { return '<a class="card yx-tel" href="tel:' + t[0] + '">' + IMG("tel")(t[0], t[3]) + "<div><b>" + t[1] + "</b><span>" + t[2] + "</span></div></a>"; }).join("") + "</div>" +
+      '<div class="yx-g2"><div class="card"><h3>Telefonda nima deyiladi?</h3><ol class="yx-ha"><li>Manzil: tuman, ko‘cha, bino, qavat</li><li>Nima yonayapti, tutun ko‘pmi</li><li>Ichkarida odam qolganmi</li><li>Ismingiz va telefon raqamingiz</li></ol><p class="yx-warn">Go‘shakni birinchi bo‘lib qo‘ymang — savollarga javob bering.</p></div>' +
+      '<div class="card"><h3>Texnikum ichida kimga aytiladi?</h3><ol class="yx-ha"><li>Yaqindagi o‘qituvchi yoki usta</li><li>Navbatchi va qo‘riqchi</li><li>Bino yoki xona mas’uli (buyruq bilan biriktirilgan)</li><li>Direktorning xo‘jalik ishlari bo‘yicha o‘rinbosari</li><li>Direktor — u tuman FVB bilan bog‘lanadi</li></ol><p class="small muted">Kamchilik ko‘rsangiz (singan rozetka, bo‘sh o‘t o‘chirgich, to‘silgan chiqish) — mas’ulga ayting yoki «Ichki tekshiruv» bo‘limida yozib qo‘ying.</p></div></div>';
+  }
+
   /* ---------- 2. Ichki tekshiruv (nazorat varaqasi) ---------- */
   function bugun() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function qoshKun(s, n) { var d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
@@ -115,7 +205,7 @@
       '<label>Tekshiruvchi (mas’ul)<input name="masul" placeholder="F.I.Sh." value="' + esc(oxirgi.masul || "") + '" required></label></div>' +
       '<div class="tbl-w"><table class="yx-t yx-chk"><thead><tr><th>№</th><th>Nimani tekshiramiz</th><th>Ha</th><th>Yo‘q</th><th>Izoh / kim tuzatadi</th></tr></thead><tbody>' +
       BANDLAR.map(function (b, i) {
-        return "<tr><td>" + (i + 1) + "</td><td>" + b + '</td><td><input type="radio" name="b' + i + '" value="1" aria-label="Ha"></td><td><input type="radio" name="b' + i + '" value="0" aria-label="Yo‘q"></td><td><input name="i' + i + '" placeholder="—"></td></tr>';
+        return "<tr><td>" + (i + 1) + '</td><td><span class="yx-ic">' + ((window.YXR && YXR.ic && YXR.ic[i]) || "") + "</span>" + b + '</td><td><input type="radio" name="b' + i + '" value="1" aria-label="Ha"></td><td><input type="radio" name="b' + i + '" value="0" aria-label="Yo‘q"></td><td><input name="i' + i + '" placeholder="—"></td></tr>';
       }).join("") + "</tbody></table></div>" +
       '<div class="yx-row"><label>Kamchilikni tuzatish muddati<input type="date" name="muddat" value="' + qoshKun(bugun(), 7) + '"></label><label class="yx-wide">Umumiy izoh<input name="izoh" placeholder="Ixtiyoriy"></label></div>' +
       '<div class="yx-btns"><button type="button" class="btn ghost sm" id="yx-hammasi">Hammasi «Ha»</button><button type="button" class="btn ghost sm" id="yx-gx">✨ Gemini xulosasi</button><button class="btn sm">Jurnalga yozish</button></div>' +

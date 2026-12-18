@@ -86,7 +86,7 @@ def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_ro
     full_title = f"{title} · {NOM} e-bazasi" if title != NOM else f"Fanlar — {NOM} e-bazasi"
     canon = DOMEN + "/" + re.sub(r"index\.html$", "", path)
     def _v(s):  # lab-3d.js tez-tez yangilanadi: versiya fayl mazmunidan olinadi (brauzer keshi eskirib qolmasin)
-        if s not in ("lab-3d.js", "kasb-xarita.js", "lab.js", "rtr.js", "yongin.js"): return "3"
+        if s not in ("lab-3d.js", "kasb-xarita.js", "lab.js", "rtr.js", "yongin.js", "yongin-rasm.js"): return "3"
         import hashlib; return hashlib.md5(open(os.path.join(SRC, "assets", s), "rb").read()).hexdigest()[:8]
     sc = "".join(f'<script src="{R}assets/{s}?v={_v(s)}" defer></script>' for s in ("sayt.js",) + tuple(scripts))
     html = f"""<!doctype html>
@@ -385,6 +385,27 @@ YX_CSS = """<style>
 .yx-af{display:flex;gap:8px;align-items:flex-end}.yx-af textarea{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px var(--body);resize:vertical}
 .yx-mdl{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
 .yx-gout{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid #9b72cb;border-radius:var(--r-s);padding:10px 16px}.yx-wait{color:var(--muted)}
+.yx-lead{font-size:16px;color:var(--muted);margin:0 0 14px}
+.yx-im svg{display:block;width:100%;height:auto;border-radius:12px}
+.yx-steps li .yx-im{margin:6px 0 8px}
+.yx-vz{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.yx-vc{display:flex;flex-direction:column;gap:8px;padding:14px}.yx-vc h3{margin:4px 0 0;font-size:18px}
+.yx-nima{margin:0;color:var(--muted);font-size:14.5px}
+.yx-ql b{display:block;font-size:14px;margin:8px 0 2px}.yx-ok{color:#1e8449}.yx-no{color:#c0392b}
+.yx-ha,.yx-yoq{margin:2px 0;padding-left:0;list-style:none;font-size:14.5px}
+.yx-ha li,.yx-yoq li{position:relative;padding:3px 0 3px 24px}
+ul.yx-ha li:before{content:"✓";position:absolute;left:4px;color:#1e8449;font-weight:800}
+.yx-yoq li:before{content:"✕";position:absolute;left:5px;color:#c0392b;font-weight:800}
+ol.yx-ha{counter-reset:n}ol.yx-ha li{counter-increment:n}ol.yx-ha li:before{content:counter(n);position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:#1e8449;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.yx-yoq{background:#fdf0ee;border-radius:8px;padding:4px 8px}
+.yx-tk{margin:8px 0 0;font-size:14px;background:var(--tint);border-radius:8px;padding:8px 10px}
+.yx-pass{margin-bottom:16px}.yx-p4{display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}.yx-p4 figure{margin:0;text-align:center}.yx-p4 svg{width:100%;height:auto;display:block}
+.yx-p4 figcaption{font-size:13.5px;font-weight:600;margin-top:4px}.yx-p4.sm{gap:6px}.yx-p4.sm figcaption{font-size:12px}
+@media (max-width:640px){.yx-p4{grid-template-columns:repeat(2,1fr)}.yx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:8px 16px}.yx-tabs button{flex:none}}
+.yx-ic{display:inline-block;vertical-align:-5px;margin-right:6px}
+.yx-tels{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px}
+a.card.yx-tel{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:12px}.yx-tel b{display:block}.yx-tel span{font-size:13.5px;color:var(--muted)}.yx-tel:hover{border-color:#c0392b}
+@media print{.yx-vc{break-inside:avoid}}
 @media print{.top,.foot,.hero,.yx-tabs,.yx-btns,.yx-del,.yx-ai,.kv-fab{display:none!important}.yx-t{font-size:12px}}
 </style>"""
 
@@ -394,7 +415,7 @@ def yongin():
     b = hero("", "Yong‘in xavfsizligi", "Yong‘in xavfsizligi talablariga rioya etilishini ichki tekshirish tizimi: qoidalar, oylik nazorat varaqasi, elektron jurnal, xodim va o‘quvchilar uchun test hamda Gemini yordamchi.",
              crumbs=[("Fanlar", R), ("Yong‘in xavfsizligi", None)])
     b += YX_CSS + '<section class="blk"><div class="wrap"><div id="yx"><noscript><p class="note">Bo‘limdan foydalanish uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript></div></div></section>'
-    page("yongin/index.html", "Yong‘in xavfsizligi", "Yong‘in xavfsizligi talablariga rioya etilishini ichki tekshirish: qoidalar, oylik nazorat varaqasi, elektron jurnal, test va Gemini yordamchi. " + NOM + ".", b, active="yongin/", scripts=("bulut.js", "yongin.js"))
+    page("yongin/index.html", "Yong‘in xavfsizligi", "Yong‘in xavfsizligi talablariga rioya etilishini ichki tekshirish: qoidalar, oylik nazorat varaqasi, elektron jurnal, test va Gemini yordamchi. " + NOM + ".", b, active="yongin/", scripts=("bulut.js", "yongin-rasm.js", "yongin.js"))
 
 def lab_katalog():
     R = "../"
@@ -684,7 +705,7 @@ def data_files():
         for j in L["jihozlar"]:
             Q.append({"k": "m", "t": f'{j.get("e", "")} {j["nomi"]}'.strip(), "s": "Virtual laboratoriya · " + L["nomi"], "u": f'lab/{lid}/#j-{j["id"]}'})
     Q.append({"k": "m", "t": "Yo‘l harakati qoidalari 2026", "s": "Qoidalar, yo‘l belgilari, chiziqlar, jarimalar (o‘zbekcha, lotin/kirill)", "u": "yhq/"})
-    Q.append({"k": "m", "t": "Yong‘in xavfsizligi — ichki tekshiruv", "s": "Qoidalar, oylik nazorat varaqasi, elektron jurnal, test va Gemini yordamchi", "u": "yongin/"})
+    Q.append({"k": "m", "t": "Yong‘in xavfsizligi — ichki tekshiruv", "s": "Vaziyatlar rasmlari, jihozlardan foydalanish, bola va oila, murojaat raqamlari, nazorat varaqasi, jurnal, test, Gemini", "u": "yongin/"})
     Q.append({"k": "m", "t": "Fan viktorinasi", "s": "Har bir fan o‘z savollari bilan: jonli viktorina, arqon tortish, yakka test, test varaqasi", "u": "viktorina/"})
     Q.append({"k": "m", "t": "Yo‘l harakati viktorinasi", "s": "Kahoot uslubidagi jonli, jamoaviy va yakka o‘yinlar", "u": "yhq/viktorina.html"})
     Q.append({"k": "m", "t": "Avtotest online — YHQ 2026 kursi", "s": "31 mavzu: dars va test, 40 bilet, yakuniy imtihon; ustoz natijalarni ko‘rib boradi", "u": "avtotestonline/"})
