@@ -158,9 +158,12 @@ var HB=[["SSSR (Sovet Ittifoqi)","sssr","1922–1991","Qizil bayroq, o‘roq-bol
 ["Tojikiston SSR","tojikiston-ssr","bayroq 1953–1991","Qizil bayroq o‘rtasida oq va yashil yo‘llar. 1991-yildan mustaqil Tojikiston."],
 ["Turkmaniston SSR","turkmaniston-ssr","bayroq 1953–1991","Qizil bayroq o‘rtasida ikkita ko‘k yo‘l. 1991-yildan mustaqil Turkmaniston."],
 ["RSFSR (Rossiya Sovet Respublikasi)","rsfsr","bayroq 1954–1991","Qizil bayroq, dastasi tomonda ko‘k yo‘l. Bugun Rossiya Federatsiyasi."],
-["Siam (Tailand)","siam","1855–1916","Qizil fonda oq fil. 1917-yildan bugungi Tailand bayrog‘i."]];
+["Siam (Tailand)","siam","1855–1916","Qizil fonda oq fil. 1917-yildan bugungi Tailand bayrog‘i."],
+["Eron (Pahlaviylar davri)","eron-pahlaviylar.svg","bayroq 1964–1980","Yashil-oq-qizil, o‘rtada qilich tutgan sher va quyosh. 1979-yilgi inqilobdan keyin, 1980-yilda yangi bayroq qabul qilindi."],
+["Prussiya qirolligi","prussiya-qirolligi.png","1701–1918","Oq fonda qora burgut. Prussiya 1871-yilda Germaniya imperiyasini birlashtirgan; 1947-yilda tugatilgan."],
+["Rodeziya","rodeziya.png","1965–1979","Yashil-oq-yashil, o‘rtada gerb. Xalqaro tan olinmagan; 1980-yildan mustaqil Zimbabve."]];
 var HBN=HB.map(function(x){return x[0]});
-HB.forEach(function(h){var q=mc("🏛️ Bu qaysi tarixiy davlatning bayrog‘i?",h[0],HBN,h[0]+" ("+h[2]+"). "+h[3]);q.img="it-img/bayroq-tarix/"+h[1]+".svg";flagQ.push(q)});
+HB.forEach(function(h){var q=mc("🏛️ Bu qaysi tarixiy davlatning bayrog‘i?",h[0],HBN,h[0]+" ("+h[2]+"). "+h[3]);q.img="it-img/bayroq-tarix/"+h[1]+(/\.(png|svg)$/.test(h[1])?"":".svg");flagQ.push(q)});
 var HD=[["Yevropa Ittifoqi","eu","Ko‘k fonda 12 ta oltin yulduz — birlik va mukammallik ramzi (a’zolar soni emas)."],
 ["Birlashgan Millatlar Tashkiloti (BMT)","un","Zaytun novdalari orasida dunyo xaritasi — tinchlik ramzi. 1945-yildan."],
 ["Angliya","gb-eng","Avliyo Georgiy xochi. Buyuk Britaniya tarkibidagi mamlakat."],
