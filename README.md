@@ -178,3 +178,15 @@ texnologiyalari» (umumta’lim, 1–6-modullar, 120 soat).
   manzil: `https://sdmx.ilo.org/rest/data/ILO,DF_<id>,1.0/all?startPeriod=2018` (CSV). Har davlat uchun eng so‘nggi yil olinadi.
 - O‘zbekiston: Milliy statistika qo‘mitasining 2026-yil yanvar–sentabr press-relizi (hududlar va sohalar bo‘yicha o‘rtacha ish haqi); chegaralar — geoBoundaries UZB ADM1.
 - Yangilash: ikkala CSV ni qayta yuklab, `kasb-xarita.json` ni qayta yig‘ish; hududlar raqamlari faylning `uz` qismida qo‘lda yangilanadi.
+
+## YHQ 2026 + Avtotest — bitta umumiy ilova (19.12.2026)
+
+Avvalgi ikki ilova (`yhq/` — qoidalar, belgilar, jarimalar; `avtotest/` — biletlar, imtihon, avtodrom, AI) **bitta ilovaga birlashtirildi: `avtotest/`**.
+`yhq/index.html` endi `avtotest/` ga yoʻnaltiradi (`yhq/viktorina.html` — sinf viktorinasi — joyida qoldi). Sayt menyusida bitta band: «Yoʻl harakati va Avtotest».
+Maʼlumot: `avtotest/data/bank.js` (1272 savol), `avtotest/data/data.js` (qoidalar, belgilar, chiziqlar, jarimalar — `yhq/data/data.js` bilan bir xil; yangilansa ikkalasiga koʻchiring).
+- **Kurs** (`#/kurs`): 31 mavzu ketma-ket — avval qoida matni (asosiy soʻzlar ajratilgan: raqam/masofa, taqiq, majburiyat, ruxsat, «atama»; belgi raqami yonida belgi rasmi), «Esda tuting» (eng koʻp soʻraladigan bandlar, ovozli tinglash), keyin 10 savollik test; 80% dan oʻtsa keyingi mavzu ochiladi. «Erkin rejim» — hammasi ochiq.
+- **Toʻliq** (`#/toliq`): mavzular + barcha savollari, 40 bilet, imtihon (20 savol, 25 daqiqa, 3-xatoda tugaydi), marafon, xatolar, saqlanganlar, kunlik mashq, avtodrom simulyatori (`js/sim.js`), qidiruv, sinf viktorinasi, AvtoTest24 (LAN).
+- **Kunlik mashq**: 15 savol — koʻp xato qilinganlar, eng kuchsiz mavzular va hali koʻrilmaganlar.
+- **Tahlil**: natijalar qurilmada saqlanadi (Android ilovada — telefon xotirasida, `AT24Native`); qurilmaning oʻzida xulosa + «AI bilan chuqur tahlil» (`../assets/bulut.js` → t1Bulut.ai), har AI tahlil saqlanadi; natija/tahlilni PDF (`js/pdf.js`, oq-qora) ga saqlash.
+- Eski avtotest natijalari (localStorage `yhqt1`) birinchi ochilishda avtomatik koʻchiriladi.
+- **Android**: `avtotest/yuklab/YHQ-Test-2026.apk` va `yhq/yuklab/YHQ-2026.apk` — ikkalasi endi bitta ilova (paket `uz.texnikum1son.yhq`, «YHQ + Avtotest»). Internet boʻlsa saytdagi `avtotest/` ochiladi (doim eng yangi, AI ishlaydi), boʻlmasa ilova ichidagi nusxa; ovozli oʻqish (TextToSpeech) va PDF «Yuklab olinganlar» ga saqlanadi. Imzo kaliti repoda yoʻq — egasida.

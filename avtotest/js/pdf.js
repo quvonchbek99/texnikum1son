@@ -23,6 +23,10 @@
     return btoa(s);
   }
   function font(url) {
+    if (location.protocol === 'file:') return new Promise(function (res, rej) { // Android ilova ichida (file://) fetch ishlamaydi
+      var x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer';
+      x.onload = function () { x.response ? res(b64(x.response)) : rej(new Error('Shrift yuklanmadi')); }; x.onerror = function () { rej(new Error('Shrift yuklanmadi')); }; x.send();
+    });
     return fetch(url).then(function (r) { if (!r.ok) throw new Error('Shrift yuklanmadi'); return r.arrayBuffer(); }).then(b64);
   }
   function prep() {
@@ -140,7 +144,9 @@
       font(false, 8); d.text(tx(spec.footer || '') + (spec.url ? '  ·  ' + tx(spec.url, true) : ''), ML, PH - 12.6, { baseline: 'top' });
       d.text(i + ' / ' + n, PW - MR, PH - 12.6, { baseline: 'top', align: 'right' });
     }
-    d.save(spec.file || 'YHQ-Test.pdf');
+    var fname = spec.file || 'YHQ-Test.pdf';
+    if (window.AT24Native && window.AT24Native.saveFile) window.AT24Native.saveFile(fname, d.output('datauristring').split(',')[1], 'application/pdf');
+    else d.save(fname);
     return true;
   }
 

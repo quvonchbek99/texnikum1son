@@ -77,7 +77,7 @@ for _k, _v in STATIK.items():
     RTR_ALL[_fn] = (_k, json.load(open(os.path.join(sys.argv[2], _fn), encoding="utf-8")))
 
 # ---------- Sahifa qolipi ----------
-NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yhq/", "Yo‘l harakati"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Avtotest"), ("avtotestonline/", "Avtotest online"), ("oquvchi/", "O‘quvchilar"), ("eski/", "Eski versiya")]
+NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Yo‘l harakati va Avtotest"), ("avtotestonline/", "Avtotest online"), ("oquvchi/", "O‘quvchilar"), ("eski/", "Eski versiya")]
 
 def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_root=False, body_cls=""):
     depth = path.count("/")
