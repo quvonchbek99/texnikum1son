@@ -2626,5 +2626,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u egilmasdan shamolga qarshi qattiq turdi", "Chunki bo'ron faqat yozda esadi", "Chunki o'tlar uni ildizidan kesib tashladi"],
     javob: 0,
     izoh: "Daraxt egilishni bilmagani uchun shamolning kuchiga bardosh bera olmadi. O'tlar esa egilib, omon qoldi. Moslashuvchanlik kuchsizlik emas, aksincha hayotni saqlaydi."
+  },
+  {
+    id: "ez-320", mavzu: "hamkorlik", sarlavha: "Ikki boshli ilon",
+    matn: "Bir ilonning ikki boshi bor edi, lekin tanasi bitta edi. Bir kuni ikkala bosh ham o'z yo'nalishini tanlab, bir-biriga qarshi tortishdi. Oxirida ilon yo'lning ustiga tushib, yonib turgan olovga kirib qoldi.",
+    savol: "Ilon nima uchun olovga tushib qoldi?",
+    variantlar: ["Chunki ikki boshi bir yo'nalishni kelisholmadi", "Chunki yo'l juda qorong'i edi", "Chunki u uxlab qolgan edi"],
+    javob: 0,
+    izoh: "Tana bitta bo'lsa ham, boshlar bir-biriga qarshi harakat qildi. Kelishuv bo'lmagani uchun ilon o'z yo'lini boshqara olmadi. Birgalikda harakat qilish uchun kelishuv kerak."
   }
 ];
