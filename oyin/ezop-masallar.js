@@ -2666,5 +2666,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki bog'bon sug'orishni to'xtatgan edi", "Chunki bog'ga juda ko'p quyosh tushgan edi", "Chunki daraxtlar o'z-o'zidan qurishni xohlagan edi"],
     javob: 0,
     izoh: "Ariq suvsiz qolgan, demak suv manbai uzilgan. Bog'bon kasal bo'lgani uchun sug'orish to'xtagan va daraxtlar aynan shu sababdan quriydi. Masal shuni ko'rsatadi: har bir mas'uliyat e'tibordan chetda qolganda, natijasi darhol seziladi."
+  },
+  {
+    id: "ez-325", mavzu: "mehnat", sarlavha: "Chumchuq va sovuq kun",
+    matn: "Kuz kelib, daraxtlarning barglari sarg'aygan edi, ammo bir chumchuq hali uyasini qurmagan edi. U har kuni \"Ertaga boshlayman\" deb, shoxda sayrab kunlarini o'tkazdi. Qo'shni daraxtdagi chumchuq esa yozning oxirida tayyorlab qo'ygan issiq uyasida tinchgina yashardi. Bir kuni birdan qor yog'di va sovuq shamol esdi.",
+    savol: "Chumchuq nega sovuqda qiynaldi?",
+    variantlar: ["Chunki u uyasini qurishni keyinga qoldirgan edi", "Chunki qor juda kech yog'di", "Chunki qo'shnisi uni uyiga kiritmadi"],
+    javob: 0,
+    izoh: "Qor kutilmaganda yog'gan bo'lsa ham, chumchuq uyasini oldindan tayyorlamagani uchun sovuqqa qoldi. Qo'shnisi esa vaqtida ishlagani uchun issiqda qoldi. Ishni vaqtida bajarish kelajakdagi qiyinchiliklardan saqlaydi."
   }
 ];

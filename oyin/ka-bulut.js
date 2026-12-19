@@ -275,6 +275,17 @@
       var s = await c.F.getDoc(c.F.doc(c.db, "users", String(uid)));
       return s.exists() ? { name: s.data().name || "", group: s.data().group || "" } : null;
     },
+    // Ko'rinish sozlamasi (rang mavzusi va fasl bezagi): sozlama/{uid} — faqat egasi o'qiydi/yozadi.
+    // Firestore qoidasi hali qo'yilmagan bo'lsa — null qaytaradi, sayt shu qurilmadagi saqlash bilan ishlayveradi.
+    sozlamaOl: async function () {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return null;
+        var s = await c.F.getDoc(c.F.doc(c.db, "sozlama", u.uid)); return s.exists() ? s.data() : null; } catch (e) { return null; }
+    },
+    sozlamaYoz: async function (o) {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return false;
+        await c.F.setDoc(c.F.doc(c.db, "sozlama", u.uid), { mavzu: String(o.mavzu || "q").slice(0, 8), bezak: String(o.bezak || "oy").slice(0, 8), at: c.F.serverTimestamp() });
+        return true; } catch (e) { return false; }
+    },
     ochOquvchi: ochOquvchi,   // {name, group, pw, av, jins} -> {uid, holat: "yangi"|"bor"}
     ballOquvchi: ballOquvchi, // ({name, group, pw}, {coins, correct, answered, total, topic})
     uzError: uzError,

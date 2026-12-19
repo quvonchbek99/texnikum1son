@@ -1,12 +1,15 @@
 /*!
  * Kuvonch Academy — VIRTUAL o'yinlar (kamera + qo'l kuzatuvi)
- * 67 ta o'yin (47 matematik + poyga + grafik doskasi + 10 ta fizika + 4 ta yugurish + 4 ta mavzuli poyga — ka-yugurish.js). Kamera bir nechta qo'lni (1–4) bir vaqtda sezadi.
+ * 67 ta o'yin: 56 ta matematik (47 + poyga + grafik doskasi + ka-yugurish.js dagi 7 ta) va 11 ta fizika (10 + 1 ta yugurish). Soni SANOQ da. Kamera bir nechta qo'lni (1–4) bir vaqtda sezadi.
  * Qo'l kuzatuvi: MediaPipe Hands (brauzerda ishlaydi, video hech qayerga yuborilmaydi).
  * O'yin sahifasi:  <script>window.KAV_ID=5</script><script src="ka-virtual.js"></script>
  * Ro'yxat sahifasi: <script>window.KAV_HUB=1</script><script src="ka-virtual.js"></script>
  */
 (function () {
   "use strict";
+  var KV_BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*(\?.*)?$/, "");
+  // o'yinlar soni — hamma sahifada bir xil ko'rinsin (ka-yugurish.js yuklanmagan sahifada ham)
+  var SANOQ = { mat: 56, fizika: 11 };
 
   /* ======================= YORDAMCHI ======================= */
   var R = function (a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; };
@@ -68,7 +71,7 @@
     qoshish: { n: "Qo'shish", g: 1, q: function (l) {
       l = lv(l); var a, b, c, t = typ(l, { 1: ["d", "d", "m"], 2: ["d", "d", "m", "s"], 3: ["d", "m", "s", "d"], 4: ["d", "m", "s", "3"], 5: ["d", "s", "3", "m"] });
       if (l === 1) { a = R(1, 10); b = R(1, 10); }
-      else if (l === 2) { a = R(11, 89); b = a % 10 ? R(10 - a % 10, 9) : R(1, 9); }
+      else if (l === 2) { do { a = R(11, 89); } while (a % 10 === 0); b = R(10 - a % 10, 9); }   // har doim o'nlikdan o'tadi (38 + 7)
       else if (l === 3) { a = R(12, 89); b = R(12, 89); }
       else if (l === 4) { a = R(105, 899); b = R(16, 399); }
       else { a = R(1050, 8900); b = R(105, 999); }
@@ -102,7 +105,12 @@
     ayirish: { n: "Ayirish", g: 1, q: function (l) {
       l = lv(l); var a, b, t = typ(l, { 1: ["d", "d", "m"], 2: ["d", "d", "m", "s"], 3: ["d", "m", "s"], 4: ["d", "m", "s", "m2"], 5: ["d", "s", "m2", "m"] });
       if (l === 1) { a = R(5, 20); b = R(1, Math.min(10, a)); }
-      else if (l === 2) { a = R(21, 99); if (a % 10 > 7) a -= 3; b = R((a % 10) + 1, 9); }
+      else if (l === 2) {   // turli xil: o'nlik olinadigan (62 − 5), yaxlit o'nlikdan (70 − 8), ikki xonali o'nlik olinmaydigan (58 − 23)
+        var v2 = R(0, 3);
+        if (v2 === 2) { a = R(3, 9) * 10; b = R(1, 9); }
+        else if (v2 === 3) { a = R(41, 99); if (a % 10 === 0) a += R(1, 8); b = R(1, Math.floor(a / 10) - 1) * 10 + R(0, a % 10); }
+        else { a = R(21, 99); if (a % 10 > 7) a -= 3; b = R((a % 10) + 1, 9); }
+      }
       else if (l === 3) { a = R(40, 99); b = R(12, a - 5); }
       else if (l === 4) { a = R(300, 999); b = R(105, a - 50); }
       else { a = R(2000, 9999); b = R(1005, a - 100); }
@@ -218,6 +226,43 @@
       return Qz(N + " ning " + p + "%", v, [N / p === Math.round(N / p) ? N / p : null, N - p, p, v * 10, v + 10, v / 2], N + " ning " + p + "% = " + N + " : 100 × " + p + " = " + dec(N / 100, 2) + " × " + p + " = " + v);
     } },
     /* ---------------- Tenglamalar ---------------- */
+    /* ---------------- Tenglamalar sistemasi (#28) ---------------- */
+    sistema: { n: "Tenglamalar sistemasi", g: 7, q: function (l) {
+      l = lv(l); var x, y, a, b, c, d;
+      if (l <= 2) {   // x + y = s, x − y = d  → qo'shish usuli
+        x = R(3, l === 1 ? 9 : 19); y = R(1, x - 1); var sY = l === 2 && R(0, 1);
+        return Qz("x + y = " + (x + y) + ";  x − y = " + (x - y) + ".  " + (sY ? "y" : "x") + " = ?", sY ? y : x, sY ? [x, y + 1, (x + y) / 2, x - y] : [y, x + 1, x - 1, (x + y) / 2, x + y],
+          "Tenglamalarni qo'shamiz: 2x = " + (x + y) + " + " + (x - y) + " = " + (2 * x) + " → x = " + x + "; y = " + (x + y) + " − " + x + " = " + y);
+      }
+      if (l === 3) {  // ax + y = c, x + y = d → ayirish usuli
+        x = R(2, 9); y = R(1, 12); a = R(2, 5); c = a * x + y; d = x + y;
+        return Qz(a + "x + y = " + c + ";  x + y = " + d + ".  x = ?", x, [y, x + 1, d - x, Math.round(c / a)],
+          "Birinchidan ikkinchisini ayiramiz: " + (a - 1) + "x = " + c + " − " + d + " = " + (c - d) + " → x = " + x + " (y = " + y + ")");
+      }
+      if (l === 4) {  // o'rniga qo'yish: y = kx + m, ax + by = c
+        x = R(1, 8); var k = R(2, 4), m = R(-5, 6); y = k * x + m; a = R(1, 3); b = R(1, 3); c = a * x + b * y;
+        var cf = function (n) { return n === 1 ? "" : String(n); };
+        return Qz("y = " + k + "x " + (m < 0 ? "− " + (-m) : "+ " + m) + ";  " + cf(a) + "x + " + cf(b) + "y = " + c + ".  x = ?", x, [y, x + 1, x - 1, x * k], "y ni o'rniga qo'yamiz: " + cf(a) + "x + " + cf(b) + "(" + k + "x " + (m < 0 ? "− " + (-m) : "+ " + m) + ") = " + c + " → " + (a + b * k) + "x = " + (c - b * m) + " → x = " + x + " (y = " + y + ")", true);
+      }
+      // 5: matnli masala
+      var q1 = R(2, 9), d1 = R(1, 6), t = R(0, 1);
+      if (t) { x = q1 + d1; y = q1; return Qz("Daftar va qalam birga " + (x + y) + " ming so'm. Daftar qalamdan " + d1 + " ming so'm qimmat. Daftar necha ming so'm?", x, [y, x + y - d1, (x + y) / 2, x + 1], "x + y = " + (x + y) + ", x − y = " + d1 + " → 2x = " + (x + y + d1) + " → x = " + x + " (qalam " + y + ")"); }
+      var tov = R(4, 12), oy = R(3, 10); return Qz("Hovlida tovuq va qo'ylar " + (tov + oy) + " ta, oyoqlari " + (2 * tov + 4 * oy) + " ta. Qo'ylar nechta?", oy, [tov, oy + 1, (2 * tov + 4 * oy) / 4, tov + oy - 1],
+        "x + y = " + (tov + oy) + ", 2x + 4y = " + (2 * tov + 4 * oy) + " → 2y = " + (2 * tov + 4 * oy) + " − 2·" + (tov + oy) + " = " + (2 * oy) + " → y = " + oy);
+    } },
+    /* ---------------- Chiziqli funksiya (#65) ---------------- */
+    chiziqli: { n: "Chiziqli funksiya y = kx + b", g: 7, q: function (l) {
+      l = lv(l); var k, b, x, y;
+      function fx(k, b) { return "y = " + (k === 1 ? "" : k === -1 ? "−" : (k < 0 ? "−" + (-k) : k)) + "x" + (b ? (b < 0 ? " − " + (-b) : " + " + b) : ""); }
+      if (l === 1) { k = R(2, 5); b = R(0, 9); x = R(1, 6); y = k * x + b; return Qz(fx(k, b) + ",  x = " + x + ".  y = ?", y, [k + x + b, k * (x + b), y + k, y - b], "y = " + k + " · " + x + (b ? " + " + b + " = " + (k * x) + " + " + b : "") + " = " + y); }
+      if (l === 2) { k = R(-5, 5) || 2; b = R(-9, 9); x = R(-4, 4); y = k * x + b; return Qz(fx(k, b) + ",  x = " + mstr(x) + ".  y = ?", y, [-k * x + b, k * x - b, k + x + b, y + 1], "y = " + mstr(k) + " · (" + mstr(x) + ") " + (b < 0 ? "− " + (-b) : "+ " + b) + " = " + mstr(k * x) + (b < 0 ? " − " + (-b) : " + " + b) + " = " + mstr(y), true); }
+      if (l === 3) { k = R(2, 6); x = R(-3, 8); b = R(-8, 8); y = k * x + b; return Qz(fx(k, b) + ",  y = " + mstr(y) + ".  x = ?", x, [y - b, (y + b) / k, x + 1, -x], "x = (y − b) : k = (" + mstr(y) + " − " + (b < 0 ? "(" + mstr(b) + ")" : b) + ") : " + k + " = " + mstr(x), true); }
+      if (l === 4) { k = R(-4, 5) || 3; b = R(-6, 6); var x1 = R(-3, 2), x2 = x1 + R(1, 4); return Qz("To'g'ri chiziq (" + mstr(x1) + "; " + mstr(k * x1 + b) + ") va (" + mstr(x2) + "; " + mstr(k * x2 + b) + ") nuqtalardan o'tadi. k = ?", k, [-k, k * (x2 - x1), b, k + 1], "k = (y₂ − y₁) : (x₂ − x₁) = " + mstr(k * (x2 - x1)) + " : " + (x2 - x1) + " = " + mstr(k), true); }
+      k = R(-4, 5) || 2; b = R(-7, 7); var t = R(0, 2);
+      if (t === 0) return Qz(fx(k, b) + " grafigi Oy o'qini qaysi nuqtada kesadi? y = ?", b, [k, -b, b + k, 0], "x = 0 da y = b = " + mstr(b), true);
+      if (t === 1 && b % k === 0) return Qz(fx(k, b) + " grafigi Ox o'qini qaysi nuqtada kesadi? x = ?", -b / k, [b / k, b, -b, k], "y = 0 → " + mstr(k) + "x = " + mstr(-b) + " → x = " + mstr(-b / k), true);
+      var f1 = k + b, f3 = 3 * k + b; return Qz("f(x) = kx + b, f(1) = " + mstr(f1) + ", f(3) = " + mstr(f3) + ". b = ?", b, [k, f1, -b, b + 1], "k = (" + mstr(f3) + " − " + (f1 < 0 ? "(" + mstr(f1) + ")" : f1) + ") : 2 = " + mstr(k) + " → b = f(1) − k = " + mstr(f1) + " − " + mstr(k) + " = " + mstr(b), true);
+    } },
     tenglama: { n: "Tenglamalar", g: 6, q: function (l) {
       l = lv(l); var x, a, b, c, t = typ(l, { 1: ["p", "s"], 2: ["k", "b"], 3: ["kb", "kb", "kb2"], 4: ["qavs", "ikki", "kb"], 5: ["neg", "frac", "soz", "ikki"] });
       if (t === "p") { x = R(2, 30); a = R(2, 20); return Qz("x + " + a + " = " + (x + a), x, [x + 2 * a, a, x + 1, x - 1], "x = " + (x + a) + " − " + a + " = " + x); }
@@ -390,7 +435,7 @@
       zichlik: { n: "Fizika: zichlik ρ = m/V", g: 7, q: function (l) {
         l = lv(l); var MAT = [["Suv", 1000], ["Muz", 900], ["Alyuminiy", 2700], ["Temir", 7800], ["Mis", 8900], ["Kerosin", 800]];
         if (l === 1) { var r = pick([1, 2, 3, 5]), V = R(2, 6); return Qz("m = " + (r * V) + " kg, V = " + V + " m³. ρ = ? (kg/m³)", r, [r * V * V, r * V - V, r + 1, V], "ρ = m / V = " + (r * V) + " / " + V + " = " + r + " kg/m³"); }
-        var M = pick(MAT), V2 = R(2, 5);
+        var M = pick(MAT), V2 = R(2, 5), tr = 0; while (M[0] === TOPICS.zichlik.oxirgi && tr++ < 5) M = pick(MAT); TOPICS.zichlik.oxirgi = M[0];   // bir xil modda ketma-ket chiqmasin
         if (l === 2) return Qz("m = " + (M[1] * V2) + " kg, V = " + V2 + " m³. ρ = ? (kg/m³)", M[1], [M[1] * V2 * V2, M[1] / 10, M[1] + 100, M[1] * 2], "ρ = " + (M[1] * V2) + " / " + V2 + " = " + M[1] + " kg/m³ (" + M[0].toLowerCase() + ")");
         if (l === 3) return Qz(M[0] + " (ρ = " + M[1] + " kg/m³), V = " + V2 + " m³. m = ? (kg)", M[1] * V2, [M[1] / V2 === Math.round(M[1] / V2) ? M[1] / V2 : null, M[1] + V2, M[1] * V2 * 10, M[1]], "m = ρ · V = " + M[1] + " · " + V2 + " = " + (M[1] * V2) + " kg");
         if (l === 4) { if (R(0, 1)) { var gV = pick([100, 200, 300, 400, 500]), dd = pick([[2.7, "alyuminiy"], [7.8, "temir"], [1, "suv"], [0.9, "muz"], [8.9, "mis"]]); var mg = Math.round(gV * dd[0]); return Qz("m = " + mg + " g, V = " + gV + " cm³. ρ = ? (g/cm³)", dec(dd[0], 1), [dec(dd[0] * 10, 1), dec(gV / mg, 2), dec(dd[0] * 1000, 0), dec(dd[0] + 1, 1)], "ρ = " + mg + " / " + gV + " = " + dec(dd[0], 1) + " g/cm³ (" + dd[1] + ")"); } var M2 = pick(MAT); return Qz("ρ = " + dec(M2[1] / 1000, 1) + " g/cm³ = ? kg/m³", M2[1], [M2[1] / 10, M2[1] / 1000, M2[1] * 10, M2[1] + 1000], "1 g/cm³ = 1000 kg/m³ → " + dec(M2[1] / 1000, 1) + " · 1000 = " + M2[1] + " kg/m³"); }
@@ -652,6 +697,16 @@
 
   // Juftlar (xotira o'yini): [chap, o'ng]
   var PAIRS = {
+    // O'lchov birliklari juftlari (#46): «3 km» ↔ «3000 m»
+    birlik: function (l) {
+      l = lv(l);
+      var B1 = [["km", "m", 1000], ["m", "sm", 100], ["sm", "mm", 10], ["kg", "g", 1000], ["soat", "min", 60], ["min", "s", 60], ["l", "ml", 1000], ["sutka", "soat", 24]],
+        B2 = [["t", "kg", 1000], ["dm", "sm", 10], ["m³", "l", 1000], ["kW", "W", 1000], ["kN", "N", 1000], ["MJ", "kJ", 1000], ["ga", "ar", 100], ["m²", "dm²", 100]],
+        B3 = [["m²", "sm²", 10000], ["ga", "m²", 10000], ["km²", "ga", 100], ["dm³", "sm³", 1000], ["MW", "kW", 1000], ["kPa", "Pa", 1000], ["soat", "s", 3600]];
+      var u = pick(l <= 1 ? B1 : l === 2 ? B1.concat(B2) : l === 3 ? B2 : B2.concat(B3)), n = l <= 1 ? R(1, 9) : l <= 3 ? R(2, 15) : pick([R(2, 9), R(11, 40) / 10]);
+      var v = Math.round(n * u[2] * 100) / 100;
+      return [String(n).replace(".", ",") + " " + u[0], String(v).replace(".", ",") + " " + u[1]];
+    },
     kopaytirish: function (l) { l = lv(l); var a = R(2, l <= 1 ? 5 : 9), b = R(2, 9); if (l === 4) a = R(11, 19); if (l >= 5) { a = R(12, 25); b = R(11, 15); } return [a + "×" + b, String(a * b)]; },
     kasrFoiz: function (l) {
       l = lv(l);
@@ -740,10 +795,10 @@
     } },
     trig: { n: "Trigonometriya", g: 9, gen: function (l) {
       l = lv(l);
-      var T1 = [{ a: 30, q: "sin α = 1/2" }, { a: 60, q: "cos α = 1/2" }, { a: 90, q: "sin α = 1" }, { a: 0, q: "sin α = 0" }, { a: 45, q: "sin α = √2/2" }, { a: 60, q: "sin α = √3/2" }, { a: 30, q: "cos α = √3/2" }],
+      var T1 = [{ a: 30, q: "sin α = 1/2, α < 90°" }, { a: 60, q: "cos α = 1/2" }, { a: 90, q: "sin α = 1" }, { a: 0, q: "sin α = 0, α < 90°" }, { a: 45, q: "sin α = √2/2, α < 90°" }, { a: 60, q: "sin α = √3/2, α < 90°" }, { a: 30, q: "cos α = √3/2" }],
         T2 = [{ a: 45, q: "tg α = 1" }, { a: 60, q: "tg α = √3" }, { a: 30, q: "tg α = √3/3" }, { a: 45, q: "ctg α = 1" }, { a: 30, q: "ctg α = √3" }, { a: 90, q: "cos α = 0" }],
         T3 = [{ a: 120, q: "cos α = −1/2" }, { a: 135, q: "tg α = −1" }, { a: 150, q: "cos α = −√3/2" }, { a: 135, q: "cos α = −√2/2" }, { a: 120, q: "tg α = −√3" }, { a: 150, q: "tg α = −√3/3" }],
-        T4 = [{ a: 60, q: "sin α = cos 30°" }, { a: 30, q: "cos α = sin 60°" }, { a: 45, q: "sin α = cos α" }, { a: 60, q: "tg α = ctg 30°" }, { a: 120, q: "cos α = −sin 30°" }],
+        T4 = [{ a: 60, q: "sin α = cos 30°, α < 90°" }, { a: 30, q: "cos α = sin 60°" }, { a: 45, q: "sin α = cos α" }, { a: 60, q: "tg α = ctg 30°" }, { a: 120, q: "cos α = −sin 30°" }],
         T5 = [{ a: 60, q: "2·cos α = 1" }, { a: 45, q: "√2·cos α = 1" }, { a: 135, q: "tg α + 1 = 0" }, { a: 120, q: "2·cos α + 1 = 0" }, { a: 30, q: "√3·tg α = 1" }, { a: 150, q: "2·cos α + √3 = 0" }, { a: 90, q: "sin²α = 1" }];
       return pick([T1, T1.concat(T2), T2.concat(T3), T3.concat(T4), T4.concat(T5)][l - 1]);
     } }
@@ -810,53 +865,53 @@
   // m — mexanika, k — mavzu kaliti, th — vizual mavzu, i — ilhom manbai (asl sahifa nomi)
   var GAMES = [
     { t: "Zarra pufaklari", m: "pufak", k: "qoshish", th: "zarra", i: "3D Particle & Bone Gestures" },
-    { t: "Skelet yomg'iri", m: "yomgir", k: "ayirish", th: "neon", i: "3D Particle & Bone Gestures II" },
-    { t: "Terminal: ko'paytirish", m: "pianino", k: "kopaytirish", th: "terminal", i: "Terminal Animation" },
-    { t: "Xaker: tenglama", m: "pianino", k: "tenglama", th: "terminal", i: "Terminal Animation II" },
-    { t: "Kod buzish: bo'lish", m: "pianino", k: "bolish", th: "terminal", i: "Terminal Animation III" },
-    { t: "Globus: foizlar", m: "orbita", k: "foiz", th: "galaktika", i: "Komandali 3D dunyo" },
-    { t: "Barmoq qushi", m: "barmoq", k: "kichik", th: "neon", i: "Barmoq qushi — skelet" },
-    { t: "Birlashtirish: ko'paytma juftlari", m: "xotira", k: "kopaytirish", th: "oltin", i: "Tezkor birlashish tizimi" },
-    { t: "Parchalanish: tub sonlar", m: "kesish", k: "tub", th: "zarra", i: "Zarralar parchalanishi" },
-    { t: "Magnit sharlar: juft-toq", m: "savat", k: "juftToq", th: "neon", i: "Magnit sharlar" },
-    { t: "Chat-bot: qisqa ko'paytirish", m: "pufak", k: "qisqaKop", th: "terminal", i: "Anonim chat" },
-    { t: "Saturn: standart shakl", m: "orbita", k: "standart", th: "saturn", i: "Saturn 3D" },
-    { t: "Qo'l-qurol: ko'paytirish", m: "nishon", k: "kopaytirish", th: "olov", i: "Hand Tracking Gun Game" },
-    { t: "Nur bilan chizish: karralilar", m: "tutash", k: "karrali", th: "neon", i: "3D nuqtali rasm" },
-    { t: "Xaker avatar: ildizlar", m: "barmoq", k: "ildizKichik", th: "terminal", i: "Xaker koder avatar" },
-    { t: "Neon klaviatura: progressiya", m: "pianino", k: "progressiya", th: "neon", i: "Neon skelet klaviatura" },
-    { t: "Ko'k Saturn: EKUB", m: "orbita", k: "ekub", th: "saturn", i: "3D Ko'k Saturn" },
-    { t: "Tashish: tub yoki murakkab", m: "savat", k: "tubMurakkab", th: "galaktika", i: "Qo'l bilan boshqariladigan 3D dunyo" },
-    { t: "Shakl almashinuvi: kasrlar", m: "pufak", k: "kasr", th: "zarra", i: "3D Particle Morphing" },
-    { t: "Kelajak: o'nli kasrlar o'qi", m: "sonoq", k: "onli", th: "terminal", i: "Kelajakka nazar" },
-    { t: "Fragmentlar: kasr son o'qida", m: "sonoq", k: "kasr", th: "oltin", i: "Cinematic Fragments" },
-    { t: "Yashirin daraja: aralash", m: "yomgir", k: "aralash", th: "galaktika", i: "Yashirin sahifa" },
-    { t: "Energiya: manfiy sonlar", m: "tutish", k: "manfiy", th: "olov", i: "Qo'l energiya effekti" },
-    { t: "Kiborg: burchak yasash", m: "burchak", k: "burchak", th: "neon", i: "Cybernetic Symbiote" },
-    { t: "Neon zarralar: tartiblash", m: "tartib", k: "butun", th: "zarra", i: "3D Neon zarrachalar" },
-    { t: "Ko'k tutun: 3 ga karrali", m: "kesish", k: "karra3", th: "tutun", i: "Realistik ko'k tutun" },
-    { t: "Suv tomchilari: 5 ga karrali", m: "tutish", k: "karra5", th: "suv", i: "Suv simulyatsiyasi" },
-    { t: "Lazer: tenglamalar", m: "nishon", k: "tenglama", th: "neon", i: "Neon Blue Skeleton Laser" },
-    { t: "Neon pufak: proporsiya", m: "pufak", k: "proporsiya", th: "neon", i: "Neon Hand Interaction" },
-    { t: "Olov uchqunlari: kvadrat tenglama", m: "yomgir", k: "kvTenglama", th: "olov", i: "Realistic Fire Spark" },
-    { t: "AR zarralar: yuzalar", m: "pufak", k: "yuza", th: "zarra", i: "Zarrachalar AR" },
-    { t: "Kvant galaktika: logarifmlar", m: "orbita", k: "logarifm", th: "galaktika", i: "Quantum Galaxy Pro" },
-    { t: "Neon pianino: ketma-ketlik", m: "pianino", k: "ketma", th: "neon", i: "AI Neon Piano" },
-    { t: "Neon yurak: barmoq bilan ko'paytirish", m: "barmoq", k: "barmoqKop", th: "yurak", i: "3D Neon yurak" },
-    { t: "Oltin skelet: Rim raqamlari", m: "pufak", k: "rim", th: "oltin", i: "Realistic 2D Skeleton — Gold" },
-    { t: "Ko'k skelet: kasrlarni tartibla", m: "tartib", k: "kasr", th: "saturn", i: "Realistic 2D Skeleton — Blue" },
-    { t: "Kamalak: ½ bilan taqqosla", m: "savat", k: "yarim", th: "kamalak", i: "Kamalak — sezgir tutish" },
-    { t: "Rangli lazer: darajalar", m: "nishon", k: "daraja", th: "kamalak", i: "Neon Multi-Color Laser" },
-    { t: "Yurak juftlari: kasr = foiz", m: "xotira", k: "kasrFoiz", th: "yurak", i: "Neon yurak animatsiyasi" },
-    { t: "Galaktika matni: EKUK", m: "pufak", k: "ekuk", th: "galaktika", i: "3D Galaxy Text Morph" },
-    { t: "3D trigonometriya", m: "burchak", k: "trig", th: "zarra", i: "3D qo'l kuzatuvi effekti" },
-    { t: "Oltin Saturn: yaxlitlash", m: "orbita", k: "yaxlitlash", th: "oltin", i: "Oltin Saturn" },
-    { t: "Neon chang: kvadrat sonlar", m: "kesish", k: "kvadratSon", th: "zarra", i: "Neon chang zarrachalari" },
-    { t: "AG: modul son o'qida", m: "sonoq", k: "modul", th: "neon", i: "AG" },
-    { t: "Kosmik sayohat: ildiz son o'qida", m: "sonoq", k: "ildiz", th: "galaktika", i: "Kinematik 3D" },
-    { t: "Zarra matn: tenglama juftlari", m: "xotira", k: "tenglama", th: "zarra", i: "Particle Text Effect" },
-    { t: "Final duel: o'nli kasrlar tartibi", m: "tartib", k: "onli", th: "kamalak", i: "Final", duel: 1 },
-    { t: "Sport mashina poygasi", m: "poyga", k: "poyga", th: "olov", i: "Poyga" },
+    { t: "Ayirish yomg'iri", m: "yomgir", k: "ayirish", th: "neon", i: "3D Particle & Bone Gestures II" },
+    { t: "Ko'paytirish klaviaturasi", m: "pianino", k: "kopaytirish", th: "terminal", i: "Terminal Animation" },
+    { t: "Tenglama klaviaturasi", m: "pianino", k: "tenglama", th: "terminal", i: "Terminal Animation II" },
+    { t: "Bo'lish klaviaturasi", m: "pianino", k: "bolish", th: "terminal", i: "Terminal Animation III" },
+    { t: "Foizlar orbitasi", m: "orbita", k: "foiz", th: "galaktika", i: "Komandali 3D dunyo" },
+    { t: "Barmoqda qo'shish", m: "barmoq", k: "kichik", th: "neon", i: "Barmoq qushi — skelet" },
+    { t: "Ko'paytma juftlari", m: "xotira", k: "kopaytirish", th: "oltin", i: "Tezkor birlashish tizimi" },
+    { t: "Tub sonlarni kes", m: "kesish", k: "tub", th: "zarra", i: "Zarralar parchalanishi" },
+    { t: "Juft va toq savati", m: "savat", k: "juftToq", th: "neon", i: "Magnit sharlar" },
+    { t: "Qisqa ko'paytirish formulalari", m: "pufak", k: "qisqaKop", th: "terminal", i: "Anonim chat" },
+    { t: "Standart shakl orbitasi", m: "orbita", k: "standart", th: "saturn", i: "Saturn 3D" },
+    { t: "Kvadratlar nishoni", m: "nishon", k: "kvadrat", th: "olov", i: "Hand Tracking Gun Game" },
+    { t: "Karralilarni tutashtir", m: "tutash", k: "karrali", th: "neon", i: "3D nuqtali rasm" },
+    { t: "Barmoqda ildiz", m: "barmoq", k: "ildizKichik", th: "terminal", i: "Xaker koder avatar" },
+    { t: "Progressiya klaviaturasi", m: "pianino", k: "progressiya", th: "neon", i: "Neon skelet klaviatura" },
+    { t: "EKUB orbitasi", m: "orbita", k: "ekub", th: "saturn", i: "3D Ko'k Saturn" },
+    { t: "Tub yoki murakkab", m: "savat", k: "tubMurakkab", th: "galaktika", i: "Qo'l bilan boshqariladigan 3D dunyo" },
+    { t: "Kasr pufaklari", m: "pufak", k: "kasr", th: "zarra", i: "3D Particle Morphing" },
+    { t: "O'nli kasrlar son o'qida", m: "sonoq", k: "onli", th: "terminal", i: "Kelajakka nazar" },
+    { t: "Kasrlar son o'qida", m: "sonoq", k: "kasr", th: "oltin", i: "Cinematic Fragments" },
+    { t: "Aralash amallar yomg'iri", m: "yomgir", k: "aralash", th: "galaktika", i: "Yashirin sahifa" },
+    { t: "Manfiy sonlarni tut", m: "tutish", k: "manfiy", th: "olov", i: "Qo'l energiya effekti" },
+    { t: "Burchak yasash", m: "burchak", k: "burchak", th: "neon", i: "Cybernetic Symbiote" },
+    { t: "Butun sonlarni tartibla", m: "tartib", k: "butun", th: "zarra", i: "3D Neon zarrachalar" },
+    { t: "3 ga karralilarni kes", m: "kesish", k: "karra3", th: "tutun", i: "Realistik ko'k tutun" },
+    { t: "5 ga karralilarni tut", m: "tutish", k: "karra5", th: "suv", i: "Suv simulyatsiyasi" },
+    { t: "Tenglamalar sistemasi", m: "nishon", k: "sistema", th: "neon", i: "Neon Blue Skeleton Laser" },
+    { t: "Proporsiya pufaklari", m: "pufak", k: "proporsiya", th: "neon", i: "Neon Hand Interaction" },
+    { t: "Viyet yomg'iri", m: "yomgir", k: "kvTenglama", th: "olov", i: "Realistic Fire Spark" },
+    { t: "Yuza va perimetr", m: "pufak", k: "yuza", th: "zarra", i: "Zarrachalar AR" },
+    { t: "Logarifm orbitasi", m: "orbita", k: "logarifm", th: "galaktika", i: "Quantum Galaxy Pro" },
+    { t: "Ketma-ketlik klaviaturasi", m: "pianino", k: "ketma", th: "neon", i: "AI Neon Piano" },
+    { t: "Barmoqda ko'paytirish (6–10)", m: "barmoq", k: "barmoqKop", th: "yurak", i: "3D Neon yurak" },
+    { t: "Rim raqamlari", m: "pufak", k: "rim", th: "oltin", i: "Realistic 2D Skeleton — Gold" },
+    { t: "Kasrlarni tartibla", m: "tartib", k: "kasr", th: "saturn", i: "Realistic 2D Skeleton — Blue" },
+    { t: "Kasrni ½ bilan solishtir", m: "savat", k: "yarim", th: "kamalak", i: "Kamalak — sezgir tutish" },
+    { t: "Daraja nishoni", m: "nishon", k: "daraja", th: "kamalak", i: "Neon Multi-Color Laser" },
+    { t: "Kasr va foiz juftlari", m: "xotira", k: "kasrFoiz", th: "yurak", i: "Neon yurak animatsiyasi" },
+    { t: "EKUK pufaklari", m: "pufak", k: "ekuk", th: "galaktika", i: "3D Galaxy Text Morph" },
+    { t: "Trigonometrik burchak", m: "burchak", k: "trig", th: "zarra", i: "3D qo'l kuzatuvi effekti" },
+    { t: "Yaxlitlash orbitasi", m: "orbita", k: "yaxlitlash", th: "oltin", i: "Oltin Saturn" },
+    { t: "Kvadrat sonlarni kes", m: "kesish", k: "kvadratSon", th: "zarra", i: "Neon chang zarrachalari" },
+    { t: "Modul son o'qida", m: "sonoq", k: "modul", th: "neon", i: "AG" },
+    { t: "Ildiz son o'qida", m: "sonoq", k: "ildiz", th: "galaktika", i: "Kinematik 3D" },
+    { t: "O'lchov birliklari juftlari", m: "xotira", k: "birlik", th: "zarra", i: "Particle Text Effect" },
+    { t: "O'nli kasrlarni tartibla", m: "tartib", k: "onli", th: "kamalak", i: "Final", duel: 1 },
+    { t: "Qo'shish-ayirish poygasi", m: "poyga", k: "poyga", th: "olov", i: "Poyga" },
     { t: "Grafik doskasi", m: "grafik", k: "grafik", th: "neon", i: "Grafik doska" },
     /* ---- Fizika o'yinlari (50–59) ---- */
     { t: "Raketa: tezlik v = s/t", m: "pufak", k: "tezlik", th: "galaktika", i: "Fizika — kinematika", fan: "fizika" },
@@ -873,7 +928,7 @@
   if (EXT && EXT.games) GAMES.push.apply(GAMES, EXT.games);
   var SRC = { pufak: TOPICS, yomgir: TOPICS, orbita: TOPICS, nishon: TOPICS, pianino: TOPICS, barmoq: TOPICS, kesish: RULES, tutish: RULES, savat: BINS, tartib: ORDERS, sonoq: LINES, burchak: ANGLES, tutash: CHAINS, poyga: Object.assign({}, TOPICS, { poyga: { n: "Qo'shish va ayirish (tezlik)" } }), grafik: { grafik: { n: "Funksiya grafiklari" } } };
   if (EXT && EXT.src) for (var es in EXT.src) SRC[es] = EXT.src[es];
-  var PAIRN = { kopaytirish: "Ko'paytma juftlari", kasrFoiz: "Kasr = foiz", tenglama: "Tenglama = yechim" };
+  var PAIRN = { kopaytirish: "Ko'paytma juftlari", kasrFoiz: "Kasr = foiz", tenglama: "Tenglama = yechim", birlik: "O'lchov birliklari" };
   GAMES.forEach(function (g, i) {
     g.id = i + 1;
     g.topic = g.m === "xotira" ? PAIRN[g.k] : (SRC[g.m][g.k] || {}).n || g.k;
@@ -932,9 +987,12 @@
       { id: "km", n: function () { return "Kamera bilan (qo'l bilan) o'ynang"; }, k: [1] },
       { id: "ko", n: function (k, g) { return "Kun o'yini: «" + g.t + "»"; }, k: [1] }
     ];
+    // sahifa fizika o'yinlarinikimi (ro'yxat ?fan=fizika yoki fizika o'yini)
+    function fizPage() { if (window.KAV_ID) { var g0 = GAMES[(window.KAV_ID | 0) - 1]; return !!(g0 && fz(g0)); } if (/\/virtual(\.html)?$/.test(location.pathname)) return !/[?&]fan=mat(&|$)/i.test(location.search); return /fizika/.test(location.pathname); } // ro'yxatda ?fan=mat bo'lmasa — fizika
     function tasks(dstr) {
-      var rnd = seed("kav" + (dstr || day())), pool = POOL.slice(), out = [];
-      while (out.length < 3) { var i = Math.floor(rnd() * pool.length), t = pool.splice(i, 1)[0], k = t.k[Math.floor(rnd() * t.k.length)], g = GAMES[Math.floor(rnd() * GAMES.length)]; out.push({ id: t.id, k: k, g: g.id, n: t.n(k, g) }); }
+      var rnd = seed("kav" + (dstr || day())), fiz = fizPage(), pool = POOL.filter(function (t) { return t.id !== "fz" || fiz; }), out = [];
+      var gs = GAMES.filter(function (g) { return !!fz(g) === fiz; }); if (!gs.length) gs = GAMES;
+      while (out.length < 3) { var i = Math.floor(rnd() * pool.length), t = pool.splice(i, 1)[0], k = t.k[Math.floor(rnd() * t.k.length)], g = gs[Math.floor(rnd() * gs.length)]; out.push({ id: t.id, k: k, g: g.id, n: t.n(k, g) }); }
       return out;
     }
     function dayData(d) { var t = day(); if (!d.dy || d.dy.d !== t) d.dy = { d: t, v: { tj: 0, oy: {}, y2: 0, bs: 0, sr: 0, fz: 0, lv: 0, km: 0, ko: {} }, done: {}, all: 0 }; return d.dy; }
@@ -969,6 +1027,7 @@
    * ================================================================= */
   var G = GAMES[(window.KAV_ID | 0) - 1] || GAMES[0];
   var TH = THEMES[G.th] || THEMES.neon;
+  try { document.documentElement.classList.add("kv-m-" + G.m); } catch (e) {}   // mexanikaga xos CSS (masalan, barmoq — yechim paneli klaviatura ustida)
   var MK = MECH[G.m];
   var FONT = TH.mono ? "'JetBrains Mono','Fira Code',Consolas,monospace" : "'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
   var LS_BEST = "kav.best." + G.id;
@@ -1025,6 +1084,8 @@
     "@keyframes kvpulse{50%{box-shadow:0 0 0 8px rgba(255,92,122,.25)}}",
     ".kv-banner{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-weight:900;font-size:clamp(26px,6vw,58px);text-shadow:0 0 24px currentColor,0 4px 0 #000;z-index:7;pointer-events:none;transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .3s;white-space:normal;text-align:center;max-width:92vw;line-height:1.12}",
     ".kv-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}",
+    "html.kv-m-barmoq .kv-teach{bottom:auto;top:calc(50% - 40px)}",
+    ".kv-banner.sm{top:24%;font-size:clamp(17px,3vw,26px);font-weight:800;background:rgba(8,12,24,.72);padding:8px 18px;border-radius:14px;text-shadow:0 0 12px currentColor;max-width:min(620px,90vw)}",
     ".kv-rep{display:inline-block;font-size:.45em;vertical-align:middle;background:#ffd479;color:#000;border-radius:999px;padding:3px 10px;text-shadow:none;margin-right:6px}",
     ".kv-miss{text-align:left;background:rgba(255,255,255,.04);border:1px solid #3a2a40;border-radius:12px;padding:10px 12px;margin:10px 0;max-height:190px;overflow:auto;font-size:14px;color:#e8ecff}",
     ".kv-miss div{padding:4px 0;border-bottom:1px dashed #ffffff18}.kv-miss div:last-child{border:0}",
@@ -1045,8 +1106,25 @@
   var ctx = cv.getContext("2d");
   var video = document.createElement("video"); video.id = "kv-v"; video.setAttribute("playsinline", ""); video.muted = true; video.autoplay = true; body.appendChild(video);
   var hud = document.createElement("div"); hud.className = "kv-hud";
-  hud.innerHTML = '<a class="kv-pill" href="' + hubUrl(G) + '">← Virtual</a><span class="kv-pill" id="kv-s">⭐ 0</span><span class="kv-pill lv" id="kv-lv" title="Daraja: 3 ta to\'g\'ri javob — yuqoriga, 2 ta xato — pastga">📶 1/5</span><span class="kv-pill cb" id="kv-cb" style="display:none"></span><span class="kv-pill" id="kv-t">⏱ 60</span><span class="kv-pill" id="kv-h">✋ 0</span><span class="kv-pill" id="kv-mus" style="cursor:pointer">🎵</span>';
+  hud.innerHTML = '<a class="kv-pill" href="' + hubUrl(G) + '">← Virtual</a><span class="kv-pill" id="kv-s">⭐ 0</span><span class="kv-pill lv" id="kv-lv" title="Daraja: 3 ta to\'g\'ri javob — yuqoriga, 2 ta xato — pastga">📶 1/5</span><span class="kv-pill cb" id="kv-cb" style="display:none"></span><span class="kv-pill" id="kv-t">⏱ 60</span><span class="kv-pill" id="kv-h">✋ 0</span><span class="kv-pill" id="kv-mus" style="cursor:pointer">🎵</span><span class="kv-pill" id="kv-kuvi" style="cursor:pointer" title="Kuvi ovozi: dalda va maqtov">🗣 Kuvi</span>';
   body.appendChild(hud);
+  /* --- 🗣 Kuvi: xato qilganda dalda va pand-nasihat, yutuqlarda maqtov (ka-kuvi-dalda.js, ovozlar ovoz/k/ kutubxonasidan) --- */
+  (function () { if (window.KuviDalda) return; var sc = document.createElement("script"); sc.src = KV_BASE + "ka-kuvi-dalda.js"; sc.async = true; document.head.appendChild(sc); })();
+  var KUVI_TOP = { savat: 1, xotira: 1, poyga: 1, pianino: 1, barmoq: 1, tutish: 1, grafik: 1, yugurish: 1 };   // pastida savat/klaviatura/tugmalar bor
+  function kuvi(tur, o) {
+    try {
+      if (!window.KuviDalda) return; o = o || {};
+      // tepada — savol matni ostida (yugurish/poyga savollari uzun, ustiga chiqmasin)
+      if (KUVI_TOP[G.m]) { o.joy = "top"; try { var r = qEl.getBoundingClientRect(); if (r.height && qEl.textContent) o.topPx = Math.round(r.bottom + 8); } catch (e) {} }
+      KuviDalda.ayt(tur, o);
+    } catch (e) {}
+  }
+  setTimeout(function () {
+    var kb = document.getElementById("kv-kuvi"); if (!kb) return;
+    var on = function () { try { return localStorage.getItem("kav.kuvi") !== "0"; } catch (e) { return true; } };
+    var upd = function () { kb.textContent = on() ? "🗣 Kuvi" : "🔇 Kuvi"; }; upd();
+    kb.onclick = function () { var v = !on(); try { localStorage.setItem("kav.kuvi", v ? "1" : "0"); } catch (e) {} if (window.KuviDalda) KuviDalda.yoq(v); upd(); };
+  }, 0);
   setTimeout(function () { var mb = document.getElementById("kv-mus"); if (!mb) return; if (G.m === "poyga") { mb.style.display = "none"; return; } var upd = function () { mb.textContent = MUS ? "🎵 Musiqa" : "🔇 Musiqa"; }; upd(); mb.onclick = function () { MUS = !MUS; try { localStorage.setItem("kav.music", MUS ? "1" : "0"); } catch (e) {} upd(); if (MUS) musicStart(); else musicStop(); }; }, 0);
   var qEl = document.createElement("div"); qEl.className = "kv-q"; body.appendChild(qEl);
   // Til tanlagichi va 🎓 IELTS (ka-til.js, ka-ielts.js) chap yuqorida qotirilgan — ⭐ ochko va boshqa yozuvlar ular ostida qolmasin:
@@ -1091,7 +1169,8 @@
     } catch (e) {}
   }
   var sGood = function () { beep(660, 0.1, "triangle"); setTimeout(function () { beep(990, 0.16, "triangle"); }, 80); };
-  var sBad = function () { beep(523, 0.18, "sine", 0.12); setTimeout(function () { beep(440, 0.32, "sine", 0.1); }, 130); };
+  // Xato ovozi: qo'rqitmaydigan, multfilmdagidek «voy-voy-voy» — yumshoq, pastga tushuvchi uch nota
+  var sBad = function () { tone(392, 370, 0.13, "triangle", 0.085); tone(330, 311, 0.13, "triangle", 0.08, 0.14); tone(294, 220, 0.34, "triangle", 0.075, 0.28); tone(587, 523, 0.09, "sine", 0.02, 0.28); };
   var sTick = function (f) { beep(f || 520, 0.06, "square", 0.05); };
   function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; } }
   // f0→f1 chastota siljishi bilan ton
@@ -1388,7 +1467,7 @@
   var OPTM = { pufak: 1, yomgir: 1, orbita: 1, nishon: 1 };
   function bossSfx() { tone(110, 55, 0.6, "sawtooth", 0.12); tone(220, 110, 0.5, "square", 0.06, 0.1); }
   // Har 5-topshiriq — 👑 BOSS: bir daraja qiyinroq, to'g'ri javob ×3 ochko va +10 soniya
-  function bossTurn() { S.qn = (S.qn || 0) + 1; var b = S.qn % 5 === 0; S.curQ = { boss: b }; S.qT = performance.now(); if (b) { banner("👑 BOSS RAUND!", "#ffd479"); bossSfx(); } return b; }
+  function bossTurn() { S.qn = (S.qn || 0) + 1; var b = S.qn % 5 === 0; S.curQ = { boss: b }; S.qT = performance.now(); if (b) { banner("👑 BOSS RAUND!", "#ffd479"); bossSfx(); kuvi("boss"); } return b; }
   function bossLv(b) { return b ? Math.min(5, lvl() + 1) : lvl(); }
   // Qiyinlik: harakatlanuvchi o'yinlarda tezlik ko'paytuvchisi
   var MOVE = { yomgir: 1, orbita: 1, kesish: 1, tutish: 1, pufak: 1, nishon: 1 };
@@ -1496,7 +1575,7 @@
   var bannerT = null, bq = [];
   function bannerShow() {
     if (!bq.length) { bannerEl.className = "kv-banner"; bannerT = null; return; }
-    var b = bq.shift(); bannerEl.textContent = b[0]; bannerEl.style.color = b[1] || "#fff"; bannerEl.className = "kv-banner"; void bannerEl.offsetWidth; bannerEl.className = "kv-banner on";
+    var b = bq.shift(); bannerEl.textContent = b[0]; bannerEl.style.color = b[1] || "#fff"; var sm = String(b[0]).length > 24 ? " sm" : ""; bannerEl.className = "kv-banner" + sm; void bannerEl.offsetWidth; bannerEl.className = "kv-banner on" + sm;
     bannerT = setTimeout(bannerShow, bq.length ? 1000 : 1300);
   }
   function banner(t, c) { if (bq.length > 3) bq.shift(); bq.push([t, c]); if (!bannerT) bannerShow(); }
@@ -1525,11 +1604,19 @@
     if (q) q.boss = false;
     if (boss) { S.bosses++; S.left += 10; banner("👑 Boss yengildi! +10 soniya", "#ffd479"); arp([0, 4, 7, 12, 16, 19], 10, "square"); award("boss"); if (S.bosses === 3) award("boss3"); }
     S.up++; S.dn = 0;
-    if (S.up >= 3 && S.lv < 5) { S.lv++; S.up = 0; S.maxLv = Math.max(S.maxLv, S.lv); banner("⬆ " + S.lv + "-daraja! Qiyinroq misollar", TH.acc2); arp([0, 5, 9, 12]); if (S.lv === 5) award("lv5"); }
+    if (S.up >= 3 && S.lv < 5) { S.lv++; S.up = 0; S.kup = 1; S.maxLv = Math.max(S.maxLv, S.lv); banner("⬆ " + S.lv + "-daraja! Qiyinroq misollar", TH.acc2); arp([0, 5, 9, 12]); if (S.lv === 5) award("lv5"); }
     if (S.streak % 5 === 0) { S.freeze = 5; banner("❄️ Vaqt muzladi — 5 soniya", "#7fdcff"); tone(1200, 2400, 0.3, "sine", 0.08); }
     if (STREAK_TXT[S.streak]) { banner(STREAK_TXT[S.streak], TH.acc); arp([0, 4, 7, 12, 16]); }
     else if (S.streak === 3 || S.streak === 6) banner("🔥 Kombo ×" + mult + "!", "#ff9a3d");
     if (S.streak === 10) award("s10"); if (S.streak === 20) award("s20");
+    // Kuvi: eng muhim voqea aytiladi (boss > daraja > seriya), aks holda ba'zan qisqa maqtov
+    var kup = S.kup; S.kup = 0;
+    if (boss) kuvi("bossYut", { muhim: true });
+    else if (kup) kuvi("dUp", { muhim: true });
+    else if (S.streak >= 10 && S.streak % 5 === 0) kuvi("seriya10", { muhim: true });
+    else if (S.streak === 5) kuvi("seriya5", { muhim: true });
+    else if (S.streak === 3) kuvi("seriya3");
+    else if (Math.random() < 0.3) kuvi("togri");
   }
   function bad(x, y, pl, lesson, q) {
     S.bad++; S.streak = 0; S.score[pl || 0] = Math.max(0, S.score[pl || 0] - 5);
@@ -1537,10 +1624,13 @@
     S.dn++; S.up = 0;
     if (S.dn >= 2) {
       S.dn = 0;
-      if (S.lv > 1) { S.lv--; banner("⬇ " + S.lv + "-daraja — biroz osonroq", "#ffb36b"); }
+      if (S.lv > 1) { S.lv--; banner("⬇ " + S.lv + "-daraja — biroz osonroq", "#ffb36b"); S.kdn = 1; }
       if (OPTM[G.m] && !S.fifty) { S.fifty = 1; banner("🛟 Yordam: keyingi savolda variantlar kamroq", "#7fdcff"); }
     }
     if (lesson || q) { logMiss(q, lesson); teach(lesson || q.e, false); }
+    // Kuvi: dalda; har 3-xatoda pand-nasihat yoki maqol, qo'shishda — maslahat
+    if (S.kdn) { S.kdn = 0; kuvi("dDown", { muhim: true }); }
+    else kuvi("xato", { muhim: true, ustiga: S.bad % 3 === 0 ? ["pand"] : /^qoshish/.test(G.k) && Math.random() < 0.45 ? ["maslahat"] : [] });
   }
   function updHud() {
     $("kv-s").textContent = mech && mech.hud ? mech.hud() : CFG.duel ? "🔵 " + S.score[0] + " : " + S.score[1] + " 🔴" : "⭐ " + S.score[0];
@@ -1574,6 +1664,14 @@
   }
   function fitFont(txt, r, max) { return Math.min(max || r * 0.8, (r * 1.7) / Math.max(1.6, String(txt).length * 0.62)); }
 
+  // O'yin maydonining bo'sh zonasi: savol matni (yuqorida) va javob maydoni (pastda) orasi, ekran koordinatalarida
+  function safeZone() {
+    var t = 0, bt = H;
+    try { var r = qEl.getBoundingClientRect(); if (r.height && qEl.textContent) t = r.bottom + 6; } catch (e) {}
+    try { if (ansBar.style.display !== "none") { var a = ansBar.getBoundingClientRect(); if (a.height) bt = a.top - 6; } } catch (e) {}
+    if (bt - t < H * 0.4) { t = Math.min(t, H * 0.3); bt = Math.max(bt, H * 0.85); }   // juda kichik ekranda — chegarani yumshatamiz
+    return { t: t, b: bt };
+  }
   // Nishonga barmoq tekkizib turish / chimdash
   function holdPick(t, dt, inside, needPinch, holdT) {
     var hit = null;
@@ -1645,50 +1743,63 @@
   // ---------- Pufaklar ----------
   M.pufak = function () {
     var tp = TOPICS[G.k], b = [], q;
+    // pufaklar faqat savol matni va pastdagi javob maydoni orasidagi bo'sh zonada uchadi — ularni yopib qo'ymaydi
+    function zone() { var z = safeZone(); return { t: z.t, b: z.b, h: Math.max(1, z.b - z.t) }; }
     function nq() {
       q = askQ(tp); showQ(q);
-      var o = makeOpts(q, 4), lanes = shuffle([0, 1, 2, 3]), r = Math.max(34, Math.min(W / 10, H / 7.5));
-      b = o.map(function (op, i) { var bx = W * (0.14 + lanes[i] * 0.24); return { x: bx, bx: bx, y: H + r + Math.random() * H * 0.35, r: r, s: op.s, ok: op.ok, ph: Math.random() * 6, v: H / (7 - Math.min(3, lvl() * 0.3)) * (0.8 + Math.random() * 0.4) }; });
+      var z = zone(), o = makeOpts(q, 4), lanes = shuffle([0, 1, 2, 3]), r = Math.max(30, Math.min(W / 10, H / 7.5, z.h / 4.2));
+      // darhol ko'rinadi: zonaning pastki yarmida, har biri biroz boshqa balandlikda (avval ekran tagidan chiqib kelguncha ~4 s bo'sh turardi)
+      b = o.map(function (op, i) { var bx = W * (0.14 + lanes[i] * 0.24); return { x: bx, bx: bx, y: z.b - r - z.h * (0.05 + i * 0.12 + Math.random() * 0.1), r: r, s: op.s, ok: op.ok, ph: Math.random() * 6, a: 0, v: z.h / (7 - Math.min(3, lvl() * 0.3)) * (0.8 + Math.random() * 0.4) }; });
     }
     return {
       answer: function (v) { return genericAnswer(q, v, nq); },
       start: nq,
       update: function (dt) {
+        var z = zone();
         for (var i = b.length - 1; i >= 0; i--) {
-          var t = b[i]; t.y -= t.v * dt; t.x = t.bx + Math.sin(tGlobal * 1.6 + t.ph) * U * 3;
-          if (t.y < -t.r) t.y = H + t.r;
+          var t = b[i]; t.y -= t.v * dt; t.x = t.bx + Math.sin(tGlobal * 1.6 + t.ph) * U * 3; t.a = Math.min(1, t.a + dt * 4);
+          if (t.y < z.t + t.r) { t.y = z.b - t.r; t.a = 0; }   // tepaga yetsa — pastdan qayta (savol ustiga chiqmaydi)
+          if (t.y > z.b - t.r) t.y = z.b - t.r;                 // javob maydoni ustiga tushmaydi
           var p = holdPick(t, dt, inCircle(t));
           if (p) { if (t.ok) { good(t.x, t.y, p.player, 0, qDone(q, t.s)); nq(); return; } bad(t.x, t.y, p.player, null, q); b.splice(i, 1); }
         }
       },
-      draw: function (dt) { b.forEach(function (t) { var sx = shx(t, dt); drawBall(t.x + sx, t.y, t.r, t.s); drawHoldRing(t.x, t.y, t.r, t.hold); }); }
+      draw: function (dt) { b.forEach(function (t) { var sx = shx(t, dt); ctx.globalAlpha = t.a; drawBall(t.x + sx, t.y, t.r, t.s); drawHoldRing(t.x, t.y, t.r, t.hold); ctx.globalAlpha = 1; }); }
     };
   };
 
   // ---------- Son yomg'iri ----------
   M.yomgir = function () {
     var tp = TOPICS[G.k], b = [], q;
+    // sharlar savol matni ostidan chiqib, javob maydoni ustigacha tushadi (savolni yopmaydi, javob maydoni ostiga kirib ketmaydi)
     function nq() {
       q = askQ(tp); showQ(q);
-      var o = makeOpts(q, 5), lanes = shuffle([0, 1, 2, 3, 4]), r = Math.max(30, Math.min(W / 12, H / 9));
-      b = o.map(function (op, i) { return { x: W * (0.12 + lanes[i] * 0.19), y: -r - i * H * 0.16 - Math.random() * 40, r: r, s: op.s, ok: op.ok, v: H / (6.5 - Math.min(3, lvl() * 0.35)) }; });
+      var z = safeZone(), zh = Math.max(1, z.b - z.t), o = makeOpts(q, 5), lanes = shuffle([0, 1, 2, 3, 4]), r = Math.max(30, Math.min(W / 12, H / 9, zh / 5.5));
+      var slow = String(q.q).length > 28 ? 0.72 : 1;   // so'zli masala — o'qib ulgurish uchun sharlar sekinroq tushadi
+      // birinchi shar darhol ko'rinadi, qolganlari ketma-ket
+      b = o.map(function (op, i) { return { x: W * (0.12 + lanes[i] * 0.19), y: z.t + r * 0.6 - i * zh * 0.15 - Math.random() * 30, r: r, s: op.s, ok: op.ok, v: zh / (6.5 - Math.min(3, lvl() * 0.35)) * slow }; });
     }
     return {
       answer: function (v) { return genericAnswer(q, v, nq); },
       start: nq,
       update: function (dt) {
+        var z = safeZone();
         for (var i = b.length - 1; i >= 0; i--) {
           var t = b[i]; t.y += t.v * dt;
-          if (t.y > H + t.r) { if (t.ok) { bad(t.x, H - 30, 0, null, q); nq(); return; } b.splice(i, 1); continue; }
+          if (t.y > z.b - t.r * 0.2) { if (t.ok) { bad(t.x, z.b - 30, 0, null, q); nq(); return; } b.splice(i, 1); continue; }
+          if (t.y < z.t) continue;   // hali savol ostidan chiqmagan — tegib bo'lmaydi
           var p = holdPick(t, dt, inCircle(t, 1.15), false, 0.35);
           if (p) { if (t.ok) { good(t.x, t.y, p.player, 0, qDone(q, t.s)); nq(); return; } bad(t.x, t.y, p.player, null, q); b.splice(i, 1); }
         }
       },
       draw: function () {
+        var z = safeZone();
+        ctx.save(); ctx.beginPath(); ctx.rect(0, z.t, W, z.b - z.t); ctx.clip();
         b.forEach(function (t) {
           ctx.strokeStyle = TH.acc + "55"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(t.x, t.y - t.r - 60); ctx.lineTo(t.x, t.y - t.r); ctx.stroke();
           drawBall(t.x, t.y, t.r, t.s); drawHoldRing(t.x, t.y, t.r, t.hold, 0.35);
         });
+        ctx.restore();
       }
     };
   };
@@ -1696,13 +1807,13 @@
   // ---------- Orbita (Saturn) ----------
   M.orbita = function () {
     var tp = TOPICS[G.k], b = [], q, ang = 0;
-    function geo() { var cx = W / 2, cy = H * 0.56, R0 = Math.min(W * 0.42, H * 0.62), rx = R0, ry = R0 * 0.36, pr = Math.min(W, H) * 0.12; return { cx: cx, cy: cy, rx: rx, ry: ry, pr: pr }; }
+    function geo() { var z = safeZone(), zh = Math.max(1, z.b - z.t), cx = W / 2, cy = (z.t + z.b) / 2, R0 = Math.min(W * 0.42, H * 0.62), rx = R0, ry = Math.min(R0 * 0.36, zh / 2 - Math.min(W, H) * 0.08), pr = Math.min(Math.min(W, H) * 0.12, zh * 0.22); return { cx: cx, cy: cy, rx: rx, ry: Math.max(40, ry), pr: pr }; }
     function nq() { q = askQ(tp); showQ(q); var o = makeOpts(q, 5); b = o.map(function (op, i) { return { s: op.s, ok: op.ok, a0: i * Math.PI * 2 / 5, x: 0, y: 0, r: 30 }; }); }
     function planet(g) {
       var gr = ctx.createRadialGradient(g.cx - g.pr * 0.4, g.cy - g.pr * 0.4, g.pr * 0.1, g.cx, g.cy, g.pr);
       gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.25, TH.acc); gr.addColorStop(1, TH.acc2 + "44");
       ctx.fillStyle = gr; ctx.shadowColor = TH.acc; ctx.shadowBlur = 50; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.pr, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.fillStyle = "#000"; ctx.globalAlpha = 0.65; ctx.font = "900 " + Math.min(g.pr * 0.42, g.pr * 2.4 / Math.max(3, q.q.length * 0.6)) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(q.q, g.cx, g.cy); ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000"; ctx.globalAlpha = 0.65; ctx.font = "900 " + (g.pr * 0.9) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", g.cx, g.cy + g.pr * 0.05); ctx.globalAlpha = 1;   // savol tepada yozilgan — sayyorada katta «?»
     }
     function ring(g, front) {
       ctx.lineWidth = 3; for (var k = 0; k < 3; k++) { ctx.strokeStyle = TH.acc + (k ? "33" : "77"); ctx.beginPath(); ctx.ellipse(g.cx, g.cy, g.rx * (1 - k * 0.07), g.ry * (1 - k * 0.07), 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); }
@@ -1711,7 +1822,9 @@
       answer: function (v) { return genericAnswer(q, v, nq); },
       start: nq,
       update: function (dt) {
-        ang += dt * (0.35 + lvl() * 0.05); var g = geo();
+        // barmoq biror javobga yaqinlashsa — aylanish sekinlashadi (tanlashga ulgurish uchun)
+        var near = b.some(function (t) { return pointers.some(function (p) { return Math.hypot(p.x - t.x, p.y - t.y) < t.r * 1.8; }); });
+        ang += dt * (0.35 + lvl() * 0.05) * (near ? 0.25 : 1); var g = geo();
         for (var i = 0; i < b.length; i++) {
           var t = b[i], a = ang + t.a0; t.x = g.cx + Math.cos(a) * g.rx; t.y = g.cy + Math.sin(a) * g.ry; t.z = Math.sin(a); t.r = Math.max(26, Math.min(W, H) * 0.075) * (0.8 + 0.25 * (t.z + 1) / 2);
           var p = holdPick(t, dt, inCircle(t, 1.1));
@@ -1731,8 +1844,10 @@
   M.nishon = function () {
     var tp = TOPICS[G.k], b = [], q, lasers = [];
     function nq() {
-      q = askQ(tp); showQ(q, "🎯 "); var o = makeOpts(q, 5), r = Math.max(32, Math.min(W / 11, H / 9));
-      b = o.map(function (op, i) { var row = i % 3, dir = row % 2 ? -1 : 1; return { s: op.s, ok: op.ok, r: r, x: Math.random() * W, y: H * (0.32 + row * 0.2), v: dir * (W / 9) * (0.7 + Math.random() * 0.6) * (1 + lvl() * 0.08) }; });
+      q = askQ(tp); showQ(q, "🎯 "); var o = makeOpts(q, 5), z = safeZone(), zh = Math.max(1, z.b - z.t), r = Math.max(30, Math.min(W / 11, H / 9, zh / 6.5));
+      // 3 qator savol va javob maydoni orasida; bir qatordagi nishonlar bir xil tezlikda, yarim ekran oralig'ida — ustma-ust tushmaydi
+      var rv = [0, 1, 2].map(function (k) { return (k % 2 ? -1 : 1) * (W / 9) * (0.7 + Math.random() * 0.6) * (1 + lvl() * 0.08); }), x0 = Math.random() * W;
+      b = o.map(function (op, i) { var row = i % 3, col = Math.floor(i / 3); return { s: op.s, ok: op.ok, r: r, x: (x0 + row * W * 0.31 + col * (W + 2 * r) / 2) % (W + 2 * r) - r, y: z.t + r * 1.25 + row * (zh - r * 2.5) / 2, v: rv[row] }; });
     }
     return {
       answer: function (v) { return genericAnswer(q, v, nq); },
@@ -1917,14 +2032,14 @@
   M.kesish = function () {
     var rule = RULES[G.k], items = [], spawnT = 0, halves = [];
     function spawn() {
-      var v = rule.gen(lvl()), r = Math.max(30, Math.min(W / 13, H / 9)), g = H * 1.25, h = H * (0.5 + Math.random() * 0.3), x = W * (0.15 + Math.random() * 0.7);
+      var v = rule.gen(lvl()), r = Math.max(30, Math.min(W / 13, H / 9)), g = H * 1.25, h = Math.min(H * (0.5 + Math.random() * 0.3), H - safeZone().t - r * 1.2), x = W * (0.15 + Math.random() * 0.7);
       items.push({ v: v, s: (rule.s || String)(v), ok: rule.ok(v), x: x, y: H + r, vx: (W / 2 - x) * (0.2 + Math.random() * 0.3), vy: -Math.sqrt(2 * g * h), g: g, r: r, rot: 0, vr: (Math.random() - 0.5) * 3 });
     }
     function segDist(px, py, ax, ay, bx, by) { var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1, t = clamp(((px - ax) * dx + (py - ay) * dy) / l, 0, 1); return Math.hypot(px - (ax + t * dx), py - (ay + t * dy)); }
     return {
       start: function () { setQ(rule.n); },
       update: function (dt) {
-        spawnT -= dt; if (spawnT <= 0) { spawn(); if (Math.random() < 0.3 + lvl() * 0.05) spawn(); spawnT = Math.max(0.55, 1.2 - lvl() * 0.07); }
+        spawnT -= dt; if (spawnT <= 0) { spawn(); if (Math.random() < 0.45 + lvl() * 0.05) spawn(); spawnT = Math.max(0.5, 0.95 - lvl() * 0.07); }
         for (var i = items.length - 1; i >= 0; i--) {
           var t = items[i]; t.vy += t.g * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.rot += t.vr * dt;
           if (t.y > H + t.r * 2 && t.vy > 0) { items.splice(i, 1); continue; }
@@ -1957,7 +2072,7 @@
     return {
       start: function () { setQ(rule.n); },
       update: function (dt) {
-        spawnT -= dt; if (spawnT <= 0) { var v = rule.gen(lvl()), r = Math.max(26, Math.min(W / 16, H / 11)); items.push({ v: v, s: (rule.s || String)(v), ok: rule.ok(v), x: W * (0.08 + Math.random() * 0.84), y: -r, r: r, vy: H / (4.8 - Math.min(2.2, lvl() * 0.2)) * (0.8 + Math.random() * 0.4) }); spawnT = Math.max(0.45, 1.1 - lvl() * 0.06); }
+        spawnT -= dt; if (spawnT <= 0) { var v = rule.gen(lvl()), r = Math.max(26, Math.min(W / 16, H / 11)); items.push({ v: v, s: (rule.s || String)(v), ok: rule.ok(v), x: W * (0.08 + Math.random() * 0.84), y: safeZone().t - r, r: r, vy: H / (4.8 - Math.min(2.2, lvl() * 0.2)) * (0.8 + Math.random() * 0.4) }); spawnT = Math.max(0.45, 1.1 - lvl() * 0.06); }
         var by = H - 9 * U - 40, bw = basketW();
         for (var i = items.length - 1; i >= 0; i--) {
           var t = items[i], py = t.y; t.y += t.vy * dt;
@@ -1969,7 +2084,8 @@
         }
       },
       draw: function () {
-        items.forEach(function (t) { drawBall(t.x, t.y, t.r, t.s); });
+        var zt = safeZone().t; ctx.save(); ctx.beginPath(); ctx.rect(0, zt, W, H - zt); ctx.clip();   // savol matni ustidan o'tmaydi
+        items.forEach(function (t) { drawBall(t.x, t.y, t.r, t.s); }); ctx.restore();
         var by = H - 9 * U - 40, bw = basketW();
         pointers.forEach(function (p) {
           var x = clamp(p.palm.x, bw / 2, W - bw / 2); ctx.strokeStyle = p.col; ctx.shadowColor = p.col; ctx.shadowBlur = 20; ctx.lineWidth = 5; ctx.fillStyle = p.col + "22";
@@ -2072,7 +2188,7 @@
             c.st = 1; open.push(c); sTick(600);
             if (open.length === 2) {
               if (open[0].id === open[1].id) { open.forEach(function (o) { o.st = 2; }); good(c.x + c.w / 2, c.y + c.h / 2, p.player, 0, open[0].s + "  =  " + open[1].s); teach(open[0].s + "  =  " + open[1].s, true, 1500); open = []; matched++; if (matched === 6) { ftext(W / 2, H / 2, "ZO'R! +20", TH.acc); S.score[p.player] += 20; setTimeout(nq, 900); } }
-              else { waitT = 1.1; S.streak = 0; tone(300, 200, 0.2, "triangle", 0.07); teach(open[0].s + "  ≠  " + open[1].s + " — eslab qoling, qayerda turganini!", "hint", 1500); }
+              else { waitT = 1.8; S.streak = 0; tone(300, 200, 0.2, "triangle", 0.07); teach(open[0].s + "  ≠  " + open[1].s + " — eslab qoling, qayerda turganini!", "hint", 1500); }
             }
           }
         });
@@ -2156,13 +2272,14 @@
       },
       draw: function () {
         var g = geo();
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.shadowColor = TH.acc; ctx.shadowBlur = 16; ctx.beginPath(); ctx.moveTo(g.x0, g.y); ctx.lineTo(g.x1, g.y); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = TH.acc + "1f"; ctx.fillRect(g.x0 - 10, g.y - 34, g.x1 - g.x0 + 20, 68);   // yorqin «yo'lak» — o'q yaqqol ko'rinsin
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; ctx.shadowColor = TH.acc; ctx.shadowBlur = 18; ctx.beginPath(); ctx.moveTo(g.x0, g.y); ctx.lineTo(g.x1, g.y); ctx.stroke(); ctx.shadowBlur = 0;
         ctx.beginPath(); ctx.moveTo(g.x1 + 18, g.y); ctx.lineTo(g.x1 + 2, g.y - 9); ctx.lineTo(g.x1 + 2, g.y + 9); ctx.fillStyle = "#fff"; ctx.fill();
         var steps = Math.round((L.max - L.min) / L.ticks);
         for (var i = 0; i <= steps; i++) {
           var v = L.min + i * L.ticks, x = xOf(v), major = Math.abs(v - Math.round(v)) < 1e-9;
-          ctx.strokeStyle = major ? "#fff" : "#ffffff88"; ctx.lineWidth = major ? 3 : 2; ctx.beginPath(); ctx.moveTo(x, g.y - (major ? 16 : 9)); ctx.lineTo(x, g.y + (major ? 16 : 9)); ctx.stroke();
-          if (major && (steps <= 12 || W >= 700 || Math.round(v) % 2 === 0)) { ctx.fillStyle = "#fff"; ctx.font = "700 " + (U * 2.6 + 8) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(mstr(Math.round(v * 100) / 100), x, g.y + 22); }
+          ctx.strokeStyle = major ? "#fff" : "#ffffff88"; ctx.lineWidth = major ? 4 : 2; ctx.beginPath(); ctx.moveTo(x, g.y - (major ? 22 : 12)); ctx.lineTo(x, g.y + (major ? 22 : 12)); ctx.stroke();
+          if (major && (steps <= 12 || W >= 700 || Math.round(v) % 2 === 0)) { ctx.fillStyle = "#fff"; ctx.font = "800 " + (U * 3.2 + 10) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(mstr(Math.round(v * 100) / 100), x, g.y + 28); }
         }
         // kichik bo'linmalar (o'nliklar)
         if (L.ticks === 1) for (var j = 0; j <= (L.max - L.min) * 10; j++) { if (j % 10 === 0) continue; var xx = xOf(L.min + j / 10); ctx.strokeStyle = "#ffffff33"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xx, g.y - 5); ctx.lineTo(xx, g.y + 5); ctx.stroke(); }
@@ -2177,6 +2294,22 @@
   };
 
   // ---------- Burchak ----------
+  // Transportir (0°–180°): har 10° da belgi, har 30° da raqam — burchak o'yinlarida bo'sh ekran o'rniga
+  function protractor(cx, cy, R, a) {
+    ctx.save(); ctx.globalAlpha = a;
+    var gr = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R); gr.addColorStop(0, TH.acc + "10"); gr.addColorStop(1, TH.acc + "30");
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.arc(cx, cy, R, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = TH.acc; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.55, Math.PI, 0); ctx.strokeStyle = TH.acc + "88"; ctx.lineWidth = 2; ctx.stroke();
+    for (var d = 0; d <= 180; d += 5) {
+      var t = d * Math.PI / 180, k = d % 30 === 0 ? 0.86 : d % 10 === 0 ? 0.91 : 0.95, x1 = cx + Math.cos(t) * R, y1 = cy - Math.sin(t) * R;
+      ctx.strokeStyle = d % 10 === 0 ? "#ffffffcc" : "#ffffff66"; ctx.lineWidth = d % 30 === 0 ? 3 : 1.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(cx + Math.cos(t) * R * k, cy - Math.sin(t) * R * k); ctx.stroke();
+      if (d % 30 === 0) { ctx.fillStyle = "#fff"; ctx.font = "800 " + Math.max(12, R * 0.07) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(d + "°", cx + Math.cos(t) * R * 0.76, cy - Math.sin(t) * R * 0.76); }
+    }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
+    ctx.restore();
+  }
   M.burchak = function () {
     var A = ANGLES[G.k], tg = null, holdT = 0, cur = null;
     var hintT = 0, offT = 0, inTol = false, lastSec = 0;
@@ -2231,8 +2364,14 @@
         needTxt = cur == null ? "" : inTol ? "✔ Ushlab turing: " + Math.max(1, Math.ceil(HOLD_A - holdT)) + " s" : (((tg.a - cur + 180) % 180) < 90 ? "⤴ yana +" : "⤵ yana −") + Math.round(diff) + "°";
       },
       draw: function () {
-        var l = line(); if (!l) { ctx.fillStyle = "#cfd8ef"; ctx.font = "600 16px " + FONT; ctx.textAlign = "center"; ctx.fillText(mouseMode ? "Ekranni bosib burchak yasang" : "Qo'lni (yoki ikkala qo'lni) kameraga ko'rsating · ekranga bosish, raqam yozish yoki 🎤 aytish ham mumkin", W / 2, H * 0.5); return; }
+        var l = line(), z = safeZone(), Rp = Math.min(W * 0.36, (z.b - z.t) * 0.62);
+        if (!l) {
+          protractor(W / 2, z.b - 30, Rp, 0.9);
+          ctx.fillStyle = "#e6ecff"; ctx.font = "700 " + (U * 1.6 + 13) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+          ctx.fillText(mouseMode ? "👆 Transportir markazidan sudrab burchak yasang" : "✋ Qo'lni kameraga ko'rsating · ekranga bosish yoki raqam yozish ham mumkin", W / 2, z.b - Rp - 50); return;
+        }
         var c = l.a, ang = cur * Math.PI / 180, R0 = Math.max(60, Math.min(W, H) * 0.16);
+        protractor(c.x, c.y, R0 * 1.9, 0.35);
         var dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
         ctx.strokeStyle = "#ffffff55"; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(c.x - R0 * 1.6, c.y); ctx.lineTo(c.x + R0 * 1.8, c.y); ctx.stroke(); ctx.setLineDash([]);
         var ok = inTol;
@@ -2873,7 +3012,7 @@
     buildPointers(dt);
     if (S.run && mech) {
       if (S.pause > 0) { S.pause -= rdt; }
-      else { if (S.freeze > 0) S.freeze -= rdt; else S.left -= rdt; if (S.left <= 0) { S.left = 0; endGame(); } else mech.update(dt * spd()); }
+      else { if (S.freeze > 0) S.freeze -= rdt; else S.left -= rdt; if (!S.v10 && S.left <= 10 && S.left > 0 && CFG.time > 20) { S.v10 = 1; kuvi("vaqt", { muhim: true }); } if (S.left <= 0) { S.left = 0; endGame(); } else mech.update(dt * spd()); }
     }
     if (mech && (S.run || S.cd > 0)) mech.draw(dt);
     drawHands(); drawPointers(); drawParts(dt);
@@ -2907,7 +3046,7 @@
   function showStart(err) {
     ov.style.display = "flex";
     ov.innerHTML = '<div class="kv-card">' +
-      '<span class="kv-tag">Virtual · ' + G.id + '/' + GAMES.length + '</span><span class="kv-tag">' + MK.e + " " + MK.n + '</span><span class="kv-tag">' + G.topic + "</span>" +
+      '<span class="kv-tag">Virtual · #' + G.id + ' · ' + (fz(G) ? SANOQ.fizika + " ta fizika" : SANOQ.mat + " ta matematik") + ' o\'yin</span><span class="kv-tag">' + MK.e + " " + MK.n + '</span><span class="kv-tag">' + G.topic + "</span>" +
       "<h1>" + G.t + "</h1>" +
       (function () { var bst = PR.load().st[G.id] || 0; return '<div class="kv-st" style="font-size:22px;letter-spacing:3px" title="Eng yaxshi natija">' + starsHTML(bst) + "</div>"; })() +
       skStartHTML(G) +
@@ -2950,6 +3089,8 @@
     musicStart();
     mech = M[G.m](); mech.start(); subEl.innerHTML = G.m === "grafik" ? "" : MK.how;
     setTimeout(syncAnsBar, 3300);
+    S.v10 = 0; S.kdn = 0; try { if (window.KuviDalda) KuviDalda.tayyorla(); } catch (e) {}
+    setTimeout(function () { if (S.run || S.cd > 0) kuvi("start"); }, 3400);
     setTimeout(function () { subEl.textContent = ""; }, 9000);
     beep(440, 0.1); setTimeout(function () { beep(440, 0.1); }, 1000); setTimeout(function () { beep(440, 0.1); }, 2000); setTimeout(function () { beep(880, 0.3); }, 3000);
   }
@@ -2967,31 +3108,44 @@
     koord: ["🤲", "Qo'l-ko'z muvofiqligi", "#a3e635", "Ko'z ko'rganini qo'l aniq bajarishi"],
     reaksiya: ["🎯", "Reaksiya tezligi", "#f87171", "Paydo bo'lgan narsaga darhol javob berish"],
     qaror: ["🚦", "Qaror qabul qilish", "#fbbf24", "Xavf va foydani bir zumda tortib ko'rish"],
-    fizika: ["🔬", "Fizik tafakkur", "#818cf8", "Tabiat qonunlarini formulalar orqali tushunish"]
+    fizika: ["🔬", "Fizik tafakkur", "#818cf8", "Tabiat qonunlarini formulalar orqali tushunish"],
+    masala: ["📖", "Matnli masala", "#e879f9", "Shartni o'qib, uni tenglama yoki formulaga aylantirish"]
   };
+  // radar o'qlari uchun qisqa nomlar (faqat emoji tushunarsiz edi — 4 ta AI tavsiyasi)
+  var SK_QISQA = { hisob: "Hisob", tezlik: "Tezlik", diqqat: "Diqqat", xotira: "Xotira", mantiq: "Mantiq", algebra: "Algebra", sonsez: "Son sezgi", fazo: "Fazo", koord: "Qo'l-ko'z", reaksiya: "Reaksiya", qaror: "Qaror", fizika: "Fizika", masala: "Masala" };
+  // harakatga bog'liq (motor) qobiliyatlar — kamerasiz o'ynalganda kamroq XP oladi
+  var SK_MOTOR = { koord: 1, reaksiya: 1 };
   var SK_LINK = { xotira: ["xotira.html", "Xotira akademiyasi: mnemonika va trenajyorlar"], hisob: ["mental-arifmetika.html", "Mental arifmetika: abakus va flesh-anzan"], fazo: ["rubik-formulalar.html", "Rubik formulalari: fazoviy tasavvur"], tezlik: ["mental-arifmetika.html", "Mental arifmetika: tezkor hisob"] };
   var SK_MECH = {
     pufak: { koord: 2, reaksiya: 1, tezlik: 2 }, yomgir: { reaksiya: 3, tezlik: 2, diqqat: 1 }, orbita: { diqqat: 2, koord: 2, reaksiya: 1 },
-    nishon: { koord: 3, diqqat: 2, tezlik: 1 }, pianino: { diqqat: 2, koord: 1, tezlik: 1 }, barmoq: { koord: 3, tezlik: 1 },
-    kesish: { reaksiya: 3, diqqat: 2, qaror: 2 }, tutish: { koord: 3, qaror: 2, reaksiya: 2 }, savat: { mantiq: 2, koord: 2, qaror: 1 },
+    nishon: { koord: 2, diqqat: 2, tezlik: 1 }, pianino: { diqqat: 2, koord: 1, tezlik: 1 }, barmoq: { koord: 3, tezlik: 1 },
+    kesish: { reaksiya: 3, diqqat: 2, qaror: 2 }, tutish: { koord: 3, qaror: 2, reaksiya: 2 }, savat: { mantiq: 2, koord: 2, qaror: 2 },
     tutash: { diqqat: 3, mantiq: 1, koord: 1 }, xotira: { xotira: 3, diqqat: 2 }, tartib: { mantiq: 2, tezlik: 1, diqqat: 1 },
-    sonoq: { koord: 2, diqqat: 1 }, poyga: { qaror: 3, reaksiya: 2, tezlik: 2, koord: 1, fizika: 1 }, grafik: { fazo: 3, koord: 2 }, burchak: { fazo: 2, koord: 2 }
+    sonoq: { sonsez: 1, koord: 2, diqqat: 2 }, poyga: { qaror: 3, reaksiya: 2, tezlik: 2, koord: 1 }, grafik: { fazo: 3, koord: 2 }, burchak: { fazo: 2, koord: 2 },
+    yugurish: { reaksiya: 2, qaror: 2, diqqat: 2, koord: 1 }
+  };
+  // mavzu ulushi — har mavzu kaliti aniq qobiliyatlarga bog'langan (mavzu mexanikadan ustun turadi)
+  var SK_TOPIC = {
+    qoshish: { hisob: 3 }, ayirish: { hisob: 3 }, kopaytirish: { hisob: 3 }, bolish: { hisob: 3 }, aralash: { hisob: 3, diqqat: 1 }, kichik: { hisob: 3 }, barmoqKop: { hisob: 3 }, poyga: { hisob: 3 },
+    butun: { sonsez: 3, hisob: 1 }, kvadrat: { hisob: 3, mantiq: 1 },
+    tenglama: { algebra: 3, mantiq: 2 }, kvTenglama: { algebra: 3, mantiq: 2 }, sistema: { algebra: 3, mantiq: 2 }, proporsiya: { algebra: 3, sonsez: 1 },
+    qisqaKop: { algebra: 3, mantiq: 1 }, progressiya: { algebra: 3, mantiq: 2 }, ketma: { algebra: 2, mantiq: 3 }, logarifm: { algebra: 3, mantiq: 1 }, daraja: { algebra: 3, hisob: 1 }, standart: { algebra: 3, sonsez: 1 },
+    chiziqli: { algebra: 3, fazo: 1 },
+    tub: { mantiq: 3, hisob: 2 }, tubMurakkab: { mantiq: 3, hisob: 2 }, karrali: { mantiq: 3, hisob: 2 }, karra3: { mantiq: 3, hisob: 2 }, karra5: { mantiq: 3, hisob: 1 }, ekub: { mantiq: 3, hisob: 2 }, ekuk: { mantiq: 3, hisob: 2 },
+    juftToq: { mantiq: 3, sonsez: 1 }, kvadratSon: { mantiq: 3, hisob: 2 }, ildiz: { sonsez: 2, hisob: 2, mantiq: 1 }, ildizKichik: { hisob: 2, mantiq: 2 },
+    kasr: { sonsez: 3, hisob: 1 }, onli: { sonsez: 3, hisob: 1 }, foiz: { sonsez: 3, hisob: 1 }, kasrFoiz: { sonsez: 3, hisob: 1 }, yarim: { sonsez: 3, mantiq: 1 }, yaxlitlash: { sonsez: 3, hisob: 1 }, modul: { sonsez: 3, hisob: 1 }, manfiy: { sonsez: 3, hisob: 1 }, rim: { sonsez: 3, xotira: 1 },
+    yuza: { fazo: 3, algebra: 2 }, burchak: { fazo: 3, algebra: 1 }, trig: { fazo: 3, algebra: 2 }, grafik: { fazo: 3, algebra: 2 },
+    birlik: { fizika: 2, mantiq: 2, sonsez: 1 },
+    harakat: { masala: 3, fizika: 3, algebra: 1 }, uchrashuv: { masala: 3, fizika: 2, algebra: 2 }, daryo: { masala: 3, fizika: 3, algebra: 1 }, tezlanish: { fizika: 3, masala: 2, algebra: 2 }
   };
   function skTopic(g) {
-    var k = g.k;
-    if (g.fan === "fizika") return { fizika: 3, hisob: 1 };
-    if (/^(qoshish|ayirish|kopaytirish|bolish|kichik|aralash|barmoqKop|butun)$/.test(k)) return { hisob: 3 };
-    if (/^(tenglama|kvTenglama|proporsiya|qisqaKop|progressiya|ketma|logarifm|daraja|standart)$/.test(k)) return { algebra: 3, mantiq: 1 };
-    if (/^(tub|tubMurakkab|karrali|karra3|karra5|ekub|ekuk|juftToq|kvadratSon|ildiz|ildizKichik)$/.test(k)) return { hisob: 2, mantiq: 2 };
-    if (/^(kasr|onli|foiz|kasrFoiz|yarim|yaxlitlash|modul|manfiy|rim)$/.test(k)) return { sonsez: 3, hisob: 1 };
-    if (/^(yuza|burchak|trig|grafik)$/.test(k)) return { fazo: 3, algebra: 1 };
-    if (k === "poyga") return { hisob: 2 };
-    return { hisob: 2, mantiq: 1 };
+    if (g.fan === "fizika") return { fizika: 3, algebra: 1 };
+    return SK_TOPIC[g.k] || { hisob: 2, mantiq: 1 };
   }
   function gameSkills(g) {
     var w = {}, a = SK_MECH[g.m] || { diqqat: 1 }, b = skTopic(g), id;
     for (id in a) w[id] = (w[id] || 0) + a[id]; for (id in b) w[id] = (w[id] || 0) + b[id];
-    return Object.keys(w).filter(function (x) { return SK[x]; }).map(function (x) { return { id: x, w: Math.min(3, w[x]) }; }).sort(function (x, y) { return y.w - x.w; }).slice(0, 5);
+    return Object.keys(w).filter(function (x) { return SK[x]; }).map(function (x) { return { id: x, w: Math.min(3, w[x]), t: b[x] || 0 }; }).sort(function (x, y) { return y.w - x.w || y.t - x.t; }).slice(0, 5).map(function (x) { return { id: x.id, w: x.w }; });
   }
   var LS_SK = "kav.skills";
   function skLoad() { try { return JSON.parse(localStorage.getItem(LS_SK) || "{}") || {}; } catch (e) { return {}; } }
@@ -3004,12 +3158,14 @@
       ".kv-skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}" +
       ".kv-skt{position:relative;display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:14px;background:#0a1022cc;border:1px solid var(--c);box-shadow:0 0 0 1px #0000,inset 0 0 18px -10px var(--c);overflow:hidden}" +
       ".kv-ske{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 30% 30%,var(--c),#0000 75%),#ffffff10}" +
-      ".kv-skn{min-width:0;flex:1}.kv-skn b{display:block;color:#fff;font-size:13px;font-weight:900;line-height:1.15}.kv-skn em{display:block;font-style:normal;color:#9fb0d6;font-size:11px;margin-top:2px}" +
+      ".kv-skn{min-width:0;flex:1;padding-right:40px}.kv-skn b{display:block;color:#fff;font-size:13px;font-weight:900;line-height:1.15}.kv-skn em{display:block;font-style:normal;color:#9fb0d6;font-size:11px;margin-top:2px}" +
       ".kv-skw{color:var(--c);font-size:11px;letter-spacing:2px;margin-top:3px}.kv-skw i{color:#ffffff30;font-style:normal}" +
       ".kv-skb{height:6px;border-radius:4px;background:#ffffff18;margin-top:5px;overflow:hidden}.kv-skb s{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--c),#fff);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}" +
       ".kv-skx{position:absolute;top:6px;right:8px;font-size:12px;font-weight:900;color:var(--c)}.kv-sku{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;background:var(--c);color:#111;font-size:10px;font-weight:900;animation:kvskp 1s ease-in-out infinite alternate}" +
       "@keyframes kvskp{from{transform:scale(1)}to{transform:scale(1.12)}}" +
-      ".kv-skr{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;justify-content:center}.kv-skr svg{flex:0 0 auto}.kv-skr p{flex:1;min-width:180px;margin:0;font-size:13px;color:#cfd8ef}";
+      ".kv-skr{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;justify-content:center}.kv-skr svg{flex:0 0 auto;max-width:100%;height:auto}.kv-skr p{flex:1;min-width:180px;margin:0;font-size:13px;color:#cfd8ef}" +
+      ".kv-skh{margin-top:8px;font-size:12px;color:#b9c6e6;background:#ffffff0a;border-radius:10px;padding:6px 9px}.kv-skota{margin:10px 0 0;font-size:11.5px;color:#9fb0d6;line-height:1.4}" +
+      ".kv-skn2{display:inline-block;margin-top:5px;padding:5px 10px;border-radius:10px;background:#ffffff14;border:1px solid #ffffff2a;color:#fff;font-weight:800;text-decoration:none}";
     document.head.appendChild(st);
   }
   function skTile(sk, w, xp, gain, oldXp) {
@@ -3025,37 +3181,70 @@
   function skStartHTML(g) {
     skCss(); var P = skLoad(), list = gameSkills(g);
     return '<div class="kv-sk"><h3>🧬 Bu o\'yin nimalarni rivojlantiradi<small>●●● — eng kuchli ta\'sir</small></h3><div class="kv-skg">' +
-      list.map(function (x) { return skTile(x.id, x.w, P[x.id] || 0); }).join("") + "</div></div>";
+      list.map(function (x) { return skTile(x.id, x.w, P[x.id] || 0); }).join("") + '</div><p class="kv-skota">XP: to\'g\'ri javob +3, xato −2. 📷 Kamera bilan o\'ynasangiz qo\'l-ko\'z va reaksiya tezroq o\'sadi.</p></div>';
   }
+  var LS_SKLOG = "kav.skills.log";
   function skAward(stars) {
     var nAns = S.ok + S.bad; if (!nAns) return null;
-    var base = S.ok * 3 + stars * 8 + (S.maxLv || 1) * 3 + Math.min(20, S.best || 0), P = skLoad(), out = [];
-    gameSkills(G).forEach(function (x) { var old = P[x.id] || 0, gain = Math.max(1, Math.round(base * x.w / 3)); P[x.id] = old + gain; out.push({ id: x.id, w: x.w, gain: gain, old: old, xp: P[x.id] }); });
+    var acc = S.ok / nAns, base0 = S.ok * 3 + stars * 8 + (S.maxLv || 1) * 3 + Math.min(20, S.best || 0);
+    // xato javoblar XP ni kamaytiradi, aniqlik 50% dan past bo'lsa XP yarmi beriladi (tasodifan bosishga qarshi)
+    var jarima = S.bad * 2, base = Math.max(0, base0 - jarima), yarim = acc < 0.5;
+    if (yarim) base = Math.round(base / 2);
+    var P = skLoad(), out = [], cam = !!S.cam;
+    gameSkills(G).forEach(function (x) {
+      var k = SK_MOTOR[x.id] ? (cam ? 1.15 : 0.5) : 1, old = P[x.id] || 0;
+      var gain = S.ok > 0 ? Math.max(1, Math.round(base * x.w / 3 * k)) : 0;
+      P[x.id] = old + gain; out.push({ id: x.id, w: x.w, gain: gain, old: old, xp: P[x.id], k: k });
+    });
     try { localStorage.setItem(LS_SK, JSON.stringify(P)); } catch (e) {}
+    try {
+      var lg = JSON.parse(localStorage.getItem(LS_SKLOG) || "[]") || [], rec = { t: Date.now(), g: G.id, a: Math.round(acc * 100), x: {} };
+      out.forEach(function (o) { rec.x[o.id] = o.gain; }); lg.push(rec); localStorage.setItem(LS_SKLOG, JSON.stringify(lg.slice(-120)));
+    } catch (e) {}
+    out.info = { base0: base0, jarima: jarima, yarim: yarim, acc: acc, cam: cam };
     try { window.KA_SERT_SKILLS = { topic: "Virtual: " + G.t, txt: out.slice(0, 4).map(function (x) { return SK[x.id][1] + " (+" + x.gain + " XP)"; }).join(", ") }; } catch (e) {}
     return out;
   }
   function skRadar(P) {
-    var ids = Object.keys(SK), n = ids.length, R0 = 78, cx = 100, cy = 100, mx = 1, pts = [], grid = "", ax = "", lab = "";
+    var ids = Object.keys(SK), n = ids.length, R0 = 90, cx = 175, cy = 128, mx = 1, pts = [], grid = "", ax = "", lab = "";
     ids.forEach(function (id) { mx = Math.max(mx, skLv(P[id] || 0).l); });
     for (var r = 1; r <= 4; r++) { var gp = []; for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; gp.push((cx + Math.cos(a) * R0 * r / 4).toFixed(1) + "," + (cy + Math.sin(a) * R0 * r / 4).toFixed(1)); } grid += '<polygon points="' + gp.join(" ") + '" fill="none" stroke="#ffffff22"/>'; }
     ids.forEach(function (id, i) {
       var a = -Math.PI / 2 + i * 2 * Math.PI / n, L = skLv(P[id] || 0), v = P[id] ? (L.l - 1 + L.p) / Math.max(2, mx) : 0, rr = 6 + v * (R0 - 6);
-      pts.push((cx + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr).toFixed(1));
-      ax += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a) * R0).toFixed(1) + '" y2="' + (cy + Math.sin(a) * R0).toFixed(1) + '" stroke="#ffffff18"/>';
-      lab += '<text x="' + (cx + Math.cos(a) * (R0 + 13)).toFixed(1) + '" y="' + (cy + Math.sin(a) * (R0 + 13) + 4).toFixed(1) + '" text-anchor="middle" font-size="12">' + SK[id][0] + "</text>";
+      var c = Math.cos(a), sn = Math.sin(a), lx = cx + c * (R0 + 10), ly = cy + sn * (R0 + 10) + 4 + (sn > 0.6 ? 7 : 0), anc = Math.abs(c) < 0.12 ? "middle" : c > 0 ? "start" : "end";
+      pts.push((cx + c * rr).toFixed(1) + "," + (cy + sn * rr).toFixed(1));
+      ax += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + c * R0).toFixed(1) + '" y2="' + (cy + sn * R0).toFixed(1) + '" stroke="#ffffff18"/>';
+      lab += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anc + '" font-size="10.5" font-weight="700" fill="' + (P[id] ? "#e6ecff" : "#7b88a8") + '">' + SK[id][0] + " " + SK_QISQA[id] + (P[id] ? " " + L.l : "") + "</text>";
     });
-    return '<svg width="210" height="210" viewBox="-5 -5 210 210" role="img" aria-label="Qobiliyatlar xaritasi"><defs><linearGradient id="kvskg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>' + grid + ax +
+    return '<svg width="350" height="262" viewBox="0 0 350 262" role="img" aria-label="Qobiliyatlar xaritasi"><defs><linearGradient id="kvskg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>' + grid + ax +
       '<polygon points="' + pts.join(" ") + '" fill="url(#kvskg)" fill-opacity=".45" stroke="#ffd23f" stroke-width="2"/>' + lab + "</svg>";
   }
+  // eng zaif qobiliyat uchun eng ko'p rivojlantiradigan o'yinni topish
+  function skNext(P, cur) {
+    var ids = Object.keys(SK).sort(function (a, b) { return (P[a] || 0) - (P[b] || 0); }), zaif = ids[0];
+    if (!G.fan || G.fan !== "fizika") ids = ids.filter(function (id) { return id !== "fizika"; }), zaif = ids[0];
+    var best = null, bw = 0;
+    GAMES.forEach(function (g, i) { if (i + 1 === cur || (g.fan === "fizika") !== (G.fan === "fizika")) return; gameSkills(g).forEach(function (x) { if (x.id === zaif && x.w > bw) { bw = x.w; best = i + 1; } }); });
+    return best ? { id: zaif, g: best } : null;
+  }
+  function skWeek() {
+    try { var lg = JSON.parse(localStorage.getItem(LS_SKLOG) || "[]") || [], d0 = Date.now() - 7 * 864e5, sum = 0, n = 0; lg.forEach(function (r) { if (r.t >= d0) { n++; for (var k in r.x) sum += r.x[k]; } }); return { n: n, xp: sum }; } catch (e) { return { n: 0, xp: 0 }; }
+  }
   function skResultHTML(out) {
-    if (!out) return ""; skCss(); var P = skLoad(), best = null;
+    if (!out) return ""; skCss(); var P = skLoad(), best = null, inf = out.info || {};
     Object.keys(SK).forEach(function (id) { if (P[id] && (!best || P[id] > P[best])) best = id; });
-    var sum = Object.keys(P).reduce(function (a, k) { return a + (SK[k] ? P[k] : 0); }, 0);
+    var sum = Object.keys(P).reduce(function (a, k) { return a + (SK[k] ? P[k] : 0); }, 0), nx = skNext(P, G.id), wk = skWeek();
+    var hisob = "Asos " + inf.base0 + " XP" + (inf.jarima ? " − xatolar " + inf.jarima : "") + (inf.yarim ? " · aniqlik 50% dan past — XP yarmi" : "") +
+      (inf.cam ? " · 📷 kamera bilan: qo'l-ko'z va reaksiyaga +15%" : " · 🖱 kamerasiz: qo'l-ko'z va reaksiyaga yarim XP");
     return '<div class="kv-sk"><h3>🧬 Qobiliyatlaringiz o\'sdi<small>jami ' + sum + ' XP</small></h3><div class="kv-skg">' +
-      out.map(function (x) { return skTile(x.id, x.w, x.xp, x.gain, x.old); }).join("") + '</div><div class="kv-skr">' + skRadar(P) +
-      "<p><b style=\"color:#fff\">Qobiliyatlar xaritangiz</b><br>Har bir o'yin boshqa qobiliyatni o'stiradi — turli o'yinlarni o'ynab xaritani to'ldiring." +
-      (best ? "<br><br>💪 Eng kuchli tomoningiz: <b style=\"color:" + SK[best][2] + '">' + SK[best][0] + " " + SK[best][1] + "</b> — " + skLv(P[best]).l + "-daraja" : "") + "</p></div></div>";
+      out.map(function (x) { return skTile(x.id, x.w, x.xp, x.gain, x.old); }).join("") + '</div>' +
+      '<div class="kv-skh">🧾 ' + hisob + "</div>" +
+      '<div class="kv-skr">' + skRadar(P) +
+      "<p><b style=\"color:#fff\">Qobiliyatlar xaritangiz</b><br>Har bir o'yin boshqa qobiliyatni mashq qildiradi — turli o'yinlarni o'ynab xaritani to'ldiring." +
+      (best ? "<br><br>💪 Eng kuchli tomoningiz: <b style=\"color:" + SK[best][2] + '">' + SK[best][0] + " " + SK[best][1] + "</b> — " + skLv(P[best]).l + "-daraja" : "") +
+      (nx ? '<br><br>🌱 Ko\'proq mashq kerak: <b style="color:' + SK[nx.id][2] + '">' + SK[nx.id][0] + " " + SK[nx.id][1] + '</b><br><a class="kv-skn2" href="virtual-' + nx.g + '.html">▶ ' + esc(GAMES[nx.g - 1].t) + "</a>" : "") +
+      (wk.n ? "<br><br>📅 Oxirgi 7 kunda: <b>" + wk.n + "</b> ta o'yin, <b>+" + wk.xp + "</b> XP" : "") + "</p></div>" +
+      '<p class="kv-skota">👨‍👩‍👧 Ota-onalar uchun: XP — farzandingiz shu yo\'nalishda qancha va qanchalik aniq mashq qilganini ko\'rsatadi (psixologik test emas). Natijalar shu qurilmada saqlanadi.</p></div>';
   }
   function skAnimate(root) { setTimeout(function () { Array.prototype.forEach.call((root || document).querySelectorAll(".kv-skb s[data-w]"), function (e) { e.style.width = e.getAttribute("data-w") + "%"; }); }, 350); }
   function endGame() {
@@ -3065,6 +3254,7 @@
     if (my > b) { rec = true; try { localStorage.setItem(LS_BEST, my); } catch (e) {} }
     // --- yulduzlar, kunlik topshiriqlar, nishonlar ---
     var nAns = S.ok + S.bad, acc = nAns ? S.ok / nAns : 0, stars = 0;
+    setTimeout(function () { kuvi(acc >= 0.8 && S.ok >= 5 ? "yakunA" : acc >= 0.5 ? "yakunB" : "yakunC", { muhim: true }); }, 900);
     if (G.m === "grafik") stars = S.ok >= 5 && acc >= 0.8 ? 3 : S.ok >= 3 ? 2 : S.ok >= 1 ? 1 : 0;
     else stars = acc >= 0.9 && S.ok >= 10 && S.maxLv >= 3 ? 3 : acc >= 0.75 && S.ok >= 6 ? 2 : acc >= 0.5 && S.ok >= 3 ? 1 : 0;
     var PD = PR.load(), prevSt = PD.st[G.id] || 0; if (stars > prevSt) PD.st[G.id] = stars;

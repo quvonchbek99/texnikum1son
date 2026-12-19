@@ -378,8 +378,9 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
   if (MV.REJIM === "mat") { document.getElementById("tSub").textContent = "Matematika mavzularidan bitta yoki bir nechtasini tanlang. Savollar har safar yangi chiqadi."; document.getElementById("tSearch").placeholder = "🔎 Mavzu qidirish: logarifm, kasr, foiz…"; }
   // 📗 test bazasi savollarida javob varianti yo'q — Arqon tortishda (variantli o'yin) ko'rsatilmaydi
   var TOPICS = MV.TOPICS.filter(function (t) { return !MV.isOpen(t[0]); }), GROUPS = MV.GROUPS;
-  function needGen(id) { return !(window.kaSavol && window.kaSavol.has(id)); }
-  function prepTopics(ids) { return MV.prep(ids); }
+  var TAYYOR = {}; // prep qilingan mavzular: generator bor bo'lsa ham qo'shimcha va DTS savol fayllari yuklanishi kerak
+  function needGen(id) { return !TAYYOR[id]; }
+  function prepTopics(ids) { return MV.prep(ids).then(function (r) { ids.forEach(function (id) { TAYYOR[id] = 1; }); return r; }); }
   // savol matni (+ avtotestda yo'l belgisi, o'qituvchi savolida rasm)
   function qHtml(q) { return (q && q.r ? MV.img(q.r) : "") + safe(q ? q.q : ""); }
   var COLORS = ["#7c9bff", "#ff8585", "#5ee6c7", "#ffd479", "#c18bff", "#ff9f6b", "#6fd3ff", "#ff7ac8", "#a6e36b", "#e3e8f5"];

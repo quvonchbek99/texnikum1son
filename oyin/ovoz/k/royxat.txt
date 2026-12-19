@@ -472,3 +472,34 @@ e1b7a38526.mp3	Xafa bo'lmang, o'yin hali davom etadi!
 6544c80d1c.mp3	Mana bu kutilmagan burilish!
 da0dc972f.mp3	Hisob o'zgardi!
 c6195fc712.mp3	Hisoblar almashdi!
+7791283011.mp3	Omad, chempionim!
+bf99391814.mp3	Men senga ishonaman!
+eb3a3cef24.mp3	Diqqat bilan o'yna, men yoningdaman!
+9b1aad093c.mp3	Har bir xato seni to'g'ri javobga bir qadam yaqinlashtiradi.
+38b67c8421.mp3	Bir xato — hali mag'lubiyat emas.
+4790367824.mp3	Kayfiyatni tushirma, sen uddalaysan!
+6bd2810121.mp3	Hammasi joyida, keyingisi seniki!
+ad138a3828.mp3	Chuqur nafas ol, keyin qaytadan hisobla.
+92665a8d34.mp3	Xatoni ko'rib olding — endi u seni boshqa aldamaydi.
+273546824.mp3	Sabr qilsang, g'o'radan halvo bitar.
+b29bf9772d.mp3	Yiqilgan kurashga to'ymas — yana urinib ko'r!
+ae6e3ca62c.mp3	Bilim — oltindan qimmat, sen uni yig'yapsan.
+2792daa82f.mp3	Yetti o'lchab, bir kes — shoshilmasdan hisobla.
+c1dda51f30.mp3	Ustoz otangdek ulug', xato esa eng yaxshi ustoz.
+910846b42b.mp3	Avval birliklarni qo'sh, keyin o'nliklarni.
+6c0ae8801a.mp3	O'nlikdan o'tishni unutma!
+ac79d9a3b.mp3	Birliklar o'ndan oshsa, bitta o'nlik keyingi xonaga o'tadi.
+4ff335d01b.mp3	Vaqt muzladi, nafas rostla!
+fe48e2ff25.mp3	Daraja oshdi, endi qiyinroq misollar!
+4c8781b822.mp3	Bir pog'ona yuqoriga ko'tarilding!
+4b1fa50834.mp3	Biroz osonrog'idan davom etamiz, kuch yig'ib olamiz.
+d4d6c5e826.mp3	Bir qadam orqaga — ikki qadam oldinga!
+e100ea81f.mp3	Boss raund keldi, diqqat bilan!
+8bb125881d.mp3	Bu savol qiyinroq, shoshilma!
+412484f21c.mp3	Bossni yengding, qahramonim!
+24a030cf23.mp3	Bossni yengding, o'n soniya sovg'a!
+7799122b1b.mp3	Oxirgi o'n soniya, shoshil!
+6e4c1a8f37.mp3	Yaxshi natija, yana bir marta o'ynasang, rekord seniki!
+15da222e36.mp3	Bugun mashq kuni edi, ertaga natija yaxshiroq bo'ladi.
+c0c04fda36.mp3	Xatolar ro'yxatini ko'rib chiq, ular eng yaxshi ustoz.
+b970c3e136.mp3	Qayta o'ynab ko'r, bu safar albatta yaxshiroq chiqadi!

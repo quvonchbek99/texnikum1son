@@ -21,7 +21,12 @@
   var oy = new Date(Date.now() + 5 * 3600e3).getUTCMonth() + 1;
   var m = /[?&](?:oy=|sana=\d{4}-)(\d{1,2})/.exec(location.search);
   if (m && +m[1] >= 1 && +m[1] <= 12) oy = +m[1];
-  if (!(oy === 12 || oy <= 2)) return;
+  // Foydalanuvchi bezak tanlovi (ka-fasl.js: kaFasl.fasl / kaFasl.ochiq; u hali yuklanmagan bo'lsa — ka.bezak)
+  var KF = window.kaFasl && window.kaFasl.rejim ? window.kaFasl : null, rj = "oy";
+  if (!KF) try { var bo = JSON.parse(localStorage.getItem("ka.bezak") || "null"); if (bo && bo.u && bo.u === localStorage.getItem("ka.joriy.v1")) rj = bo.v; } catch (e) {}
+  if (KF) { if (!KF.ochiq || KF.fasl !== "qish") return; }
+  else if (rj === "off" || rj === "bahor" || rj === "yoz" || rj === "kuz") return;
+  else if (rj !== "qish" && !(oy === 12 || oy <= 2)) return;
   if (window.top !== window.self) return; // ichki oynalarda (iframe) bezak kerak emas
   window.kaQish = { yoniq: false, tur: null };
 

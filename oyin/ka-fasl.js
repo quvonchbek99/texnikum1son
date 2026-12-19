@@ -57,14 +57,57 @@
     if (m2) { oy = +m2[1]; kun = +m2[2]; } else if (m1) { oy = +m1[1]; kun = 15; }
   } catch (e) {}
   if (!(oy >= 1 && oy <= 12)) oy = t.getUTCMonth() + 1;
-  var O = OY[oy - 1], FASL = O[0], key = (oy < 10 ? "0" : "") + oy + "-" + (kun < 10 ? "0" : "") + kun, B = BAYRAM[key] || null;
+  var key = (oy < 10 ? "0" : "") + oy + "-" + (kun < 10 ? "0" : "") + kun;
+
+  // --- Foydalanuvchi tanlovi (faqat akkauntga kirganlar uchun; mehmonlarda — oy bo'yicha) ---
+  //  oy — oyga mos (standart) · havo — Toshkentdagi hozirgi havo harorati va ob-havoga mos ·
+  //  qish / bahor / yoz / kuz — doim shu fasl · off — bezaksiz.  Saqlanadi: ka.bezak = {u: akkount id, v: rejim}
+  var BK = "ka.bezak", HK = "ka.havo", REJIMLAR = ["oy", "havo", "qish", "bahor", "yoz", "kuz", "off"];
+  var VAKIL = { qish: 1, bahor: 4, yoz: 7, kuz: 10 }; // shu fasl tanlansa-yu, hozir boshqa fasl bo'lsa — o'sha faslning ranglari
+  function joriyUid() { try { return localStorage.getItem("ka.joriy.v1") || ""; } catch (e) { return window.__kaCur || ""; } }
+  function rejimOl() {
+    try {
+      var tq = /[?&]bezak=(\w+)/.exec(location.search); if (tq && REJIMLAR.indexOf(tq[1]) >= 0) return tq[1]; // sinov: ?bezak=havo
+      if (/[?&](oy|sana)=/.test(location.search)) return "oy";
+      var o = JSON.parse(localStorage.getItem(BK) || "null"), u = joriyUid();
+      if (o && u && o.u === u && REJIMLAR.indexOf(o.v) >= 0) return o.v;
+    } catch (e) {}
+    return "oy";
+  }
+  function havoOl() { try { var h = JSON.parse(localStorage.getItem(HK) || "null"); if (h && typeof h.t === "number" && Date.now() - h.ts < 6 * 3600e3) return h; } catch (e) {} return null; }
+  function havoFasl(h) {
+    var k = h.k | 0;
+    if ((k >= 71 && k <= 77) || k === 85 || k === 86 || h.t <= 5) return "qish";
+    if (h.t >= 26) return "yoz";
+    return oy <= 6 ? "bahor" : "kuz";
+  }
+  function havoBelgi(k) {
+    k = k | 0;
+    if (k >= 95) return "⛈"; if ((k >= 71 && k <= 77) || k === 85 || k === 86) return "🌨";
+    if ((k >= 51 && k <= 67) || (k >= 80 && k <= 82)) return "🌧"; if (k === 45 || k === 48) return "🌫";
+    if (k === 3) return "☁️"; if (k === 2) return "⛅"; return "☀️";
+  }
+  var REJIM = rejimOl(), HAVO = null, O, FASL, B, ZARRA, OCHIQ;
+  function hisobla() {
+    REJIM = rejimOl(); HAVO = REJIM === "havo" ? havoOl() : null; OCHIQ = REJIM !== "off";
+    FASL = REJIM === "havo" ? (HAVO ? havoFasl(HAVO) : OY[oy - 1][0]) : (VAKIL[REJIM] ? REJIM : OY[oy - 1][0]);
+    var po = OY[oy - 1][0] === FASL ? oy : VAKIL[FASL];
+    O = OY[po - 1]; B = po === oy ? (BAYRAM[key] || null) : null; ZARRA = O[5];
+    if (HAVO) { var k = HAVO.k | 0; if ((k >= 51 && k <= 67) || (k >= 80 && k <= 82) || k >= 95) ZARRA = "💧"; else if ((k >= 71 && k <= 77) || k === 85 || k === 86) ZARRA = "❄"; }
+  }
+  hisobla();
 
   // --- Ranglar va uslub darhol (sahifa chizilishidan oldin) ---
   var root = document.documentElement;
-  root.setAttribute("data-fasl", FASL); root.setAttribute("data-oy", String(oy));
-  if (B) root.setAttribute("data-bayram", key);
-  root.style.setProperty("--fasl-a", O[1]); root.style.setProperty("--fasl-b", O[2]); root.style.setProperty("--fasl-c", O[3]);
-  root.style.setProperty("--fasl-e", JSON.stringify(B ? B[0] : O[4]));
+  function rangQoy() {
+    if (!OCHIQ) { root.removeAttribute("data-fasl"); root.removeAttribute("data-bayram"); root.setAttribute("data-bezak", "off"); return; }
+    root.setAttribute("data-bezak", REJIM);
+    root.setAttribute("data-fasl", FASL); root.setAttribute("data-oy", String(oy));
+    if (B) root.setAttribute("data-bayram", key); else root.removeAttribute("data-bayram");
+    root.style.setProperty("--fasl-a", O[1]); root.style.setProperty("--fasl-b", O[2]); root.style.setProperty("--fasl-c", O[3]);
+    root.style.setProperty("--fasl-e", JSON.stringify(B ? B[0] : HAVO ? havoBelgi(HAVO.k) : O[4]));
+  }
+  rangQoy();
 
   var css = [
     // bosh menyu
@@ -111,6 +154,10 @@
   function matn() {
     var l = til(), N = NOM[l], oyN = N.oy[oy - 1], faslN = N.f[FASL];
     if (B) { var bi = l === "uz" ? 1 : l === "en" ? 3 : 2; return { i: B[0], b: B[bi], title: B[bi] + " · " + oyN }; }
+    if (HAVO) {
+      var tc = Math.round(HAVO.t), ts = (tc > 0 ? "+" : tc < 0 ? "−" : "") + Math.abs(tc) + "°";
+      return { i: havoBelgi(HAVO.k), b: oyN + " · " + ts, title: (l === "uz" ? "Toshkentda hozir " : "") + ts + "C · " + faslN + " · " + oyN };
+    }
     return { i: O[4], b: oyN, title: faslN + " · " + oyN };
   }
   function chip() {
@@ -128,10 +175,10 @@
       if (navigator.connection && navigator.connection.saveData) return;
     } catch (e) {}
     var box = document.createElement("div"); box.className = "fasl-zarra"; box.setAttribute("aria-hidden", "true");
-    var an = FASL === "yoz" ? "fasl-uch" : FASL === "bahor" ? "fasl-chayqal" : "fasl-tush", n = innerWidth < 600 ? 7 : 12, h = "";
+    var an = ZARRA === "💧" ? "fasl-tush" : FASL === "yoz" ? "fasl-uch" : FASL === "bahor" ? "fasl-chayqal" : "fasl-tush", n = innerWidth < 600 ? 7 : 12, h = "";
     for (var i = 0; i < n; i++) {
       var d = 7 + Math.random() * 7, x = (i + Math.random()) / n * 100, dx = (Math.random() * 60 - 30).toFixed(0), r = (FASL === "qish" ? 120 : 300) * (Math.random() > .5 ? 1 : -1);
-      h += "<span style=\"--x:" + x.toFixed(1) + "%;--s:" + (10 + Math.random() * 8).toFixed(0) + "px;--d:" + d.toFixed(1) + "s;--w:" + (-Math.random() * d).toFixed(1) + "s;--dx:" + dx + "px;--r:" + r + "deg;--an:" + an + "\">" + O[5] + "</span>";
+      h += "<span style=\"--x:" + x.toFixed(1) + "%;--s:" + (10 + Math.random() * 8).toFixed(0) + "px;--d:" + d.toFixed(1) + "s;--w:" + (-Math.random() * d).toFixed(1) + "s;--dx:" + dx + "px;--r:" + r + "deg;--an:" + an + "\">" + ZARRA + "</span>";
     }
     box.innerHTML = h; head.insertBefore(box, head.firstChild);
     function bal() { box.style.setProperty("--h", (head.offsetHeight + 20) + "px"); }
@@ -140,6 +187,7 @@
 
   var chips = [];
   function bezat() {
+    if (!OCHIQ) return;
     Array.prototype.forEach.call(document.querySelectorAll(".knav-head"), function (h) {
       if (h.querySelector(".fasl-chip")) return;
       var c = chip(), br = h.querySelector(".brand");
@@ -150,19 +198,73 @@
       if (lg.parentNode.querySelector(".fasl-chip")) return;
       var c = chip(); lg.insertAdjacentElement("afterend", c); chips.push(c);
     });
-    // til almashsa (ka-til.js) — oy nomini ham almashtiramiz
-    try { new MutationObserver(function () { chips.forEach(yoz); }).observe(root, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
   }
+  // til almashsa (ka-til.js) — oy nomini ham almashtiramiz
+  try { new MutationObserver(function () { chips.forEach(yoz); }).observe(root, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bezat); else bezat();
 
   // qishda butun sahifaga qishki manzara (ka-qish.js)
-  if (FASL === "qish" && !window.kaQish) {
+  function qishYukla() {
+    if (!OCHIQ || FASL !== "qish" || window.kaQish) return;
     var qs = document.createElement("script");
     qs.src = (meSrc ? meSrc.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-qish.js"; qs.async = true;
     (document.head || root).appendChild(qs);
   }
 
-  window.kaFasl = { oy: oy, kun: kun, fasl: FASL, bayram: B ? B[1] : null, ranglar: O.slice(1, 4) };
+  function ochir() {
+    Array.prototype.forEach.call(document.querySelectorAll(".fasl-chip,.fasl-zarra"), function (e) { e.parentNode && e.parentNode.removeChild(e); });
+    chips = [];
+  }
+  function eksport() {
+    var k = window.kaFasl || {};
+    k.oy = oy; k.kun = kun; k.fasl = FASL; k.bayram = B ? B[1] : null; k.ranglar = O.slice(1, 4);
+    k.rejim = REJIM; k.ochiq = OCHIQ; k.havo = HAVO ? { t: HAVO.t, k: HAVO.k, belgi: havoBelgi(HAVO.k) } : null;
+    window.kaFasl = k;
+  }
+  // Tanlovni qayta qo'llash (sahifani yangilamasdan). Qishki manzara yoniq bo'lib, endi boshqa fasl bo'lsa — sahifa yangilanadi.
+  function qayta() {
+    var eski = FASL, eskiOchiq = OCHIQ;
+    hisobla();
+    if (window.kaQish && window.kaQish.yoniq && (!OCHIQ || FASL !== "qish") && (eski === "qish" && eskiOchiq)) { eksport(); setTimeout(function () { location.reload(); }, 900); return; }
+    rangQoy(); ochir(); bezat(); qishYukla(); eksport();
+    try { document.dispatchEvent(new CustomEvent("ka-bezak", { detail: REJIM })); } catch (e) {}
+  }
+  // Toshkent ob-havosi (Open-Meteo, kalitsiz) — 1 soatda bir marta; «havo» rejimida
+  var havoKut = null;
+  function havoYangila(majbur) {
+    if (rejimOl() !== "havo") return Promise.resolve(null);
+    var h = havoOl(); if (!majbur && h && Date.now() - h.ts < 3600e3) return Promise.resolve(h);
+    if (havoKut) return havoKut;
+    havoKut = fetch("https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=temperature_2m,weather_code&timezone=Asia%2FTashkent")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        havoKut = null;
+        var c = j && j.current; if (!c || typeof c.temperature_2m !== "number") return null;
+        var nh = { t: c.temperature_2m, k: c.weather_code | 0, ts: Date.now() };
+        try { localStorage.setItem(HK, JSON.stringify(nh)); } catch (e) {}
+        if (rejimOl() === "havo") qayta();
+        return nh;
+      }, function () { havoKut = null; return null; });
+    return havoKut;
+  }
+
+  qishYukla(); eksport();
+  var KF = window.kaFasl;
+  KF.rejimlar = REJIMLAR; KF.qayta = qayta; KF.havoYangila = havoYangila;
+  // rejim tanlash (faqat akkauntga kirgan foydalanuvchi uchun saqlanadi)
+  KF.tanla = function (v) {
+    if (REJIMLAR.indexOf(v) < 0) return false;
+    var u = joriyUid(); if (!u) return false;
+    try { localStorage.setItem(BK, JSON.stringify({ u: u, v: v })); } catch (e) { return false; }
+    // ob-havo hali olinmagan bo'lsa — avval harorat olinadi, keyin bir marta qo'llanadi (ikki marta almashmasin)
+    if (v === "havo" && !havoOl()) havoYangila(true).then(function (h) { if (!h) qayta(); });
+    else { qayta(); if (v === "havo") havoYangila(true); }
+    return true;
+  };
+  // akkount almashsa / chiqilsa — o'sha akkauntning tanlovi (yoki standart) qo'llanadi
+  addEventListener("ka-acc", function () { if (rejimOl() !== REJIM) { qayta(); if (REJIM === "havo") havoYangila(); } });
+  addEventListener("storage", function (e) { if (e.key === BK || e.key === "ka.joriy.v1") qayta(); });
+  if (REJIM === "havo") { if (document.readyState === "complete") havoYangila(); else addEventListener("load", function () { setTimeout(havoYangila, 300); }); }
 })();
 
 /* Kuvi — ovozli AI ustoz tugmasi (butun sayt): ka-kuvi-fab.js ni ulaymiz */

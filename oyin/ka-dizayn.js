@@ -22,6 +22,8 @@
     ".ka-mvm .sw{display:flex;flex:none}.ka-mvm .sw i{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:2px solid #0c1330}.ka-mvm .sw i:first-child{margin-left:0}" +
     ".ka-mvm span.t{flex:1}.ka-mvm small{display:block;font-size:12px;color:#93a3cc}.ka-mvm .ok{color:#35f0c4;font-weight:700;visibility:hidden}.ka-mvm button[aria-checked=true] .ok{visibility:visible}" +
     "@media (max-width:640px){.ka-mvm{right:10px;top:94px}}" +
+    ".ka-mvm .ka-bzr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 4px 4px}.ka-mvm .ka-bzr button{padding:6px 8px;font-size:12.5px;gap:6px;border:1px solid transparent}" +
+    ".ka-mvm .ka-bzr button[aria-checked=true]{border-color:rgba(255,203,69,.55);background:rgba(255,203,69,.14)}.ka-mvm .ka-bzq{font-size:12.5px;color:#ffd479}.ka-mvm{max-height:calc(100vh - 70px);overflow:auto}" +
     /* --- umumiy sayqal --- */
     "html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}" +
     "::selection{background:rgba(53,240,196,.32)}" +
@@ -70,7 +72,7 @@
     var me = (D.currentScript && D.currentScript.src) || "", ss = D.querySelectorAll('script[src*="ka-dizayn.js"],script[src*="statistika.js"]');
     if (!me && ss.length) me = ss[ss.length - 1].src;
     var s = D.querySelector('script[src*="ka-fasl.js"]');
-    if (!s) { s = D.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-fasl.js?v=20261208a"; s.async = true; (D.head || H).appendChild(s); }
+    if (!s) { s = D.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-fasl.js?v=20261220a"; s.async = true; (D.head || H).appendChild(s); }
     var n = 0, t = setInterval(function () { if (window.kaMavzu || ++n > 50) { clearInterval(t); if (window.kaMavzu) cb(window.kaMavzu); } }, 100);
   }
   function btn() {
@@ -85,13 +87,36 @@
           var r = M.royxat[k];
           return '<button type="button" role="menuitemradio" data-m="' + k + '" aria-checked="' + (k === j) + '"><span class="sw">' + r.r.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") +
             '</span><span class="t">' + r.nom + "<small>" + r.izoh + '</small></span><span class="ok">✓</span></button>';
-        }).join("");
+        }).join("") + bezakHTML();
+      }
+      // Fasl bezagi — faqat akkauntga kirganlar o'zi tanlaydi (ka-fasl.js: kaFasl.tanla)
+      var BZ = [["oy", "📅", "Oyga mos"], ["havo", "🌡", "Ob-havo"], ["qish", "❄️", "Qish"], ["bahor", "🌸", "Bahor"], ["yoz", "☀️", "Yoz"], ["kuz", "🍂", "Kuz"], ["off", "🚫", "Bezaksiz"]];
+      function kirgan() { return !!(window.kaAccount && window.kaAccount.me && window.kaAccount.me()); }
+      function bezakHTML() {
+        var F = window.kaFasl; if (!F || !F.tanla) return "";
+        if (!kirgan()) return '<b>🍂 Fasl bezagi</b><button type="button" class="ka-bzq" data-bz-kir="1">🔒 Akkauntga kiring — bezakni o\'zingiz tanlaysiz</button>';
+        var j = F.rejim || "oy", hv = F.havo ? " " + (Math.round(F.havo.t) > 0 ? "+" : "") + Math.round(F.havo.t) + "°" : "";
+        return '<b>🍂 Fasl bezagi</b><div class="ka-bzr">' + BZ.map(function (x) {
+          return '<button type="button" role="menuitemradio" data-bz="' + x[0] + '" aria-checked="' + (x[0] === j) + '"><span aria-hidden="true">' + x[1] + "</span>" + x[2] + (x[0] === "havo" && j === "havo" ? hv : "") + "</button>";
+        }).join("") + "</div>";
       }
       function och(on) { m.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false"); if (on) { chiz(); var c = m.querySelector('[aria-checked="true"]'); if (c) c.focus(); } }
       b.addEventListener("click", function (e) { e.stopPropagation(); och(m.hidden); });
       m.addEventListener("click", function (e) {
+        var z = e.target.closest && e.target.closest("button[data-bz],button[data-bz-kir]");
+        if (z) {
+          e.stopPropagation();
+          if (z.hasAttribute("data-bz-kir")) { och(false); if (window.kaAccount) window.kaAccount.open(); return; }
+          var v = z.getAttribute("data-bz");
+          if (window.kaFasl && window.kaFasl.tanla(v)) {
+            try { window.kaAccount && window.kaAccount.korinishSaqla && window.kaAccount.korinishSaqla(); } catch (er) {}
+            if (v === "havo" && window.kaFasl.havoYangila) window.kaFasl.havoYangila(true).then(function () { if (!m.hidden) chiz(); });
+          }
+          chiz(); return;
+        }
         var x = e.target.closest && e.target.closest("button[data-m]"); if (!x) return;
         M.tanla(x.getAttribute("data-m")); och(false); b.focus();
+        try { window.kaAccount && window.kaAccount.me && window.kaAccount.me() && window.kaAccount.korinishSaqla(); } catch (er) {}
         if (H.classList.contains("ka-yorug")) aslSoon();
       });
       D.addEventListener("click", function (e) { if (!m.hidden && !m.contains(e.target) && e.target !== b) och(false); });

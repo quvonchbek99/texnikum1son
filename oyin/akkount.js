@@ -243,6 +243,7 @@
   .acc-banner{background:rgba(255,212,121,.12);border:1px solid rgba(255,212,121,.4);color:#ffe4a3;border-radius:12px;padding:10px 12px;font-size:13.5px}
   .acc-toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-30px);z-index:4000;background:#ffd479;color:#2b1d00;font:800 16px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:all .25s;pointer-events:none}
   .acc-toast.on{opacity:1;transform:translate(-50%,0)}
+  .acc-kor{background:linear-gradient(160deg,#141d3c,#0e1730);border:1px solid #2c3a66;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:13px}.acc-korh{font-weight:800;font-size:14px}.acc-korh small{font-weight:500;color:#9fb0d0}.acc-korl{font-size:12px;color:#9fb0d0;margin-top:2px}.acc-korr{display:flex;flex-wrap:wrap;gap:6px}.acc-korr button{display:inline-flex;align-items:center;gap:6px;border:1px solid #2c3a66;background:#111a2e;color:#eef2ff;border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer}.acc-korr button:hover{border-color:#5aa2ff}.acc-korr button[aria-pressed=true]{border-color:#ffcb45;background:rgba(255,203,69,.16);box-shadow:0 0 0 2px rgba(255,203,69,.25)}.acc-korr .sw{display:inline-flex}.acc-korr .sw i{width:12px;height:12px;border-radius:50%;margin-left:-3px;border:2px solid #111a2e}.acc-korr .sw i:first-child{margin-left:0}.acc-kori{font-size:12px;color:#9fb0d0;min-height:15px}
   .acc-links{background:#0e1730;border:1px solid #243252;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}.acc-lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.acc-links .ig-in{background:#111a2e;border:1px solid #243252;color:#eef2ff;border-radius:8px;padding:6px 8px;width:130px;font-size:13px}
   .acc-cal{display:flex;flex-direction:column;gap:8px}.acc-calh{display:flex;justify-content:space-between;align-items:center}.acc-calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.acc-calg.hd span{font-size:11px;color:#9fb0d0}
   .acc-calg button{aspect-ratio:1;max-height:44px;width:100%;border-radius:10px;border:1px solid #243252;background:#0e1628;color:#9fb0d0;font:600 13px/1 inherit;cursor:pointer;padding:0}.acc-calg .a1,.acc-leg .a1{background:#1d3557;color:#dbe7ff}.acc-calg .a2,.acc-leg .a2{background:#167a5b;color:#fff;border-color:#167a5b}.acc-calg .a3,.acc-leg .a3{background:#10c98a;color:#04241a;border-color:#10c98a}.acc-calg .now{outline:2px solid #ffd479;outline-offset:1px}.acc-calg .sel{box-shadow:0 0 0 2px #fff inset}
@@ -428,8 +429,97 @@
   chip.classList.add("acc-fixed"); document.body.appendChild(chip);
   // chip logotip/menyuni yopmasligi uchun tepada joy qoldiramiz (o'yin canvas sahifalaridan tashqari)
   try { if (!document.querySelector("canvas")) { var pt = parseFloat(getComputedStyle(document.body).paddingTop) || 0; document.body.style.paddingTop = (pt + 44) + "px"; } } catch (e) {}
+  // ---------- Ko'rinish: rang mavzusi va fasl bezagi — har akkauntning o'z tanlovi (shu qurilmada + bulutda) ----------
+  var KOR_MAVZU = { q: ["Yorqin quvnoq", ["#1b0f52", "#ffab2e", "#5aa2ff"]], asl: ["Asl tungi", ["#060a1a", "#35f0c4", "#a27bff"]], a: ["Yumshoq tungi", ["#0b1020", "#2dd4bf", "#8b5cf6"]],
+    b: ["Toza kunduzgi", ["#f6f4ef", "#16a34a", "#2563eb"]], c: ["O'zbek milliy", ["#0f2347", "#14b8a6", "#d4a017"]] };
+  var KOR_BEZAK = [["oy", "📅", "Oyga mos"], ["havo", "🌡", "Ob-havoga mos"], ["qish", "❄️", "Qish"], ["bahor", "🌸", "Bahor"], ["yoz", "☀️", "Yoz"], ["kuz", "🍂", "Kuz"], ["off", "🚫", "Bezaksiz"]];
+  function korJoriy() {
+    var m = "q", b = "oy";
+    try { m = window.kaMavzu ? window.kaMavzu.joriy() : (localStorage.getItem("ka.mavzu") || "q"); } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem("ka.bezak") || "null"); if (o && o.u === curId()) b = o.v; } catch (e) {}
+    return { mavzu: KOR_MAVZU[m] ? m : "q", bezak: b };
+  }
+  function korQoy(o) {
+    if (!o || !me()) return;
+    if (o.mavzu && KOR_MAVZU[o.mavzu] && korJoriy().mavzu !== o.mavzu) {
+      if (window.kaMavzu) window.kaMavzu.tanla(o.mavzu); else try { localStorage.setItem("ka.mavzu", o.mavzu); } catch (e) {}
+    }
+    if (o.bezak && korJoriy().bezak !== o.bezak) {
+      if (window.kaFasl && window.kaFasl.tanla) window.kaFasl.tanla(o.bezak);
+      else try { localStorage.setItem("ka.bezak", JSON.stringify({ u: curId(), v: o.bezak })); } catch (e) {}
+    }
+  }
+  var korT = null;
+  function korSaqla() {
+    var u = me(); if (!u) return;
+    u.koris = korJoriy(); u.korTs = Date.now(); if (u.cloud) u.korPush = 1; saveLocal();
+    korPush(300);
+  }
+  // bulutga yozish (sahifa yangilanib ketsa — keyingi sahifada yoziladi: korPush belgisi)
+  function korPush(ms) {
+    clearTimeout(korT);
+    korT = setTimeout(function () {
+      cloud().then(function (K) {
+        var cu = me(); if (!K || !K.sozlamaYoz || !cu || !cu.cloud || !cu.korPush) return;
+        return K.session().then(function (uid) { if (uid && uid === cu.cloud) return K.sozlamaYoz(cu.koris); }).then(function (ok) { var c2 = me(); if (ok && c2 === cu) { delete c2.korPush; saveLocal(); } });
+      });
+    }, ms);
+  }
+  var korUid = null;
+  function korSinx() {
+    var id = curId(); if (id === korUid) return; korUid = id;
+    var u = me(); if (!u) return;            // chiqildi — ka-fasl.js o'zi standartga qaytadi
+    if (u.koris) korQoy(u.koris);
+    if (u.korPush) return korPush(1500);
+    if (!u.cloud || (u.korTs && Date.now() - u.korTs < 3600e3)) return;
+    cloud().then(function (K) {
+      if (!K || !K.sozlamaOl) return null;
+      return K.session().then(function (uid) { return uid && uid === u.cloud ? K.sozlamaOl() : null; });
+    }).then(function (d) {
+      var cu = me(); if (!cu || cu !== u) return;
+      cu.korTs = Date.now();
+      if (d && (d.mavzu || d.bezak)) { cu.koris = { mavzu: d.mavzu || "q", bezak: d.bezak || "oy" }; korQoy(cu.koris); }
+      saveLocal();
+    }, function () {});
+  }
+  function korHTML() {
+    var j = korJoriy();
+    return '<div class="acc-kor"><div class="acc-korh">🎨 Ko\'rinish <small>— saytni o\'zingizga moslang (akkauntingizda saqlanadi)</small></div>' +
+      '<div class="acc-korl">Rang mavzusi</div><div class="acc-korr" data-k="mavzu">' + Object.keys(KOR_MAVZU).map(function (k) {
+        return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === j.mavzu) + '"><span class="sw">' + KOR_MAVZU[k][1].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span>" + KOR_MAVZU[k][0] + "</button>";
+      }).join("") + "</div>" +
+      '<div class="acc-korl">Fasl bezagi</div><div class="acc-korr" data-k="bezak">' + KOR_BEZAK.map(function (x) {
+        return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === j.bezak) + '"><span aria-hidden="true">' + x[1] + "</span>" + x[2] + "</button>";
+      }).join("") + '</div><div class="acc-kori"></div></div>';
+  }
+  function korInfo(box) {
+    var inf = $(".acc-kori", box); if (!inf) return;
+    var j = korJoriy(), F = window.kaFasl || {};
+    var FN = { qish: "qish", bahor: "bahor", yoz: "yoz", kuz: "kuz" };
+    if (j.bezak === "havo") {
+      if (F.havo) { var t = Math.round(F.havo.t); inf.textContent = F.havo.belgi + " Toshkentda hozir " + (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t) + "°C — bezak: " + (FN[F.fasl] || "") + ". Har soatda yangilanadi."; }
+      else inf.textContent = "🌡 Toshkent ob-havosi olinmoqda…";
+    } else if (j.bezak === "oy") inf.textContent = "Har oy o'zi almashadi: bayramlarda bayram bezagi chiqadi.";
+    else if (j.bezak === "off") inf.textContent = "Qor, gul barglari va boshqa bezaklar ko'rinmaydi.";
+    else inf.textContent = "Doim " + FN[j.bezak] + " bezagi.";
+  }
+  function korUlash(card) {
+    var box = $(".acc-kor", card); if (!box) return;
+    function chiz() { var j = korJoriy(); $$(".acc-korr", box).forEach(function (r) { var k = r.getAttribute("data-k"); $$("button", r).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === j[k])); }); }); korInfo(box); }
+    $$(".acc-korr button", box).forEach(function (b) {
+      b.onclick = function () {
+        var k = b.parentNode.getAttribute("data-k"), v = b.getAttribute("data-v"), o = korJoriy(); o[k] = v;
+        korQoy(o); korSaqla(); chiz();
+        if (k === "bezak" && v === "havo" && window.kaFasl && window.kaFasl.havoYangila) window.kaFasl.havoYangila(true).then(chiz);
+      };
+    });
+    chiz();
+  }
+  window.addEventListener("ka-acc-kor", function () { korSaqla(); });
+
   function renderChip() {
     try { window.dispatchEvent(new Event("ka-acc")); } catch (e) {}
+    try { korSinx(); } catch (e) {}
     var u = me();
     var s = stOf(u);
     chip.classList.toggle("t", !!(u && isT(u))); chip.classList.toggle("pro", !!(u && s.active));
@@ -1150,6 +1240,7 @@
       '<div class="acc-links"><div class="acc-lrow"><span>📧 <b>Gmail akkount</b> <small class="dim">— Gmail bilan kirish va parolni tiklash uchun</small></span><span class="g-st">…</span></div>' +
       '<div class="acc-lrow"><span>📸 Instagram</span><span><input class="ig-in" maxlength="30" placeholder="@foydalanuvchi" value="' + esc(u.instagram ? "@" + u.instagram : "") + '"> <button class="acc-btn ig-save" type="button" style="padding:6px 10px;font-size:12px">Saqlash</button></span></div>' +
       '<div class="acc-lmsg" style="font-size:12px;color:#9fb0d0"></div></div>' +
+      korHTML() +
       '<div class="acc-tabs"><button class="acc-tab" data-t="tarix" type="button">📜 Tarix</button><button class="acc-tab" data-t="kalendar" type="button">📅 Kalendar</button><button class="acc-tab" data-t="faollik" type="button">🔥 Faollik</button><button class="acc-tab" data-t="reyting" type="button">🏆 Reyting</button></div>' +
       '<div class="acc-list"></div>' +
       '<div class="acc-btns"><button class="acc-btn" type="button" data-a="edit">✏️ Tahrirlash / rasm</button><button class="acc-btn" type="button" data-a="switch">🔄 Boshqa akkount</button>' +
@@ -1191,6 +1282,7 @@
           '<div class="grow"><div class="t">' + esc(x.name) + '</div><div class="d">' + esc(x.group || "") + " · " + level(x.coins) + '-daraja</div></div><div class="c">' + (x.coins || 0) + " 🪙</div></div>";
       }).join("");
     }
+    korUlash(card);
     $(".acc-x", card).onclick = close;
     $('[data-a="edit"]', card).onclick = function () { showForm(curId()); };
     // Rol va Pro: tugmalar + serverdan yangilash
@@ -1356,6 +1448,7 @@
   // Boshqa modullar uchun
   window.kaAccount = {
     me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
+    korinish: function () { return korJoriy(); }, korinishSaqla: korSaqla,
     status: function (maxAge) { return stRefresh(maxAge); }, isTeacher: function () { return isT(me()); },
     addCoins: function (n, why) { var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)

@@ -122,7 +122,11 @@
     var old = document.querySelector(".kos-ov.res"); if (old) old.remove();
     var c = S.canvas(d, 1200), fname = "Sertifikat-" + d.full.replace(/[^\p{L}\p{N}]+/gu, "-") + "-" + d.no;
     var ov = document.createElement("div"); ov.className = "kos-ov res";
-    ov.innerHTML = '<div class="kos-box wide"><h3>🎉 Sertifikatingiz tayyor!</h3>' +
+    // sertifikat turi aniq yozilsin: 70% dan past natijada — «Faol ishtirokchi», 70% va undan yuqori — oddiy (yoki oltin)
+    var kd = ""; try { kd = S.kind ? S.kind(d) : ""; } catch (e) {}
+    var faol = /FAOL/.test(kd), kHtml = kd ? '<p style="margin:-2px 0 10px;font-weight:800;color:' + (faol ? "#b45309" : "#15803d") + '">' + (faol ? "✨ " : /OLTIN/.test(kd) ? "🥇 " : "🏅 ") + esc(kd.charAt(0) + kd.slice(1).toLowerCase()) +
+      (faol ? '<span style="display:block;font-weight:600;font-size:13px;color:#6a7090">Natija 70% dan past bo\'lgani uchun — ishtirok uchun. 70% va undan yuqori natijada asosiy sertifikat beriladi.</span>' : "") + "</p>" : "";
+    ov.innerHTML = '<div class="kos-box wide"><h3>🎉 Sertifikatingiz tayyor!</h3>' + kHtml +
       "<p><b>" + esc(d.full) + "</b> — " + (d.kind === "KURS SERTIFIKATI" ? "kursni tugatdi! " + d.correct + " / " + d.total + " mavzu o'zlashtirildi." : d.correct + " / " + d.total + " to'g'ri.") + (o.noSend ? "" : " Natija o'qituvchiga yuborildi.") + "</p>" +
       '<img class="kos-img" alt="Sertifikat"><div class="kos-row">' +
       '<button class="kos-b go" data-a="pdf" type="button">📄 PDF yuklab olish</button>' +

@@ -26,6 +26,9 @@
     box.innerHTML = '<div class="kfo-in"><div class="kfo-top"><h2>📚 Boshqa fanlar</h2><button class="kfo-x" type="button" aria-label="Yopish">✕</button></div>' +
       '<p class="kfo-sub">' + L.length + ' ta fan · 1–11-sinf darsliklari · har bir mavzu uchun test va mavzuga moslangan o\'yinlar</p><div class="kfo-g">' +
       L.map(function (s) { return '<a href="' + BASE + 'fan.html?f=' + s.k + '" style="--c:' + (COL[s.c] || "#35f0c4") + '"><i>' + s.i + '</i><b>' + s.nom + '</b><span>Mavzular, testlar, 14 xil o\'yin</span></a>'; }).join("") +
+      '<a href="' + BASE + 'ha-yoq.html" style="--c:#5b3fd6"><i>🤔</i><b>Ha yoki Yo‘q</b><span>Gapiradigan AI bilan 3 rejimli o‘yin</span></a>' +
+      '<a href="' + BASE + 'umumiy-bilim.html" style="--c:#2f7bf6"><i>🌐</i><b>Umumiy bilimlar</b><span>237 davlat bayroq va puli, tillar, olimlar, kompaniyalar</span></a>' +
+      '<a href="' + BASE + 'daraja-daraxti.html" style="--c:#2f9e44"><i>🌳</i><b>Daraja daraxti</b><span>26 fan · noldan darajani aniqlash va sertifikat</span></a>' +
       '<a class="all" href="' + BASE + 'fan.html"><i>🗂️</i><b>Barcha fanlar</b><span>Matematika va tillar bilan birga</span></a></div></div>';
     D.body.appendChild(box);
     box.addEventListener("click", function (e) { if (e.target === box || e.target.closest(".kfo-x")) close(); });
