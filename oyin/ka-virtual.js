@@ -2910,6 +2910,7 @@
       '<span class="kv-tag">Virtual · ' + G.id + '/' + GAMES.length + '</span><span class="kv-tag">' + MK.e + " " + MK.n + '</span><span class="kv-tag">' + G.topic + "</span>" +
       "<h1>" + G.t + "</h1>" +
       (function () { var bst = PR.load().st[G.id] || 0; return '<div class="kv-st" style="font-size:22px;letter-spacing:3px" title="Eng yaxshi natija">' + starsHTML(bst) + "</div>"; })() +
+      skStartHTML(G) +
       "<p>" + MK.how + "</p>" +
       '<div class="kv-chips"><span>📶 Daraja 1–5: 3 ta to\'g\'ri → ⬆, 2 ta xato → ⬇</span><span>👑 Har 5-savol — boss (×3, +10 s)</span><span>🔥 Kombo ×2 / ×3</span><span>❄️ 5 ketma-ket — vaqt muzlaydi</span></div>' +
       '<p style="font-size:13px;color:#ffd479;margin:6px 0 0">🧠 Xato qilsangiz — to\'g\'ri yechim ko\'rsatiladi va o\'sha misol keyinroq yana so\'raladi. O\'yin oxirida xatolaringiz ro\'yxati chiqadi.</p>' +
@@ -2952,6 +2953,111 @@
     setTimeout(function () { subEl.textContent = ""; }, 9000);
     beep(440, 0.1); setTimeout(function () { beep(440, 0.1); }, 1000); setTimeout(function () { beep(440, 0.1); }, 2000); setTimeout(function () { beep(880, 0.3); }, 3000);
   }
+
+  /* ======================= 🧬 QOBILIYATLAR (har o'yin nimani rivojlantiradi) ======================= */
+  var SK = {
+    hisob: ["🧮", "Og'zaki hisob", "#22c55e", "Sonlar ustida tez va xatosiz amal bajarish"],
+    tezlik: ["⚡", "Tezkor fikrlash", "#facc15", "Qisqa vaqtda to'g'ri yechim topish"],
+    diqqat: ["👁", "Diqqat", "#38bdf8", "Ko'p narsa orasidan keraklisini ajratish"],
+    xotira: ["🧠", "Xotira", "#c084fc", "Ko'rganini eslab qolish va solishtirish"],
+    mantiq: ["🧩", "Mantiqiy fikrlash", "#f472b6", "Qoidani topish, tasniflash, xulosa chiqarish"],
+    algebra: ["✖️", "Algebraik fikrlash", "#fb923c", "Tenglama, formula va ifodalar bilan ishlash"],
+    sonsez: ["📏", "Son sezgisi", "#2dd4bf", "Sonlarni taqqoslash, kasr va son o'qini his qilish"],
+    fazo: ["📐", "Fazoviy tasavvur", "#60a5fa", "Shakl, burchak va grafikni ko'z oldiga keltirish"],
+    koord: ["🤲", "Qo'l-ko'z muvofiqligi", "#a3e635", "Ko'z ko'rganini qo'l aniq bajarishi"],
+    reaksiya: ["🎯", "Reaksiya tezligi", "#f87171", "Paydo bo'lgan narsaga darhol javob berish"],
+    qaror: ["🚦", "Qaror qabul qilish", "#fbbf24", "Xavf va foydani bir zumda tortib ko'rish"],
+    fizika: ["🔬", "Fizik tafakkur", "#818cf8", "Tabiat qonunlarini formulalar orqali tushunish"]
+  };
+  var SK_LINK = { xotira: ["xotira.html", "Xotira akademiyasi: mnemonika va trenajyorlar"], hisob: ["mental-arifmetika.html", "Mental arifmetika: abakus va flesh-anzan"], fazo: ["rubik-formulalar.html", "Rubik formulalari: fazoviy tasavvur"], tezlik: ["mental-arifmetika.html", "Mental arifmetika: tezkor hisob"] };
+  var SK_MECH = {
+    pufak: { koord: 2, reaksiya: 1, tezlik: 2 }, yomgir: { reaksiya: 3, tezlik: 2, diqqat: 1 }, orbita: { diqqat: 2, koord: 2, reaksiya: 1 },
+    nishon: { koord: 3, diqqat: 2, tezlik: 1 }, pianino: { diqqat: 2, koord: 1, tezlik: 1 }, barmoq: { koord: 3, tezlik: 1 },
+    kesish: { reaksiya: 3, diqqat: 2, qaror: 2 }, tutish: { koord: 3, qaror: 2, reaksiya: 2 }, savat: { mantiq: 2, koord: 2, qaror: 1 },
+    tutash: { diqqat: 3, mantiq: 1, koord: 1 }, xotira: { xotira: 3, diqqat: 2 }, tartib: { mantiq: 2, tezlik: 1, diqqat: 1 },
+    sonoq: { koord: 2, diqqat: 1 }, poyga: { qaror: 3, reaksiya: 2, tezlik: 2, koord: 1, fizika: 1 }, grafik: { fazo: 3, koord: 2 }, burchak: { fazo: 2, koord: 2 }
+  };
+  function skTopic(g) {
+    var k = g.k;
+    if (g.fan === "fizika") return { fizika: 3, hisob: 1 };
+    if (/^(qoshish|ayirish|kopaytirish|bolish|kichik|aralash|barmoqKop|butun)$/.test(k)) return { hisob: 3 };
+    if (/^(tenglama|kvTenglama|proporsiya|qisqaKop|progressiya|ketma|logarifm|daraja|standart)$/.test(k)) return { algebra: 3, mantiq: 1 };
+    if (/^(tub|tubMurakkab|karrali|karra3|karra5|ekub|ekuk|juftToq|kvadratSon|ildiz|ildizKichik)$/.test(k)) return { hisob: 2, mantiq: 2 };
+    if (/^(kasr|onli|foiz|kasrFoiz|yarim|yaxlitlash|modul|manfiy|rim)$/.test(k)) return { sonsez: 3, hisob: 1 };
+    if (/^(yuza|burchak|trig|grafik)$/.test(k)) return { fazo: 3, algebra: 1 };
+    if (k === "poyga") return { hisob: 2 };
+    return { hisob: 2, mantiq: 1 };
+  }
+  function gameSkills(g) {
+    var w = {}, a = SK_MECH[g.m] || { diqqat: 1 }, b = skTopic(g), id;
+    for (id in a) w[id] = (w[id] || 0) + a[id]; for (id in b) w[id] = (w[id] || 0) + b[id];
+    return Object.keys(w).filter(function (x) { return SK[x]; }).map(function (x) { return { id: x, w: Math.min(3, w[x]) }; }).sort(function (x, y) { return y.w - x.w; }).slice(0, 5);
+  }
+  var LS_SK = "kav.skills";
+  function skLoad() { try { return JSON.parse(localStorage.getItem(LS_SK) || "{}") || {}; } catch (e) { return {}; } }
+  function skLv(xp) { var l = 1, need = 40; xp = xp || 0; while (xp >= need && l < 50) { xp -= need; l++; need = Math.round(need * 1.3); } return { l: l, cur: xp, need: need, p: xp / need }; }
+  function skCss() {
+    if (document.getElementById("kv-sk-css")) return;
+    var st = document.createElement("style"); st.id = "kv-sk-css";
+    st.textContent = ".kv-sk{margin:10px 0 6px;padding:12px;border-radius:18px;background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff1c;text-align:left}" +
+      ".kv-sk h3{margin:0 0 10px;font-size:15px;color:#fff;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:8px}.kv-sk h3 small{font-size:11px;color:#9fb0d6;font-weight:700}" +
+      ".kv-skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}" +
+      ".kv-skt{position:relative;display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:14px;background:#0a1022cc;border:1px solid var(--c);box-shadow:0 0 0 1px #0000,inset 0 0 18px -10px var(--c);overflow:hidden}" +
+      ".kv-ske{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 30% 30%,var(--c),#0000 75%),#ffffff10}" +
+      ".kv-skn{min-width:0;flex:1}.kv-skn b{display:block;color:#fff;font-size:13px;font-weight:900;line-height:1.15}.kv-skn em{display:block;font-style:normal;color:#9fb0d6;font-size:11px;margin-top:2px}" +
+      ".kv-skw{color:var(--c);font-size:11px;letter-spacing:2px;margin-top:3px}.kv-skw i{color:#ffffff30;font-style:normal}" +
+      ".kv-skb{height:6px;border-radius:4px;background:#ffffff18;margin-top:5px;overflow:hidden}.kv-skb s{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--c),#fff);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}" +
+      ".kv-skx{position:absolute;top:6px;right:8px;font-size:12px;font-weight:900;color:var(--c)}.kv-sku{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;background:var(--c);color:#111;font-size:10px;font-weight:900;animation:kvskp 1s ease-in-out infinite alternate}" +
+      "@keyframes kvskp{from{transform:scale(1)}to{transform:scale(1.12)}}" +
+      ".kv-skr{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;justify-content:center}.kv-skr svg{flex:0 0 auto}.kv-skr p{flex:1;min-width:180px;margin:0;font-size:13px;color:#cfd8ef}";
+    document.head.appendChild(st);
+  }
+  function skTile(sk, w, xp, gain, oldXp) {
+    var d = SK[sk], L = skLv(xp), L0 = skLv(oldXp == null ? xp : oldXp), up = gain != null && L.l > L0.l;
+    var dots = ""; for (var i = 1; i <= 3; i++) dots += i <= w ? "●" : "<i>●</i>";
+    var lnk = SK_LINK[sk];
+    return '<div class="kv-skt" style="--c:' + d[2] + '"><div class="kv-ske">' + d[0] + '</div><div class="kv-skn"><b>' + (lnk ? '<a href="' + lnk[0] + '" style="color:inherit;text-decoration:none" title="' + lnk[1] + '">' + d[1] + ' <span style="color:var(--c)">↗</span></a>' : d[1]) + (up ? '<span class="kv-sku">⬆ ' + L.l + "-daraja</span>" : "") + "</b>" +
+      (gain != null ? "<em>" + L.l + "-daraja · " + L.cur + "/" + L.need + " XP</em>" : '<em title="' + d[3] + '">' + d[3] + "</em>") +
+      '<div class="kv-skw" title="Rivojlantirish kuchi">' + dots + (gain == null ? ' <span style="color:#9fb0d6;letter-spacing:0">· sizda ' + L.l + "-daraja</span>" : "") + "</div>" +
+      '<div class="kv-skb"><s data-w="' + Math.round(L.p * 100) + '" style="width:' + (gain != null ? (up ? 0 : Math.round(L0.p * 100)) : Math.round(L.p * 100)) + '%"></s></div></div>' +
+      (gain != null ? '<span class="kv-skx">+' + gain + " XP</span>" : "") + "</div>";
+  }
+  function skStartHTML(g) {
+    skCss(); var P = skLoad(), list = gameSkills(g);
+    return '<div class="kv-sk"><h3>🧬 Bu o\'yin nimalarni rivojlantiradi<small>●●● — eng kuchli ta\'sir</small></h3><div class="kv-skg">' +
+      list.map(function (x) { return skTile(x.id, x.w, P[x.id] || 0); }).join("") + "</div></div>";
+  }
+  function skAward(stars) {
+    var nAns = S.ok + S.bad; if (!nAns) return null;
+    var base = S.ok * 3 + stars * 8 + (S.maxLv || 1) * 3 + Math.min(20, S.best || 0), P = skLoad(), out = [];
+    gameSkills(G).forEach(function (x) { var old = P[x.id] || 0, gain = Math.max(1, Math.round(base * x.w / 3)); P[x.id] = old + gain; out.push({ id: x.id, w: x.w, gain: gain, old: old, xp: P[x.id] }); });
+    try { localStorage.setItem(LS_SK, JSON.stringify(P)); } catch (e) {}
+    try { window.KA_SERT_SKILLS = { topic: "Virtual: " + G.t, txt: out.slice(0, 4).map(function (x) { return SK[x.id][1] + " (+" + x.gain + " XP)"; }).join(", ") }; } catch (e) {}
+    return out;
+  }
+  function skRadar(P) {
+    var ids = Object.keys(SK), n = ids.length, R0 = 78, cx = 100, cy = 100, mx = 1, pts = [], grid = "", ax = "", lab = "";
+    ids.forEach(function (id) { mx = Math.max(mx, skLv(P[id] || 0).l); });
+    for (var r = 1; r <= 4; r++) { var gp = []; for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; gp.push((cx + Math.cos(a) * R0 * r / 4).toFixed(1) + "," + (cy + Math.sin(a) * R0 * r / 4).toFixed(1)); } grid += '<polygon points="' + gp.join(" ") + '" fill="none" stroke="#ffffff22"/>'; }
+    ids.forEach(function (id, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n, L = skLv(P[id] || 0), v = P[id] ? (L.l - 1 + L.p) / Math.max(2, mx) : 0, rr = 6 + v * (R0 - 6);
+      pts.push((cx + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr).toFixed(1));
+      ax += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a) * R0).toFixed(1) + '" y2="' + (cy + Math.sin(a) * R0).toFixed(1) + '" stroke="#ffffff18"/>';
+      lab += '<text x="' + (cx + Math.cos(a) * (R0 + 13)).toFixed(1) + '" y="' + (cy + Math.sin(a) * (R0 + 13) + 4).toFixed(1) + '" text-anchor="middle" font-size="12">' + SK[id][0] + "</text>";
+    });
+    return '<svg width="210" height="210" viewBox="-5 -5 210 210" role="img" aria-label="Qobiliyatlar xaritasi"><defs><linearGradient id="kvskg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>' + grid + ax +
+      '<polygon points="' + pts.join(" ") + '" fill="url(#kvskg)" fill-opacity=".45" stroke="#ffd23f" stroke-width="2"/>' + lab + "</svg>";
+  }
+  function skResultHTML(out) {
+    if (!out) return ""; skCss(); var P = skLoad(), best = null;
+    Object.keys(SK).forEach(function (id) { if (P[id] && (!best || P[id] > P[best])) best = id; });
+    var sum = Object.keys(P).reduce(function (a, k) { return a + (SK[k] ? P[k] : 0); }, 0);
+    return '<div class="kv-sk"><h3>🧬 Qobiliyatlaringiz o\'sdi<small>jami ' + sum + ' XP</small></h3><div class="kv-skg">' +
+      out.map(function (x) { return skTile(x.id, x.w, x.xp, x.gain, x.old); }).join("") + '</div><div class="kv-skr">' + skRadar(P) +
+      "<p><b style=\"color:#fff\">Qobiliyatlar xaritangiz</b><br>Har bir o'yin boshqa qobiliyatni o'stiradi — turli o'yinlarni o'ynab xaritani to'ldiring." +
+      (best ? "<br><br>💪 Eng kuchli tomoningiz: <b style=\"color:" + SK[best][2] + '">' + SK[best][0] + " " + SK[best][1] + "</b> — " + skLv(P[best]).l + "-daraja" : "") + "</p></div></div>";
+  }
+  function skAnimate(root) { setTimeout(function () { Array.prototype.forEach.call((root || document).querySelectorAll(".kv-skb s[data-w]"), function (e) { e.style.width = e.getAttribute("data-w") + "%"; }); }, 350); }
   function endGame() {
     document.documentElement.classList.remove("kv-oyinda"); S.run = false; if (mech && mech.stop) mech.stop(); musicStop(); teachEl.className = "kv-teach"; syncAnsBar();
     if (recOn) { recOn = false; try { rec.stop(); } catch (e) {} micBtn.classList.remove("on"); } var tot = S.score.reduce(function (a, b) { return a + b; }, 0), b = best(), rec = false;
@@ -2976,6 +3082,7 @@
     if (newly.length) banner("✅ Kunlik topshiriq bajarildi!" + (allNew ? " Hammasi! 🎉" : ""), "#5ee67a");
     var coins = Math.floor(S.base / 10) + newly.length * 5 + (allNew ? 10 : 0), gave = false;
     try { if (coins > 0 && window.kaAccount && window.kaAccount.me()) gave = window.kaAccount.addCoins(coins, "Virtual: " + G.t); } catch (e) {}
+    var skOut = null; try { skOut = skAward(stars); } catch (e) {}
     try { if (window.kaAccount && (S.ok + S.bad) > 0) window.kaAccount.sendResult("Virtual: " + G.t, S.ok, S.ok + S.bad); } catch (e) {}
     qEl.textContent = "";
     var res = CFG.duel
@@ -2986,6 +3093,7 @@
     ov.innerHTML = '<div class="kv-card"><span class="kv-tag">' + G.t + "</span><h1>" + (rec ? "🎉 Yangi rekord!" : "O'yin tugadi") + "</h1>" + res +
       starsHTML(stars, true) +
       '<div class="kv-chips"><span>📶 Eng yuqori daraja: ' + S.maxLv + '/5</span><span>👑 Boss: ' + S.bosses + '</span><span>🎯 Aniqlik: ' + Math.round(acc * 100) + "%</span>" + (stars > prevSt && prevSt ? "<span>🆙 Yulduz rekordi!</span>" : "") + "</div>" +
+      skResultHTML(skOut) +
       (stars < 3 && G.m !== "grafik" ? '<p class="kv-note" style="margin-top:0">★★★ uchun: kamida 10 ta to\'g\'ri javob, 90% aniqlik va 3-darajaga chiqish</p>' : "") +
       "<p>✅ To'g'ri: <b>" + S.ok + "</b> &nbsp; ❌ Xato: <b>" + S.bad + "</b> &nbsp; 🔥 Eng uzun seriya: <b>" + S.best + "</b> &nbsp; 🏅 Rekord: <b>" + Math.max(b, my) + "</b></p>" +
       (S.nb.length ? '<p style="margin:8px 0 0;color:#ffd479;font-weight:800">🏅 Yangi nishonlar</p><div class="kv-nb">' + S.nb.map(function (x) { return "<span>" + x[1] + " " + esc(x[2]) + "</span>"; }).join("") + "</div>" : "") +
@@ -2996,7 +3104,7 @@
       '<div class="kv-row">' + (G.id < GAMES.length && fz(GAMES[G.id]) === fz(G) ? '<a class="kv-btn gh" href="virtual-' + (G.id + 1) + '.html">➡ Keyingi o\'yin</a>' : "") + '<a class="kv-btn gh" href="' + hubUrl(G) + '">📋 Barcha o\'yinlar</a></div>' +
       '<button class="kv-btn gh" id="kv-set">⚙️ Sozlamalar</button></div>';
     sGood();
-    $("kv-again").onclick = begin; $("kv-set").onclick = function () { showStart(); };
+    $("kv-again").onclick = begin; $("kv-set").onclick = function () { showStart(); }; skAnimate(ov);
   }
 
   resize(); initBg(); showStart(); requestAnimationFrame(frame);

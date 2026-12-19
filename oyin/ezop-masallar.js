@@ -2658,5 +2658,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Birinchi eshikni", "Ikkinchi eshikni", "Ikkala eshikni ham ochmasligi kerak"],
     javob: 1,
     izoh: "Birinchi yozuv yolg'on bo'lgani uchun go'sht birinchi eshik ortida emas. Demak, go'sht ikkinchi eshik ortida. Ikkinchi yozuv ham yolg'on bo'lishi bu xulosani tasdiqlaydi."
+  },
+  {
+    id: "ez-324", mavzu: "mas'uliyat", sarlavha: "Ariq va bog'bon",
+    matn: "Bog'bon har kuni bog'dagi ariqqa suv ochib, daraxtlarni sug'orib turardi. Bir kuni u qattiq kasal bo'lib qoldi va uch kun davomida bog'ga chiqa olmadi. To'rtinchi kuni kelib qarasa, daraxtlarning barglari sarg'ayib qolgan, tuproq yoriqlar bilan qurib yotardi. Ariq esa bir tomchi suvsiz, quruq holda turardi.",
+    savol: "Daraxtlar nega quruqshab qoldi?",
+    variantlar: ["Chunki bog'bon sug'orishni to'xtatgan edi", "Chunki bog'ga juda ko'p quyosh tushgan edi", "Chunki daraxtlar o'z-o'zidan qurishni xohlagan edi"],
+    javob: 0,
+    izoh: "Ariq suvsiz qolgan, demak suv manbai uzilgan. Bog'bon kasal bo'lgani uchun sug'orish to'xtagan va daraxtlar aynan shu sababdan quriydi. Masal shuni ko'rsatadi: har bir mas'uliyat e'tibordan chetda qolganda, natijasi darhol seziladi."
   }
 ];

@@ -131,6 +131,68 @@
         if (t === 3) { a = R(3, 12); b = R(3, 12); var c = R(2, 20); return mcq(a + " × " + b + " + " + c + " = ?", a * b + c, [a * (b + c), a * b - c, a * b + c + 10]); }
         return GAMES.snayper.gen();
       }
+    },
+    xotira: {
+      name: "Xotira va mnemonika", icon: "🧠", color: "#a27bff",
+      gen: function () {
+        var MJ = [["tor", "14"], ["nok", "27"], ["tom", "13"], ["mana", "32"], ["lola", "55"], ["non", "22"], ["qum", "73"], ["sut", "01"], ["shar", "64"], ["mol", "35"], ["bola", "95"], ["olma", "53"], ["anor", "24"], ["uzum", "03"], ["suv", "08"], ["gul", "75"], ["muz", "30"], ["tosh", "16"], ["shamol", "635"], ["qalam", "753"], ["kitob", "719"], ["daryo", "14"], ["lagan", "572"], ["pichoq", "967"]];
+        var CONS = ["s, z", "t, d", "n", "m", "r", "l", "sh, ch, j", "k, g, q", "f, v", "p, b"];
+        var t = R(1, 4);
+        if (t === 1) { var w = pick(MJ); return mcq("Major tizimida «" + w[0] + "» so'zi qaysi sonni bildiradi?", w[1], [w[1].split("").reverse().join(""), String(+w[1] + 1), String((+w[1] + 10) % 1000), String(R(10, 99))]); }
+        if (t === 2) { var d = R(0, 9); return mcq("Major tizimida " + d + " raqami qaysi undosh(lar) bilan belgilanadi?", CONS[d], shuffle(CONS.filter(function (x, i) { return i !== d; })).slice(0, 3)); }
+        if (t === 3) {
+          var F = pick([
+            ["Xotira saroyi (Loci) usulining asosi nima?", "Rasmlarni tanish joylarga tartib bilan «qo'yish»", ["So'zlarni 100 marta qayta yozish", "Faqat ovoz chiqarib o'qish", "Ko'zni yumib sanash"]],
+            ["PAO tizimida P, A, O nimani bildiradi?", "Shaxs – Harakat – Buyum", ["Raqam – Harf – Rang", "Joy – Vaqt – Son", "Savol – Javob – Natija"]],
+            ["Oraliqli takrorlashning eng mos tartibi qaysi?", "1, 3, 7 va 21 kundan keyin", ["Faqat imtihon oldidan", "Har soatda bir marta", "Bir kunda 50 marta"]],
+            ["Jahon xotira chempionati birinchi marta qachon o'tkazilgan?", "1991-yilda", ["2001-yilda", "1975-yilda", "2010-yilda"]],
+            ["Xotira chempionatlarida nechta asosiy fan bor?", "10 ta", ["5 ta", "3 ta", "20 ta"]],
+            ["Davron Turdiyev qaysi tashkilotga rahbarlik qiladi?", "O'zbekiston mnemosport federatsiyasi", ["Shaxmat federatsiyasi", "Matematika olimpiadasi qo'mitasi", "Kitobxonlar uyushmasi"]],
+            ["Davron Turdiyev Rossiya rekordida nechta shtrix-kodni yoddan aytgan?", "250 ta", ["52 ta", "1000 ta", "100 ta"]],
+            ["Bir dasta (52 ta) kartani yodlash bo'yicha jahon rekordi taxminan qancha?", "12,74 soniya", ["2 daqiqa", "1 soniya", "45 soniya"]],
+            ["Ben Pridmor kartalarni yodlash uchun nechta rasmdan iborat tizim ishlatgan?", "2704 ta (52 × 52)", ["52 ta", "100 ta", "1000 ta"]],
+            ["1000-lik tizimda bitta rasm nechta raqamni bildiradi?", "3 ta raqamni", ["1 ta raqamni", "2 ta raqamni", "10 ta raqamni"]]
+          ]);
+          return mcq(F[0], F[1], F[2]);
+        }
+        var c = pick([["♠", 1], ["♥", 2], ["♣", 3], ["♦", 4]]), v = R(1, 9), num = c[1] * 10 + (v === 10 ? 0 : v);
+        return mcq("Kartalar tizimida (♠1, ♥2, ♣3, ♦4; T = 1) " + (v === 1 ? "T" : v) + c[0] + " qaysi songa aylanadi?", String(num), [String(v * 10 + c[1]), String(num + 10 > 49 ? num - 10 : num + 10), String(c[1] * 10 + ((v + 1) % 10))]);
+      }
+    },
+    mental: {
+      name: "Mental arifmetika", icon: "🧮", color: "#ffc23d",
+      gen: function () {
+        var t = R(1, 5), a, b, c;
+        if (t === 1) { var xs = [], s = 0; for (var i = 0; i < 4; i++) { var x = R(2, 49); xs.push(x); s += x; } return mcq(xs.join(" + ") + " = ?", s, [s + 10, s - 10, s + 1, s - 2]); }
+        if (t === 2) { a = R(12, 99); return mcq(a + " × 11 = ?", a * 11, [a * 11 + 10, a * 11 - 100, a * 10 + 11, a * 11 + 1]); }
+        if (t === 3) { a = R(1, 9) * 10 + 5; return mcq(a + "² = ?", a * a, [a * a + 100, a * a - 100, a * 2 * 10 + 25]); }
+        if (t === 4) { var n = R(1, 4), sign = R(0, 1); return mcq("Abakus: «kichik do'st» formulasi bilan " + (sign ? "+" : "−") + n + " = ?", sign ? "+5 − " + (5 - n) : "+" + (5 - n) + " − 5", sign ? ["+10 − " + (10 - n), "+5 + " + (5 - n), "−5 + " + n] : ["+" + (10 - n) + " − 10", "−5 − " + (5 - n), "+5 − " + n]); }
+        b = R(1, 9); c = R(0, 1);
+        return mcq("Abakus: «katta do'st» formulasi bilan " + (c ? "+" : "−") + b + " = ?", c ? "−" + (10 - b) + " + 10" : "+" + (10 - b) + " − 10", c ? ["+5 − " + (5 - b % 5), "−" + b + " + 10", "+" + (10 - b) + " − 10"] : ["+5 − " + b, "−" + (10 - b) + " + 10", "+" + b + " − 10"]);
+      }
+    },
+    rubik: {
+      name: "Rubik formulalari", icon: "🧩", color: "#35f0c4",
+      gen: function () {
+        var t = R(1, 4);
+        if (t === 1) { var O = pick([["R U R' U'", 6], ["R U R' U R U2 R'", 6], ["R U", 105], ["R U2", 30], ["R U'", 63], ["R2 U2", 6], ["R U R' U' R' F R2 U' R' U' R U R' F' (T-perm)", 2], ["M2 U M U2 M' U M2 (Ua-perm)", 3]]); return mcq("«" + O[0] + "» formulasini necha marta takrorlasangiz kub o'z holiga qaytadi?", O[1], [O[1] * 2, O[1] + 3, Math.max(1, O[1] - 1), O[1] * 3]); }
+        if (t === 2) { var P = pick([["R U R' U' R' F R2 U' R' U' R U R' F'", "T-perm"], ["M2 U M U2 M' U M2", "Ua-perm"], ["M2 U M2 U2 M2 U M2", "H-perm"], ["R U R' F' R U R' U' R' F R2 U' R'", "Jb-perm"], ["F R U' R' U' R U R' F' R U R' U' R' F R F'", "Y-perm"], ["x R' U R' D2 R U' R' D2 R2 x'", "Aa-perm"]]); return mcq("«" + P[0] + "» — bu qaysi PLL formulasi?", P[1], shuffle(["T-perm", "Ua-perm", "H-perm", "Jb-perm", "Y-perm", "Aa-perm", "Z-perm"].filter(function (x) { return x !== P[1]; })).slice(0, 3)); }
+        if (t === 3) {
+          var F = pick([
+            ["CFOP usulida nechta OLL formulasi bor?", "57", ["21", "41", "119"]], ["CFOP usulida nechta PLL formulasi bor?", "21", ["57", "41", "16"]], ["CFOP usulida nechta F2L holati bor?", "41", ["21", "57", "78"]],
+            ["CFOP usulidagi formulalar jami nechta (F2L + OLL + PLL)?", "119", ["78", "57", "1118"]], ["Har qanday aralash kubni ko'pi bilan nechta burilishda yig'ish mumkin (kub diametri)?", "20", ["50", "100", "13"]],
+            ["Rubik kubigida nechta turli holat bor?", "43 252 003 274 489 856 000", ["1 000 000", "8! × 12!", "6⁵⁴"]], ["PLL «skip» (yuqori qatlam o'zi yig'ilib qolishi) ehtimoli?", "1/72", ["1/21", "1/216", "1/2"]],
+            ["CFOP qisqartmasidagi C harfi nimani bildiradi?", "Cross — krest", ["Corner — burchak", "Center — markaz", "Cube — kub"]], ["«R'» belgisi nimani bildiradi?", "O'ng tomonni teskari (soat strelkasiga qarshi) 90° burish", ["O'ng tomonni 180° burish", "Chap tomonni 90° burish", "Butun kubni aylantirish"]],
+            ["«R2» nimani bildiradi?", "O'ng tomonni 180° burish", ["O'ng tomonni 2 marta teskari burish", "R va L ni birga burish", "Ikkinchi qatlamni burish"]],
+            ["4×4 kubda nechta markaz bo'lagi bor?", "24", ["6", "16", "36"]], ["5×5 kubda nechta qirra bo'lagi bor (12 × (N − 2))?", "36", ["24", "12", "48"]],
+            ["Hozirgacha yasalgan eng katta NxN kub qaysi?", "49×49×49", ["33×33×33", "17×17×17", "100×100×100"]], ["2×2 kubda nechta turli holat bor?", "3 674 160", ["43 252 003 274 489 856 000", "88 179 840", "40 320"]],
+            ["Qaysi kublarda OLL va PLL paritet uchraydi?", "Juft o'lchamli (4×4, 6×6 …)", ["Faqat 3×3 da", "Faqat toq o'lchamlilarda", "Hech birida"]], ["«Rw» belgisi nimani bildiradi?", "O'ngdan 2 ta qatlamni birga burish", ["Faqat 2-qatlamni burish", "Butun kubni aylantirish", "R ni 2 marta burish"]]
+          ]);
+          return mcq(F[0], F[1], F[2]);
+        }
+        var L = pick([["R U R' U' R' F R2 U' R' U' R U R' F'", 14], ["R U R' U R U2 R'", 7], ["F R U R' U' F'", 6], ["R U R' U'", 4], ["R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", 18], ["M2 U M2 U2 M2 U M2", 7]]);
+        return mcq("«" + L[0] + "» formulasida nechta burilish bor?", L[1], [L[1] + 1, L[1] - 1, L[1] + 2, L[1] * 2]);
+      }
     }
   };
 

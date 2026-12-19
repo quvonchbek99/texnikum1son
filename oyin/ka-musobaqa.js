@@ -121,10 +121,16 @@
         '<div class="actions"><button class="main" id="kmJoin">🔑 Qo\'shilish</button></div></div>' +
         "</div>" +
         '<div class="err" id="kmErr">' + esc(errMsg || "") + "</div>" +
+        '<div class="card" id="kmSoloCard"><h2>🎮 Yakka o\'ynash</h2><p class="dim">Bir o\'zingiz mashq qiling: yuqorida tanlangan o\'yin savollari, har savolga vaqt, tez javob uchun bonus ochko. Shaxsiy rekord saqlanadi, natija sertifikat bilan o\'qituvchiga boradi.</p>' +
+        '<div class="row"><div><label>Savollar soni</label><select id="kmSoloN"><option value="10" selected>10 ta</option><option value="15">15 ta</option><option value="20">20 ta</option><option value="30">30 ta</option></select></div>' +
+        '<div><label>Har savolga vaqt</label><select id="kmSoloT"><option value="10">10 soniya</option><option value="15" selected>15 soniya</option><option value="20">20 soniya</option><option value="30">30 soniya</option></select></div></div>' +
+        '<div class="dim" id="kmSoloRec" style="margin-top:8px"></div><div class="actions"><button class="main" id="kmSolo">🎮 Yakka boshlash</button></div></div>' +
         (CH ? '<div class="card"><h2>🥇 Chempionlar zali</h2>' + (hof.length ? '<table><thead><tr><th>Sana</th><th>O\'yin</th><th>🥇</th><th>🥈</th><th>🥉</th><th>Ishtirokchi</th></tr></thead><tbody>' +
           hof.slice(0, 30).map(function (h) { var g = N.GAMES[h.game] || {}; return "<tr><td>" + esc(h.date) + "</td><td>" + (g.icon || "") + " " + esc(g.name || h.game) + "</td><td><b>" + esc(h.p[0] || "—") + "</b></td><td>" + esc(h.p[1] || "—") + "</td><td>" + esc(h.p[2] || "—") + "</td><td>" + h.n + "</td></tr>"; }).join("") + "</tbody></table>"
           : '<p class="dim">Bu qurilmada hali turnir o\'tkazilmagan. Turnir tugagach g\'oliblar shu yerda saqlanadi.</p>') + "</div>" : "");
-      root.querySelectorAll(".gchip").forEach(function (c) { c.onclick = function () { selGame = c.dataset.g; root.querySelectorAll(".gchip").forEach(function (x) { x.classList.toggle("on", x === c); }); }; });
+      root.querySelectorAll(".gchip").forEach(function (c) { c.onclick = function () { selGame = c.dataset.g; root.querySelectorAll(".gchip").forEach(function (x) { x.classList.toggle("on", x === c); }); soloRec(); }; });
+      root.querySelector("#kmSolo").onclick = soloStart; soloRec();
+      if (qs.get("yakka") && !home._sc) { home._sc = 1; setTimeout(function () { var c = root.querySelector("#kmSoloCard"); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.style.outline = "3px solid var(--acc)"; } }, 300); }
       root.querySelector("#kmCreate").onclick = createRoom;
       root.querySelector("#kmJoin").onclick = joinRoom;
       root.querySelector("#kmCode").addEventListener("keydown", function (e) { if (e.key === "Enter") joinRoom(); });
@@ -136,6 +142,52 @@
       me = { name: n, group: g }; N.saveIdentity(n, g); return me;
     }
     function busy(on, txt) { root.querySelectorAll("button").forEach(function (b) { b.disabled = on; }); if (txt != null) root.querySelector("#kmErr").textContent = txt; }
+
+    /* ===================== YAKKA REJIM ===================== */
+    function soloKey(g) { return "km.solo." + g; }
+    function soloBest(g) { try { return JSON.parse(localStorage.getItem(soloKey(g)) || "null"); } catch (e) { return null; } }
+    function soloRec() { var el = root.querySelector("#kmSoloRec"), g = N.GAMES[selGame] || {}, b = soloBest(selGame); if (el) el.innerHTML = (g.icon || "") + " <b>" + esc(g.name || "") + "</b> · " + (b ? "🏅 Rekordingiz: <b>" + b.p + "</b> ochko (" + b.c + "/" + b.n + ")" : "hali rekord yo'q"); }
+    var SO = null;
+    function soloStart() {
+      if (!readMe()) return;
+      var n = +root.querySelector("#kmSoloN").value, dur = +root.querySelector("#kmSoloT").value;
+      SO = { g: selGame, qs: N.makeQuestions(selGame, n), i: 0, ok: 0, pts: 0, dur: dur, miss: [], t0: 0, tm: null, ans: false };
+      soloQ();
+    }
+    function soloQ() {
+      var g = N.GAMES[SO.g] || {};
+      if (SO.i >= SO.qs.length) return soloEnd();
+      var q = SO.qs[SO.i]; SO.ans = false; SO.t0 = Date.now();
+      root.innerHTML = '<div class="card"><div class="hdr"><span>' + (g.icon || "") + " " + esc(g.name || "") + ' · yakka</span><span>Savol ' + (SO.i + 1) + "/" + SO.qs.length + ' · ⭐ <b>' + SO.pts + '</b> · <b id="kmSec"></b></span></div><div class="tbar"><i id="kmT"></i></div><div class="q">' + esc(q.q) + "</div>" + optsHtml(q.opts, null, -1, false) + '<div class="big" id="kmSt"></div><div class="actions"><button id="kmSoloStop">⏹ To\'xtatish</button></div></div>';
+      root.querySelectorAll(".opt").forEach(function (b) { b.onclick = function () { soloAns(+b.dataset.k); }; });
+      root.querySelector("#kmSoloStop").onclick = function () { clearInterval(SO.tm); soloEnd(); };
+      clearInterval(SO.tm);
+      SO.tm = setInterval(function () {
+        var left = Math.max(0, SO.dur - (Date.now() - SO.t0) / 1000), t = root.querySelector("#kmT"), sc = root.querySelector("#kmSec");
+        if (t) t.style.width = (left / SO.dur * 100) + "%"; if (sc) sc.textContent = Math.ceil(left) + " s";
+        if (left <= 0) soloAns(-1);
+      }, 100);
+    }
+    function soloAns(k) {
+      if (SO.ans) return; SO.ans = true; clearInterval(SO.tm);
+      var q = SO.qs[SO.i], ok = k === q.a, left = Math.max(0, SO.dur - (Date.now() - SO.t0) / 1000), add = ok ? 100 + Math.round(left / SO.dur * 100) : 0;
+      if (ok) { SO.ok++; SO.pts += add; } else SO.miss.push(q.q + " → " + q.opts[q.a]);
+      var box = root.querySelector(".opts"); if (box) box.outerHTML = optsHtml(q.opts, q.a, k, true);
+      var st = root.querySelector("#kmSt"); if (st) st.innerHTML = ok ? "✅ To'g'ri! +" + add : k < 0 ? "⏰ Vaqt tugadi. Javob: " + esc(q.opts[q.a]) : "❌ Xato. Javob: " + esc(q.opts[q.a]);
+      SO.i++; setTimeout(soloQ, ok ? 900 : 1900);
+    }
+    function soloEnd() {
+      var g = N.GAMES[SO.g] || {}, n = Math.max(SO.i, 1), b = soloBest(SO.g), rec = !b || SO.pts > b.p;
+      if (rec && SO.i) try { localStorage.setItem(soloKey(SO.g), JSON.stringify({ p: SO.pts, c: SO.ok, n: SO.i, d: Date.now() })); } catch (e) {}
+      try { if (SO.i && window.kaAccount) window.kaAccount.sendResult((g.name || SO.g) + " (yakka)", SO.ok, SO.i); } catch (e) {}
+      try { var SK = { xotira: "xotira", mental: "hisob", rubik: "fazo" }, P = JSON.parse(localStorage.getItem("kav.skills") || "{}"), id = SK[SO.g] || "mantiq"; P[id] = (P[id] || 0) + SO.ok * 3; P.tezlik = (P.tezlik || 0) + SO.ok; localStorage.setItem("kav.skills", JSON.stringify(P)); } catch (e) {}
+      root.innerHTML = '<div class="card" style="text-align:center"><h2>' + (rec && SO.i ? "🎉 Yangi rekord!" : "🏁 O'yin tugadi") + '</h2><div class="dim">' + (g.icon || "") + " " + esc(g.name || "") + ' · yakka</div><div class="code" style="font-size:42px;letter-spacing:2px">⭐ ' + SO.pts + '</div><div class="big">✅ ' + SO.ok + " / " + SO.i + " to'g'ri · aniqlik " + Math.round(SO.ok / n * 100) + "%</div>" +
+        (b && !rec ? '<div class="dim">🏅 Rekordingiz: ' + b.p + " ochko</div>" : "") +
+        (SO.miss.length ? '<div style="text-align:left;margin-top:12px"><b>📒 Xatolaringiz:</b>' + SO.miss.slice(0, 15).map(function (m) { return '<div class="pl">' + esc(m) + "</div>"; }).join("") + "</div>" : '<div class="big">🌟 Birorta ham xato yo\'q!</div>') +
+        '<div class="actions" style="justify-content:center"><button class="main" id="kmSoloAg">🔁 Yana o\'ynash</button><button id="kmSoloHome">🏠 Bosh ekran</button></div></div>';
+      root.querySelector("#kmSoloAg").onclick = function () { var nn = SO.qs.length, dd = SO.dur; SO = { g: SO.g, qs: N.makeQuestions(SO.g, nn), i: 0, ok: 0, pts: 0, dur: dd, miss: [], tm: null }; soloQ(); };
+      root.querySelector("#kmSoloHome").onclick = function () { home(); };
+    }
 
     /* ===================== HOST (xona egasi) ===================== */
     var H = null; // host holati

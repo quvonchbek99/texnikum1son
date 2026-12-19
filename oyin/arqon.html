@@ -305,7 +305,7 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
 <label>📋 Savollar soni (har jamoaga)<select id="sQn"><option value="5">5 ta savol</option><option value="10">10 ta savol</option><option value="15">15 ta savol</option><option value="20">20 ta savol</option><option value="30">30 ta savol</option><option value="50">50 ta savol</option><option value="0">Cheksiz — vaqt yoki qadam tugaguncha</option></select></label>
 <label>O'yin vaqti<select id="sMin"><option value="2">2 daqiqa</option><option value="3">3 daqiqa</option><option value="5">5 daqiqa</option><option value="7">7 daqiqa</option><option value="10">10 daqiqa</option><option value="15">15 daqiqa</option><option value="0">Vaqtsiz</option></select></label>
 <label>G'alaba uchun<select id="sSteps"><option value="3">3 qadam</option><option value="5">5 qadam</option><option value="7">7 qadam</option><option value="10">10 qadam</option></select></label>
-<label id="lQsec">Bitta savolga vaqt (navbat)<select id="sQsec"><option value="15">15 soniya</option><option value="30">30 soniya</option><option value="45">45 soniya</option><option value="60">1 daqiqa</option><option value="90">1,5 daqiqa</option><option value="0">Cheklanmagan</option></select></label>
+<label id="lQsec">Bitta savolga vaqt (navbat)<select id="sQsec"><option value="60">1 daqiqa</option><option value="90">1,5 daqiqa</option><option value="120">2 daqiqa</option><option value="0">Cheklanmagan</option></select></label>
 <label>Yechimni yopish<select id="sExp"><option value="0">«Tushundim» tugmasi bilan</option><option value="8">8 soniyadan keyin o'zi</option><option value="15">15 soniyadan keyin o'zi</option></select></label>
 <label class="tog"><input type="checkbox" id="sCombo"> 🔥 Kombo: 3 ta ketma-ket to'g'ri — 2 qadam</label>
 <label class="tog"><input type="checkbox" id="sSound"> 🔊 Ovoz effektlari</label>
@@ -406,8 +406,9 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
   }
 
   /* ---------------- sozlamalar ---------------- */
-  var cfg = { topics: [], n: 2, lvl: "2", mode: "race", qn: 10, min: 5, steps: 5, qsec: 30, exp: 0, combo: true, sound: true, full: true, names: [], comp: "mix", comps: [], kr: "", kn: 30 };
+  var cfg = { topics: [], n: 2, lvl: "2", mode: "race", qn: 10, min: 5, steps: 5, qsec: 60, exp: 0, combo: true, sound: true, full: true, names: [], comp: "mix", comps: [], kr: "", kn: 30 };
   try { var sv = JSON.parse(localStorage.getItem(LS) || "null"); if (sv) for (var k in sv) if (k in cfg) cfg[k] = sv[k]; } catch (e) {}
+  if (cfg.qsec && cfg.qsec < 60) cfg.qsec = 60; // ⏱ har savolga kamida 1 daqiqa
   if (MV.yukla) cfg.topics = MV.yukla(LS, cfg.topics); // matematika va umumiy tanlov alohida
   var qp = /[?&]mavzu=([a-z0-9,]+)/i.exec(location.search);
   if (qp) cfg.topics = qp[1].split(",").filter(function (id) { return TITLE[id]; });

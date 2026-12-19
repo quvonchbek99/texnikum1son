@@ -887,7 +887,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <li><b>To'g'ri va tez</b> javob — 500 dan 1000 gacha ochko, ketma-ket to'g'ri javoblar uchun qo'shimcha bonus.</li>
 <li>Har savoldan keyin to'g'ri javob, <b>yechim qadamlari</b> va qaysi variantni nechta o'quvchi tanlagani ko'rsatiladi; o'quvchi telefonida o'z natijasi va xato bo'lsa — yechimi chiqadi.</li>
 <li>Oxirida shohsupa, to'liq reyting, savollar tahlili va <b>natijalarni yuklab olish</b> (Excel uchun CSV).</li>
-<li><b>📜 Sertifikat</b>: har bir o'quvchi telefonida o'z sertifikatini ko'radi va PDF qilib yuklab oladi (o'rni, to'g'ri javoblari, aniqligi bilan). O'qituvchi «Hammaga sertifikat (PDF)» tugmasi bilan butun sinfnikini bitta faylda oladi — oq-qora, oddiy printerda chop etsa bo'ladi.</li>
+<li><b>📜 Sertifikat</b>: har bir o'quvchi telefonida o'z sertifikatini ko'radi va PDF qilib yuklab oladi (o'rni, to'g'ri javoblari, aniqligi bilan). O'qituvchi «Hammaga sertifikat (PDF)» tugmasi bilan butun sinfnikini bitta faylda oladi — oq-qora, oddiy printerda chop etsa bo'ladi. O'quvchining o'z sertifikati rangli.</li>
 <li><b>⚡ Tok o'chsa ham davom etadi.</b> O'qituvchi kompyuteri o'chib qolsa — qayta yoqib, viktorina sahifasini ochsangiz «▶ Davom ettirish» chiqadi: xona o'sha kod bilan ochiladi, telefonlar o'zi qaytadi, ochkolar saqlanadi.</li>
 <li><b>📡 Faqat jonli efir.</b> O'quvchi telefonida faqat hozir ekranda turgan savol chiqadi — keyingi savollar va ularning javoblari telefonga oldindan yuborilmaydi, to'g'ri javob ham faqat shu savol yakunlanganda ko'rinadi. O'quvchi testni oldinroq yechib, tugatib qo'ya olmaydi. Viktorinadan chiqib ketsa, telefoni o'chib-yonsa yoki internet uzilsa — sahifani qayta ochishi bilan o'zi qaytadi va sinf bilan birga <b>o'sha paytdagi savoldan</b> davom etadi.</li>
 <li><b>🏁 Testni yakunlash</b> tugmasi (savol, natija va reyting ekranlarida, yuqorida 🏁 yoki E tugmasi) testni istalgan paytda tugatadi — natijalar, reyting va sertifikatlar shu paytgacha berilgan savollar bo'yicha chiqadi. Testni faqat o'qituvchi yakunlaydi.</li>
@@ -954,7 +954,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <script src="ka-tarmoq.js?v=20261127a"></script>
 <script src="ka-kirish.js?v=20261122a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
-<script src="ka-sertifikat.js?v=20261110a"></script>
+<script src="ka-sertifikat.js?v=20261219n"></script>
 <script src="ka-kuvi.js?v=20261217d"></script>
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261217a"></script>
@@ -1131,8 +1131,8 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 
   /* ---------------- sozlamalar ---------------- */
   // cmode: "jami" — jami count ta savol (mavzulardan teng bo'lib); "har" — har mavzudan per ta (perT — mavzu bo'yicha alohida son)
-  var cfg = { topics: [], count: 10, cmode: "jami", per: 5, perT: {}, juice: { on: false, off: [] }, box: true, lvl: "prog", time: 20, limit: 0, auto: 8, showQ: true, sound: true, tease: true, xtime: true, guard: true, full: true, d3: true, rmode: "free", rkey: "", fan: "all", mix: { fans: ["mantiq"], pct: 0 }, mixV: 0, byMode: {} };
-  try { var sv = JSON.parse(localStorage.getItem(LS) || "null"); if (sv) for (var k in sv) if (k in cfg) cfg[k] = sv[k]; } catch (e) {}
+  var cfg = { topics: [], count: 10, cmode: "jami", per: 5, perT: {}, juice: { on: false, off: [] }, box: true, lvl: "prog", time: 60, t60: true, limit: 0, auto: 8, showQ: true, sound: true, tease: true, xtime: true, guard: true, full: true, d3: true, rmode: "free", rkey: "", fan: "all", mix: { fans: ["mantiq"], pct: 0 }, mixV: 0, byMode: {} };
+  try { var sv = JSON.parse(localStorage.getItem(LS) || "null"); if (sv) for (var k in sv) if (k in cfg) cfg[k] = sv[k]; if (!(sv && sv.t60) && cfg.time < 60) cfg.time = 60; cfg.t60 = true; } catch (e) {}
   // 2026-11-28: tanlangan mavzu aralashmasin — «boshqa fandan» (Juice) va «+% mantiq» standart o'chiq; eski saqlangan sozlamalar bir marta o'chiriladi
   if (cfg.mixV !== 2) { cfg.mixV = 2; if (cfg.juice && typeof cfg.juice === "object") cfg.juice.on = false; if (cfg.mix) cfg.mix.pct = 0; }
   var MK = MAT ? "m" : "g";
@@ -1721,7 +1721,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     mp.addEventListener("change", function () { cfg.mix.pct = +mp.value; if (cfg.mix.pct && !cfg.mix.fans.length) cfg.mix.fans = ["mantiq"]; mixSync(); });
     $("#cntOpts").addEventListener("click", function () { setTimeout(mixSync, 0); });
     mixSync(); setupMixSync = mixSync; // tahrirlash oynasida ulush o'zgarsa — sozlamalar sahifasi ham yangilanadi
-    var st = $("#sTime"); st.value = String(cfg.time); if (st.value !== String(cfg.time)) { st.value = "20"; cfg.time = 20; }
+    var st = $("#sTime"); st.value = String(cfg.time); if (st.value !== String(cfg.time)) { st.value = "60"; cfg.time = 60; }
     st.addEventListener("change", function () { cfg.time = +st.value; summary(); });
     var sl = $("#sLimit"); sl.value = String(cfg.limit || 0); if (sl.value !== String(cfg.limit || 0)) { sl.value = "0"; cfg.limit = 0; }
     sl.addEventListener("change", function () { cfg.limit = +sl.value; saveCfg(); summary(); });
@@ -2835,7 +2835,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   function loadCert() {
     if (window.kaSertifikat) return Promise.resolve();
     if (certLoad) return certLoad;
-    certLoad = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "ka-sertifikat.js?v=20261110a"; s.onload = function () { window.kaSertifikat ? res() : rej(); }; s.onerror = function () { certLoad = null; rej(); }; document.head.appendChild(s); });
+    certLoad = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "ka-sertifikat.js?v=20261219n"; s.onload = function () { window.kaSertifikat ? (kaSertifikat.ready ? kaSertifikat.ready() : Promise.resolve()).then(res) : rej(); }; s.onerror = function () { certLoad = null; rej(); }; document.head.appendChild(s); });
     return certLoad;
   }
   function allCerts(btn) {
@@ -2844,7 +2844,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     loadCert().then(function () {
       var order = ranked().filter(function (p) { return p.correct + p.wrong + p.none > 0 || p.online; });
       if (!order.length) throw new Error("none");
-      return kaSertifikat.pdf(order.map(function (p, i) { return certData(p, i + 1, order.length); }), function (i, n) { btn.textContent = "⏳ " + i + " / " + n; });
+      return kaSertifikat.pdf(order.map(function (p, i) { var cd = certData(p, i + 1, order.length); cd.bw = true; return cd; }), function (i, n) { btn.textContent = "⏳ " + i + " / " + n; });
     }).then(function (blob) { kaSertifikat.save(blob, "Sertifikatlar " + dstr()); toast("📜 Sertifikatlar PDF yuklab olindi"); })
       .catch(function () { toast("Sertifikatlarni tayyorlab bo'lmadi"); })
       .then(function () { btn.disabled = false; btn.textContent = lbl; });
@@ -4473,7 +4473,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
       var box = $("#pCert"); if (!box || P !== me) return;
       var img = new Image(); img.alt = "Sertifikat"; img.src = kaSertifikat.canvas(d, 1100).toDataURL("image/jpeg", 0.85);
       box.innerHTML = ""; box.appendChild(img);
-      box.insertAdjacentHTML("beforeend", '<div class="row2"><button type="button" class="btn primary" id="pcPdf">📥 Sertifikat (PDF)</button>' + (kaSertifikat.canShare() ? '<button type="button" class="btn" id="pcShare">📤 Ulashish</button>' : "") + '</div><p class="note">PDF oq-qora — oddiy printerda chop etsa bo\'ladi.</p>');
+      box.insertAdjacentHTML("beforeend", '<div class="row2"><button type="button" class="btn primary" id="pcPdf">📥 Sertifikat (PDF)</button>' + (kaSertifikat.canShare() ? '<button type="button" class="btn" id="pcShare">📤 Ulashish</button>' : "") + '</div><p class="note">Sertifikat rangli. O\'qituvchining «Hammaga sertifikat» PDF\'i oq-qora — printer uchun.</p>');
       // PDF oldindan (fonda) tayyorlanadi: iPhone'da «Ulashish» faqat bosilgan zahoti chaqirilsa ishlaydi
       var blobP = null, ready = null;
       function getPdf() { if (!blobP) blobP = kaSertifikat.pdf([d]).then(function (bl) { ready = bl; return bl; }, function (e) { blobP = null; throw e; }); return blobP; }
