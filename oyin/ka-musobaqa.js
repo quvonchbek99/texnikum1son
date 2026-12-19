@@ -100,7 +100,7 @@
       var gameChips = Object.keys(N.GAMES).map(function (k) { var g = N.GAMES[k]; return '<div class="gchip' + (k === selGame ? " on" : "") + '" data-g="' + k + '"><span>' + g.icon + "</span>" + esc(g.name) + "</div>"; }).join("");
       var hof = CH ? getHof() : [];
       root.innerHTML =
-        '<div class="card"><div class="row"><div><label>Ism familiya</label><input id="kmName" maxlength="30" value="' + esc(me.name) + '" placeholder="Masalan: Ali Valiyev"></div>' +
+        '<div class="card"><div class="row"><div><label>Ism familiya</label><input id="kmName" maxlength="40" value="' + esc(me.name) + '" placeholder="Masalan: Ali Valiyev"></div>' +
         '<div><label>Guruh</label><input id="kmGroup" maxlength="15" value="' + esc(me.group) + '" placeholder="05-25"></div></div></div>' +
         '<div class="two">' +
         '<div class="card"><h2>' + (CH ? "🏆 Turnir ochish" : "➕ Xona ochish") + '</h2>' +
@@ -131,7 +131,8 @@
     }
     function readMe() {
       var n = root.querySelector("#kmName").value.trim().replace(/\s+/g, " "), g = root.querySelector("#kmGroup").value.trim();
-      if (n.length < 2) { root.querySelector("#kmErr").textContent = "Ismingizni yozing."; root.querySelector("#kmName").focus(); return null; }
+      if (!(function (s) { s = String(s || "").replace(/\s+/g, " ").trim(); if (window.kaOyinSert) return kaOyinSert.valid(s); return s.split(" ").filter(function (w) { return w.length >= 2; }).length >= 2; })(n)) { root.querySelector("#kmErr").textContent = "🎓 Sertifikat uchun ism va familiyangizni to'liq yozing."; root.querySelector("#kmName").focus(); return null; }
+      if (window.kaOyinSert) kaOyinSert.setFull(n, g);
       me = { name: n, group: g }; N.saveIdentity(n, g); return me;
     }
     function busy(on, txt) { root.querySelectorAll("button").forEach(function (b) { b.disabled = on; }); if (txt != null) root.querySelector("#kmErr").textContent = txt; }
@@ -439,7 +440,8 @@
         var g = N.GAMES[msg.cfg.game] || {}, lbl = (CH ? "Chempionat" : "Jamoaviy") + ": " + (g.name || msg.cfg.game);
         var title = lbl + " — " + mine.place + "-o'rin / " + msg.ranking.length + " (ball " + mine.total + (mine.team >= 0 && msg.cfg.teams ? ", " + TEAMS[mine.team].name : "") + ")";
         var coins = addCoins(mine.correct, mine.answered, lbl);
-        N.postResult({ name: me.name, group: me.group, topic: title, correct: mine.correct, total: mine.answered, date: new Date().toLocaleString("uz-UZ") });
+        if (window.kaOyinSert && mine.answered) setTimeout(function () { kaOyinSert.done(title, mine.correct, mine.answered, { full: me.name }); }, 1500); // sertifikat + jadval
+        else N.postResult({ name: me.name, group: me.group, topic: title, correct: mine.correct, total: mine.answered, date: new Date().toLocaleString("uz-UZ") });
         root.appendChild(el('<p class="dim" style="text-align:center">📨 Natijangiz o\'qituvchining Google jadvaliga yuborildi' + (coins ? " · 🪙 +" + coins + " tanga" : "") + ".</p>"));
       }
       if (H && myId === "HOST") hostEndButtons();

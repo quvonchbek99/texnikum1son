@@ -2642,5 +2642,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki yo'l juda tekis va quruq edi", "Chunki ho'kizlar bir tekis va birgalikda tortmadi", "Chunki arava juda yengil edi"],
     javob: 1,
     izoh: "Aravani harakatga keltirish uchun ikkala ho'kiz bir yo'nalishda va baravar kuch sarflashi kerak edi. Bir-birini kutib, ishni boshqaga yuklash jamoaviy ishni buzadi."
+  },
+  {
+    id: "ez-322", mavzu: "mantiq", sarlavha: "Sut sotuvchi qiz",
+    matn: "Bir qiz boshida sut to'la chelak ko'tarib bozorga ketayotgan edi. Yo'lda u sutni sotgandan keyin oladigan pulni xayolan hisoblab, shu pulga tuxum, undan jo'ja, jo'jadan esa ko'p tovuq olishini o'ylardi. Xayollari shu qadar uzoqqa ketdiki, u o'zini kelajakdagi boylik ichida ko'rib, shodlanib sakray boshladi. Shu paytda oyog'i toshga urilib, chelak ag'darildi va sut yerga to'kildi.",
+    savol: "Qiz nega sutini to'kib yubordi?",
+    variantlar: ["Chunki u kelajakdagi boylik haqidagi xayollari bilan ovora bo'lib, hozirgi qadamiga e'tibor bermadi", "Chunki u sutni ataylab yerga to'kmoqchi bo'ldi", "Chunki bozorga juda sekin borardi"],
+    javob: 0,
+    izoh: "Qiz hali bo'lmagan boylikni hisoblashga berilib, yo'ldagi haqiqiy vaziyatni unutdi. Kelajakni rejalashtirish foydali, lekin hozirgi qadamga e'tibor bermasa, qo'lidagi narsani ham yo'qotish mumkin."
+  },
+  {
+    id: "ez-323", mavzu: "mantiq", sarlavha: "Ikki eshikli ombor",
+    matn: "Tulki ikki eshikli omborning ortida go'sht bor-yo'qligini bilmoqchi bo'ldi. Go'sht ikki eshikdan aynan birining ortida turardi. Birinchi eshikda «Go'sht shu eshik ortida» deb, ikkinchisida «Go'sht bu eshik ortida emas» deb yozilgan edi. Tulki ikkala yozuv ham yolg'on ekanini bilardi.",
+    savol: "Tulki qaysi eshikni ochishi kerak?",
+    variantlar: ["Birinchi eshikni", "Ikkinchi eshikni", "Ikkala eshikni ham ochmasligi kerak"],
+    javob: 1,
+    izoh: "Birinchi yozuv yolg'on bo'lgani uchun go'sht birinchi eshik ortida emas. Demak, go'sht ikkinchi eshik ortida. Ikkinchi yozuv ham yolg'on bo'lishi bu xulosani tasdiqlaydi."
   }
 ];

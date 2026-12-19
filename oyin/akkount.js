@@ -273,6 +273,11 @@
   .acc-saved{display:flex;flex-direction:column;gap:6px;border-top:1px solid #1d2a48;padding-top:8px}
   .acc-saved-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
   .dim{color:#9fb0d0;font-size:12.5px}
+  .acc-steps{margin:0;padding:12px 14px;list-style:none;display:flex;flex-direction:column;gap:6px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3);border-radius:14px;color:#dbeafe;font-size:14px}
+  .acc-steps b{color:#7dd3fc}
+  .acc-tgbtn{background:linear-gradient(135deg,#38bdf8,#0284c7)!important;box-shadow:0 8px 20px rgba(2,132,199,.35)!important;justify-content:center;flex:1}
+  .acc-tgbtn[aria-disabled=true]{opacity:.5;pointer-events:none}
+  .acc-form input.acc-kod{font:800 26px/1 ui-monospace,monospace;letter-spacing:.45em;text-align:center;padding:14px}
   .acc-banner.ok{background:rgba(94,230,199,.1);border-color:rgba(94,230,199,.4);color:#c9fff1}
   .acc-card{background:linear-gradient(180deg,#171a3d 0%,#10142c 100%);border:1px solid rgba(167,139,250,.28);border-radius:26px;box-shadow:0 40px 100px rgba(10,6,40,.7),0 0 0 1px rgba(255,255,255,.04) inset;animation:accIn .35s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes accIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
@@ -437,7 +442,7 @@
   function showLogin(msg) {
     var ids = Object.keys(DB).sort(function (a, b) { return (DB[b].last || 0) - (DB[a].last || 0); });
     var tgOn = !!(window.kaCloud && window.kaCloud.TG && window.kaCloud.TG.bot && window.kaCloud.TG.api);
-    var SOON = { tel: 1, fb: 1, tg: !tgOn };
+    var SOON = { tel: 1, fb: 1, tg: !!window.kaCloud && !tgOn };
     var IC = {
       google: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>',
       email: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
@@ -715,35 +720,52 @@
   }
 
   // ✈️ Telegram orqali kirish (rasmiy Telegram Login Widget)
+  var tgPoll = null;
   function showTelegram(again) {
     if (!window.kaCloud && !again) return cloud().then(function () { showTelegram(1); }, function () { showTelegram(1); });
+    clearInterval(tgPoll);
     var K0 = window.kaCloud, T = (K0 && K0.TG) || {};
     card.innerHTML = COVER +
       '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:22px">✈️ Telegram orqali kirish</h3>' +
-      '<div class="acc-banner">Telegram tugmasini bosing va Telegram\'dagi so\'rovni tasdiqlang. Parol kerak emas. Telefon raqamingiz saytga berilmaydi.</div>' +
-      '<div class="acc-tg" style="min-height:48px;display:flex;justify-content:center;margin:14px 0"></div>' +
-      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div></div>';
-    var box = $(".acc-tg", card), msg = $(".acc-msg", card);
+      '<ol class="acc-steps"><li><b>1.</b> «Telegram\'da kod olish» tugmasini bosing</li><li><b>2.</b> Botda <b>Start</b> bosing — u 6 xonali kod yuboradi</li><li><b>3.</b> Kodni pastga yozing</li></ol>' +
+      '<div class="acc-btns"><a class="acc-btn primary acc-tgbtn" target="_blank" rel="noopener" href="#" aria-disabled="true">✈️ Telegram\'da kod olish</a></div>' +
+      '<form class="acc-form" autocomplete="off"><label>Telegram\'dan kelgan kod<input name="kod" class="acc-kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="• • • • • •" required pattern="[0-9]{6}"></label>' +
+      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">Kirish</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div></form>' +
+      '<div class="dim">Parol kerak emas. Telefon raqamingiz saytga berilmaydi. Telegram ochilmasa — kompyuterda Telegram dasturi yoki telefoningizdagi Telegram orqali ham bo\'ladi.</div></div>';
+    var f = $("form", card), msg = $(".acc-msg", card), go = $(".acc-tgbtn", card), S = null;
     bindX();
-    $('[data-a="back"]', card).onclick = function () { showLogin(); };
-    if (!T.bot || !T.api) { msg.className = "acc-msg"; msg.textContent = window.kaCloud ? window.kaCloud.uzError({ code: "tg-off" }) : "Tez orada."; open(); return; }
-    window.kaTgAuth = async function (tg) {
-      msg.className = "acc-msg ok"; msg.textContent = "Tekshirilmoqda…";
+    $('[data-a="back"]', card).onclick = function () { clearInterval(tgPoll); showLogin(); };
+    open();
+    function say(t, ok) { msg.className = "acc-msg" + (ok ? " ok" : ""); msg.innerHTML = t; }
+    if (!T.bot || !T.api) { say(esc(K0 ? K0.uzError({ code: "tg-off" }) : "Tez orada.")); return; }
+    say("Tayyorlanmoqda…", 1);
+    K0.tgBoshla().then(function (r) {
+      S = r.s; go.href = r.link; go.removeAttribute("aria-disabled"); say("");
+      go.onclick = function () {
+        say("Telegram'da «Start» bosing — kod kelishini kutyapmiz…", 1);
+        clearInterval(tgPoll); var n = 0;
+        tgPoll = setInterval(function () {
+          if (!bg.classList.contains("on") || ++n > 200) { clearInterval(tgPoll); return; }
+          K0.tgYangila(S).then(function (ok) { if (ok) { clearInterval(tgPoll); say("📩 Kod Telegram'ga yuborildi — uni pastga yozing.", 1); f.kod.focus(); } }, function (er) { if (er && er.code === "tg-eski") { clearInterval(tgPoll); say(errHTML(er)); } });
+        }, 3000);
+        setTimeout(function () { f.kod.focus(); }, 400);
+      };
+    }, function (er) { say(errHTML(er)); });
+    f.kod.oninput = function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); if (this.value.length === 6 && S) f.requestSubmit ? f.requestSubmit() : f.onsubmit(new Event("submit")); };
+    f.onsubmit = async function (e) {
+      e.preventDefault(); if (!S) return;
+      var btn = $('button[type="submit"]', f); btn.disabled = true; say("Tekshirilmoqda…", 1);
       try {
-        var K = await cloud(); if (!K) throw { code: "auth/network-request-failed" };
-        var info = await K.telegramStart(tg);
+        var info = await K0.telegramKod(S, f.kod.value);
+        clearInterval(tgPoll);
         if (info.data) { var id = adoptCloud(info.uid, info.data.name, info.data.group, info.data); return login(id); }
         showGoogleNew(info);
-      } catch (er) { msg.className = "acc-msg"; msg.innerHTML = errHTML(er); }
+      } catch (er) {
+        btn.disabled = false; say(errHTML(er));
+        if (er && (er.code === "tg-eski" || er.code === "tg-kop")) setTimeout(function () { showTelegram(1); }, 2500);
+        else { f.kod.select(); }
+      }
     };
-    var sc = document.createElement("script");
-    sc.async = true; sc.src = "https://telegram.org/js/telegram-widget.js?22";
-    sc.setAttribute("data-telegram-login", T.bot); sc.setAttribute("data-size", "large");
-    sc.setAttribute("data-radius", "12"); sc.setAttribute("data-request-access", "write"); sc.setAttribute("data-lang", "uz");
-    sc.setAttribute("data-onauth", "kaTgAuth(user)");
-    sc.onerror = function () { msg.className = "acc-msg"; msg.textContent = "Telegram bilan aloqa yo'q (internet yoki Telegram bloklangan)."; };
-    box.appendChild(sc);
-    open();
   }
 
   var PROV = { email: ["✉️ Email", "email"], telegram: ["✈️ Telegram", "Telegram"], phone: ["📞 Telefon", "Telefon"], facebook: ["📘 Facebook", "Facebook"] };
@@ -1338,8 +1360,11 @@
     addCoins: function (n, why) { var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)
     sendResult: function (topic, correct, total) {
-      var u = me(); if (!u || !total) return false;
-      try {
+      var u = me(); if (!total) return false;
+      // O'yin sertifikati: ism-familiya bilan sertifikat beradi va natijani jadvalga o'zi yuboradi
+      var sert = false; try { sert = !!(window.kaOyinSert && window.kaOyinSert.done(topic, correct, total)); } catch (e) {}
+      if (!u) return sert;
+      if (!sert) try {
         window.kaNatijaToken().then(function (tok) {
           return fetch("https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec", {
             method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1363,6 +1388,8 @@
   } catch (e) {}
   // Menyuning fasl va oyga mos bezagi — har bir sahifada (sahifa o'zi ulamagan bo'lsa)
   try { if (!window.kaFasl) { var fs = document.createElement("script"); fs.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-fasl.js"); fs.async = true; document.head.appendChild(fs); } } catch (e) {}
+  // O'yin sertifikati — o'yindan oldin ism-familiya, oxirida sertifikat
+  try { if (!window.kaOyinSert) { var os = document.createElement("script"); os.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-oyin-sertifikat.js"); document.head.appendChild(os); } } catch (e) {}
   // Bilim daraxti va Bilimcoin ₿ — har bir sahifada
   try { if (!window.kaDaraxt && !/[?&]daraxt=0/.test(location.search)) { var ds = document.createElement("script"); ds.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-daraxt.js"); ds.async = true; document.head.appendChild(ds); } } catch (e) {}
   if (location.hash === "#akkount") setTimeout(function () { window.kaAccount.open(); }, 300);

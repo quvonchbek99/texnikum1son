@@ -756,7 +756,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <div class="sgrow" id="jSg" role="radiogroup" aria-label="Siz kimsiz?"><span class="sgl">Siz:</span><button type="button" role="radio" data-sg="boy" aria-checked="false">👦 O'g'il bola</button><button type="button" role="radio" data-sg="girl" aria-checked="false">👧 Qiz bola</button><small>Kuvi sizga shunga mos so'zlar bilan murojaat qiladi</small></div>
 <div class="join">
 <label>Kod<input class="field pin" id="jPin" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCDE" inputmode="text" enterkeyhint="next"></label>
-<label>Ismingiz <small style="font-weight:600">(guruh ro'yxati bo'lsa — keyin tanlaysiz)</small><input class="field" id="jName" maxlength="20" autocomplete="nickname" placeholder="Ism Familiya"></label>
+<label>Ism va familiyangiz <small style="font-weight:600">(sertifikatga yoziladi)</small><input class="field" id="jName" maxlength="40" autocomplete="name" placeholder="Ism Familiya (to'liq)"></label>
 <button type="button" class="btn primary" id="jGo" style="min-height:48px">Kirish ▶</button>
 </div>
 <div class="jerr" id="jErr" role="alert"></div>
@@ -2036,7 +2036,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   function ranked() { return allPlayers().sort(function (a, b) { return b.score - a.score || b.correct - a.correct || a.name.localeCompare(b.name); }); }
   function letters(s) { return (String(s || "").match(/[A-Za-z\u00C0-\u024F\u0400-\u04FF]/g) || []).length; }
   function tokOf(o) { return o && typeof o.tok === "string" ? o.tok.slice(0, 40) : ""; }
-  function cleanName(s) { return String(s || "").replace(/<[^>]*>/g, "").replace(/[\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 20); }
+  function cleanName(s) { return String(s || "").replace(/<[^>]*>/g, "").replace(/[\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 40); }
   function hLive(t) { var l = $("#hLive"); if (l) l.textContent = t; }
   function hCount() { var on = H ? online().length : 0; $("#hCnt").textContent = "👥 " + on; hAway(); if (H && H.phase === "resume") resumeCnt(); }
   // 📵 — hozir viktorinadan chiqib ketgan (boshqa ilovaga o'tgan) o'quvchilar
@@ -4134,6 +4134,8 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     if (window.kaDoska) window.kaDoska.on("Viktorina " + code);
     var bn = N.badName ? N.badName(name) : ""; // taqiqlangan ism — xonaga ulanmasdanoq aytamiz
     if (bn) { err.textContent = bn; $("#jName").focus(); $("#cJoin").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!re && !(function (s) { s = String(s || "").replace(/\s+/g, " ").trim(); if (window.kaOyinSert) return kaOyinSert.valid(s); return s.split(" ").filter(function (w) { return w.length >= 2; }).length >= 2; })(name)) { err.textContent = "🎓 Sertifikat uchun ism va familiyangizni to'liq yozing (masalan: Aliyev Sardor)"; $("#jName").focus(); $("#cJoin").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!re && window.kaOyinSert) kaOyinSert.setFull(name);
     var sg = sgGet();
     if (!sg && !re) { err.textContent = "👦 O'g'il bola yoki 👧 qiz bola ekaningizni belgilang"; var js = $("#jSg"); js.classList.remove("shake"); void js.offsetWidth; js.classList.add("shake"); js.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     err.textContent = "";
@@ -4451,7 +4453,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     var medal = m.rank === 1 ? "🥇" : m.rank === 2 ? "🥈" : m.rank === 3 ? "🥉" : "🎯";
     var coins = Math.min(60, m.correct * 3 + (m.rank <= 3 ? 10 : 0)), got = false;
     try { got = !!(coins && window.kaAccount && window.kaAccount.addCoins(coins, "Viktorina: " + m.correct + "/" + m.total)); } catch (e) {}
-    try { var idn = N.identity(); N.postResult({ name: P.name, group: idn.group || "", topic: "Viktorina: " + (m.topic || ""), correct: m.correct, total: m.total, date: new Date().toLocaleString("uz-UZ") }); } catch (e) {}
+    try { var idn = N.identity(); N.postResult({ name: P.full || P.name, group: idn.group || "", topic: "Viktorina: " + (m.topic || ""), correct: m.correct, total: m.total, date: new Date().toLocaleString("uz-UZ") }); } catch (e) {}
     if (m.rank <= 3) { snd("win"); confetti(); }
     var u = (m.cert && m.cert.unvon) || unvonOf(m.correct, m.total);
     pView('<div class="big">' + medal + "</div><h2>" + m.rank + "-o'rin!</h2><p>" + m.of + " o'quvchi ichida</p>" +
@@ -4820,6 +4822,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   if (window.kaKirish) kaKirish.kodMaydon(pin);
   else pin.addEventListener("input", function () { var v = pin.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (pin.value !== v) pin.value = v; });
   try { var last = JSON.parse(localStorage.getItem(LS_P) || "null"); if (last && last.name) nm.value = last.name; } catch (e) {}
+  try { var sf = localStorage.getItem("ka.sert.full"); if (sf) nm.value = sf; } catch (e) {}
   if (!nm.value && N) nm.value = N.identity().name || "";
   sgDraw();
   $("#jSg").addEventListener("click", function (e) { var b = e.target.closest("button[data-sg]"); if (!b) return; lsSet(LS_SG, b.dataset.sg); sgDraw(); $("#jErr").textContent = ""; });

@@ -70,8 +70,11 @@
     if (c === "auth/captcha-check-failed") return "Robot tekshiruvidan o'tmadi. Sahifani yangilab, qayta urinib ko'ring.";
     if (c === "auth/account-exists-with-different-credential") return "Bu Facebook'dagi email bilan boshqa usulda (masalan Gmail) akkount ochilgan. O'sha usul bilan kiring.";
     if (c === "tg-off") return "Telegram orqali kirish tez orada ishga tushadi. Hozircha boshqa usulni tanlang.";
-    if (c === "tg-eski") return "Telegram tasdig'i eskirgan — qayta bosing.";
+    if (c === "tg-eski") return "Kod muddati tugadi (10 daqiqa) — qaytadan boshlang.";
     if (c === "tg-fail") return "Telegram orqali kirib bo'lmadi. Qayta urinib ko'ring.";
+    if (c === "tg-kodyoq") return "Avval Telegram'da botni oching va «Start» bosing — kod o'sha yerga keladi.";
+    if (c === "tg-kodxato") return "Kod noto'g'ri." + (e && e.qoldi != null ? " Yana " + e.qoldi + " marta urinish mumkin." : "");
+    if (c === "tg-kop") return "Juda ko'p noto'g'ri urinish. Qaytadan boshlang.";
     if (c === "permission-denied") return "Ruxsat yo'q.";
     if (c === "oqituvchi-pro") return "Sizda 🎓 O'qituvchi Pro faol — Bilimcoin bilan O'quvchi Pro olish shart emas.";
     if (c === "kam-tanga") return "Bilimcoin yetmaydi" + (e.need ? " — yana " + e.need + " ₿ kerak." : ".");
@@ -384,22 +387,26 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw { code: "auth/invalid-email" };
       await c.A.sendPasswordResetEmail(c.auth, email);
     },
-    // ---- Telegram orqali kirish (Telegram Login Widget → Apps Script tekshiradi → Firebase custom token) ----
-    // bot: @BotFather'dagi bot nomi (@siz), api: telegram-kirish.gs veb-ilova manzili. Ikkalasi bo'sh bo'lsa — tugma «tez orada».
+    // ---- Telegram orqali KOD bilan kirish (bot 6 xonali kod yuboradi → telegram-kirish.gs tekshiradi → Firebase custom token) ----
+    // bot: @BotFather'dagi bot username (@siz), api: telegram-kirish.gs veb-ilova manzili. Ikkalasi bo'sh bo'lsa — tugma «tez orada».
     TG: { bot: "", api: "" },
-    telegramStart: async function (tg) {
+    tgApi: async function (o) {
       var T = window.kaCloud.TG; if (!T.bot || !T.api) throw { code: "tg-off" };
-      var c = await load(), j;
-      try {
-        var res = await fetch(T.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ amal: "tg", tg: tg }) });
-        j = await res.json();
-      } catch (e) { throw { code: "auth/network-request-failed" }; }
-      if (!j || !j.token) throw { code: (j && j.code) || "tg-fail" };
+      var j;
+      try { var res = await fetch(T.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) }); j = await res.json(); }
+      catch (e) { throw { code: "auth/network-request-failed" }; }
+      if (!j || j.code) throw { code: (j && j.code) || "tg-fail", qoldi: j && j.qoldi };
+      return j;
+    },
+    tgBoshla: async function () { var j = await window.kaCloud.tgApi({ amal: "boshla" }); return { s: j.s, link: "https://t.me/" + window.kaCloud.TG.bot.replace(/^@/, "") + "?start=" + j.s }; },
+    tgYangila: async function (s) { return (await window.kaCloud.tgApi({ amal: "yangila", s: s })).yuborildi; },
+    telegramKod: async function (s, kod) {
+      var j = await window.kaCloud.tgApi({ amal: "kod", s: s, kod: kod });
+      var c = await load();
       var r = await c.A.signInWithCustomToken(c.auth, j.token);
       window.__kaCloudAuth = c.auth; cloudState = null; pendingG = null;
       var snap = await c.F.getDoc(c.F.doc(c.db, "users", r.user.uid));
-      var nm = [tg.first_name, tg.last_name].filter(Boolean).join(" ").trim();
-      return { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: tg.username ? "@" + tg.username : nm || "Telegram", gname: nm, hasPw: !!pwEmail(r.user), prov: "telegram" };
+      return { uid: r.user.uid, data: snap.exists() ? snap.data() : null, email: j.user ? "@" + j.user : j.ism || "Telegram", gname: j.ism || "", hasPw: !!pwEmail(r.user), prov: "telegram" };
     },
     // Gmail bilan kirgan, profili yo'q foydalanuvchi uchun yangi akkount (+ ixtiyoriy parol: ism+guruh bilan ham kirish)
     googleCreate: async function (p, password) {
