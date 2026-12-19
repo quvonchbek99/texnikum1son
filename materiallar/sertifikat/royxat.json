@@ -60,7 +60,9 @@
   "fan": "Barcha yo‘nalishlar va fanlar",
   "sana": "18.12.2026",
   "havola": "/",
-  "pdf": "/"
+  "pdf": "/",
+  "uid": "bUq1wOtOAbMkwI3amqLvDf36x8q2",
+  "sert": "/materiallar/sertifikat/pdf/T1-RTR-2026-007.pdf"
  },
  "T1-RTR-2026-008": {
   "ism": "Maxmudov Axmad",
@@ -78,7 +80,9 @@
   "fan": "Matematika",
   "sana": "18.12.2026",
   "havola": "/yonalish/umumtalim/fan/matematika/?sem=1#oum",
-  "pdf": "/yonalish/umumtalim/fan/matematika/?sem=1#oum"
+  "pdf": "/yonalish/umumtalim/fan/matematika/?sem=1#oum",
+  "uid": "bUq1wOtOAbMkwI3amqLvDf36x8q2",
+  "sert": "/materiallar/sertifikat/pdf/T1-RTR-2026-009.pdf"
  },
  "T1-RTR-2026-010": {
   "ism": "Tolibjonova Madinabonu Obobakir qizi",
@@ -88,5 +92,27 @@
   "sana": "18.12.2026",
   "havola": "/yonalish/umumtalim/fan/rus-tili-ozb-sinf/?sem=1#amaliy",
   "pdf": "/fayl/rus-tili-1kurs-tolibjonova-2026.pdf"
+ },
+ "T1-RTR-2026-012": {
+  "ism": "Safarov Elbek Olim o‘g‘li",
+  "lavozim": "Matematika fani o‘qituvchisi",
+  "resurs": "Matematika — 2-bosqich o‘qitish materiallari (60 mavzu, texnologik xaritalar, 283 bet)",
+  "fan": "Matematika",
+  "sana": "19.12.2026",
+  "havola": "/yonalish/umumtalim/fan/matematika/?sem=3#maruza",
+  "pdf": "/fayl/matematika-2kurs-safarov-2026.pdf",
+  "uid": "MJMIIBRO8mg25Y9rhvz4YLIlr4j1",
+  "sert": "/materiallar/sertifikat/pdf/T1-RTR-2026-012.pdf"
+ },
+ "T1-RTR-2026-013": {
+  "ism": "Sultonova Sanobar",
+  "lavozim": "Ona tili va adabiyot fani o‘qituvchisi",
+  "resurs": "Ona tili va adabiyot fanidan tarqatma materiallar (10–11-sinf, 2 ta hujjat)",
+  "fan": "Ona tili va adabiyot",
+  "sana": "19.12.2026",
+  "havola": "/yonalish/umumtalim/fan/ona-tili-va-adabiyoti/?sem=1#tmr",
+  "pdf": "/yonalish/umumtalim/fan/ona-tili-va-adabiyoti/?sem=1#tmr",
+  "uid": "Oj5XHUNOuKSp2lkUbGlf7WEete93",
+  "sert": "/materiallar/sertifikat/pdf/T1-RTR-2026-013.pdf"
  }
 }

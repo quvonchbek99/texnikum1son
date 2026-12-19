@@ -136,6 +136,7 @@
     APP.innerHTML =
       '<div class="toolbar"><div><b>' + esc(fio) + '</b> <span class="tag ok">' + (ADMIN ? "admin" : "o‘qituvchi") + "</span>" + (yangi ? ' <span class="small muted">— kabinetingiz ochildi, xush kelibsiz!</span>' : "") + "</div><span class=sp></span>" +
       (ADMIN ? '<a class="btn ghost sm" href="' + ROOT + 'admin/">Admin panel</a>' : "") + '<button class="btn ghost sm" id="chiq">Chiqish</button></div>' +
+      '<section class="card" id="s-sert" style="margin-bottom:18px;border:2px solid #e9a91c"><h2>🏅 Mening sertifikatlarim</h2><div id="sert-list"><p class="muted">Yuklanmoqda…</p></div></section>' +
       '<div class="steps" style="margin-bottom:22px"><div><b>Fanni tanlang</b><p class="small muted">Yo‘nalish, fan va semestr.</p></div><div><b>Hujjatlarni tashlang</b><p class="small muted">ZIP, Word, PDF, PowerPoint, Excel yoki RTR paketi.</p></div><div><b>AI tayyorlaydi</b><p class="small muted">Turini aniqlaydi, TMR tuzadi, yetishmayotgan xaritalarni qoralama qiladi.</p></div><div><b>Tekshirib, joylang</b><p class="small muted">Hammasi fan sahifasida chiqadi.</p></div></div>' +
       '<section class="card" id="s1"><h2>1. Fan</h2><div class="grid g3">' +
       '<label class="f"><span>Mutaxassislik (yoki umumta’lim)</span><select id="y"></select></label><label class="f"><span>Fan</span><select id="f"></select></label><label class="f"><span>Semestr</span><select id="s"></select></label></div><p class="small" id="plan"></p></section>' +
@@ -156,10 +157,26 @@
       '<section class="card" id="s5" style="margin-top:16px"><h2>O‘quvchilarning mustaqil ishlari</h2><p class="small muted">O‘quvchilar <a href="' + ROOT + 'oquvchi/">«O‘quvchilar»</a> sahifasidan topshirgan ishlar. Guruh va fanni tanlab ko‘ring, baho qo‘ying.</p>' +
       '<div class="toolbar"><select id="mi-g"><option value="">Barcha guruhlar</option></select><input type="text" id="mi-f" placeholder="Fan nomi (ixtiyoriy)" list="mi-fl" style="min-width:220px"><datalist id="mi-fl"></datalist><button class="btn sm" id="mi-k">Ko‘rsatish</button></div><div id="mi-list" style="margin-top:10px"></div></section>';
     $("#chiq").addEventListener("click", chiqish);
-    tanlov(); dropzona(); mening(); agentBolim(); mustaqilBolim();
+    sertifikatlar(); tanlov(); dropzona(); mening(); agentBolim(); mustaqilBolim();
   }
 
   /* ================= O'quvchilarning mustaqil ishlari ================= */
+
+  function sertifikatlar() {
+    var L = $("#sert-list"); if (!L) return;
+    fetch(ROOT + "materiallar/sertifikat/royxat.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (R) {
+      var men = Object.keys(R).filter(function (k) { return R[k].uid === USER.uid; }).sort();
+      if (!men.length) { L.innerHTML = '<p class="small muted">Hozircha sertifikat yo‘q. Raqamli ta’lim resursingiz saytga joylanib, tekshirilgach «Raqamli ta’lim resursi» sertifikati shu yerda paydo bo‘ladi va uni yuklab olishingiz mumkin.</p>'; return; }
+      L.innerHTML = '<div class="grid g2">' + men.map(function (k) {
+        var x = R[k], pdf = x.sert ? ROOT + x.sert.replace(/^\//, "") : "";
+        return '<div class="card" style="background:#fffaf0;border-color:#2f8a3b"><p class="small muted" style="margin:0">' + esc(k) + " · " + esc(x.sana) + '</p><h3 style="margin:6px 0 4px;color:#1d5a27">' + esc(x.resurs) + '</h3><p class="small" style="margin:0 0 10px">' + esc(x.ism) + " — " + esc(x.fan) + '</p><div class="toolbar">' +
+          (pdf ? '<a class="btn sm" href="' + esc(pdf) + '" download="Sertifikat ' + esc(k) + '.pdf">⬇ Yuklab olish (PDF)</a><a class="btn ghost sm" href="' + esc(pdf) + '" target="_blank" rel="noopener">Ko‘rish</a>' : "") +
+          '<a class="btn ghost sm" href="' + ROOT + "materiallar/sertifikat/?id=" + encodeURIComponent(k) + '" target="_blank" rel="noopener">Tekshirish</a>' +
+          (x.havola ? '<a class="btn ghost sm" href="' + esc(ROOT + x.havola.replace(/^\//, "")) + '" target="_blank" rel="noopener">Resurs</a>' : "") + "</div></div>";
+      }).join("") + "</div>";
+    })["catch"](function () { L.innerHTML = '<p class="small muted">Sertifikatlar ro‘yxatini yuklab bo‘lmadi.</p>'; });
+  }
+
   function mustaqilBolim() {
     var gs = $("#mi-g"), fl = $("#mi-fl"), L = $("#mi-list"); if (!gs) return;
     gs.innerHTML += (MAL.guruhlar || []).map(function (g) { return '<option value="' + esc(g.g) + '">' + esc(g.g) + "</option>"; }).join("");
