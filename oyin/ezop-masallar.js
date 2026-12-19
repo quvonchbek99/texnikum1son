@@ -2634,5 +2634,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ikki boshi bir yo'nalishni kelisholmadi", "Chunki yo'l juda qorong'i edi", "Chunki u uxlab qolgan edi"],
     javob: 0,
     izoh: "Tana bitta bo'lsa ham, boshlar bir-biriga qarshi harakat qildi. Kelishuv bo'lmagani uchun ilon o'z yo'lini boshqara olmadi. Birgalikda harakat qilish uchun kelishuv kerak."
+  },
+  {
+    id: "ez-321", mavzu: "hamkorlik", sarlavha: "Arava va ikki ho'kiz",
+    matn: "Ikki ho'kiz bir aravani tortib, dalaga olib borardi. Ulardan biri yo'lning har bir qiyaligida kuch bilan tortar, ikkinchisi esa \"Menga nima, ishni u qilsin\" deb, bosh egib yengil yurardi. Yo'l loyli joyga yetganda arava bir tomonga og'ib, g'ildiraklari loyga botib qoldi. Ho'kizlar bir-biriga qarab turishdi, ammo bir yo'nalishda tortishmagani uchun aravani tortib chiqara olmadi.",
+    savol: "Arava nima uchun loyga botib qoldi?",
+    variantlar: ["Chunki yo'l juda tekis va quruq edi", "Chunki ho'kizlar bir tekis va birgalikda tortmadi", "Chunki arava juda yengil edi"],
+    javob: 1,
+    izoh: "Aravani harakatga keltirish uchun ikkala ho'kiz bir yo'nalishda va baravar kuch sarflashi kerak edi. Bir-birini kutib, ishni boshqaga yuklash jamoaviy ishni buzadi."
   }
 ];

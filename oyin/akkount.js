@@ -274,6 +274,59 @@
   .acc-saved-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
   .dim{color:#9fb0d0;font-size:12.5px}
   .acc-banner.ok{background:rgba(94,230,199,.1);border-color:rgba(94,230,199,.4);color:#c9fff1}
+  .acc-card{background:linear-gradient(180deg,#171a3d 0%,#10142c 100%);border:1px solid rgba(167,139,250,.28);border-radius:26px;box-shadow:0 40px 100px rgba(10,6,40,.7),0 0 0 1px rgba(255,255,255,.04) inset;animation:accIn .35s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes accIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .acc-bg{background:radial-gradient(ellipse at top,rgba(76,45,160,.55),rgba(5,6,20,.85));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .acc-cover{background:linear-gradient(125deg,#7c3aed 0%,#4f46e5 40%,#2563eb 65%,#f97316 100%);background-size:200% 200%;animation:accGrad 9s ease infinite}
+  @keyframes accGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .acc-cover .acc-x{background:rgba(255,255,255,.18);backdrop-filter:blur(4px);z-index:2;transition:transform .2s,background .2s}
+  .acc-cover .acc-x:hover{background:rgba(255,255,255,.32);transform:rotate(90deg)}
+  .acc-hero{height:128px;overflow:hidden}
+  .acc-blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:accFloat 7s ease-in-out infinite}
+  .acc-blob.b1{width:120px;height:120px;background:#fbbf24;right:60px;top:-50px}
+  .acc-blob.b2{width:80px;height:80px;background:#ec4899;right:-20px;bottom:-30px;animation-delay:-2s}
+  .acc-blob.b3{width:60px;height:60px;background:#22d3ee;left:45%;bottom:-25px;animation-delay:-4s}
+  @keyframes accFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,10px)}}
+  .acc-brand{position:absolute;left:22px;bottom:18px;display:flex;align-items:center;gap:12px;color:#fff;z-index:1}
+  .acc-brand b{display:block;font-size:19px;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .acc-brand small{font-size:12.5px;opacity:.9}
+  .acc-logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:900 30px/1 Georgia,serif;color:#5b21b6;background:linear-gradient(145deg,#fff,#ede9fe);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+  .acc-login{padding:20px 22px 22px;gap:16px}
+  .acc-head h3{margin:0;font-size:24px;background:linear-gradient(90deg,#fff,#c4b5fd 60%,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .acc-head p{margin:4px 0 0;color:#a5b0d6;font-size:13.5px}
+  .acc-sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8b93c4;margin-bottom:-6px}
+  .acc-hint{background:rgba(124,58,237,.1);border:1px dashed rgba(167,139,250,.35);border-radius:14px;padding:11px 14px;color:#cfc6ff;font-size:13.5px}
+  .acc-user{background:rgba(255,255,255,.04);border-color:rgba(167,139,250,.2);transition:transform .15s,border-color .15s}
+  .acc-user:hover{transform:translateY(-2px);border-color:#a78bfa}
+  .acc-main{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:480px){.acc-main{grid-template-columns:1fr}}
+  .acc-big{display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:14px;cursor:pointer;color:#fff;font:inherit;border:1px solid transparent;transition:transform .15s,box-shadow .2s,filter .2s}
+  .acc-big i{font-style:normal;font-size:20px;width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.2)}
+  .acc-big b{display:block;font-size:15px}
+  .acc-big small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+  .acc-big.new{background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 10px 26px rgba(99,102,241,.4)}
+  .acc-big.login{background:rgba(255,255,255,.05);border-color:rgba(251,146,60,.45)}
+  .acc-big.login i{background:linear-gradient(135deg,#fb923c,#f59e0b)}
+  .acc-big:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .acc-big:active{transform:translateY(0) scale(.98)}
+  .acc-or{display:flex;align-items:center;gap:10px;color:#8b93c4;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .acc-or::before,.acc-or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.35),transparent)}
+  .acc-provs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  @media (max-width:560px){.acc-provs{grid-template-columns:repeat(3,1fr)}}
+  .acc-prov{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#e8ebff;font:700 12.5px/1.1 inherit;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+  .acc-prov i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+  .acc-prov.g i{background:#fff}.acc-prov.e i{background:linear-gradient(135deg,#f97316,#ef4444)}.acc-prov.t i{background:linear-gradient(135deg,#38bdf8,#0284c7)}.acc-prov.p i{background:linear-gradient(135deg,#34d399,#059669)}.acc-prov.f i{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+  .acc-prov:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.1)}
+  .acc-prov.soon{cursor:not-allowed}.acc-prov.soon i,.acc-prov.soon span{opacity:.45;filter:grayscale(.4)}
+  .acc-prov.soon:hover{transform:none;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+  .acc-prov em{position:absolute;top:-7px;right:-4px;font:800 9px/1 -apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.03em;box-shadow:0 3px 8px rgba(0,0,0,.35);font-style:normal;text-transform:uppercase;background:#fbbf24;color:#3b2200;padding:3px 6px;border-radius:999px}
+  .acc-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px}
+  .acc-link{color:#c4b5fd;text-decoration:none}.acc-link:hover{color:#fff;text-decoration:underline}
+  .acc-btn{border-radius:13px;transition:transform .15s,border-color .15s}.acc-btn:hover{border-color:#a78bfa}
+  .acc-btn.primary{background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 8px 20px rgba(99,102,241,.35)}
+  .acc-form input{background:rgba(5,8,25,.6);border-color:rgba(167,139,250,.25);border-radius:12px}
+  .acc-form input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.2)}
+  @media (prefers-reduced-motion:reduce){.acc-card,.acc-cover,.acc-blob{animation:none}}
   `;
   document.head.appendChild(el("style", null, css));
 
@@ -383,22 +436,33 @@
   // Kirish / tanlash oynasi
   function showLogin(msg) {
     var ids = Object.keys(DB).sort(function (a, b) { return (DB[b].last || 0) - (DB[a].last || 0); });
-    card.innerHTML = '<div class="acc-cover"><button class="acc-x" type="button" aria-label="Yopish">✕</button></div>' +
-      '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:22px">👤 Akkountga kirish</h3>' +
+    var tgOn = !!(window.kaCloud && window.kaCloud.TG && window.kaCloud.TG.bot && window.kaCloud.TG.api);
+    var SOON = { tel: 1, fb: 1, tg: !tgOn };
+    var IC = {
+      google: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>',
+      email: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+      tg: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M21.6 4.2 18.4 19c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 12.7 1.5 11.2c-1-.3-1-1 .2-1.5L20.3 2.6c.9-.3 1.6.2 1.3 1.6z"/></svg>',
+      tel: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+      fb: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2h-3c-3.3 0-4 2.4-4 4v2.5H8V12h2v10h4V12h2.8l.4-3.5H14z"/></svg>'
+    };
+    function prov(a, cls, label) {
+      var soon = SOON[a];
+      return '<button class="acc-prov ' + cls + (soon ? " soon" : "") + '" type="button" data-a="' + a + '"' + (soon ? ' aria-disabled="true" title="Tez orada ishga tushadi"' : "") + '><i>' + IC[a] + '</i><span>' + label + "</span>" + (soon ? "<em>tez orada</em>" : "") + "</button>";
+    }
+    card.innerHTML = '<div class="acc-cover acc-hero"><span class="acc-blob b1"></span><span class="acc-blob b2"></span><span class="acc-blob b3"></span>' +
+      '<button class="acc-x" type="button" aria-label="Yopish">✕</button>' +
+      '<div class="acc-brand"><div class="acc-logo">π</div><div><b>Kuvonch Academy</b><small>Bilim — eng katta boylik ✨</small></div></div></div>' +
+      '<div class="acc-body acc-login"><div class="acc-head"><h3>Xush kelibsiz! 👋</h3><p>Akkountingizga kiring — coinlar, natijalar va yutuqlar saqlanib qoladi.</p></div>' +
       (gate ? '<div class="acc-banner">Test boshlashdan oldin akkountingizni tanlang yoki yangisini oching — to\'g\'ri javoblar uchun coinlar shu akkountga yoziladi (har bir to\'g\'ri javob +' + COIN_PER_CORRECT + ' 🪙).</div>' : "") +
       (msg ? '<div class="acc-msg">' + esc(msg) + "</div>" : "") +
-      (ids.length ? '<div class="acc-users">' + ids.map(function (id) { var u = DB[id]; return '<button class="acc-user" type="button" data-id="' + id + '">' + avatarHTML(u, 56) + "<span>" + esc(u.name) + "</span><small>🪙 " + (u.coins || 0) + "</small></button>"; }).join("") + "</div>"
-        : '<div class="acc-empty">Bu qurilmada hali akkount yo\'q.</div>') +
-      '<div class="acc-btns"><button class="acc-btn primary" type="button" data-a="new">➕ Yangi akkount ochish</button>' +
-      '<button class="acc-btn" type="button" data-a="cloud">🔑 Login va parol bilan kirish</button></div>' +
-      '<div class="acc-alt"><span class="dim">yoki tez kirish:</span><div class="acc-btns">' +
-      '<button class="acc-btn" type="button" data-a="google">🔵 Gmail</button>' +
-      '<button class="acc-btn" type="button" data-a="email">✉️ Email</button>' +
-      '<button class="acc-btn" type="button" data-a="tg">✈️ Telegram</button>' +
-      '<button class="acc-btn" type="button" data-a="tel">📞 Telefon</button>' +
-      '<button class="acc-btn" type="button" data-a="fb">📘 Facebook</button></div></div>' +
-      '<div class="acc-btns"><button class="acc-btn" type="button" data-a="skip">👤 Loginsiz davom etish</button></div>' +
-      '<div class="acc-btns"><button type="button" class="acc-link" data-a="forgot">🔑 Parolni unutdingizmi? Tiklash</button></div>' +
+      (ids.length ? '<div class="acc-sec">Shu qurilmadagi akkountlar</div><div class="acc-users">' + ids.map(function (id) { var u = DB[id]; return '<button class="acc-user" type="button" data-id="' + id + '">' + avatarHTML(u, 56) + "<span>" + esc(u.name) + "</span><small>🪙 " + (u.coins || 0) + "</small></button>"; }).join("") + "</div>"
+        : '<div class="acc-empty acc-hint">🌱 Bu qurilmada hali akkount yo\'q — bir daqiqada ochiladi.</div>') +
+      '<div class="acc-main">' +
+      '<button class="acc-big new" type="button" data-a="new"><i>➕</i><span><b>Yangi akkount</b><small>Ism va guruh bilan ochish</small></span></button>' +
+      '<button class="acc-big login" type="button" data-a="cloud"><i>🔑</i><span><b>Login va parol</b><small>Boshqa qurilmadan kirish</small></span></button></div>' +
+      '<div class="acc-or"><span>yoki tez kirish</span></div>' +
+      '<div class="acc-provs">' + prov("google", "g", "Gmail") + prov("email", "e", "Email") + prov("tg", "t", "Telegram") + prov("tel", "p", "Telefon") + prov("fb", "f", "Facebook") + "</div>" +
+      '<div class="acc-foot"><button type="button" class="acc-link" data-a="skip">👤 Loginsiz davom etish</button><button type="button" class="acc-link" data-a="forgot">🔑 Parolni unutdingizmi?</button></div>' +
       (memOnly ? '<div class="acc-banner">Brauzer ma\'lumot saqlashga ruxsat bermayapti (maxfiy oyna?). Akkount sahifa yopilguncha ishlaydi.</div>' : "") +
       "</div>";
     $(".acc-x", card).onclick = function () { gate ? skipGate() : close(); };
@@ -406,16 +470,17 @@
     $('[data-a="cloud"]', card).onclick = function () { showCloudLogin(); };
     var sk = $('[data-a="skip"]', card); if (sk) sk.onclick = function () { if (gate) skipGate(); else { close(); toast("👤 Loginsiz rejim: natijalar faqat shu qurilmada saqlanadi"); } };
     $('[data-a="email"]', card).onclick = function () { showEmail(); };
+    $$(".acc-prov.soon", card).forEach(function (b) { b.addEventListener("click", function (e) { e.stopImmediatePropagation(); toast("⏳ " + b.querySelector("span").textContent + " orqali kirish tez orada ishga tushadi"); }, true); });
     $('[data-a="tg"]', card).onclick = function () { showTelegram(); };
     $('[data-a="tel"]', card).onclick = function () { showPhone(); };
     $('[data-a="fb"]', card).onclick = function () {
-      var b = this, t0 = b.textContent, say = function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; };
+      var b = this, t0 = b.textContent, say = function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-main", card).before(m); } m.innerHTML = t; };
       b.disabled = true; b.textContent = "Facebook oynasi…";
       cloud().then(function (K) { if (!K) throw { code: "auth/network-request-failed" }; return K.facebookStart(); })
         .then(function (info) { if (info.data) return login(adoptCloud(info.uid, info.data.name, info.data.group, info.data)); showGoogleNew(info); },
           function (er) { b.disabled = false; b.textContent = t0; say(errHTML(er).replace("Google oynasi", "Facebook oynasi").replace("Gmail bilan kirish", "Facebook bilan kirish")); });
     };
-    $('[data-a="google"]', card).onclick = function () { googleFlow(this, "login", function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; }); };
+    $('[data-a="google"]', card).onclick = function () { googleFlow(this, "login", function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-main", card).before(m); } m.innerHTML = t; }); };
     $('[data-a="forgot"]', card).onclick = function () { showRecover(); };
     $$(".acc-user", card).forEach(function (b) { b.onclick = function () { askPin(b.getAttribute("data-id")); }; });
     open();
