@@ -1503,7 +1503,7 @@
         var a = document.createElement("a"); a.href = "chempionat.html#kmKun"; a.className = "ka-chemp-elon";
         a.innerHTML = "🏆 <b>Bugungi kunlik chempionat boshlandi!</b><br><small>Avtomatik tanlangan o'yin · hammaga bir xil savollar · reytingda o'rningizni ko'ring →</small>";
         a.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:3400;max-width:min(420px,calc(100vw - 24px));background:linear-gradient(135deg,#2a1d05,#141f38);border:1px solid #c9a227;color:#ffe9a6;border-radius:14px;padding:10px 14px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)";
-        document.body.appendChild(a); setTimeout(function () { a.remove(); }, 9000);
+        document.body.appendChild(a); var yop = function () { a.remove(); removeEventListener("scroll", yop); }; setTimeout(yop, 9000); setTimeout(function () { addEventListener("scroll", yop, { passive: true }); }, 1500); // aylantirilsa — matn ustini yopmasin
       } catch (e) {}
     }, 5000);
   } catch (e) {}

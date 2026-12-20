@@ -268,8 +268,30 @@
 
   // bilim bazasi yuklanib bo'lgach so'raydi (yuklanmasa ham — bazasiz davom etadi)
   function sora(o) {
-    if ((o && o.baza === false) || window.KUVI_BAZA) return soraAsl(o);
-    return bazaYuk().then(function () { return soraAsl(o); }, function () { return soraAsl(o); });
+    o = o || {};
+    var keyin = function () { return darslik(o).then(function () { return soraAsl(o); }); };
+    if (o.baza === false || window.KUVI_BAZA) return keyin();
+    return bazaYuk().then(keyin, keyin);
+  }
+  /* 📚 Darslik miyasi: savolga mos rasmiy darslik sahifalari (server /kitob — yopiq D1 baza).
+     Topilsa tizim matniga «## Darslikdan» bo'limi qo'shiladi va javob ostida fan · sinf · bet · qator havolasi chiqadi. */
+  function sinfim() { try { var v = localStorage.getItem("ka.sinf") || ""; var m = /(\d{1,2})/.exec(v); return m ? +m[1] : 0; } catch (e) { return 0; } }
+  function darslikNom(x) { return x.fan + ", " + x.sinf + "-sinf darsligi" + (x.qism ? " (" + x.qism + "-qism)" : "") + ", " + (x.bet || x.p) + "-bet, " + x.q1 + "–" + x.q2 + "-qatorlar"; }
+  function darslik(o) {
+    o.dManba = [];
+    if (o.darslik === false || !window.fetch) return Promise.resolve();
+    var us = (o.xabarlar || []).filter(function (m) { return m && m.role === "user" && typeof m.content === "string"; });
+    var q = us.length ? us[us.length - 1].content : ""; if (q.length < 6) return Promise.resolve();
+    var sf = o.sinf || sinfim(), mm = /(\d{1,2})\s*-?\s*sinf/i.exec(q); if (mm) sf = +mm[1];
+    var u = server() + "/kitob?n=3&q=" + encodeURIComponent(q.slice(0, 300)) + (sf ? "&sinf=" + sf : "") + (o.fan ? "&fan=" + encodeURIComponent(o.fan) : "");
+    var vaqt = new Promise(function (r) { setTimeout(function () { r(null); }, 3500); });
+    return Promise.race([fetch(u).then(function (r) { return r.ok ? r.json() : null; })["catch"](function () { return null; }), vaqt]).then(function (j) {
+      var L = j && j.natija || []; if (!L.length) return;
+      o.dManba = L.map(function (x) { return { nom: darslikNom(x), havola: x.url + "#page=" + x.p }; });
+      o.tizim = "## Darslikdan (rasmiy manba — eng ishonchli)\n" +
+        "Quyidagi parchalar O'zbekiston maktab darsliklaridan. Savolga tegishli bo'lsa, javobni SHULARGA tayanib ber va javob oxirida bitta qatorda manbani aniq yoz: «📖 Manba: <fan>, <sinf>-sinf darsligi, <bet>-bet, <qatorlar>-qatorlar». Parcha savolga tegishli bo'lmasa — manba yozma. Darslikda yo'q faktni o'zingdan to'qima.\n" +
+        L.map(function (x, i) { return "[D" + (i + 1) + "] " + darslikNom(x) + ":\n" + x.matn; }).join("\n\n") + "\n\n" + String(o.tizim || "");
+    });
   }
   function soraAsl(o) {
     o = o || {};
@@ -321,7 +343,7 @@
       .then(function (r) {
         if (!r.ok) return r.json()["catch"](function () { return {}; }).then(function (j) { var e = new Error(xato(r.status, j.error)); e.status = r.status; throw e; });
         var model = r.headers.get("X-Kuvi-Model") || "", ct = r.headers.get("Content-Type") || "";
-        var done = function (x) { x.model = x.model || model; x.ms = Date.now() - t0; x.manba = manba; x.javob = toz(x.javob); x.fikr = toz(x.fikr); if (asl.onJavob && x.javob) asl.onJavob(x.javob); return x; };
+        var done = function (x) { x.model = x.model || model; x.ms = Date.now() - t0; x.manba = (o.dManba || asl.dManba || []).concat(manba); x.javob = toz(x.javob); x.fikr = toz(x.fikr); if (asl.onJavob && x.javob) asl.onJavob(x.javob); return x; };
         if (!r.body || !r.body.getReader || !/event-stream/.test(ct)) {
           return r.json().then(function (j) {
             var s = ajrat(String(j.text || "")), f = String(j.fikr || "") + s.f;
