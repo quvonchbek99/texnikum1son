@@ -2698,5 +2698,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u xavfni tekshirmay, ogohlantirishga quloq solmadi", "Chunki idishdagi yog' juda kam edi", "Chunki ikkinchi sichqon uni aldab qo'ydi"],
     javob: 0,
     izoh: "Ikkinchi sichqon xavfni oldindan payqagan edi, ammo birinchisi shoshilib, ogohlantirishni e'tiborsiz qoldirdi. Oldindan tekshirmasdan qilingan shoshqaloq harakat ko'pincha xatoga olib keladi."
+  },
+  {
+    id: "ez-329", mavzu: "mantiq", sarlavha: "Tulki va chayon",
+    matn: "Bir kuni tulki daryo bo'yida turganda, chayon yetib kelib: \"Meni narigi qirg'oqqa olib o'tsang, senga hech qachon yomonlik qilmayman\", dedi. Tulki uning so'ziga ishonib, chayonni orqasiga mindirdi. Daryo o'rtasiga yetganda chayon birdan tulkini nish urdi. Tulki o'lim oldida: \"Axir sen va'da bergan eding-ku!\" deb so'radi. Chayon esa suvga cho'kkancha javob berdi: \"Kechir, bu mening tabiatim.\"",
+    savol: "Chayon nima uchun va'dasini bajarmadi?",
+    variantlar: ["Chunki tulki unga avvalroq yomonlik qilgan edi", "Chunki uning tabiatida zarar berish bor edi va u o'zgarolmasdi", "Chunki daryo suvi juda sovuq edi"],
+    javob: 1,
+    izoh: "Chayon va'da berdi, lekin uning haqiqiy xulqi va'dasidan kuchliroq chiqdi. Shuning uchun odamni so'ziga emas, xatti-harakatiga qarab baholash kerak."
   }
 ];
