@@ -1,15 +1,17 @@
-# texnikum1son.uz — avtomatik zaxira nusxa
-# Har yakshanba 03:00 (Toshkent) va qo'lda (Actions → Zaxira nusxa → Run workflow).
-# Sayt zip qilinib GitHub Releases'ga «zaxira-YYYY-MM-DD» nomi bilan qo'yiladi.
-# Oxirgi 6 ta zaxira saqlanadi, eskilari o'chiriladi.
-# Google Drive: zip saytning uyga-vazifa Apps Script'i orqali Drive'dagi «texnikum1son.uz zaxira»
-# papkasiga ham yuboriladi (tools/zaxira-drive.py, 450 MB lik qismlarga bo'lib).
+# texnikum1son.uz — oylik avtomatik zaxira nusxa
+# Har oyning 1-kuni soat 05:00 da (Toshkent) va qo'lda (Actions → Zaxira nusxa → Run workflow).
+# 1) Sayt zip qilinib GitHub Releases'ga «zaxira-YYYY-MM-DD_HH-MM» nomi bilan qo'yiladi.
+# 2) Oldingi zaxiradan beri nima o'zgargani (ishlar, yangi/o'zgargan/o'chirilgan fayllar)
+#    «ozgarishlar-….md» faylga yoziladi: Release izohida, ilovada va Drive'da saqlanadi.
+# 3) Zip va o'zgarishlar fayli saytning uyga-vazifa Apps Script'i orqali Google Drive'dagi
+#    «texnikum1son.uz zaxira» papkasiga yuboriladi (tools/zaxira-drive.py, 450 MB lik qismlarga bo'lib).
+# GitHub'da oxirgi 12 ta (1 yillik) zaxira saqlanadi, eskilari o'chiriladi.
 
 name: Zaxira nusxa
 
 on:
   schedule:
-    - cron: "0 22 * * 6"   # UTC 22:00 shanba = Toshkent 03:00 yakshanba
+    - cron: "0 0 1 * *"   # UTC 00:00 = Toshkent 05:00, har oyning 1-kuni
   workflow_dispatch:
 
 permissions:
@@ -18,29 +20,34 @@ permissions:
 jobs:
   zaxira:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NOM: texnikum1son-zaxira
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
+          filter: blob:none   # tarix to'liq, lekin eski fayl mazmunlari yuklanmaydi
 
       - name: Zip tayyorlash
         run: |
           SANA=$(TZ=Asia/Tashkent date +%Y-%m-%d_%H-%M)
           echo "SANA=$SANA" >> $GITHUB_ENV
-          zip -q -r -1 "/tmp/texnikum1son-zaxira-$SANA.zip" . -x '.git/*'
+          zip -q -r -1 "/tmp/$NOM-$SANA.zip" . -x '.git/*'
           ls -lh /tmp/*.zip
 
+      - name: O'zgarishlarni yozish
+        run: bash tools/zaxira-ozgarish.sh "$GITHUB_REPOSITORY" "$SANA" "/tmp/ozgarishlar-$SANA.md" /tmp/qisqa.md
+
       - name: GitHub Releases'ga qo'yish
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "zaxira-$SANA" "/tmp/texnikum1son-zaxira-$SANA.zip" \
-            --title "Zaxira $SANA" \
-            --notes "texnikum1son.uz saytining avtomatik zaxira nusxasi (commit ${GITHUB_SHA::7})."
-          # eng yangi 6 tasidan boshqalarini o'chirish
+          gh release create "zaxira-$SANA" "/tmp/$NOM-$SANA.zip" "/tmp/ozgarishlar-$SANA.md" \
+            --title "Zaxira $SANA" --notes-file /tmp/qisqa.md
           gh release list --limit 100 --json tagName,createdAt \
-            -q '[.[] | select(.tagName | startswith("zaxira-"))] | sort_by(.createdAt) | reverse | .[6:] | .[].tagName' \
+            -q '[.[] | select(.tagName | startswith("zaxira-"))] | sort_by(.createdAt) | reverse | .[12:] | .[].tagName' \
             | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
 
       - name: Google Drive'ga yuborish
-        run: python3 tools/zaxira-drive.py "/tmp/texnikum1son-zaxira-$SANA.zip" "$SANA"
+        run: |
+          python3 tools/zaxira-drive.py "/tmp/ozgarishlar-$SANA.md" "$SANA"
+          python3 tools/zaxira-drive.py "/tmp/$NOM-$SANA.zip" "$SANA"
