@@ -2674,5 +2674,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u uyasini qurishni keyinga qoldirgan edi", "Chunki qor juda kech yog'di", "Chunki qo'shnisi uni uyiga kiritmadi"],
     javob: 0,
     izoh: "Qor kutilmaganda yog'gan bo'lsa ham, chumchuq uyasini oldindan tayyorlamagani uchun sovuqqa qoldi. Qo'shnisi esa vaqtida ishlagani uchun issiqda qoldi. Ishni vaqtida bajarish kelajakdagi qiyinchiliklardan saqlaydi."
+  },
+  {
+    id: "ez-326", mavzu: "mehnat", sarlavha: "Dehqonning oltin dalasi",
+    matn: "Bir dehqon vafot etish oldidan o'g'illarini yoniga chaqirib dedi: \"Dalamizda oltin yashiringan. Uni topsanglar, boylik sizlarniki bo'ladi.\" O'g'illar dalani qazib, tuproqni ag'darib tashladilar, ammo hech qanday oltin topilmadi. Kichik o'g'il esa yerni haydab, bug'doy ekdi va vaqtida sug'orib turdi. Kuz kelganda dala oltin rangli, serhosil bug'doyzorga aylandi.",
+    savol: "Kichik o'g'il haqiqiy oltinni nimada topdi?",
+    variantlar: ["Yerni mehnat bilan ekib, undan hosil olishda", "Tuproq ostidan eski oltin tangalarni qazib olishda", "Akasining topgan oltinini meros qilib olishda"],
+    javob: 0,
+    izoh: "Dehqon 'oltin' deganda mehnat bilan olinadigan hosilni nazarda tutgan. Kichik o'g'il yerni haydab, ekin ekkani uchun boylikka erishdi, katta aka esa faqat qazish bilan ovora bo'lib, hosil olmadi."
   }
 ];

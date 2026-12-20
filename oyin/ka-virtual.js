@@ -1095,7 +1095,15 @@
     ".kv-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.kv-chips span{background:rgba(255,255,255,.07);border:1px solid #3a4c74;border-radius:999px;padding:4px 10px;font-size:13px;color:#e6eeff}",
     ".kv-nb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.kv-nb span{background:linear-gradient(135deg,#3b2a00,#5a3d00);border:1px solid #ffd479;border-radius:12px;padding:6px 10px;color:#ffe9b0;font-weight:800;font-size:13px}",
     ".kv-daily{text-align:left;background:rgba(255,255,255,.04);border:1px solid #2a3a5e;border-radius:12px;padding:8px 10px;margin:10px 0 0;font-size:13px;color:#cfd8ef}.kv-daily b{color:#fff}.kv-daily div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.kv-daily .ok{color:#5ee67a}",
-    "@media(max-width:520px){.kv-opts{grid-template-columns:1fr}.kv-pill{font-size:13px;padding:5px 10px}}"
+    "@media(max-width:520px){.kv-opts{grid-template-columns:1fr}.kv-pill{font-size:13px;padding:5px 10px}}",
+    // katta ekran/proyektorda HUD kattaroq (grafika tahlili: «HUD yozuvlari mayda»)
+    "@media(min-width:1100px){.kv-pill{font-size:clamp(15px,1.25vw,21px);padding:7px 16px}}",
+    // javob effektlari: chekka yorug'ligi (to'g'ri — yashil, xato — qizil) va yengil silkinish
+    "#kv-fl{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .45s ease-out}",
+    "#kv-fl.g{background:radial-gradient(ellipse at center,transparent 55%,rgba(34,197,94,.38) 100%)}#kv-fl.b{background:radial-gradient(ellipse at center,transparent 55%,rgba(239,68,68,.42) 100%)}#kv-fl.on{opacity:1;transition:none}",
+    "@keyframes kvshk{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,0)}}#kv-c.shk{animation:kvshk .32s ease-out}",
+    ".kv-q.k2{text-shadow:0 0 22px #ff9a3d,0 0 6px #ffd479}.kv-q.k3{text-shadow:0 0 28px #ff3df0,0 0 10px #ffd479,0 0 2px #fff}",
+    "@media(prefers-reduced-motion:reduce){#kv-c.shk{animation:none}}"
   ].join("\n");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   if (!document.querySelector('meta[name=viewport]')) { var mv = document.createElement("meta"); mv.name = "viewport"; mv.content = "width=device-width,initial-scale=1"; document.head.appendChild(mv); }
@@ -1127,6 +1135,12 @@
   }, 0);
   setTimeout(function () { var mb = document.getElementById("kv-mus"); if (!mb) return; if (G.m === "poyga") { mb.style.display = "none"; return; } var upd = function () { mb.textContent = MUS ? "🎵 Musiqa" : "🔇 Musiqa"; }; upd(); mb.onclick = function () { MUS = !MUS; try { localStorage.setItem("kav.music", MUS ? "1" : "0"); } catch (e) {} upd(); if (MUS) musicStart(); else musicStop(); }; }, 0);
   var qEl = document.createElement("div"); qEl.className = "kv-q"; body.appendChild(qEl);
+  var flEl = document.createElement("div"); flEl.id = "kv-fl"; body.appendChild(flEl);
+  function flash(ok) {
+    flEl.className = (ok ? "g" : "b") + " on"; void flEl.offsetWidth; setTimeout(function () { flEl.className = ok ? "g" : "b"; }, 60);
+    if (!ok) { var cv = document.getElementById("kv-c"); if (cv) { cv.classList.remove("shk"); void cv.offsetWidth; cv.classList.add("shk"); } }
+  }
+  function comboGlow() { var m = S.streak >= 10 ? 3 : S.streak >= 5 ? 2 : 0; qEl.classList.toggle("k2", m === 2); qEl.classList.toggle("k3", m === 3); }
   // Til tanlagichi va 🎓 IELTS (ka-til.js, ka-ielts.js) chap yuqorida qotirilgan — ⭐ ochko va boshqa yozuvlar ular ostida qolmasin:
   // ular egallagan joyni bo'sh qoldiramiz; tor ekranda yozuvlar 2-qatorga tushadi, savol esa ulardan pastga suriladi
   var hudShift = 0;
@@ -1598,6 +1612,7 @@
     S.base += base * (boss ? 2 : 1);                         // tangalar asosiy ochkodan hisoblanadi (kombo tangani ko'paytirmaydi)
     S.score[pl || 0] += add; burst(x, y, boss ? 70 : 40, boss ? ["#ffd479", "#ff9100", "#fff"] : null, boss ? 1.6 : 1.2); burst(x, y, 6, null, 0.6, TH.tr === "heart" ? "heart" : "star");
     ftext(x, y - 20, "+" + add + (mult > 1 ? "  ×" + mult : ""), mult > 2 || boss ? "#ffd479" : TH.acc);
+    addP({ x: x, y: y, vx: 0, vy: 0, life: 0, max: 0.55, r: 18, c: boss ? "#ffd479" : TH.acc, g: 0, t: "ring" }); try { flash(true); comboGlow(); } catch (e) {}
     if (eq) ftext(x, y + 26, eq, "#ffffff");
     sfxGood(); if (navigator.vibrate) try { navigator.vibrate(boss ? [30, 40, 60] : 20); } catch (e) {}
     if (q && S.qT && performance.now() - S.qT < 3000) { S.fast++; if (S.fast === 5) award("tez"); }
@@ -1620,7 +1635,7 @@
   }
   function bad(x, y, pl, lesson, q) {
     S.bad++; S.streak = 0; S.score[pl || 0] = Math.max(0, S.score[pl || 0] - 5);
-    burst(x, y, 18, ["#ff4d4d", "#ff8a80", "#ffffff"], 0.7); ftext(x, y - 20, "−5", "#ff6b6b"); sBad();
+    burst(x, y, 18, ["#ff4d4d", "#ff8a80", "#ffffff"], 0.7); ftext(x, y - 20, "−5", "#ff6b6b"); sBad(); try { flash(false); comboGlow(); } catch (e) {}
     S.dn++; S.up = 0;
     if (S.dn >= 2) {
       S.dn = 0;
@@ -3085,7 +3100,7 @@
     if (mech && mech.stop) mech.stop();
     ov.style.display = "none"; parts = []; document.documentElement.classList.add("kv-oyinda");
     S.score = [0, 0]; S.ok = 0; S.bad = 0; S.streak = 0; S.best = 0; S.left = CFG.time; S.run = false; S.cd = 3.2; S.pause = 0; S.miss = []; S.retry = []; S.since = 0;
-    S.lv = startLevel(); S.maxLv = S.lv; S.up = 0; S.dn = 0; S.qn = 0; S.bosses = 0; S.freeze = 0; S.fifty = 0; S.fast = 0; S.qT = 0; S.curQ = null; S.base = 0; S.nb = []; S.cam = !mouseMode; S.recent = []; bq = [];
+    qEl.classList.remove("k2", "k3"); S.lv = startLevel(); S.maxLv = S.lv; S.up = 0; S.dn = 0; S.qn = 0; S.bosses = 0; S.freeze = 0; S.fifty = 0; S.fast = 0; S.qT = 0; S.curQ = null; S.base = 0; S.nb = []; S.cam = !mouseMode; S.recent = []; bq = [];
     musicStart();
     mech = M[G.m](); mech.start(); subEl.innerHTML = G.m === "grafik" ? "" : MK.how;
     setTimeout(syncAnsBar, 3300);
@@ -3273,7 +3288,10 @@
     var coins = Math.floor(S.base / 10) + newly.length * 5 + (allNew ? 10 : 0), gave = false;
     try { if (coins > 0 && window.kaAccount && window.kaAccount.me()) gave = window.kaAccount.addCoins(coins, "Virtual: " + G.t); } catch (e) {}
     var skOut = null; try { skOut = skAward(stars); } catch (e) {}
-    try { if (window.kaAccount && (S.ok + S.bad) > 0) window.kaAccount.sendResult("Virtual: " + G.t, S.ok, S.ok + S.bad); } catch (e) {}
+    try { if (window.kaAccount && (S.ok + S.bad) > 0) window.kaAccount.sendResult("Virtual: " + G.t, S.ok, S.ok + S.bad, {
+      sk: (skOut || []).map(function (x) { return x.id + ":" + x.gain; }).join(","),
+      mis: S.miss.slice(0, 6).map(function (m) { return String(m).replace(/\s+/g, " ").slice(0, 60); }).join(" ¦ ")
+    }); } catch (e) {}
     qEl.textContent = "";
     var res = CFG.duel
       ? '<div class="kv-big">🔵 ' + S.score[0] + " : " + S.score[1] + ' 🔴</div><p style="font-size:20px;font-weight:800;color:#fff">' + (S.score[0] === S.score[1] ? "Durang! 🤝" : (S.score[0] > S.score[1] ? "1-o'yinchi" : "2-o'yinchi") + " g'olib! 🏆") + "</p>"

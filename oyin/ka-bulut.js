@@ -78,6 +78,10 @@
     if (c === "permission-denied") return "Ruxsat yo'q.";
     if (c === "oqituvchi-pro") return "Sizda 🎓 O'qituvchi Pro faol — Bilimcoin bilan O'quvchi Pro olish shart emas.";
     if (c === "kam-tanga") return "Bilimcoin yetmaydi" + (e.need ? " — yana " + e.need + " ₿ kerak." : ".");
+    if (c === "frz-max") return "Muzlatgich ko'pi bilan 3 ta saqlanadi.";
+    if (c === "bor") return "Bu bezak sizda allaqachon bor.";
+    if (c === "urinish-tugadi") return "Bugungi 3 ta urinish tugadi — ertaga yangi chempionat!";
+    if (c === "suv-yoq") return "Avval bugun daraxtga suv quyilsin (1 ta mashq).";
     return "Xatolik yuz berdi. Qayta urinib ko'ring.";
   }
 
@@ -101,8 +105,11 @@
     try {
       var s = await c.F.getDoc(c.F.doc(c.db, "users", uid)); if (!s.exists()) return false;
       var d = s.data(), r = { name: String(d.name || ""), group: String(d.group || ""), av: d.av | 0, coins: d.coins | 0 };
-      var key = JSON.stringify(r); if (!force && mirrored[uid] === key) return true;
-      await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r);
+      // Bilim bog'i uchun: daraxt (mashq kunlari, seriya, oxirgi suv) ham ochiq nusxada
+      var r2 = Object.assign({ suv: d.suv | 0, streak: d.streak | 0 }, r); if (d.dailyAt) r2.dailyAt = d.dailyAt;
+      var key = JSON.stringify(r2); if (!force && mirrored[uid] === key) return true;
+      try { await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r2); }
+      catch (e2) { if (!denied(e2)) throw e2; await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r); }
       mirrored[uid] = key; return true;
     } catch (e) { return false; }
   }
@@ -489,17 +496,89 @@
       var d = s.data();
       return { uid: u.uid, bc: d.bc | 0, suv: d.suv | 0, streak: d.streak | 0, dailyAt: d.dailyAt && d.dailyAt.toMillis ? d.dailyAt.toMillis() : 0 };
     },
-    suvQuy: async function () {
+    suvQuy: async function (faqatOqi) {
       var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
       if (!u) throw { code: "auth/requires-recent-login" };
       var ref = c.F.doc(c.db, "users", u.uid), s = await c.F.getDoc(ref);
       if (!s.exists()) throw { code: "no-profile" };
       var d = s.data(), last = d.dailyAt && d.dailyAt.toMillis ? d.dailyAt.toMillis() : 0, now = Date.now();
-      var r = { uid: u.uid, bc: d.bc | 0, suv: d.suv | 0, streak: d.streak | 0, dailyAt: last, already: true };
-      if (last && tday(last) >= tday(now)) return r;
-      var streak = last && tday(last) === tday(now) - 1 ? (d.streak | 0) + 1 : 1;
-      await c.F.updateDoc(ref, { bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() });
-      return { uid: u.uid, bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: now, already: false };
+      var r = { uid: u.uid, bc: d.bc | 0, suv: d.suv | 0, streak: d.streak | 0, dailyAt: last, inv: String(d.inv || ""), frz: d.frz | 0, already: true };
+      if (faqatOqi || (last && tday(last) >= tday(now))) return r;
+      // seriya: kecha suv quyilgan bo'lsa +1; 1–2 kun qolib ketgan bo'lsa va ❄️ muzlatgich bo'lsa — seriya saqlanadi
+      var gap = last ? tday(now) - tday(last) - 1 : -1, frz = r.frz, used = 0, streak;
+      if (last && gap === 0) streak = r.streak + 1;
+      else if (last && gap >= 1 && gap <= 2 && frz >= gap) { used = gap; frz -= gap; streak = r.streak + 1; }
+      else streak = 1;
+      var upd = { bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() };
+      if (used) upd.frz = frz;
+      await c.F.updateDoc(ref, upd);
+      try { mirrored[u.uid] = ""; mirror(c, u.uid); } catch (e) {}
+      return { uid: u.uid, bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: now, inv: r.inv, frz: frz, used: used, already: false };
+    },
+    // Bilimcoin do'koni: ₿ yechiladi, bezak (inv) yoki ❄️ muzlatgich (frz) qo'shiladi
+    bilimDokon: async function (cost, item) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
+      if (!u) throw { code: "auth/requires-recent-login" };
+      var ref = c.F.doc(c.db, "users", u.uid), s = await c.F.getDoc(ref);
+      if (!s.exists()) throw { code: "no-profile" };
+      var d = s.data(), bc = d.bc | 0, inv = String(d.inv || ""), frz = d.frz | 0;
+      if (bc < cost) throw { code: "kam-tanga", need: cost - bc };
+      var upd = { bc: bc - cost, updated: c.F.serverTimestamp() };
+      if (item === "frz") { if (frz >= 3) throw { code: "frz-max" }; upd.frz = frz + 1; }
+      else { var a = inv ? inv.split(",") : []; if (a.indexOf(item) >= 0) throw { code: "bor" }; a.push(item); upd.inv = a.join(",").slice(0, 300); }
+      await c.F.updateDoc(ref, upd);
+      return { bc: upd.bc, inv: upd.inv != null ? upd.inv : inv, frz: upd.frz != null ? upd.frz : frz };
+    },
+    // Kunlik topshiriq bonusi: suv quyilgan kuni 3 va 5 ta yakunlangan mashq uchun yana +1 ₿ (kuniga jami 3 ₿ gacha)
+    bilimBonus: async function () {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
+      if (!u) throw { code: "auth/requires-recent-login" };
+      var ref = c.F.doc(c.db, "users", u.uid), s = await c.F.getDoc(ref);
+      if (!s.exists()) throw { code: "no-profile" };
+      var d = s.data(), now = Date.now(), da = d.dailyAt && d.dailyAt.toMillis ? d.dailyAt.toMillis() : 0, ba = d.bonAt && d.bonAt.toMillis ? d.bonAt.toMillis() : 0;
+      if (!da || tday(da) !== tday(now)) throw { code: "suv-yoq" };
+      var bon = ba && tday(ba) === tday(now) ? (d.bon | 0) : 0;
+      if (bon >= 2) return { bc: d.bc | 0, bon: bon, already: true };
+      await c.F.updateDoc(ref, { bc: (d.bc | 0) + 1, bon: bon + 1, bonAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() });
+      return { bc: (d.bc | 0) + 1, bon: bon + 1, already: false };
+    },
+    // Guruh «Bilim bog'i»: guruhdoshlarning ochiq daraxt ma'lumotlari (reyting nusxasidan)
+    guruhBog: async function (group) {
+      var c = await load(), out = [];
+      var sn = await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.where("group", "==", String(group || "")), c.F.limit(80)));
+      sn.forEach(function (d) { var x = d.data(); out.push({ uid: d.id, name: x.name, av: x.av | 0, coins: x.coins | 0, suv: x.suv | 0, streak: x.streak | 0, last: x.dailyAt && x.dailyAt.toMillis ? x.dailyAt.toMillis() : 0 }); });
+      return out;
+    },
+    // 🏆 Kunlik chempionat: chempionat/{kun}_{uid} — eng yaxshi natija, kuniga 3 urinish
+    chempionatYoz: async function (o) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
+      if (!u) throw { code: "auth/requires-recent-login" };
+      var ps = await c.F.getDoc(c.F.doc(c.db, "users", u.uid)); if (!ps.exists()) throw { code: "no-profile" };
+      var pd = ps.data(), id = o.day + "_" + u.uid, ref = c.F.doc(c.db, "chempionat", id), s0 = await c.F.getDoc(ref);
+      var pts = Math.max(0, Math.min(2000, o.pts | 0)), ok = Math.max(0, o.ok | 0), n = Math.max(1, Math.min(20, o.n | 0));
+      if (!s0.exists()) {
+        await c.F.setDoc(ref, { uid: u.uid, name: String(pd.name || ""), group: String(pd.group || ""), game: String(o.game).slice(0, 20), day: o.day, pts: pts, ok: Math.min(ok, n), n: n, tries: 1, at: c.F.serverTimestamp() });
+        return { tries: 1, best: pts, yangi: true };
+      }
+      var d = s0.data(); if ((d.tries | 0) >= 3) throw { code: "urinish-tugadi" };
+      var better = pts > (d.pts | 0);
+      await c.F.updateDoc(ref, { pts: better ? pts : d.pts | 0, ok: better ? Math.min(ok, n) : d.ok | 0, n: better ? n : d.n | 0, tries: (d.tries | 0) + 1, at: c.F.serverTimestamp() });
+      return { tries: (d.tries | 0) + 1, best: Math.max(pts, d.pts | 0), yangi: better };
+    },
+    chempionatList: async function (days) {
+      var c = await load(), out = [], ds = (days || []).slice(0, 10);
+      var sn = await c.F.getDocs(c.F.query(c.F.collection(c.db, "chempionat"), c.F.where("day", "in", ds), c.F.limit(1000)));
+      sn.forEach(function (d) { var x = d.data(); out.push({ uid: x.uid, name: x.name, group: x.group, game: x.game, day: x.day, pts: x.pts | 0, ok: x.ok | 0, n: x.n | 0, tries: x.tries | 0 }); });
+      return out;
+    },
+    // O'qituvchi uchun: guruh(lar) o'quvchilarining daraxt/seriya holati
+    listDaraxt: async function (groups) {
+      var c = await load(), out = [], snaps;
+      var map = function (d) { var x = d.data(); return { uid: d.id, name: x.name, group: x.group, rol: rolOf(x.rol), suv: x.suv | 0, streak: x.streak | 0, bc: x.bc | 0, coins: x.coins | 0, last: x.dailyAt && x.dailyAt.toDate ? x.dailyAt.toDate() : null }; };
+      if (groups && groups.length) snaps = await Promise.all(groups.slice(0, 30).map(function (g) { return c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.where("group", "==", g), c.F.limit(300))); }));
+      else snaps = [await c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.limit(1000)))];
+      snaps.forEach(function (sn) { sn.forEach(function (d) { out.push(map(d)); }); });
+      return out;
     },
     // Pro sotib olish: 7 kun = 15 ₿, 30 kun = 50 ₿ (ikkala yozuv bitta paketda — qoidalar tekshiradi)
     PRO_NARX: { 7: 15, 30: 50 },
@@ -565,15 +644,22 @@
       return out;
     },
     // O'qituvchi jadvali uchun: natijani serverga yozish
-    sendResult: async function (topic, correct, total, profile) {
+    sendResult: async function (topic, correct, total, profile, extra) {
       try {
         var c = await load(), u = c.auth.currentUser; if (!u || !total) return false;
         var ps = await c.F.getDoc(c.F.doc(c.db, "users", u.uid)); if (!ps.exists()) return false;
         var pd = ps.data();
-        await c.F.addDoc(c.F.collection(c.db, "results"), {
+        var doc = {
           uid: u.uid, name: String(pd.name || ""), group: String(pd.group || ""),
           topic: String(topic || "").slice(0, 120), correct: correct | 0, total: Math.min(200, total | 0), at: c.F.serverTimestamp()
-        });
+        };
+        // qo'shimcha: qobiliyat XP va xatolar (yangi qoidalar joylanmagan bo'lsa — ularsiz qayta yoziladi)
+        var sk = extra && extra.sk ? String(extra.sk).slice(0, 200) : "", mis = extra && extra.mis ? String(extra.mis).slice(0, 400) : "";
+        if (sk || mis) {
+          var d2 = Object.assign({}, doc); if (sk) d2.sk = sk; if (mis) d2.mis = mis;
+          try { await c.F.addDoc(c.F.collection(c.db, "results"), d2); return true; } catch (e) { if (!e || e.code !== "permission-denied") throw e; }
+        }
+        await c.F.addDoc(c.F.collection(c.db, "results"), doc);
         return true;
       } catch (e) { return false; }
     },
@@ -597,6 +683,12 @@
         var s = r[0], admin = !!r[1], tch = r[2], prof = r[3] || {};
         var until = s.exists() && s.data().until && s.data().until.toDate ? s.data().until.toDate() : null;
         var paid = !!until && until > new Date();
+        // 🎒 O'quvchi Pro — hozir hammaga BEPUL: akkauntga kirgan har bir foydalanuvchi uchun faol (2026-12-20).
+        // Pulli qilish kerak bo'lsa: window.KA_OQUVCHI_PRO_BEPUL = false (yoki pastdagi qatorni o'chiring).
+        if (!admin && !paid && window.KA_OQUVCHI_PRO_BEPUL !== false) {
+          return { signed: true, uid: u.uid, admin: false, active: true, free: true, until: null, plan: "oquvchi", legacy: false,
+            rol: tch ? "oqituvchi" : rolOf(prof.rol), teacher: !!tch, groups: tch && tch.groups ? tch.groups : [] };
+        }
         return { signed: true, uid: u.uid, admin: admin, active: admin || paid, until: until,
           plan: admin ? "oqituvchi" : paid ? planOf(s.data().plan) : "", legacy: paid && !s.data().plan, // eski (tarifsiz) Pro — avvalgi imkoniyatlar saqlanadi
           rol: admin || tch ? "oqituvchi" : rolOf(prof.rol), teacher: admin || !!tch, groups: tch && tch.groups ? tch.groups : [] };
@@ -737,7 +829,7 @@
       if (!gs.length) return out;
       // har bir guruh alohida so'rov: qoidalar «group == …» ni aniq tekshira oladi
       var snaps = await Promise.all(gs.map(function (g) { return c.F.getDocs(c.F.query(c.F.collection(c.db, "results"), c.F.where("group", "==", g), c.F.limit(500))); }));
-      snaps.forEach(function (s) { s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); }); });
+      snaps.forEach(function (s) { s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, sk: x.sk || "", mis: x.mis || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); }); });
       out.sort(function (a, b) { return (b.at ? b.at.getTime() : 0) - (a.at ? a.at.getTime() : 0); });
       return out;
     },
@@ -746,14 +838,14 @@
       var c = await load(), p = String(prefix || "");
       var q = c.F.query(c.F.collection(c.db, "results"), c.F.where("topic", ">=", p), c.F.where("topic", "<", p + "\uf8ff"), c.F.limit(n || 2000));
       var s = await c.F.getDocs(q), out = [];
-      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); });
+      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, sk: x.sk || "", mis: x.mis || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); });
       return out;
     },
     listResults: async function (n) {
       var c = await load();
       var q = c.F.query(c.F.collection(c.db, "results"), c.F.orderBy("at", "desc"), c.F.limit(n || 500));
       var s = await c.F.getDocs(q), out = [];
-      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); });
+      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, sk: x.sk || "", mis: x.mis || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); });
       return out;
     }
   };

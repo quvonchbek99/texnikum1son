@@ -145,6 +145,16 @@
     return out.join("");
   }
   function level(c) { return Math.floor((c || 0) / 100) + 1; }
+  // 🌳 Bilim daraxti: bugungi o'quv faolligi (test javobi, o'yin natijasi). Daraxtga suv faqat faollikdan keyin quyiladi.
+  // tugal=true — yakunlangan test/o'yin (kunlik topshiriq bonuslari uchun alohida hisoblanadi)
+  var faolOxirgi = 0;
+  function faolBelgi(tugal) {
+    try {
+      var d = Math.floor((Date.now() + 5 * 3600000) / 86400000), k = "ka.faol." + d; localStorage.setItem(k, String((+localStorage.getItem(k) || 0) + 1));
+      if (tugal && Date.now() - faolOxirgi > 4000) { faolOxirgi = Date.now(); var kt = "ka.faolt." + d; localStorage.setItem(kt, String((+localStorage.getItem(kt) || 0) + 1)); } // bir o'yin oxirida addCoins+sendResult ikki marta sanalmasin
+      window.dispatchEvent(new CustomEvent("ka-faol"));
+    } catch (e) {}
+  }
   function subTxt(u) { var c = u.coins || 0; return (u.group ? u.group + " guruh · " : "") + level(c) + "-daraja · " + (isT(u) ? "Ustoz" : title(c)); }
   var TITLES = ["Yangi o'quvchi", "Izlanuvchi", "Hisobchi", "Bilimdon", "Matematik", "Ustoz", "Akademik", "Grossmeyster"];
   function title(c) { return TITLES[Math.min(TITLES.length - 1, level(c) - 1)]; }
@@ -1402,7 +1412,7 @@
             if (u) {
               u.answered = (u.answered || 0) + 1;
               if (ok) {
-                u.correct = (u.correct || 0) + 1;
+                u.correct = (u.correct || 0) + 1; faolBelgi();
                 // Bir xil savol uchun coin faqat bir marta (sonlari o'zgargan savol — yangi savol)
                 u.done = u.done || {};
                 var key = String(ct.topicId) + "|" + norm(q.q);
@@ -1447,13 +1457,13 @@
   };
   // Boshqa modullar uchun
   window.kaAccount = {
-    me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
+    faol: faolBelgi, me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
     korinish: function () { return korJoriy(); }, korinishSaqla: korSaqla,
     status: function (maxAge) { return stRefresh(maxAge); }, isTeacher: function () { return isT(me()); },
-    addCoins: function (n, why) { var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
+    addCoins: function (n, why) { faolBelgi(true); var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)
-    sendResult: function (topic, correct, total) {
-      var u = me(); if (!total) return false;
+    sendResult: function (topic, correct, total, extra) {
+      var u = me(); if (!total) return false; faolBelgi(true);
       // O'yin sertifikati: ism-familiya bilan sertifikat beradi va natijani jadvalga o'zi yuboradi
       var sert = false; try { sert = !!(window.kaOyinSert && window.kaOyinSert.done(topic, correct, total)); } catch (e) {}
       if (!u) return sert;
@@ -1465,7 +1475,7 @@
           });
         }).catch(function () {});
       } catch (e) {}
-      try { if (u.cloud) cloud().then(function (K) { if (K) K.session().then(function () { return K.sendResult(topic, correct, total, u); }); }); } catch (e) {}
+      try { if (u.cloud) cloud().then(function (K) { if (K) K.session().then(function () { return K.sendResult(topic, correct, total, u, extra); }); }); } catch (e) {}
       return true;
     }
   };
@@ -1485,6 +1495,18 @@
   try { if (!window.kaOyinSert) { var os = document.createElement("script"); os.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-oyin-sertifikat.js"); document.head.appendChild(os); } } catch (e) {}
   // Bilim daraxti va Bilimcoin ₿ — har bir sahifada
   try { if (!window.kaDaraxt && !/[?&]daraxt=0/.test(location.search)) { var ds = document.createElement("script"); ds.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-daraxt.js"); ds.async = true; document.head.appendChild(ds); } } catch (e) {}
+  // 🏆 Kunlik chempionat e'loni — bosh sahifalarda kuniga 1 marta qisqa xabar
+  try {
+    if (/^\/(index\.html)?$|\/(mashqlar|matematika|virtual|sertifikat)\.html$/.test(location.pathname)) setTimeout(function () {
+      try {
+        var d = Math.floor((Date.now() + 5 * 3600000) / 86400000); if (+localStorage.getItem("ka.chemp.elon") === d) return; localStorage.setItem("ka.chemp.elon", String(d));
+        var a = document.createElement("a"); a.href = "chempionat.html#kmKun"; a.className = "ka-chemp-elon";
+        a.innerHTML = "🏆 <b>Bugungi kunlik chempionat boshlandi!</b><br><small>Avtomatik tanlangan o'yin · hammaga bir xil savollar · reytingda o'rningizni ko'ring →</small>";
+        a.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:3400;max-width:min(420px,calc(100vw - 24px));background:linear-gradient(135deg,#2a1d05,#141f38);border:1px solid #c9a227;color:#ffe9a6;border-radius:14px;padding:10px 14px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)";
+        document.body.appendChild(a); setTimeout(function () { a.remove(); }, 9000);
+      } catch (e) {}
+    }, 5000);
+  } catch (e) {}
   if (location.hash === "#akkount") setTimeout(function () { window.kaAccount.open(); }, 300);
 })();
 
