@@ -5,7 +5,8 @@
 #    «ozgarishlar-….md» faylga yoziladi: Release izohida, ilovada va Drive'da saqlanadi.
 # 3) Zip va o'zgarishlar fayli saytning uyga-vazifa Apps Script'i orqali Google Drive'dagi
 #    «texnikum1son.uz zaxira» papkasiga yuboriladi (tools/zaxira-drive.py, 450 MB lik qismlarga bo'lib).
-# GitHub'da oxirgi 12 ta (1 yillik) zaxira saqlanadi, eskilari o'chiriladi.
+# GitHub va Drive'da oxirgi 12 ta (1 yillik) zaxira saqlanadi, eskilari o'zi o'chiriladi
+# (Drive'da — kuvonch.uz uyga-vazifa Apps Script'idagi zaxiraTozala, savatga tashlaydi).
 
 name: Zaxira nusxa
 
