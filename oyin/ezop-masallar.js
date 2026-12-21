@@ -2706,5 +2706,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki tulki unga avvalroq yomonlik qilgan edi", "Chunki uning tabiatida zarar berish bor edi va u o'zgarolmasdi", "Chunki daryo suvi juda sovuq edi"],
     javob: 1,
     izoh: "Chayon va'da berdi, lekin uning haqiqiy xulqi va'dasidan kuchliroq chiqdi. Shuning uchun odamni so'ziga emas, xatti-harakatiga qarab baholash kerak."
+  },
+  {
+    id: "ez-330", mavzu: "ehtiyot", sarlavha: "Yo'l tanlagan sayohatchi",
+    matn: "Bir sayohatchi shaharga ikki xil yo'l bilan borishi mumkin edi. Birinchi yo'l qisqa edi, ammo daryo ustidagi ko'prigi eskirgan, taxtalari esa sinib yotardi. Ikkinchi yo'l ancha uzoq bo'lsa-da, tekis va xavfsiz edi. Sayohatchi qisqa yo'lga tushmadi, uzoq yo'lni tanladi va kechikib bo'lsa ham, sog'-salomat yetib keldi.",
+    savol: "Sayohatchi nima uchun uzoq yo'lni tanladi?",
+    variantlar: ["Chunki qisqa yo'l xavfli edi", "Chunki uzoq yo'l tezroq olib borardi", "Chunki u sayohat qilishni yaxshi ko'rardi"],
+    javob: 0,
+    izoh: "Qisqa yo'l tezroq bo'lsa ham, ko'prik buzilgan edi. Sayohatchi xavfdan qochib, vaqtdan voz kechdi: tezlik xavfsizlikdan muhimroq bo'lmasligi kerak."
   }
 ];
