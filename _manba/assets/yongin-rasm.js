@@ -301,5 +301,141 @@
   /* Telefon kartasi uchun kichik ikonka */
   R.tel = function (num, col) { return '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="' + (col || RED) + '"/><text x="32" y="40" text-anchor="middle" font-family="Arial" font-weight="700" font-size="' + (num.length > 3 ? 16 : 22) + '" fill="#fff">' + num + "</text></svg>"; };
 
+
+  /* ===== Kengaytirish (2026-12): yangi vaziyat, jihoz va oila rasmlari ===== */
+  /* Oshxonada yog‘ yonsa */
+  R.oshxona = svg(floor(165) +
+    '<rect x="30" y="110" width="150" height="55" fill="#e6eaef" stroke="' + INK + '" stroke-width="2"/><rect x="30" y="102" width="150" height="10" fill="#bfc6cf"/>' +
+    '<ellipse cx="80" cy="100" rx="34" ry="7" fill="' + INK + '"/><rect x="112" y="96" width="46" height="6" rx="3" fill="' + INK + '"/>' + flame(80, 96, .9) +
+    '<g transform="translate(80,56)"><rect x="-38" y="-12" width="76" height="22" rx="4" fill="#c9b27a" opacity=".92" stroke="#8a7440" stroke-width="2"/></g>' +
+    '<path d="M80 22 L80 40 M70 30 L80 40 L90 30" stroke="' + GRN + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    man(232, 165, { c: "#fff", arm: [-36, -60], arm2: [-30, -52] }) +
+    '<g transform="translate(286,70)"><path d="M-14 -18 h28 l-4 34 h-20z" fill="#5dade2"/><path d="M-6 -30 q6 -10 12 0" stroke="#5dade2" stroke-width="4" fill="none"/></g>' + badge(false, 286, 112) +
+    txt(160, 190, "Yog‘ga suv sepmang — kigiz yoki qopqoq bilan yoping", 12, DRED));
+
+  /* Telefon va powerbank zaryadi */
+  R.zaryad = svg(floor(160) +
+    '<rect x="40" y="128" width="150" height="32" rx="4" fill="#d4b48c" stroke="#8d6a43" stroke-width="2"/>' +
+    '<g transform="translate(112,120)"><rect x="-28" y="-8" width="56" height="12" rx="4" fill="#f4f4f4" stroke="' + INK + '" stroke-width="2"/></g>' +
+    '<path d="M70 120 q-24 0 -26 -30 q0 -18 -20 -20" stroke="' + INK + '" stroke-width="3" fill="none"/>' +
+    '<g transform="translate(112,96)"><path d="M-26 -14 Q-30 -26 -18 -28 L18 -28 Q30 -26 26 -14 Q30 0 18 8 L-18 8 Q-30 0 -26 -14Z" fill="#596273"/><path d="M-14 -24 l6 10 -4 0 6 10" stroke="' + YEL + '" stroke-width="3" fill="none"/></g>' +
+    flame(140, 92, .45) + badge(false, 60, 44) +
+    '<g transform="translate(250,110)"><rect x="-20" y="-40" width="40" height="70" rx="7" fill="' + INK + '"/><rect x="-16" y="-33" width="32" height="52" rx="3" fill="#bfe1f5"/><rect x="-8" y="-12" width="16" height="14" rx="2" fill="' + GRN + '"/><rect x="-3" y="-15" width="6" height="3" fill="' + GRN + '"/></g>' +
+    badge(true, 282, 64) + txt(160, 186, "Shishgan batareya — darhol uzing", 13, DRED));
+
+  /* Yotoqxonada kechasi */
+  R.yotoq = svg('<rect x="0" y="0" width="320" height="200" rx="14" fill="#25304a"/>' + '<rect x="0" y="160" width="320" height="40" fill="#3a4560"/>' +
+    '<rect x="30" y="118" width="150" height="34" rx="6" fill="#8fa3c7"/><rect x="30" y="108" width="40" height="18" rx="6" fill="#fff"/><rect x="30" y="150" width="8" height="12" fill="#5c6a88"/><rect x="172" y="150" width="8" height="12" fill="#5c6a88"/>' +
+    '<g transform="translate(160,26)"><path d="M-22 0 h44 v6 q0 10 -22 10 q-22 0 -22 -10z" fill="#fff"/><circle cy="10" r="3" fill="' + RED + '"/>' +
+    '<path d="M-32 18 q-8 10 0 20 M32 18 q8 10 0 20 M-42 14 q-12 16 0 30 M42 14 q12 16 0 30" stroke="' + YEL + '" stroke-width="3" fill="none"/></g>' +
+    '<g opacity=".7" fill="#9aa1aa"><ellipse cx="270" cy="40" rx="50" ry="18"/><ellipse cx="230" cy="30" rx="40" ry="14"/></g>' +
+    man(250, 160, { c: ORG, walk: 1, arm2: [26, -50] }) + exitSign(270, 100) +
+    txt(160, 188, "Datchik ovozi — darhol turib chiqing", 13, "#fff"));
+
+  /* Avtomobil ustaxonasi / mashinada yong‘in */
+  R.avto = svg('<rect x="0" y="150" width="320" height="50" fill="#9ba3ad"/>' +
+    '<g transform="translate(120,150)"><path d="M-90 -14 L-84 -40 Q-80 -48 -70 -48 L-40 -48 L-20 -72 L40 -72 L60 -48 L86 -44 Q96 -42 96 -30 L96 -14Z" fill="' + BLU + '"/>' +
+    '<rect x="-14" y="-68" width="24" height="20" fill="#bfe1f5"/><rect x="14" y="-68" width="22" height="20" fill="#bfe1f5"/>' +
+    '<circle cx="-56" cy="-12" r="16" fill="' + INK + '"/><circle cx="-56" cy="-12" r="6" fill="#ccc"/><circle cx="62" cy="-12" r="16" fill="' + INK + '"/><circle cx="62" cy="-12" r="6" fill="#ccc"/></g>' +
+    '<g opacity=".8" fill="#7c848e"><ellipse cx="54" cy="70" rx="30" ry="16"/><ellipse cx="40" cy="46" rx="22" ry="12"/><ellipse cx="64" cy="28" rx="18" ry="10"/></g>' + flame(52, 104, .55) +
+    man(268, 172, { c: GRN, arm: [-24, -44] }) + ext(236, 168, .8) +
+    '<path d="M228 112 Q190 100 160 110" stroke="#fff" stroke-width="5" stroke-dasharray="3 6" fill="none" opacity=".8"/>' +
+    txt(160, 30, "Kapotni to‘liq ochmang!", 14, DRED));
+
+  /* Ochiq joyda quruq o‘t yonsa */
+  R.ochiq = svg('<rect x="0" y="0" width="320" height="200" rx="14" fill="#cfe7f7"/>' + '<rect x="0" y="130" width="320" height="70" fill="#d8c07a"/>' +
+    [30, 60, 95, 130, 165].map(function (x, i) { return flame(x, 140 + (i % 2) * 4, .55 + (i % 3) * .1); }).join("") +
+    '<g opacity=".6" fill="#8d949c"><ellipse cx="80" cy="80" rx="70" ry="22"/><ellipse cx="130" cy="50" rx="60" ry="18"/></g>' +
+    '<path d="M210 70 L250 70 M240 60 L252 70 L240 80" stroke="#5d6d7e" stroke-width="4" fill="none" stroke-linecap="round"/>' + txt(232, 56, "shamol", 12, "#5d6d7e") +
+    man(280, 168, { c: RED, walk: 1 }) +
+    '<path d="M300 110 L300 130 M292 122 L300 130" stroke="' + GRN + '" stroke-width="4" fill="none"/>' +
+    txt(160, 190, "Shamolga qarshi tomonga uzoqlashing", 13, DRED));
+
+  /* Zal / ommaviy tadbir */
+  R.tadbir = svg(floor(170) +
+    '<rect x="20" y="20" width="200" height="60" rx="4" fill="#7b4a8f"/>' + txt(120, 56, "Tadbir", 18, "#fff") +
+    [40, 70, 100, 130, 160, 190].map(function (x, i) { return man(x, 170, { c: [BLU, ORG, GRN, RED, BLU, "#8e44ad"][i], s: .62 }); }).join("") +
+    '<rect x="252" y="80" width="50" height="90" fill="#a0673e" stroke="' + INK + '" stroke-width="2"/><rect x="256" y="84" width="42" height="82" fill="#fff" opacity=".25"/>' +
+    exitSign(277, 60) + '<path d="M210 140 L244 140 M234 130 L244 140 L234 150" stroke="' + GRN + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    txt(130, 196, "Avval eng yaqin chiqishni toping", 12, INK));
+
+  /* Ko‘p qavatli bino — zinadan tushish */
+  R.zina = svg(
+    [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<rect x="' + (40 + i * 30) + '" y="' + (50 + i * 20) + '" width="' + (240 - i * 30) + '" height="20" fill="' + (i % 2 ? "#d9cbb8" : "#cdbda7") + '"/>'; }).join("") +
+    '<path d="M40 50 L250 190" stroke="' + INK + '" stroke-width="4"/>' +
+    man(120, 104, { c: BLU, walk: 1, s: .8 }) + man(170, 136, { c: ORG, walk: 1, s: .8 }) +
+    '<g transform="translate(270,70)"><rect x="-26" y="-34" width="52" height="68" fill="#bfc6cf" stroke="' + INK + '" stroke-width="2"/><path d="M0 -34 V34" stroke="' + INK + '" stroke-width="2"/>' + txt(0, -4, "LIFT", 13, INK) + "</g>" + badge(false, 296, 40) +
+    '<path d="M60 40 L60 70 M50 60 L60 70 L70 60" stroke="' + GRN + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    txt(110, 30, "Faqat zinadan, pastga", 15, GRN));
+
+  /* Sprinkler — avtomatik o‘chirish */
+  R.sprinkler = svg(floor(170) +
+    '<rect x="0" y="0" width="320" height="26" fill="#e3e7ec"/><rect x="20" y="22" width="280" height="8" fill="' + RED + '"/>' +
+    [80, 160, 240].map(function (x, i) {
+      return '<g transform="translate(' + x + ',30)"><rect x="-4" y="0" width="8" height="12" fill="#b0b8c2"/><path d="M-12 14 h24" stroke="#b0b8c2" stroke-width="4"/>' +
+        (i === 1 ? '<path d="M0 16 L-50 120 M0 16 L-25 130 M0 16 L0 134 M0 16 L25 130 M0 16 L50 120" stroke="#5dade2" stroke-width="3" stroke-dasharray="5 6"/>' : "") + "</g>";
+    }).join("") + flame(160, 168, .7) + txt(160, 194, "Sprinkler issiqdan o‘zi ochiladi", 13, BLU));
+
+  /* Favqulodda yoritish */
+  R.yoritish = svg('<rect x="0" y="0" width="320" height="200" rx="14" fill="#2f3747"/>' + '<rect x="0" y="160" width="320" height="40" fill="#454f63"/>' +
+    '<path d="M60 40 L20 160 L140 160 L100 40Z" fill="#fff6c2" opacity=".18"/><g transform="translate(80,30)"><rect x="-26" y="-10" width="52" height="20" rx="4" fill="#fff"/><rect x="-20" y="-5" width="40" height="10" rx="2" fill="#fff6c2"/></g>' +
+    exitSign(230, 50) + '<path d="M196 50 L170 160 L290 160 L264 50Z" fill="#7ee2a5" opacity=".14"/>' +
+    man(200, 160, { c: ORG, walk: 1, s: .8 }) + txt(160, 190, "Tok o‘chsa ham yonadi", 14, "#fff"));
+
+  /* Yong‘inga qarshi eshik */
+  R.yeshik = svg(floor(170) +
+    '<rect x="100" y="30" width="120" height="140" fill="#d9dde3" stroke="' + INK + '" stroke-width="3"/><rect x="110" y="40" width="100" height="130" fill="' + RED + '" opacity=".85"/>' +
+    '<rect x="186" y="100" width="18" height="6" rx="3" fill="' + INK + '"/><path d="M110 46 L150 30" stroke="' + INK + '" stroke-width="5"/><rect x="140" y="24" width="30" height="10" rx="3" fill="' + INK + '"/>' +
+    '<g transform="translate(160,80)"><rect x="-32" y="-12" width="64" height="24" rx="4" fill="#fff"/>' + txt(0, 5, "EI 30", 13, DRED) + "</g>" +
+    '<g transform="translate(60,150)"><path d="M-14 0 h28 l-6 -16 h-16z" fill="#a0673e"/></g>' + badge(false, 60, 110) +
+    txt(160, 194, "Yopiq tursin, tirgak qo‘ymang", 13, DRED));
+
+  /* Nafas himoya vositasi (o‘zini qutqargich) */
+  R.niqob = svg(floor(170) + smoke(70) +
+    man(110, 170, { c: BLU, walk: 1 }) +
+    '<g transform="translate(110,170)"><path d="M-17 -80 Q-20 -102 0 -103 Q20 -102 17 -80 L14 -68 L-14 -68Z" fill="' + ORG + '"/><rect x="-11" y="-94" width="22" height="11" rx="4" fill="#bfe1f5"/>' +
+    '<circle cx="0" cy="-74" r="5" fill="' + INK + '"/></g>' +
+    '<g transform="translate(240,120)"><rect x="-30" y="-36" width="60" height="72" rx="8" fill="' + RED + '"/><rect x="-20" y="-20" width="40" height="22" rx="3" fill="#fff"/>' + txt(0, -4, "GDZK", 11, DRED) + "</g>" +
+    txt(240, 180, "Tutundan himoya", 13, INK));
+
+  /* Yangi yil archasi va girlyanda */
+  R.archa = svg(floor(170) +
+    '<g transform="translate(110,170)"><rect x="-8" y="-20" width="16" height="20" fill="#8d5a34"/><path d="M0 -150 L-50 -70 L-30 -70 L-66 -20 L66 -20 L30 -70 L50 -70Z" fill="' + GRN + '"/>' +
+    '<path d="M-40 -80 Q0 -60 40 -84 M-56 -36 Q0 -14 58 -40" stroke="' + YEL + '" stroke-width="3" fill="none"/>' +
+    [[-30, -76], [0, -66], [30, -82], [-44, -34], [-10, -24], [24, -28], [50, -38]].map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + [RED, BLU, ORG, RED, "#fff", BLU, ORG][i] + '"/>'; }).join("") +
+    '<path d="M0 -160 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="' + YEL + '"/></g>' +
+    '<g transform="translate(240,140)"><rect x="-26" y="-14" width="52" height="28" rx="6" fill="#f4f4f4" stroke="' + INK + '" stroke-width="2"/><circle cx="-12" r="4" fill="' + INK + '"/><circle cx="2" r="4" fill="' + INK + '"/><circle cx="16" r="4" fill="' + INK + '"/></g>' +
+    '<path d="M170 120 Q200 100 216 130" stroke="' + INK + '" stroke-width="3" fill="none"/>' +
+    '<g transform="translate(250,70)"><circle r="20" fill="#fff" stroke="' + INK + '" stroke-width="2"/><path d="M0 -12 V0 L9 6" stroke="' + INK + '" stroke-width="3" fill="none"/></g>' +
+    txt(160, 194, "Uxlashdan oldin girlyandani uzing", 13, DRED));
+
+  /* Isitgich */
+  R.isitgich = svg(floor(165) +
+    '<rect x="40" y="20" width="16" height="145" fill="#c0392b" opacity=".75"/><rect x="56" y="20" width="16" height="145" fill="#e74c3c" opacity=".6"/>' +
+    '<g transform="translate(110,150)"><rect x="-30" y="-50" width="60" height="50" rx="6" fill="#ecf0f1" stroke="' + INK + '" stroke-width="2"/>' +
+    [-18, -6, 6, 18].map(function (x) { return '<rect x="' + (x - 3) + '" y="-44" width="6" height="38" rx="2" fill="' + ORG + '"/>'; }).join("") + "</g>" + badge(false, 110, 70) +
+    '<path d="M150 100 L172 100" stroke="' + GRN + '" stroke-width="4"/>' +
+    '<g transform="translate(240,150)"><rect x="-40" y="-56" width="80" height="56" rx="6" fill="#ecf0f1" stroke="' + INK + '" stroke-width="2"/>' +
+    [-24, -8, 8, 24].map(function (x) { return '<rect x="' + (x - 4) + '" y="-48" width="8" height="40" rx="2" fill="#bfc6cf"/>'; }).join("") + "</g>" + badge(true, 290, 70) +
+    '<path d="M200 160 h80" stroke="' + GRN + '" stroke-width="3" stroke-dasharray="4 4"/>' + txt(240, 182, "1 metr bo‘sh joy", 12, GRN) +
+    txt(90, 186, "Parda, kiyim yaqin emas", 12, DRED));
+
+  /* Is gazi (uglerod oksidi) */
+  R.isgaz = svg(floor(165) +
+    '<g transform="translate(80,165)"><rect x="-34" y="-70" width="68" height="70" rx="4" fill="#5d6d7e"/><rect x="-10" y="-150" width="20" height="82" fill="#7f8c8d"/><rect x="-20" y="-40" width="40" height="26" rx="3" fill="' + INK + '"/>' + flame(0, -16, .4) + "</g>" +
+    '<g opacity=".35" fill="#7f8c8d"><ellipse cx="170" cy="70" rx="80" ry="28"/><ellipse cx="200" cy="110" rx="70" ry="24"/></g>' +
+    txt(185, 96, "CO", 30, "#566573") + txt(185, 116, "hidsiz, rangsiz", 11, "#566573") +
+    man(268, 165, { c: BLU, arm: [-10, -98], arm2: [14, -96] }) +
+    txt(160, 190, "Bosh og‘rig‘i, ko‘ngil aynishi — darhol toza havo", 12, DRED));
+
+  /* Pirotexnika */
+  R.piro = svg('<rect x="0" y="0" width="320" height="200" rx="14" fill="#1f2a44"/>' + '<rect x="0" y="160" width="320" height="40" fill="#3a4560"/>' +
+    [[80, 50, RED], [150, 34, YEL], [220, 56, "#5dade2"]].map(function (f) {
+      return '<g transform="translate(' + f[0] + "," + f[1] + ')">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var r = a * Math.PI / 180; return '<line x1="0" y1="0" x2="' + (Math.cos(r) * 22).toFixed(1) + '" y2="' + (Math.sin(r) * 22).toFixed(1) + '" stroke="' + f[2] + '" stroke-width="3" stroke-linecap="round"/>'; }).join("") + "</g>";
+    }).join("") +
+    '<g transform="translate(110,150)"><rect x="-6" y="-40" width="12" height="40" fill="' + RED + '"/><path d="M-8 -40 L0 -52 L8 -40Z" fill="' + YEL + '"/><path d="M0 0 q4 8 -2 12" stroke="' + ORG + '" stroke-width="2" fill="none"/></g>' +
+    man(200, 160, { c: ORG, s: .7, arm: [-26, -40] }) + badge(false, 250, 100) +
+    txt(160, 190, "Bolalarga pirotexnika bermang", 13, "#fff"));
+
   window.YXR = R;
 })();

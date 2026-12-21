@@ -127,7 +127,7 @@ for _k, _v in STATIK.items():
     RTR_ALL[_fn] = (_k, json.load(open(os.path.join(sys.argv[2], _fn), encoding="utf-8")))
 
 # ---------- Sahifa qolipi ----------
-NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Yo‘l harakati va Avtotest"), ("avtotestonline/", "Avtotest online"), ("oquvchi/", "O‘quvchilar"), ("eski/", "Eski versiya")]
+NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Yo‘l harakati va Avtotest"), ("avtotestonline/", "Avtotest online"), ("onlinekurs/", "Onlayn kurs"), ("oquvchi/", "O‘quvchilar"), ("eski/", "Eski versiya")]
 
 def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_root=False, body_cls=""):
     depth = path.count("/")
@@ -452,6 +452,15 @@ ol.yx-ha{counter-reset:n}ol.yx-ha li{counter-increment:n}ol.yx-ha li:before{cont
 .yx-pass{margin-bottom:16px}.yx-p4{display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}.yx-p4 figure{margin:0;text-align:center}.yx-p4 svg{width:100%;height:auto;display:block}
 .yx-p4 figcaption{font-size:13.5px;font-weight:600;margin-top:4px}.yx-p4.sm{gap:6px}.yx-p4.sm figcaption{font-size:12px}
 @media (max-width:640px){.yx-p4{grid-template-columns:repeat(2,1fr)}.yx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:8px 16px}.yx-tabs button{flex:none}}
+.yx-fil{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.yx-fil button[data-f]{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font:600 13.5px var(--body);cursor:pointer;color:var(--ink)}
+.yx-fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.yx-sp{flex:1}
+.yx-5d{display:grid;gap:16px;grid-template-columns:minmax(220px,340px) 1fr;align-items:start;margin-bottom:16px;border:2px solid #c0392b}.yx-5d h3{margin:4px 0 10px;font-size:21px}
+@media (max-width:640px){.yx-5d{grid-template-columns:1fr}}
+.yx-sinf td:nth-child(n+2):nth-child(-n+5),.yx-sinf th:nth-child(n+2):nth-child(-n+5){text-align:center;font-size:17px;font-weight:800}.yx-sinf th small{font-weight:500;font-size:11.5px}
+.yx-uyt{display:grid;gap:6px;margin:6px 0 10px}.yx-uyt label{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}.yx-uyt input{width:19px;height:19px;accent-color:#1e8449}
+.yx-dlg{display:grid;gap:6px;max-width:760px}.yx-dlg p{margin:0;padding:8px 12px;border-radius:10px;font-size:15px;max-width:88%}.yx-dlg .d{background:var(--tint)}.yx-dlg .s{background:#fdecea;justify-self:end}
+.yx-myr{display:grid;gap:8px;margin-top:8px}.yx-myr label{display:grid;gap:3px;font-size:13.5px;font-weight:600}.yx-myr input{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:15px var(--body);background:var(--card)}
+@media print{.yx-fil,[data-pr],#yx-uyr,#yx-myk{display:none!important}}
 .yx-ic{display:inline-block;vertical-align:-5px;margin-right:6px}
 .yx-tels{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:16px}
 a.card.yx-tel{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:12px}.yx-tel b{display:block}.yx-tel span{font-size:13.5px;color:var(--muted)}.yx-tel:hover{border-color:#c0392b}
@@ -768,7 +777,7 @@ def data_files():
             json.dump(_D, open(os.path.join(OUT, "data", "rtr", _fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 def extras():
-    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/", "oquvchi/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
+    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/", "onlinekurs/", "avtotest20/", "oquvchi/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMEN}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /kabinet/\nDisallow: /admin/\nDisallow: /eski/\nDisallow: /oyin/\nSitemap: {DOMEN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("texnikum1son.uz\n")
