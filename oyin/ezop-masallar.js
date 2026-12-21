@@ -2714,5 +2714,29 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qisqa yo'l xavfli edi", "Chunki uzoq yo'l tezroq olib borardi", "Chunki u sayohat qilishni yaxshi ko'rardi"],
     javob: 0,
     izoh: "Qisqa yo'l tezroq bo'lsa ham, ko'prik buzilgan edi. Sayohatchi xavfdan qochib, vaqtdan voz kechdi: tezlik xavfsizlikdan muhimroq bo'lmasligi kerak."
+  },
+  {
+    id: "ez-331", mavzu: "ehtiyot", sarlavha: "Ehtiyotsiz uchqun",
+    matn: "Bir bola somonxona yonida gulxan yoqib, o'yin qilayotgan edi. Uchqunlardan biri quruq somonga tushdi, lekin bola: \"Bu juda kichik olov, hech narsa bo'lmaydi\", deb gulxanni o'chirmay ketib qoldi. Shamol turib, kichik olov tez yoyildi va butun somonxonani qamrab oldi. Bola kuygan devorlarga qarab, bunday katta ofat qanday chiqqanini endi tushundi.",
+    savol: "Somonxona nima uchun yonib ketdi?",
+    variantlar: ["Chunki somonxona juda eski edi", "Chunki bola olovni nazoratsiz qoldirgan va xavfini kichik deb o'ylagan edi", "Chunki bola somonni o'zi yondirmoqchi bo'lgan edi"],
+    javob: 1,
+    izoh: "Kichik uchqun ham nazoratsiz qolsa katta yong'inga aylanishi mumkin. \"Hech narsa bo'lmaydi\" degan beparvo fikr xavfni ko'paytiradi, shuning uchun olovni doim nazorat qilish kerak."
+  },
+  {
+    id: "ez-332", mavzu: "ehtiyot", sarlavha: "Echki va tok",
+    matn: "Ochko'z echki bog'ga kirib, tokning yosh barglarini ketma-ket chimdi. Tok uni ogohlantirib: \"Barglarim kam bo'lsa, hosilim ham kamayadi, bog'bon ham buni sezadi\", dedi. Echki esa quloq solmay, yana bir necha barg yedi. Shu payt bog'bon kelib, echkini ushladi va tokka zarar yetkazgani uchun jazoladi.",
+    savol: "Echki nima uchun jazolandi?",
+    variantlar: ["Chunki u tokning barglarini yedi va ogohlantirishga quloq solmadi", "Chunki u bog'bonga yolg'on gapirgan edi", "Chunki bog' uning o'z uyi edi"],
+    javob: 0,
+    izoh: "Echki ogohlantirishni e'tiborsiz qoldirib, zararni davom ettirdi. Kichik bo'lsa ham har bir noto'g'ri qadamning oqibati bor, ogohlantirishni vaqtida tinglash esa ko'p muammolardan saqlaydi."
+  },
+  {
+    id: "ez-333", mavzu: "mantiq", sarlavha: "Ko'lmak va baliqcha",
+    matn: "Yomg'irdan keyin dala chetida kichik ko'lmak paydo bo'ldi, uning ichida bir baliqcha suzib yurardi. Baliqcha ko'lmakni ko'rib: \"Bu yerda suv doim shu darajada turadi, men abadiy shu yerda yashayman\", dedi. Kunlar isib, quyosh kuchayganda ko'lmakdagi suv sekin-asta kamayib bordi. Baliqcha esa buni sezmadi va chuqurroq suvga borish haqida o'ylamadi. Oxiri ko'lmak butunlay qurib, baliqcha quruq yerda qoldi.",
+    savol: "Baliqcha nima uchun halok bo'ldi?",
+    variantlar: ["Chunki u ko'lmakdagi suv kamayayotganini e'tiborsiz qoldirib, uni doimiy deb o'ylagan edi", "Chunki yomg'ir yog'ishi to'xtab, ko'lmak oqib ketgan edi", "Chunki u quyoshdan yashirinish uchun yerga kirib ketgan edi"],
+    javob: 0,
+    izoh: "Ko'lmak vaqtinchalik suv havzasi edi. Baliqcha o'zgarishni payqamay, uni doimiy deb o'ylagani uchun xavfli vaziyatdan chiqib ketishga ulgurmadi."
   }
 ];
