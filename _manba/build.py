@@ -136,7 +136,7 @@ def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_ro
     full_title = f"{title} · {NOM} e-bazasi" if title != NOM else f"Fanlar — {NOM} e-bazasi"
     canon = DOMEN + "/" + re.sub(r"index\.html$", "", path)
     def _v(s):  # lab-3d.js tez-tez yangilanadi: versiya fayl mazmunidan olinadi (brauzer keshi eskirib qolmasin)
-        if s not in ("lab-3d.js", "kasb-xarita.js", "lab.js", "rtr.js", "yongin.js", "yongin-rasm.js", "kabinet.js", "oquvchi.js"): return "3"
+        if s not in ("lab-3d.js", "kasb-xarita.js", "lab.js", "rtr.js", "yongin.js", "yongin-rasm.js", "kabinet.js", "oquvchi.js", "sayt.css", "tatil.js", "fanlar.js"): return "3"
         import hashlib; return hashlib.md5(open(os.path.join(SRC, "assets", s), "rb").read()).hexdigest()[:8]
     sc = "".join(f'<script src="{R}assets/{s}?v={_v(s)}" defer></script>' for s in ("sayt.js",) + tuple(scripts))
     html = f"""<!doctype html>
@@ -160,7 +160,7 @@ def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_ro
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="{R}assets/sayt.css?v=6">
+<link rel="stylesheet" href="{R}assets/sayt.css?v={_v('sayt.css')}">
 <script>(function(){{var m=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*6e4).getMonth(),q=new URLSearchParams(location.search).get('fasl');document.documentElement.setAttribute('data-fasl',/^(kuz|qish|bahor|yoz)$/.test(q||'')?q:(m==11||m<2?'qish':m<5?'bahor':m<8?'yoz':'kuz'));}})();</script>
 </head>
 <body data-root="{R}"{f' class="{body_cls}"' if body_cls else ""}>
