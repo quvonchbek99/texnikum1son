@@ -845,7 +845,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <div id="rBox" hidden>
 <span class="lbl">Saqlangan guruhlar</span>
 <div class="chips" id="rSaved"></div>
-<div class="rbtns"><button type="button" class="btn" id="rDavBtn">🔗 Davomat saytidan yuklash</button><button type="button" class="btn" id="rPasteBtn">📄 Ro'yxatni o'zim qo'yaman</button></div>
+<div class="rbtns"><button type="button" class="btn" id="rDavBtn" hidden>🔗 Davomat saytidan yuklash</button><button type="button" class="btn" id="rPasteBtn">📄 Ro'yxatni o'zim qo'yaman</button></div>
 <div class="rpanel" id="rDav" hidden></div>
 <div class="rpanel" id="rPaste" hidden>
 <div class="row"><label>Guruh nomi<input class="field" id="rpName" maxlength="40" placeholder="Masalan: 05-26 Avtomobillar servisi"></label></div>
@@ -882,7 +882,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <li><b>O'qituvchi</b> fan va mavzuni tanlab xona ochadi — ekranda 5 harfli <b>kod</b> (faqat katta lotin harflari, masalan <b>KVNMT</b>) va QR kod chiqadi. O'quvchilar <b>kuvonch.uz/live</b> sahifasida shu kodni yozib kiradi. Kompyuterni proyektorga yoki aqlli doskaga ulang.</li>
 <li><b>QR kodni bosing</b> — u butun ekranga kattalashadi, orqa partadagilar ham skanerlay oladi. O'yin davomida yuqoridagi <b>«Kod 🔍»</b> tugmasi ham katta QR ni ochadi — kech qolganlar kiraveradi.</li>
 <li><b>O'quvchilar</b> telefonda shu sahifani ochib (yoki QR kodni skanerlab) kodni yozadi va ismini kiritadi — <b>guruh ro'yxati</b> ulangan bo'lsa, ismini ro'yxatdan tanlab, xohlasa nik yozadi. Ismlar ekranda paydo bo'ladi.</li>
-<li><b>Guruh ro'yxati</b>: «Davomat saytidan yuklash» (davomat saytidagi login va parol bilan) yoki «Ro'yxatni o'zim qo'yaman» — matn, Excel, CSV yoki TXT fayl. Ro'yxat shu qurilmada saqlanib qoladi.</li>
+<li><b>Guruh ro'yxati</b>: «Ro'yxatni o'zim qo'yaman» — matn, Excel, CSV yoki TXT fayl. Ro'yxat shu qurilmada saqlanib qoladi.</li>
 <li>Savol katta ekranda chiqadi, o'quvchilar telefondagi <b>rangli tugmani</b> (▲ ◆ ● ■) bosadi.</li>
 <li><b>To'g'ri va tez</b> javob — 500 dan 1000 gacha ochko, ketma-ket to'g'ri javoblar uchun qo'shimcha bonus.</li>
 <li>Har savoldan keyin to'g'ri javob, <b>yechim qadamlari</b> va qaysi variantni nechta o'quvchi tanlagani ko'rsatiladi; o'quvchi telefonida o'z natijasi va xato bo'lsa — yechimi chiqadi.</li>
@@ -1792,6 +1792,9 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
       var c = e.target.closest(".chip[data-k]"); if (c) { cfg.rkey = c.dataset.k; saveCfg(); renderRoster(); }
     });
     $("#rPasteBtn").onclick = function () { var p = $("#rPaste"); p.hidden = !p.hidden; $("#rDav").hidden = true; if (!p.hidden) $("#rpName").focus(); };
+    // Davomat sayti faqat sayt egasiga (admin) ko'rinadi
+    var dvOwn = function () { var b = $("#rDavBtn"), own = false; try { own = !!(window.kaAccount && kaAccount.isOwner && kaAccount.isOwner()); } catch (e) {} b.hidden = !own; if (!own) $("#rDav").hidden = true; };
+    dvOwn(); addEventListener("ka-acc", dvOwn);
     $("#rDavBtn").onclick = function () { var d = $("#rDav"); d.hidden = !d.hidden; $("#rPaste").hidden = true; if (!d.hidden) dvRender(); };
     $("#rpFile").addEventListener("change", function () {
       var f = this.files && this.files[0], msg = $("#rpMsg"); if (!f) return;

@@ -19,7 +19,7 @@
   // test, imtihon va o'yin sahifalarida yordamchi chiqmaydi (javobni aytib qo'ymasin, o'yinga xalaqit bermasin)
   if (/daraja-test|avtotest|imtihon|sertifikat|real-test|milliy|sudoku|shaxmat|stroop|diqqat|oyin|virtual|poyga|arqon|iqtidor|yurak|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir|omad-gildiragi|uyga-vazifa|ustoz\.html|donat|akkount|premium/.test(path)) return;
   var me = (D.currentScript && D.currentScript.src) || "", BASE = me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/";
-  var VER = "20261220a";
+  var VER = "20261221a";
   var KEY = "ka.tushun";
 
   /* ---------- xotira ---------- */
@@ -27,6 +27,8 @@
     var m = null; try { m = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     if (!m || typeof m !== "object") m = {};
     if (!m.mv || !m.mv.length) m.mv = [];
+    // Rol: foydalanuvchi o'zi tanlamagan bo'lsa — akkauntdagi tasdiqlangan o'qituvchi/admin avtomatik «O'qituvchi» (ustoz rejimi)
+    if (!m.rolQol) { var T = false; try { T = !!(window.kaAccount && kaAccount.isTeacher && kaAccount.isTeacher()); } catch (e) {} m.rol = T ? "us" : "oq"; }
     if (m.rol !== "us") m.rol = "oq";
     if (!m.sinf) { try { m.sinf = localStorage.getItem("ka.sinf") || ""; } catch (e) {} }
     return m;
@@ -223,7 +225,7 @@
     });
     P.querySelector(".kt-rol").addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button[data-r]"); if (!b || band) return;
-      var m = xo(); m.rol = b.getAttribute("data-r"); xoSaqla(m); bosh();
+      var m = xo(); m.rol = b.getAttribute("data-r"); m.rolQol = true; xoSaqla(m); bosh();
     });
     P.querySelector("#ktSinf").addEventListener("change", function () {
       var m = xo(); m.sinf = this.value; sinfQol = true; xoSaqla(m); try { localStorage.setItem("ka.sinf", this.value); } catch (e) {}
