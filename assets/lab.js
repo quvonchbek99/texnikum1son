@@ -8,6 +8,11 @@
   var L = JSON.parse(src.textContent);
   var SIM = window.t1LabSim || {};
   var J = L.jihozlar || [], SL = L.sim || [];
+  /* Jonli 3D modellar (Blender): assets/3d/modellar.json — kalit «jihoz_id» yoki «lab_id/jihoz_id» */
+  var A3 = ((document.currentScript && document.currentScript.src) || "").replace(/lab\.js.*$/, "") + "3d/", MOD = {}, G3 = null;
+  fetch(A3 + "modellar.json").then(function (r) { return r.json(); }).then(function (m) { MOD = m || {}; belgila(); })["catch"](function () {});
+  function model(j) { return MOD[L.id + "/" + j.id] || MOD[j.id] || null; }
+  function belgila() { $$("[data-j]", box).forEach(function (b) { var j = J.filter(function (x) { return x.id === b.getAttribute("data-j"); })[0]; if (j && model(j) && !b.querySelector(".lab-3db")) { var s = document.createElement("span"); s.className = "lab-3db"; s.textContent = "3D"; s.title = "Jonli 3D model bor"; b.appendChild(s); } }); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -63,6 +68,7 @@
     var w = document.createElement("div"); w.innerHTML = h;
     p.insertBefore(w, p.firstChild);
     $$(".lx-j", w).forEach(function (b) { b.addEventListener("click", function () { pasport(b.getAttribute("data-j")); }); });
+    belgila();
     $$("[data-go]", w).forEach(function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-go")); }); });
   }
 
@@ -75,11 +81,13 @@
       dlg.innerHTML = '<div class="dh"><span class="lab-de"></span><h3></h3><button type="button" class="btn ghost sm" data-x aria-label="Yopish">✕</button></div><div class="db"></div>';
       document.body.appendChild(dlg);
       dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", function () { if (G3) G3.tozala(); });
       $("[data-x]", dlg).addEventListener("click", function () { dlg.close(); });
     }
     var i = J.indexOf(j), oldin = J[(i - 1 + J.length) % J.length], keyin = J[(i + 1) % J.length];
     $(".lab-de", dlg).textContent = j.e || "🔧"; $("h3", dlg).textContent = j.nomi;
-    var h = '<div class="lab-pas">';
+    var h = '<div class="lab-pas">', md = model(j);
+    if (md) h += '<div class="lab-glb" data-glb></div>';
     if (j.sf) h += '<div class="lab-3d" style="margin:0 0 12px"><iframe title="Haqiqiy 3D model" style="display:block;width:100%;aspect-ratio:16/10;border:0;border-radius:12px;background:#1b1b1f" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" src="https://sketchfab.com/models/' + esc(j.sf[0]) + '/embed?autostart=1&autospin=0.2&ui_theme=dark&dnt=1"></iframe><small class="muted" style="display:block;margin-top:4px">Haqiqiy 3D model: «' + esc(j.sf[1]) + '», muallif ' + esc(j.sf[2]) + ' (Sketchfab). Sichqoncha bilan aylantiring.</small></div>';
     if (j.vazifa) h += '<p class="lab-vz">' + esc(j.vazifa) + "</p>";
     if (j.tuzilish && j.tuzilish.length) h += '<h4>Tuzilishi</h4><ol class="lab-tz">' + j.tuzilish.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>";
@@ -94,6 +102,8 @@
     $$("[data-j]", db).forEach(function (b) { b.addEventListener("click", function () { pasport(b.getAttribute("data-j")); }); });
     var sb = $("[data-sim]", db); if (sb) sb.addEventListener("click", function () { dlg.close(); go("ishlat"); ochSim(sb.getAttribute("data-sim")); });
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+    if (G3) G3.tozala();
+    if (md) import(A3 + "korsat.js").then(function (g) { G3 = g; var el = $("[data-glb]", db); if (el && dlg.open) g.korsat(el, md); })["catch"](function () { var el = $("[data-glb]", db); if (el) el.remove(); });
     if (!P.k[j.id]) { P.k[j.id] = 1; save(); }
   }
 

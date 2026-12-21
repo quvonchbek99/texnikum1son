@@ -715,3 +715,17 @@ input.ls-num { width: 96px; padding: 5px 8px; font-size: 15px; }
 .tatil .tt-c.hozir { border-color: #2f6fb5; background: #e6f0fb; }
 .tatil.hozir { border-color: #2f6fb5; }
 .tatil .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Laboratoriya: jonli 3D model (assets/3d/korsat.js) */
+.lab-glb { margin: 0 0 14px; }
+.g3-st { position: relative; height: min(56vh, 440px); min-height: 280px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 15%, #ffffff 0%, #eef1f4 55%, #d9dee4 100%); }
+.g3-st:fullscreen { border-radius: 0; height: 100vh; }
+.g3-st canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.g3-yuk { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+.g3-nom { position: absolute; left: 10px; top: 10px; background: rgba(20,24,30,.82); color: #fff; padding: 6px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 600; }
+.g3-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+.g3-bar button { pointer-events: auto; border: 1px solid rgba(0,0,0,.12); background: rgba(255,255,255,.92); border-radius: 99px; padding: 5px 11px; font: 600 13px var(--body); cursor: pointer; color: #1b2430; }
+.g3-bar button[aria-pressed=true] { background: #1b2430; color: #fff; }
+.g3-m { margin: 6px 2px 0; }
+.lab-3db { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 6px; background: #1b2430; color: #fff; font: 700 10px/16px var(--body); vertical-align: middle; }

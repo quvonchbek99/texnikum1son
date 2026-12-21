@@ -819,7 +819,9 @@ def extras():
     shutil.copy(os.path.join(SRC, "assets", "favicon.ico"), os.path.join(OUT, "favicon.ico"))
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     for fn in os.listdir(os.path.join(SRC, "assets")):
-        shutil.copy(os.path.join(SRC, "assets", fn), os.path.join(OUT, "assets", fn))
+        src_ = os.path.join(SRC, "assets", fn)
+        if os.path.isdir(src_): shutil.copytree(src_, os.path.join(OUT, "assets", fn), dirs_exist_ok=True)  # assets/3d (GLB modellar)
+        else: shutil.copy(src_, os.path.join(OUT, "assets", fn))
     open(os.path.join(OUT, "assets", "logo.svg"), "w", encoding="utf-8").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("var(--a)", "#b5541b"))
 
 ustaxonalar()

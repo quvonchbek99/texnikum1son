@@ -1,0 +1,330 @@
+{
+ "parma": {
+  "f": "drill_press_01.glb",
+  "manba": "polyhaven",
+  "asl": "Drill Press 01",
+  "muallif": "Viktor",
+  "url": "https://polyhaven.com/a/drill_press_01",
+  "anim": true,
+  "oxshash": null
+ },
+ "iskanja": {
+  "f": "bench_vice_01.glb",
+  "manba": "polyhaven",
+  "asl": "Bench Vice 01",
+  "muallif": "Yann Kervran, Antanas Kep",
+  "url": "https://polyhaven.com/a/bench_vice_01",
+  "anim": true,
+  "oxshash": null
+ },
+ "otochirgich": {
+  "f": "korean_fire_extinguisher_01.glb",
+  "manba": "polyhaven",
+  "asl": "Korean Fire Extinguisher 01",
+  "muallif": "UM JOORIN",
+  "url": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+  "anim": false,
+  "oxshash": null
+ },
+ "gidrant": {
+  "f": "fire_hydrant.glb",
+  "manba": "polyhaven",
+  "asl": "Fire Hydrant",
+  "muallif": "Gonçalo Felício",
+  "url": "https://polyhaven.com/a/fire_hydrant",
+  "anim": true,
+  "oxshash": "gidrant kolonkasiz, faqat ustki qismi"
+ },
+ "mikroskop": {
+  "f": "industrial_microscope.glb",
+  "manba": "polyhaven",
+  "asl": "Industrial Microscope",
+  "muallif": "Lukas Walzer",
+  "url": "https://polyhaven.com/a/industrial_microscope",
+  "anim": false,
+  "oxshash": null
+ },
+ "multimetr": {
+  "f": "retro_multimeter.glb",
+  "manba": "polyhaven",
+  "asl": "Retro Multimeter",
+  "muallif": "elli moeller",
+  "url": "https://polyhaven.com/a/retro_multimeter",
+  "anim": true,
+  "oxshash": "analog (strelkali) multimetr; laboratoriyadagi raqamli multimetr ham xuddi shu o‘lchovlarni bajaradi"
+ },
+ "ampermetr": {
+  "f": "retro_multimeter.glb",
+  "manba": "polyhaven",
+  "asl": "Retro Multimeter",
+  "muallif": "elli moeller",
+  "url": "https://polyhaven.com/a/retro_multimeter",
+  "anim": true,
+  "oxshash": "strelkali o‘lchov asbobi — ampermetr va voltmetr vazifasini bajaradi"
+ },
+ "kolba": {
+  "f": "chemistry_set.glb",
+  "manba": "polyhaven",
+  "asl": "Chemistry Set",
+  "muallif": "Jiří Ptáček",
+  "url": "https://polyhaven.com/a/chemistry_set",
+  "anim": false,
+  "oxshash": "kimyoviy idishlar to‘plami"
+ },
+ "arra": {
+  "f": "rusted_hacksaw.glb",
+  "manba": "polyhaven",
+  "asl": "Rusted Hacksaw",
+  "muallif": "Dabou Master",
+  "url": "https://polyhaven.com/a/rusted_hacksaw",
+  "anim": false,
+  "oxshash": null
+ },
+ "bolga": {
+  "f": "cross_pein_hammer.glb",
+  "manba": "polyhaven",
+  "asl": "Cross Pein Hammer",
+  "muallif": "Tics",
+  "url": "https://polyhaven.com/a/cross_pein_hammer",
+  "anim": false,
+  "oxshash": "zubilasiz, faqat bolg‘a"
+ },
+ "invertor": {
+  "f": "portable_welding_cart.glb",
+  "manba": "polyhaven",
+  "asl": "Portable Welding Cart",
+  "muallif": "Georgii Gorbunov",
+  "url": "https://polyhaven.com/a/portable_welding_cart",
+  "anim": false,
+  "oxshash": "aravachali payvandlash apparati (yarim avtomat)"
+ },
+ "aptechka": {
+  "f": "medical_box.glb",
+  "manba": "polyhaven",
+  "asl": "Medical Box",
+  "muallif": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/medical_box",
+  "anim": true,
+  "oxshash": null
+ },
+ "protivogaz": {
+  "f": "old_gas_mask.glb",
+  "manba": "polyhaven",
+  "asl": "Old Gas Mask",
+  "muallif": "Michał Wiśniewski",
+  "url": "https://polyhaven.com/a/old_gas_mask",
+  "anim": false,
+  "oxshash": "eski turdagi protivogaz"
+ },
+ "yongin-taktika/narvon": {
+  "f": "ladder_sectioned_01.glb",
+  "manba": "polyhaven",
+  "asl": "Ladder Sectioned 01",
+  "muallif": "MP",
+  "url": "https://polyhaven.com/a/ladder_sectioned_01",
+  "anim": true,
+  "oxshash": "uch sektsiyali tortiluvchan narvon"
+ },
+ "fonar": {
+  "f": "signal_flashlight.glb",
+  "manba": "polyhaven",
+  "asl": "Signal Flashlight",
+  "muallif": "Jiří Ptáček",
+  "url": "https://polyhaven.com/a/signal_flashlight",
+  "anim": false,
+  "oxshash": null
+ },
+ "kamera": {
+  "f": "vintage_video_camera.glb",
+  "manba": "polyhaven",
+  "asl": "Vintage Video Camera",
+  "muallif": "James Ray Cock, Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/vintage_video_camera",
+  "anim": false,
+  "oxshash": "eski turdagi videokamera"
+ },
+ "kreslo": {
+  "f": "BarberShopChair_01.glb",
+  "manba": "polyhaven",
+  "asl": "Barber Shop Chair 01",
+  "muallif": "Fernando Quinn",
+  "url": "https://polyhaven.com/a/BarberShopChair_01",
+  "anim": false,
+  "oxshash": null
+ },
+ "plita": {
+  "f": "electric_stove.glb",
+  "manba": "polyhaven",
+  "asl": "Electric Stove",
+  "muallif": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/electric_stove",
+  "anim": true,
+  "oxshash": "maishiy elektr plita — sanoat plitasi bilan tuzilishi bir xil"
+ },
+ "sirena": {
+  "f": "Megaphone_01.glb",
+  "manba": "polyhaven",
+  "asl": "Megaphone 01",
+  "muallif": "Ethan Simon-Law",
+  "url": "https://polyhaven.com/a/Megaphone_01",
+  "anim": false,
+  "oxshash": "qo‘l karnayi (megafon)"
+ },
+ "moy": {
+  "f": "small_oil_can_01.glb",
+  "manba": "polyhaven",
+  "asl": "Small Oil Can 01",
+  "muallif": "Raven van de Werken",
+  "url": "https://polyhaven.com/a/small_oil_can_01",
+  "anim": false,
+  "oxshash": "moy quyish idishi"
+ },
+ "radio": {
+  "f": "vintage_radio_transceiver.glb",
+  "manba": "polyhaven",
+  "asl": "Vintage Radio Transceiver",
+  "muallif": "Mateusz Sadek",
+  "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+  "anim": false,
+  "oxshash": "eski turdagi ko‘chma radiostansiya"
+ },
+ "chizmageometriya/lampa": {
+  "f": "desk_lamp_arm_01.glb",
+  "manba": "polyhaven",
+  "asl": "Desk Lamp Arm 01",
+  "muallif": "Yann Kervran, Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+  "anim": false,
+  "oxshash": "yo‘naltiriladigan stol chirog‘i"
+ },
+ "kompas": {
+  "f": "seadogs_compass.glb",
+  "manba": "polyhaven",
+  "asl": "Seadogs Compass",
+  "muallif": "Benny Weimer",
+  "url": "https://polyhaven.com/a/seadogs_compass",
+  "anim": true,
+  "oxshash": null
+ },
+ "spirtlampa": {
+  "f": "bunsen_burner.glb",
+  "manba": "polyhaven",
+  "asl": "Bunsen Burner",
+  "muallif": "BKS",
+  "url": "https://polyhaven.com/a/bunsen_burner",
+  "anim": false,
+  "oxshash": "gaz gorelkasi (Bunzen) — isitish vazifasi bir xil"
+ },
+ "dvigatel": {
+  "f": "mx-dvigatel.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "porshen": {
+  "f": "mx-porshen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "bir silindrli kesim: porshen, halqalar, barmoq va shatun"
+ },
+ "grm": {
+  "f": "mx-grm.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kpp": {
+  "f": "mx-kpp.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "mexanik uzatmalar qutisining soddalashtirilgan sxemasi"
+ },
+ "differensial": {
+  "f": "mx-differensial.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kardan": {
+  "f": "mx-kardan.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sseplenie": {
+  "f": "mx-sseplenie.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "ilashish muftasi: ulanish va ajralish holatlari"
+ },
+ "asinxron": {
+  "f": "mx-asinxron.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ozgarmas": {
+  "f": "mx-ozgarmas.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "generator": {
+  "f": "mx-generator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "sinxron generator/avtomobil generatori sxemasi"
+ },
+ "transformator": {
+  "f": "mx-transformator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kuchtransformator": {
+  "f": "mx-kuchtransformator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mayatnik": {
+  "f": "mx-mayatnik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tellurium": {
+  "f": "mx-tellurium.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "svetofor": {
+  "f": "mx-svetofor.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mashina": {
+  "f": "mx-mashina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tikuv mashinasining ishchi qismlari: igna, ip tortgich, reyka"
+ }
+}
