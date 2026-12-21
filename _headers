@@ -1,0 +1,3 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: frame-ancestors 'self' https://kuvonch.uz https://www.kuvonch.uz; object-src 'none'; base-uri 'self'

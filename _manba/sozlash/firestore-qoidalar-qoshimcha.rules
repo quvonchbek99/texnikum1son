@@ -1,4 +1,5 @@
     // ===================== texnikum1son.uz — Toshkent tuman 1-son texnikumi e-bazasi =====================
+    // YANGILANGAN 2026-12-21: o'zini o'zi tasdiqlash yopildi, email tasdig'i talab qilinadi, material kaliti maydonlarga bog'landi.
     // Bu blokni Firebase konsoli → Firestore → Rules dagi mavjud qoidalar ichiga,
     // eng oxirgi ikkita yopuvchi qavs "  }\n}" dan OLDIN qo'shing (isAdmin(), signedIn(), str() funksiyalari allaqachon bor).
     function t1Tasdiq() {
@@ -17,21 +18,24 @@
       allow read: if true;
       allow write: if isAdmin();
     }
-    // O'qituvchilar: avtomatik ro'yxat — kirgan foydalanuvchi o'z profilini darhol "tasdiqlangan" holatda ochadi;
-    // admin bloklashi mumkin ("rad") va bloklangan foydalanuvchi holatini o'zi o'zgartira olmaydi.
+    // O'qituvchilar: email tasdiqlangan foydalanuvchi profilini faqat "kutilmoqda" holatda ochadi;
+    // "tasdiqlangan" yoki "rad" holatini FAQAT admin qo'yadi (o'zini o'zi tasdiqlash yopilgan).
     match /t1_oqituvchilar/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create: if signedIn() && request.auth.uid == uid
+        && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly(['fio', 'email', 'telefon', 'fanlar_izoh', 'holat', 'yaratildi'])
-        && request.resource.data.holat in ['kutilmoqda', 'tasdiqlangan']
+        && request.resource.data.holat == 'kutilmoqda'
+        && str(request.resource.data.email, 120)
         && str(request.resource.data.fio, 80)
         && request.resource.data.telefon is string && request.resource.data.telefon.size() <= 20
         && request.resource.data.fanlar_izoh is string && request.resource.data.fanlar_izoh.size() <= 300;
       allow update: if isAdmin()
         || (signedIn() && request.auth.uid == uid && request.resource.data.holat == resource.data.holat
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fio', 'telefon', 'fanlar_izoh']))
-        || (signedIn() && request.auth.uid == uid && resource.data.holat == 'kutilmoqda' && request.resource.data.holat == 'tasdiqlangan'
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['holat']));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fio', 'telefon', 'fanlar_izoh'])
+            && str(request.resource.data.fio, 80)
+            && request.resource.data.telefon is string && request.resource.data.telefon.size() <= 20
+            && request.resource.data.fanlar_izoh is string && request.resource.data.fanlar_izoh.size() <= 300);
       allow delete: if isAdmin();
     }
     // Materiallar: hamma "joylangan"larini o'qiydi; tasdiqlangan o'qituvchi faqat o'zinikini yozadi
@@ -40,7 +44,8 @@
         || (signedIn() && resource.data.uid == request.auth.uid);
       allow create: if isAdmin()
         || (t1Tasdiq() && request.resource.data.uid == request.auth.uid && request.resource.data.holat == 'joylangan'
-            && key.matches('.*__' + request.auth.uid + '$'));
+            && request.resource.data.yonalish is string && request.resource.data.fan is string && request.resource.data.sem is string
+            && key == request.resource.data.yonalish + '__' + request.resource.data.fan + '__s' + request.resource.data.sem + '__' + request.auth.uid);
       allow update: if isAdmin()
         || (t1Tasdiq() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid
             && request.resource.data.holat == resource.data.holat);
@@ -56,7 +61,13 @@
       allow read: if true;
       allow create: if (isAdmin() || t1Tasdiq()) && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['yonalish', 'fan', 'sem', 'nom', 'ext', 'hajm', 'drive_id', 'uid', 'oqituvchi', 'yonalish_nomi', 'fan_nomi', 'yaratildi'])
-        && str(request.resource.data.drive_id, 100) && str(request.resource.data.nom, 200)
+        && str(request.resource.data.drive_id, 100) && request.resource.data.drive_id.matches('^[A-Za-z0-9_-]+$')
+        && str(request.resource.data.nom, 200)
+        && request.resource.data.sem is string && request.resource.data.sem.size() <= 2
+        && request.resource.data.ext is string && request.resource.data.ext.size() <= 10
+        && request.resource.data.oqituvchi is string && request.resource.data.oqituvchi.size() <= 80
+        && request.resource.data.yonalish_nomi is string && request.resource.data.yonalish_nomi.size() <= 120
+        && request.resource.data.fan_nomi is string && request.resource.data.fan_nomi.size() <= 160
         && str(request.resource.data.yonalish, 80) && str(request.resource.data.fan, 120)
         && request.resource.data.hajm is int && request.resource.data.hajm <= 419430400;
       allow update: if false;

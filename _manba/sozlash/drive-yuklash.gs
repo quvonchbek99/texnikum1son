@@ -59,7 +59,7 @@ function tekshir(token) {
   });
   var j = JSON.parse(r.getContentText());
   if (!j.users || !j.users[0]) throw new Error('Kirish muddati tugagan — saytdan chiqib, qayta kiring');
-  var uid = j.users[0].localId;
+  var uid = j.users[0].localId, tasdiqEmail = j.users[0].emailVerified === true;
   var H = { headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
   var baza = 'https://firestore.googleapis.com/v1/projects/' + LOYIHA + '/databases/(default)/documents/';
   var natija;
@@ -70,16 +70,39 @@ function tekshir(token) {
     if (t.getResponseCode() !== 200) throw new Error("O'qituvchi profili topilmadi");
     var f = JSON.parse(t.getContentText()).fields || {};
     if (!f.holat || f.holat.stringValue !== 'tasdiqlangan') throw new Error('Akkaunt hali tasdiqlanmagan');
+    if (!tasdiqEmail) throw new Error('Email tasdiqlanmagan — pochtangizdagi tasdiqlash havolasini bosing');
     natija = { uid: uid, admin: false };
   }
   kesh.put(kalit, JSON.stringify(natija), 600);
   return natija;
 }
 
+/* ===== Limitlar: o'qituvchi uchun soatiga 30 ta yuklash, kuniga 2 GB; hammasi bo'lib kuniga 6 GB ===== */
+var SOAT_LIMIT = 30, KUN_UID_BAYT = 2 * 1024 * 1024 * 1024, KUN_JAMI_BAYT = 6 * 1024 * 1024 * 1024;
+function limit(u, bayt) {
+  if (u.admin) return;
+  var kesh = CacheService.getScriptCache(), k = 'up_' + u.uid + '_' + Math.floor(Date.now() / 3600000);
+  var n = Number(kesh.get(k) || 0);
+  if (n >= SOAT_LIMIT) throw new Error('Soatlik yuklash limiti tugadi — bir soatdan keyin davom eting');
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var p = PropertiesService.getScriptProperties(), kun = Utilities.formatDate(new Date(), 'Asia/Tashkent', 'yyyyMMdd');
+    var J = JSON.parse(p.getProperty('kun_hajm') || '{}');
+    if (J.kun !== kun) J = { kun: kun, jami: 0, u: {} };
+    var mening = (J.u[u.uid] || 0) + bayt, jami = J.jami + bayt;
+    if (mening > KUN_UID_BAYT) throw new Error('Kunlik yuklash hajmi (2 GB) tugadi — ertaga davom eting');
+    if (jami > KUN_JAMI_BAYT) throw new Error('Saytning kunlik yuklash hajmi tugadi — ertaga davom eting');
+    J.u[u.uid] = mening; J.jami = jami;
+    p.setProperty('kun_hajm', JSON.stringify(J));
+  } finally { lock.releaseLock(); }
+  kesh.put(k, String(n + 1), 3600);
+}
+
 function yukla(d, u) {
   if (!d.b64) throw new Error("Fayl bo'sh");
   var bayt = Utilities.base64Decode(d.b64);
   if (bayt.length > MAX_BAYT) throw new Error('Fayl 25 MB dan katta');
+  limit(u, bayt.length);
   var papka = ichkari(ichkari(ichkari(ildiz(), toza(d.yonalish || 'Yonalish')), toza(d.fan || 'Fan')), (d.sem || '1') + '-semestr');
   var blob = Utilities.newBlob(bayt, d.mime || 'application/octet-stream', toza(d.nom || 'fayl'));
   var fayl = papka.createFile(blob);
@@ -92,6 +115,7 @@ function yukla(d, u) {
 function boshla(d, u) {
   var hajm = Number(d.hajm) || 0;
   if (hajm <= 0 || hajm > MAX_KATTA) throw new Error('Fayl hajmi 400 MB gacha bo‘lishi kerak');
+  limit(u, hajm);
   var papka = ichkari(ichkari(ichkari(ildiz(), toza(d.yonalish || 'Yonalish')), toza(d.fan || 'Fan')), (d.sem || '1') + '-semestr');
   var meta = { name: toza(d.nom || 'fayl'), parents: [papka.getId()], description: 'uid:' + u.uid + ' | ' + (d.oqituvchi || '') + ' | ' + (d.nom || '') };
   var r = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', {
@@ -112,6 +136,7 @@ function bolak(d, u) {
   if (!s || s.uid !== u.uid) throw new Error('Yuklash sessiyasi topilmadi yoki muddati tugagan — qaytadan boshlang');
   var bayt = Utilities.base64Decode(d.b64 || ''), bosh = Number(d.bosh) || 0;
   if (!bayt.length) throw new Error("Bo'lak bo'sh");
+  if (bayt.length > 9 * 1024 * 1024 || bosh + bayt.length > s.hajm) throw new Error("Bo'lak hajmi noto'g'ri");
   var oxir = bosh + bayt.length - 1;
   var r = UrlFetchApp.fetch(s.loc, {
     method: 'put', payload: bayt, contentType: 'application/octet-stream', muteHttpExceptions: true, followRedirects: false,
@@ -160,13 +185,18 @@ var MI_TUR = /\.(docx?|pdf|pptx?|xlsx?|odt|odp|ods|rtf|txt|jpe?g|png|webp|heic|z
 function miPapka() { return ichkari(ildiz(), 'Mustaqil ishlar'); }
 function mustaqil(d) {
   var guruh = toza(d.guruh || ''), fan = toza(d.fan_nomi || d.fan || ''), ism = toza(d.oquvchi || ''), mv = toza(d.mavzu || '');
-  if (!/^\d{2}-\d{2}$/.test(guruh)) throw new Error('Guruh noto‘g‘ri');
+  if (!/^\d{2}-\d{2}$/.test(guruh) || miGuruhlar().indexOf(guruh) < 0) throw new Error('Guruh noto‘g‘ri');
   if (fan.length < 2 || ism.length < 5 || mv.length < 2) throw new Error('Fan, ism-familiya va mavzuni to‘ldiring');
   if (!d.b64) throw new Error('Fayl bo‘sh');
   var nom = String(d.nom || 'fayl');
   if (!MI_TUR.test(nom)) throw new Error('Bu turdagi faylni yuklab bo‘lmaydi');
   var kesh = CacheService.getScriptCache(), k = 'mi_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, guruh + '|' + ism.toLowerCase()));
   var n = Number(kesh.get(k) || 0); if (n >= 10) throw new Error('Juda ko‘p yuborildi — 10 daqiqadan keyin urinib ko‘ring');
+  // Ism almashtirib cheksiz yuborishga qarshi: guruh+fan bo'yicha soatiga 60 ta, butun sayt bo'yicha soatiga 300 ta
+  var soat = Math.floor(Date.now() / 3600000);
+  var kGF = 'mig_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, guruh + '|' + fan.toLowerCase())) + '_' + soat, kJ = 'mij_' + soat;
+  var nGF = Number(kesh.get(kGF) || 0), nJ = Number(kesh.get(kJ) || 0);
+  if (nGF >= 60 || nJ >= 300) throw new Error('Hozir juda ko‘p ish yuborilmoqda — birozdan keyin urinib ko‘ring');
   var bayt = Utilities.base64Decode(d.b64);
   if (bayt.length > MI_MAX) throw new Error('Fayl 20 MB dan katta');
   var ext = (nom.match(/\.[a-z0-9]+$/i) || [''])[0].toLowerCase();
@@ -175,8 +205,21 @@ function mustaqil(d) {
   var fayl = papka.createFile(Utilities.newBlob(bayt, d.mime || 'application/octet-stream', toza(ism + ' — ' + mv).slice(0, 110) + ext));
   fayl.setDescription(JSON.stringify({ t: 'mustaqil', raqam: raqam, guruh: guruh, fan: fan, fan_id: String(d.fan || ''), oquvchi: ism, mavzu: mv, izoh: toza(d.izoh || ''), asl: nom, vaqt: new Date().toISOString() }));
   fayl.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); // havola faqat kabinetdagi o'qituvchilarga ko'rsatiladi
-  kesh.put(k, String(n + 1), 600);
+  kesh.put(k, String(n + 1), 600); kesh.put(kGF, String(nGF + 1), 3600); kesh.put(kJ, String(nJ + 1), 3600);
   return { ok: true, raqam: raqam };
+}
+/** Saytdagi guruhlar ro'yxati (data/malumot.json), 6 soat keshda */
+function miGuruhlar() {
+  var kesh = CacheService.getScriptCache(), b = kesh.get('mi_guruhlar');
+  if (b) return JSON.parse(b);
+  var L = [];
+  try {
+    var r = UrlFetchApp.fetch('https://texnikum1son.uz/data/malumot.json', { muteHttpExceptions: true });
+    if (r.getResponseCode() === 200) L = (JSON.parse(r.getContentText()).guruhlar || []).map(function (g) { return String(g.g); });
+  } catch (e) { }
+  if (!L.length) throw new Error('Guruhlar ro‘yxatini olib bo‘lmadi — birozdan keyin urinib ko‘ring');
+  kesh.put('mi_guruhlar', JSON.stringify(L), 21600);
+  return L;
 }
 function miMeta(f) { try { var m = JSON.parse(f.getDescription() || '{}'); return m.t === 'mustaqil' ? m : null; } catch (e) { return null; } }
 /** O'qituvchi/admin: topshirilgan ishlar ro'yxati (guruh va fan bo'yicha filtr) */

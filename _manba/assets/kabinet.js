@@ -35,8 +35,8 @@
     B.A.onAuthStateChanged(B.auth, function (u) { USER = u; u ? profil() : kirish(); });
   })["catch"](function (e) { APP.innerHTML = '<div class="note bad">Bulut xizmatiga ulanib bo‘lmadi: ' + esc(xato(e)) + ". Internetni tekshirib, sahifani yangilang.</div>"; });
 
-  /* Avtomatik ro'yxat: kirgan har bir foydalanuvchiga (kuvonch.uz akkaunti, Google yoki yangi email) o'qituvchi profili
-     darhol "tasdiqlangan" holatda ochiladi. Admin kerak bo'lsa admin paneldan bloklaydi (holat: "rad"). */
+  /* Ro'yxat: email tasdiqlangan foydalanuvchi (kuvonch.uz akkaunti, Google yoki yangi email) o'qituvchi profilini
+     "kutilmoqda" holatda ochadi. Kabinetni admin paneldagi «Tasdiqlash» tugmasi ochadi (yoki "rad" — bloklaydi). */
   var REG = null;
   function profil() {
     var F = B.F;
@@ -48,10 +48,13 @@
       ADMIN = !!(r[0] && r[0].exists()); PROF = r[1] && r[1].exists() ? r[1].data() : null;
       if (ADMIN || (PROF && PROF.holat === "tasdiqlangan")) return panel();
       if (PROF && PROF.holat === "rad") return blok();
+      if (PROF) return kutish();
+      if (!USER.emailVerified) return emailTekshirish();
       var ref = F.doc(B.db, "t1_oqituvchilar", USER.uid), fio = ((REG && REG.fio) || USER.displayName || (USER.email || "O‘qituvchi").split("@")[0]).slice(0, 80);
-      var w = PROF ? F.updateDoc(ref, { holat: "tasdiqlangan" })
-        : F.setDoc(ref, { fio: fio, email: USER.email || "", telefon: ((REG && REG.tel) || "").slice(0, 20), fanlar_izoh: ((REG && REG.fanlar) || "").slice(0, 300), holat: "tasdiqlangan", yaratildi: F.serverTimestamp() });
-      return w.then(function () { REG = null; return F.getDoc(ref); }).then(function (d) { PROF = d.data(); panel(true); });
+      // email_verified tokenda yangilanishi uchun tokenni yangilab, keyin profil yaratamiz
+      return USER.getIdToken(true).then(function () {
+        return F.setDoc(ref, { fio: fio, email: (USER.email || "").slice(0, 120), telefon: ((REG && REG.tel) || "").slice(0, 20), fanlar_izoh: ((REG && REG.fanlar) || "").slice(0, 300), holat: "kutilmoqda", yaratildi: F.serverTimestamp() });
+      }).then(function () { REG = null; return F.getDoc(ref); }).then(function (d) { PROF = d.data(); kutish(true); });
     })["catch"](function (e) {
       APP.innerHTML = '<div class="card"><p class="note bad">Profilni ochib bo‘lmadi: ' + esc(xato(e)) + '</p><div class="toolbar"><button class="btn" id="qayta">Qayta urinish</button><button class="btn ghost" id="chiq">Chiqish</button></div></div>';
       $("#qayta").addEventListener("click", profil); $("#chiq").addEventListener("click", chiqish);
@@ -63,13 +66,13 @@
   function kirish() {
     APP.innerHTML =
       '<div class="grid g2">' +
-      '<form class="card" id="f-kir"><h2>Kirish</h2><p class="muted small">kuvonch.uz’dagi akkauntingiz bo‘lsa — o‘sha email va parol bilan kiring. Kabinet avtomatik ochiladi, alohida ariza shart emas.</p>' +
+      '<form class="card" id="f-kir"><h2>Kirish</h2><p class="muted small">kuvonch.uz’dagi akkauntingiz bo‘lsa — o‘sha email va parol bilan kiring. Yangi profilni admin tasdiqlaydi.</p>' +
       '<button type="button" class="btn gbtn" id="gkir">' + GICO + ' Google (Gmail) bilan kirish</button>' +
       '<p class="yoki"><span>yoki email bilan</span></p>' +
       '<label class="f"><span>Email</span><input type="email" name="email" required autocomplete="username"></label>' +
       '<label class="f"><span>Parol</span><input type="password" name="parol" required autocomplete="current-password" minlength="6"></label>' +
       '<div class="toolbar"><button class="btn">Kirish</button><button type="button" class="btn ghost sm" id="unut">Parolni unutdim</button></div><div data-m></div></form>' +
-      '<form class="card" id="f-roy"><h2>Ro‘yxatdan o‘tish</h2><p class="muted small">Akkaunt darhol ochiladi — kutish yo‘q. Gmail bo‘lsa, chapdagi «Google bilan kirish» eng oson yo‘l.</p>' +
+      '<form class="card" id="f-roy"><h2>Ro‘yxatdan o‘tish</h2><p class="muted small">Emailingizni tasdiqlaganingizdan keyin profilingizni admin tasdiqlaydi. Gmail bo‘lsa, chapdagi «Google bilan kirish» eng oson yo‘l.</p>' +
       '<label class="f"><span>F.I.O.</span><input type="text" name="fio" required maxlength="80" placeholder="Familiya Ism Otasining ismi"></label>' +
       '<label class="f"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>' +
       '<label class="f"><span>Telefon (ixtiyoriy)</span><input type="tel" name="tel" maxlength="20" placeholder="+998 __ ___ __ __"></label>' +
@@ -93,7 +96,10 @@
       REG = { fio: fio, tel: fr.tel.value.trim(), fanlar: fr.fanlar.value.trim() };
       msg(mr, "Akkaunt ochilmoqda…");
       B.A.createUserWithEmailAndPassword(B.auth, em, pw).then(function (c) {
-        return B.A.updateProfile(c.user, { displayName: fio })["catch"](function () {});
+        try { B.auth.languageCode = "uz"; } catch (e) {}
+        return B.A.updateProfile(c.user, { displayName: fio })["catch"](function () {}).then(function () {
+          return B.A.sendEmailVerification(c.user, { url: location.origin + location.pathname })["catch"](function () {});
+        }).then(function () { if (B.auth.currentUser && !B.auth.currentUser.emailVerified) { USER = B.auth.currentUser; emailTekshirish(); } });
       })["catch"](function (er) {
         if (!er || er.code !== "auth/email-already-in-use") { REG = null; msg(mr, esc(xato(er)), "bad"); return; }
         // Bu email allaqachon ro'yxatdan o'tgan (masalan, kuvonch.uz'da) — shu parol bilan avtomatik kiramiz
@@ -125,6 +131,27 @@
     })["catch"](function (er) { msg(m, esc(xato(er)), "bad"); });
   }
   function chiqish() { B.A.signOut(B.auth); }
+  function kutish(yangi) {
+    APP.innerHTML = '<div class="card"><h2>Assalomu alaykum' + (PROF && PROF.fio ? ", " + esc(PROF.fio) : "") + '!</h2>' +
+      '<p>' + (yangi ? "Arizangiz qabul qilindi. " : "") + 'Profilingiz admin tasdig‘ini kutmoqda. Tasdiqlangach shu sahifa orqali kabinetga kirasiz.</p>' +
+      '<div class="toolbar"><button class="btn" id="qayta">Tekshirish</button><button class="btn ghost" id="chiq">Chiqish</button></div></div>';
+    $("#qayta").addEventListener("click", profil); $("#chiq").addEventListener("click", chiqish);
+  }
+  function emailTekshirish() {
+    APP.innerHTML = '<div class="card"><h2>Emailni tasdiqlang</h2>' +
+      '<p><b>' + esc(USER.email || "") + '</b> manziliga tasdiqlash havolasi yuborilgan. Pochtangizni oching (Gmail’da «Spam» va «Promotions» papkalarini ham tekshiring), havolani bosing va keyin «Tasdiqladim» tugmasini bosing.</p>' +
+      '<div class="toolbar"><button class="btn" id="tdq">Tasdiqladim</button><button class="btn ghost sm" id="qyub">Havolani qayta yuborish</button><button class="btn ghost" id="chiq">Chiqish</button></div><div data-m></div></div>';
+    var m = $("[data-m]");
+    $("#tdq").addEventListener("click", function () {
+      msg(m, "Tekshirilmoqda…");
+      B.A.reload(USER).then(function () { USER = B.auth.currentUser; if (USER.emailVerified) profil(); else msg(m, "Email hali tasdiqlanmagan. Havolani bosganingizdan keyin qayta urinib ko‘ring.", "bad"); })["catch"](function (er) { msg(m, esc(xato(er)), "bad"); });
+    });
+    $("#qyub").addEventListener("click", function () {
+      try { B.auth.languageCode = "uz"; } catch (e) {}
+      B.A.sendEmailVerification(USER, { url: location.origin + location.pathname }).then(function () { msg(m, "Havola qayta yuborildi.", "ok"); })["catch"](function (er) { msg(m, esc(xato(er)), "bad"); });
+    });
+    $("#chiq").addEventListener("click", chiqish);
+  }
   function blok() {
     APP.innerHTML = '<div class="card"><h2>Assalomu alaykum' + (PROF ? ", " + esc(PROF.fio) : "") + '!</h2><p>Bu akkaunt orqali material joylash admin tomonidan to‘xtatilgan. Savollar bo‘lsa, texnikum ma’muriyatiga murojaat qiling.</p><div class="toolbar"><button class="btn ghost" id="chiq">Chiqish</button></div></div>';
     $("#chiq").addEventListener("click", chiqish);
