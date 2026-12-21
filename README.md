@@ -190,3 +190,10 @@ Maʼlumot: `avtotest/data/bank.js` (1272 savol), `avtotest/data/data.js` (qoidal
 - **Tahlil**: natijalar qurilmada saqlanadi (Android ilovada — telefon xotirasida, `AT24Native`); qurilmaning oʻzida xulosa + «AI bilan chuqur tahlil» (`../assets/bulut.js` → t1Bulut.ai), har AI tahlil saqlanadi; natija/tahlilni PDF (`js/pdf.js`, oq-qora) ga saqlash.
 - Eski avtotest natijalari (localStorage `yhqt1`) birinchi ochilishda avtomatik koʻchiriladi.
 - **Android**: `avtotest/yuklab/YHQ-Test-2026.apk` va `yhq/yuklab/YHQ-2026.apk` — ikkalasi endi bitta ilova (paket `uz.texnikum1son.yhq`, «YHQ + Avtotest»). Internet boʻlsa saytdagi `avtotest/` ochiladi (doim eng yangi, AI ishlaydi), boʻlmasa ilova ichidagi nusxa; ovozli oʻqish (TextToSpeech) va PDF «Yuklab olinganlar» ga saqlanadi. Imzo kaliti repoda yoʻq — egasida.
+
+## edu.profedu.uz namunalari (21.12.2026)
+`_manba/profedu.json` — Kasbiy ta’limni rivojlantirish institutining edu.profedu.uz platformasidan (ochiq API) olingan ro‘yxat:
+yo‘nalish kodlari bo‘yicha me’yoriy hujjatlar (malaka talabi, o‘quv reja, o‘quv dastur, dual/xalqaro), fanlar bo‘yicha tasdiqlangan
+o‘qitish materiallari (guvohnoma №, tasdiqlangan sana, muallif) va umumta’lim fan dasturlari. Fayllar saytga ko‘chirilmaydi —
+faqat asl manbaga havola va mualliflik ma’lumoti beriladi. `build.py` ularni fan kartalari («namuna · tasdiqlangan» belgisi),
+bosh sahifadagi yo‘nalish bloklari va fan sahifalariga chiqaradi.

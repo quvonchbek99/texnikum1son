@@ -695,3 +695,12 @@ input.ls-num { width: 96px; padding: 5px 8px; font-size: 15px; }
 .lty-d.ish { background: #e4f3ea; border-color: var(--ok); color: #0f5132; }
 .lty-d.dam { background: #e2eff8; border-color: #2d6a9a; color: #123a5c; }
 @media print { .lab-q, .lx, .ls, .lsim-l, .lsim-box, .lab-top { display: none !important; } }
+
+/* edu.profedu.uz namunalari */
+.tag.nm { background: #fff3d6; color: #7a5200; }
+.pf-l { margin: 6px 0 4px; padding-left: 18px; }
+.pf-l li { margin: 0 0 10px; line-height: 1.45; }
+.pf-h2 { margin: 0 0 12px; }
+.pf-h2 ul { margin: 4px 0 0; padding-left: 18px; }
+.pf-h { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.ys > details.pf { margin-top: 12px; }

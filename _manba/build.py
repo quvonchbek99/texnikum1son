@@ -54,6 +54,56 @@ HILLS = ('<svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" a
          'd="M0 96c160-30 300-34 450-18s250 34 400 26 270-46 400-44 140 14 190 20v40H0z"/></svg>')
 STAT_SOURCE = "kasb-emis.edu.uz, 05.11.2026"
 
+# ---------- edu.profedu.uz (Kasbiy ta’limni rivojlantirish instituti) — tasdiqlangan namunalar va me’yoriy hujjatlar ----------
+# Manba: _manba/profedu.json (21.12.2026 da edu.profedu.uz ochiq API'sidan olingan). Fayllar saytga KO‘CHIRILMAYDI —
+# mualliflik huquqi Institutda qoladi, faqat asl manbaga havola, muallif, guvohnoma raqami va tasdiqlangan sana ko‘rsatiladi.
+_pf = os.path.join(SRC, "profedu.json")
+PF = json.load(open(_pf, encoding="utf-8")) if os.path.exists(_pf) else {"fan": {}, "yonalish": {}, "fan_dastur": {}, "manba": {}}
+def sana_uz(d):
+    try: y, m, dd = str(d).split("-"); return f"{dd}.{m}.{y}"
+    except Exception: return str(d or "")
+def pf_holat(k):
+    L = PF["fan"].get(k) or []
+    if any(x.get("guv") and not x.get("yaqin") for x in L): return "tasdiq"
+    if any(not x.get("yaqin") for x in L): return "namuna"
+    if L or PF.get("fan_dastur", {}).get(k): return "yaqin" if L else "dastur"
+    return ""
+PF_TAG = {"tasdiq": "namuna · tasdiqlangan", "namuna": "namuna bor", "yaqin": "yaqin fan namunasi", "dastur": "fan dasturi bor"}
+def pf_huquq():
+    m = PF.get("manba", {})
+    return (f'<p class="small muted pf-h">© <a href="{e(m.get("url", "https://edu.profedu.uz/"))}" target="_blank" rel="noopener">{e(m.get("nom", "Kasbiy ta’limni rivojlantirish instituti"))}</a>. '
+            f'{e(m.get("huquq", ""))} Bu sahifada fayllar ko‘chirilmagan — faqat asl manbaga havola berilgan. Ro‘yxat {sana_uz(m.get("olingan", ""))} holatida.</p>')
+def pf_yon_blok(yid, ochiq=False, huquq=True):
+    Yd = PF["yonalish"].get(yid)
+    if not Yd or not Yd["hujjatlar"]: return ""
+    rows = ""
+    for h in Yd["hujjatlar"]:
+        fl = "".join(f'<li><a href="{e(f["url"])}" target="_blank" rel="noopener">{e(f["tur"])}</a> <span class="muted">· tasdiqlangan/joylangan: {sana_uz(f["sana"])}</span></li>' for f in h["fayllar"]) or '<li class="muted">Bu nashr uchun fayl hali joylanmagan.</li>'
+        rows += f'<div class="pf-h2"><b>{e(h["nom"])}</b> <span class="muted small">· platformada {sana_uz(h["sana"])}</span><ul>{fl}</ul></div>'
+    return (f'<details class="mv pf"{" open" if ochiq else ""}><summary>📑 Me’yoriy hujjatlar — yo‘nalish kodi {e(Yd["kod"])} <span class="muted small">(malaka talabi, o‘quv reja, o‘quv dastur, dual/xalqaro dasturlar)</span></summary>'
+            f'<div class="ic">{rows}{pf_huquq() if huquq else ""}</div></details>')
+def pf_fan_blok(k, yid=None):
+    L = PF["fan"].get(k) or []; D = PF.get("fan_dastur", {}).get(k) or []
+    if not L and not D and not (yid and PF["yonalish"].get(yid)): return ""
+    out = ""
+    if L:
+        li = ""
+        for x in L:
+            g = (f'<span class="tag ok">tasdiqlangan</span> Guvohnoma № {e(x["guv"])} · {sana_uz(x["guv_sana"])}' if x.get("guv") else f'<span class="muted">platformaga joylangan: {sana_uz(x["sana"])}</span>')
+            ya = ' <span class="tag a">yaqin fan</span>' if x.get("yaqin") else ""
+            mu = f'<br><span class="small">Muallif(lar): {e(x["muallif"])}</span>' if x.get("muallif") else ""
+            li += (f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["nom"])}</b></a>{ya}<br>'
+                   f'<span class="small muted">{e(x["tur"])}</span> · <span class="small">{g}</span>{mu}</li>')
+        izoh = ("Ushbu fan nomi bilan aynan mos namuna topilmadi — mazmuni yaqin fan namunalari berildi." if all(x.get("yaqin") for x in L)
+                else "Kasbiy ta’limni rivojlantirish instituti tomonidan tasdiqlangan (guvohnoma berilgan) o‘qitish materiallari va o‘quv adabiyotlar — namuna sifatida.")
+        out += f'<details class="mv pf" open><summary>⭐ Namuna materiallar — edu.profedu.uz <span class="muted small">({len(L)} ta)</span></summary><div class="ic"><p class="small muted">{izoh}</p><ul class="pf-l">{li}</ul></div></details>'
+    if D:
+        li = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["nom"])}</b></a>' + (f' <span class="muted small">({e(x["kod"])})</span>' if x.get("kod") else "") + f'<br><span class="small muted">{e(x["tur"])} · tasdiqlangan/joylangan: {sana_uz(x["sana"])}</span></li>' for x in D)
+        out += f'<details class="mv pf"><summary>📘 Umumta’lim fan dasturlari — edu.profedu.uz <span class="muted small">({len(D)} ta)</span></summary><div class="ic"><ul class="pf-l">{li}</ul></div></details>'
+    if yid: out += pf_yon_blok(yid, huquq=False)
+    out += pf_huquq()
+    return f'<div class="pf-w" style="margin-bottom:22px">{out}</div>'
+
 TOIFA = {"kasbiy": ("Kasbiy (spes) fanlar", "k"), "amaliyot": ("Amaliyot", "a"), "umumtalim": ("Umumta’lim fanlari", "u")}
 
 # Tayyor materiallar (RTR paketlari)
@@ -185,7 +235,7 @@ def fk_card(yid, f, R, meta):
     t = f["toifa"]; nom, c = TOIFA[t]
     nm = norm(f["nomi"] + " " + (f.get("nomi_kasb_emis") or "") + " " + ("" if yid == "umumtalim" else ynom(YID[yid])))
     return (f'<a class="card fk" href="{fan_url(yid, f["id"], R)}" data-t="{"umumtalim" if t == "umumtalim" else "kasbiy"}" data-k="{yid}|{f["id"]}" data-n="{e(nm)}">'
-            f'<span class="fk-t"><span class="tag {c}">{nom.replace(" fanlari", "").replace(" fanlar", "").replace(" (spes)", "")}</span><span class="tag ok" data-mat{"" if ok else " hidden"}>material bor</span></span>'
+            f'<span class="fk-t"><span class="tag {c}">{nom.replace(" fanlari", "").replace(" fanlar", "").replace(" (spes)", "")}</span><span class="tag ok" data-mat{"" if ok else " hidden"}>material bor</span>{(f'<span class="tag nm" title="edu.profedu.uz namunasi">{PF_TAG[_h]}</span>') if (_h := pf_holat(yid + "|" + f["id"])) else ""}</span>'
             f'<h3>{e(f["nomi"])}</h3><span class="meta">{meta}</span></a>')
 
 # ---------- Virtual laboratoriyalar (_manba/lab/*.json) ----------
@@ -543,7 +593,7 @@ def bosh():
         L.sort(key=lambda f: (f["toifa"] != "kasbiy", norm(f["nomi"])))
         cards = "".join(fk_card(y["id"], f, R, f'{sem_txt(f["jami_soat"])} · {sum(f["jami_soat"].values())} soat') for f in L)
         ks += (f'<div class="ys" data-y="{y["id"]}"><div class="ys-h"><h3>{e(ynom(y))}</h3><span class="meta">{e(y["kod"])} · {e(y["talim_shakli"].lower())} ta’lim · {y["hozirgi_kurs"]}-kurs · {len(L)} ta fan</span></div>'
-               f'<div class="grid g3">{cards}</div></div>')
+               f'<div class="grid g3">{cards}</div>{pf_yon_blok(y["id"])}</div>')
     us = "".join(fk_card("umumtalim", f, R, f'{sem_txt(f["jami_soat"])} · barcha mutaxassisliklar') for f in UMF)
     b += f"""<section class="blk katalog"><div class="wrap">
 <div class="fbar">
@@ -556,7 +606,8 @@ def bosh():
 <section class="fsek" data-sec="kasbiy"><h2>Kasbiy fanlar <span class="muted">mutaxassisliklar bo‘yicha</span></h2>{ks}</section>
 <section class="fsek" data-sec="umumtalim"><h2>Umumta’lim fanlari <span class="muted">barcha mutaxassisliklar uchun bitta</span></h2><div class="grid g3">{us}</div></section>
 <div class="empty" id="fbosh" hidden><p><b>Hech narsa topilmadi.</b></p><p class="muted small">Qidiruv so‘zini qisqartiring yoki filtrni olib tashlang.</p><button type="button" class="btn sm" id="ftoz">Filtrlarni tozalash</button></div>
-<p class="small muted" style="margin-top:22px">Fan va soatlar: kasb-emis.edu.uz o‘quv rejalari, 05.11.2026. Savollar bo‘lsa — pastdagi Kuvi AI’ga yozing.</p>
+<p class="small muted" style="margin-top:22px">«namuna · tasdiqlangan» belgisi — Kasbiy ta’limni rivojlantirish institutining <a href="https://edu.profedu.uz/" target="_blank" rel="noopener">edu.profedu.uz</a> platformasida guvohnoma bilan tasdiqlangan namuna material borligini bildiradi (mualliflik huquqi Institutda; fayllar asl manbadan ochiladi).</p>
+<p class="small muted">Fan va soatlar: kasb-emis.edu.uz o‘quv rejalari, 05.11.2026. Savollar bo‘lsa — pastdagi Kuvi AI’ga yozing.</p>
 </div></section>"""
     page("index.html", NOM, f"{NOM} fanlar e-bazasi: kasbiy fanlar va umumta’lim fanlari bo‘yicha TMR, texnologik xaritalar, ma’ruzalar va o‘quv-uslubiy majmualar.",
          b, active="", scripts=("bulut.js", "fanlar.js", "t1-kuvi.js"))
@@ -595,7 +646,7 @@ def fan_page(y, f, cur=None, um=None):
         soat_jad = (f'<details class="mv" style="margin-top:22px"><summary>Soatlar mutaxassisliklar bo‘yicha</summary><div class="ic"><p class="small muted">Yuqoridagi soatlar — ko‘pchilik mutaxassisliklardagi qiymat. Ayrim o‘quv rejalarda farq qiladi:</p>'
                     f'<div class="tbl-w"><table><thead><tr><th>Mutaxassislik</th>' + "".join(f"<th class=n>{s}-sem</th>" for s in sems) + f"</tr></thead><tbody>{rows}</tbody></table></div></div></details>")
     b += f"""<section class="blk"><div class="wrap">
-{lab_qator(R, y["id"], f)}{oyin_qator(R, y["id"], f)}
+{lab_qator(R, y["id"], f)}{oyin_qator(R, y["id"], f)}{pf_fan_blok(("umumtalim" if um else y["id"]) + "|" + f["id"], None if um else y["id"])}
 <div id="fan" data-y="{y['id']}" data-f="{f['id']}" data-fan="{e(f['nomi'])}" data-yn="{e(ynom(y) if not um else 'Umumta’lim (barcha mutaxassisliklar)')}" data-toifa="{f['toifa']}" data-def="{cur}" data-plan='{e(json.dumps(plan_of(f)))}' data-rtr='{e(json.dumps(rtr, ensure_ascii=False))}'>
 {semtabs}
 <p class="note" data-soat style="margin-bottom:18px"></p>
