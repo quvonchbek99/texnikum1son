@@ -704,3 +704,14 @@ input.ls-num { width: 96px; padding: 5px 8px; font-size: 15px; }
 .pf-h2 ul { margin: 4px 0 0; padding-left: 18px; }
 .pf-h { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
 .ys > details.pf { margin-top: 12px; }
+
+/* O'quvchilar: ta'til kartochkasi */
+.tatil .tt-h { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.tatil .tt-i { font-size: 34px; line-height: 1; }
+.tatil .tt-h > div:nth-child(2) { flex: 1; min-width: 220px; }
+.tatil .tt-c { text-align: center; min-width: 120px; padding: 10px 14px; border-radius: var(--r-s); background: var(--tint); border: 1px solid var(--line); }
+.tatil .tt-c b { display: block; font-size: 30px; line-height: 1.1; }
+.tatil .tt-c span { font-size: 13px; color: var(--muted); }
+.tatil .tt-c.hozir { border-color: #2f6fb5; background: #e6f0fb; }
+.tatil.hozir { border-color: #2f6fb5; }
+.tatil .chips { display: flex; flex-wrap: wrap; gap: 8px; }

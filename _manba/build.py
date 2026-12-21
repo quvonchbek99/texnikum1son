@@ -697,11 +697,45 @@ def kabinet():
     b += '<section class="blk"><div class="wrap"><div id="kabinet"></div></div></section>'
     page("kabinet/index.html", "O‘qituvchi kabineti", "O‘qituvchilar uchun kirish va materiallarni joylash.", b, scripts=("bulut.js", "kabinet.js", "t1-kuvi.js"), noindex=True)
 
+# ---------- O'quvchilar: ta'til bo'limi (_manba/tatil.json) ----------
+_tf = os.path.join(SRC, "tatil.json")
+TATIL = json.load(open(_tf, encoding="utf-8"))["tatillar"] if os.path.exists(_tf) else []
+OYLAR = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
+def sana_soz(d):
+    y, m, dd = d.split("-"); return f"{int(dd)}-{OYLAR[int(m) - 1]} {y}-yil"
+def tatil_blok(R):
+    if not TATIL: return ""
+    out = ""
+    for t in TATIL:
+        from datetime import date
+        b0, b1 = date.fromisoformat(t["bosh"]), date.fromisoformat(t["oxir"])
+        kun = (b1 - b0).days + 1
+        mb = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in t.get("manbalar", []))
+        tav = (f'<a class="chip" href="{R}viktorina/">🎯 Fan viktorinasi</a><a class="chip" href="{R}oyinlar/">🎮 Sinf o‘yinlari</a>'
+               f'<a class="chip" href="{R}lab/">🔬 Virtual laboratoriyalar</a><a class="chip" href="{R}yhq/">🚦 Yo‘l harakati qoidalari</a>'
+               f'<a class="chip" href="{R}avtotest/">🚗 Avtotest biletlari</a><a class="chip" href="{R}yongin/">🔥 Yong‘in xavfsizligi</a>')
+        out += f"""<section class="card tatil" data-tatil data-bosh="{t['bosh']}" data-oxir="{t['oxir']}" data-darslar="{t['darslar']}" style="margin-bottom:22px">
+<div class="tt-h"><span class="tt-i" aria-hidden="true">❄️</span><div><h2 style="margin:0">{e(t['nom'])}</h2>
+<p class="tt-s" style="margin:4px 0 0"><b>{sana_soz(t['bosh'])} — {sana_soz(t['oxir'])}</b> (shu kun ham) · jami {kun} kun</p></div>
+<div class="tt-c" data-holat><b data-kun>—</b><span data-mat>kun</span></div></div>
+<p class="note ok" style="margin:14px 0 10px">📚 Darslar <b>{sana_soz(t['darslar'])}</b> dan boshlanadi.</p>
+<p class="small" style="margin:0 0 8px"><b>Asos:</b> {e(t['asos'])}. {e(t.get('izoh', ''))}</p>
+{f'<p class="small" style="margin:0 0 8px"><b>Yo‘l chiptalari:</b> {e(t["imtiyoz"])}</p>' if t.get('imtiyoz') else ''}
+<details class="mv" style="margin-top:12px"><summary>Ta’tilni foydali o‘tkazish uchun</summary><div class="ic">
+<ul class="small" style="margin:0 0 10px;padding-left:18px"><li>Mustaqil ishlaringizni tugatib, pastdagi shakl orqali o‘qituvchingizga yuboring — topshirish ta’tilda ham ishlaydi.</li>
+<li>Har kuni 20–30 daqiqa o‘z kasbingiz fanidan mavzu takrorlang va viktorinada o‘zingizni sinang.</li>
+<li>Qishki yo‘l va issitish asboblari bilan ehtiyot bo‘ling: yong‘in xavfsizligi qoidalarini oila bilan birga ko‘rib chiqing.</li>
+<li>Favqulodda holatda: <b>101</b> — yong‘in, <b>103</b> — tez yordam, <b>112</b> — yagona xizmat.</li></ul>
+<div class="chips">{tav}</div></div></details>
+<details class="mv"><summary>Manbalar</summary><div class="ic"><ul class="small" style="margin:0;padding-left:18px">{mb}</ul></div></details>
+</section>"""
+    return out
+
 def oquvchi():
     R = "../"
     b = hero("", "O‘quvchilar uchun", "Mustaqil ishingizni shu yerdan topshiring: guruhingiz, fan va ismingizni tanlang, faylni yuklang — u o‘qituvchingizga boradi.", crumbs=[("Fanlar", R), ("O‘quvchilar", None)])
-    b += '<section class="blk"><div class="wrap"><div id="oquvchi"><p class="muted">Yuklanmoqda…</p></div></div></section>'
-    page("oquvchi/index.html", "O‘quvchilar — mustaqil ish topshirish", "Toshkent tuman 1-son texnikumi o‘quvchilari uchun: mustaqil ishni fan va guruh bo‘yicha topshirish. " + NOM + ".", b, active="oquvchi/", scripts=("oquvchi.js", "t1-kuvi.js"))
+    b += '<section class="blk"><div class="wrap">' + tatil_blok(R) + '<div id="oquvchi"><p class="muted">Yuklanmoqda…</p></div></div></section>'
+    page("oquvchi/index.html", "O‘quvchilar — mustaqil ish topshirish", "Toshkent tuman 1-son texnikumi o‘quvchilari uchun: mustaqil ishni fan va guruh bo‘yicha topshirish. " + NOM + ".", b, active="oquvchi/", scripts=("tatil.js", "oquvchi.js", "t1-kuvi.js"))
 
 def admin():
     R = "../"
