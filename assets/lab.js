@@ -10,7 +10,7 @@
   var J = L.jihozlar || [], SL = L.sim || [];
   /* Jonli 3D modellar (Blender): assets/3d/modellar.json — kalit «jihoz_id» yoki «lab_id/jihoz_id» */
   var A3 = ((document.currentScript && document.currentScript.src) || "").replace(/lab\.js.*$/, "") + "3d/", MOD = {}, G3 = null;
-  fetch(A3 + "modellar.json").then(function (r) { return r.json(); }).then(function (m) { MOD = m || {}; belgila(); })["catch"](function () {});
+  fetch(A3 + "modellar.json?v=" + Math.floor(Date.now() / 600000)).then(function (r) { return r.json(); }).then(function (m) { MOD = m || {}; belgila(); })["catch"](function () {});
   function model(j) { return MOD[L.id + "/" + j.id] || MOD[j.id] || null; }
   function belgila() { $$("[data-j]", box).forEach(function (b) { var j = J.filter(function (x) { return x.id === b.getAttribute("data-j"); })[0]; if (j && model(j) && !b.querySelector(".lab-3db")) { var s = document.createElement("span"); s.className = "lab-3db"; s.textContent = "3D"; s.title = "Jonli 3D model bor"; b.appendChild(s); } }); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
