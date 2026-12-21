@@ -326,5 +326,2384 @@
   "anim": true,
   "oxshash": null,
   "izoh": "tikuv mashinasining ishchi qismlari: igna, ip tortgich, reyka"
+ },
+ "3d-modellash/printer3d": {
+  "f": "jx-3d-modellash--printer3d.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik-cad/printer3d": {
+  "f": "jx-chizmachilik-cad--printer3d.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik-cad/cnc": {
+  "f": "jx-chizmachilik-cad--cnc.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "3d-modellash/vr": {
+  "f": "jx-3d-modellash--vr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "3d-modellash/planshet": {
+  "f": "jx-3d-modellash--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik-cad/planshet": {
+  "f": "jx-chizmachilik-cad--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "multimedia/planshet": {
+  "f": "jx-multimedia--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rastr-vektor/planshet": {
+  "f": "jx-rastr-vektor--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompozitsiya/planshet": {
+  "f": "jx-kompozitsiya--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kiyim-dizayn/clo": {
+  "f": "jx-kiyim-dizayn--clo.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ingliz-tili/planshet": {
+  "f": "jx-ingliz-tili--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "planshet va til ilovasi"
+ },
+ "rus-tili/planshet": {
+  "f": "jx-rus-tili--planshet.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "planshet va til ilovasi"
+ },
+ "3d-modellash/render": {
+  "f": "jx-3d-modellash--render.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "videokarta (GPU) — render shu qurilmada hisoblanadi"
+ },
+ "at-asoslari/kompyuter": {
+  "f": "jx-at-asoslari--kompyuter.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "informatika/tizimblok": {
+  "f": "jx-informatika--tizimblok.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "informatika/monitor": {
+  "f": "jx-informatika--monitor.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rastr-vektor/monitor": {
+  "f": "jx-rastr-vektor--monitor.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "informatika/klaviatura": {
+  "f": "jx-informatika--klaviatura.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "informatika/printer": {
+  "f": "jx-informatika--printer.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rastr-vektor/printer": {
+  "f": "jx-rastr-vektor--printer.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "informatika/router": {
+  "f": "jx-informatika--router.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/router": {
+  "f": "jx-kompyuter-tizimlari--router.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "kommutator (8 portli)"
+ },
+ "informatika/fleshka": {
+  "f": "jx-informatika--fleshka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/onaplata": {
+  "f": "jx-kompyuter-tizimlari--onaplata.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/cpu": {
+  "f": "jx-kompyuter-tizimlari--cpu.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/ram": {
+  "f": "jx-kompyuter-tizimlari--ram.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/ssd": {
+  "f": "jx-kompyuter-tizimlari--ssd.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/gpu": {
+  "f": "jx-kompyuter-tizimlari--gpu.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompyuter-tizimlari/bp": {
+  "f": "jx-kompyuter-tizimlari--bp.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rastr-vektor/skaner": {
+  "f": "jx-rastr-vektor--skaner.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-elektr/akkumulyator": {
+  "f": "jx-avto-elektr--akkumulyator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-elektr/saqlagich": {
+  "f": "jx-avto-elektr--saqlagich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-elektr/starter": {
+  "f": "jx-avto-elektr--starter.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-elektr/otoldirish": {
+  "f": "jx-avto-elektr--otoldirish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-elektr/datchik": {
+  "f": "jx-avto-elektr--datchik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-qonunchilik/guvohnoma": {
+  "f": "jx-avto-qonunchilik--guvohnoma.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-qonunchilik/texpasport": {
+  "f": "jx-avto-qonunchilik--texpasport.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-qonunchilik/sugurta": {
+  "f": "jx-avto-qonunchilik--sugurta.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-qonunchilik/yolvaraqa": {
+  "f": "jx-avto-qonunchilik--yolvaraqa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tashishlar/ttn": {
+  "f": "jx-tashishlar--ttn.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik/formatlar": {
+  "f": "jx-chizmachilik--formatlar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "loyihalash/tt": {
+  "f": "jx-loyihalash--tt.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "loyihalash/konfeksion": {
+  "f": "jx-loyihalash--konfeksion.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "biznes-asoslari/reja": {
+  "f": "jx-biznes-asoslari--reja.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-qonunchilik/taxograf": {
+  "f": "jx-avto-qonunchilik--taxograf.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-tashxis/skaner": {
+  "f": "jx-avto-tashxis--skaner.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "OBD-II skaner"
+ },
+ "avto-tashxis/kompressometr": {
+  "f": "jx-avto-tashxis--kompressometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-tashxis/stetoskop": {
+  "f": "jx-avto-tashxis--stetoskop.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-tashxis/endoskop": {
+  "f": "jx-avto-tashxis--endoskop.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avto-tashxis/vakuummetr": {
+  "f": "jx-avto-tashxis--vakuummetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avtomobil-tuzilishi/tormoz": {
+  "f": "jx-avtomobil-tuzilishi--tormoz.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avtomobil-tuzilishi/rul": {
+  "f": "jx-avtomobil-tuzilishi--rul.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "avtomobil-tuzilishi/osma": {
+  "f": "jx-avtomobil-tuzilishi--osma.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "bc-toifa/yengil": {
+  "f": "jx-bc-toifa--yengil.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "bc-toifa/yuk": {
+  "f": "jx-bc-toifa--yuk.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tashishlar/furgon": {
+  "f": "jx-tashishlar--furgon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yongin-taktika/avtotsisterna": {
+  "f": "jx-yongin-taktika--avtotsisterna.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tashishlar/palleta": {
+  "f": "jx-tashishlar--palleta.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tashishlar/tasma": {
+  "f": "jx-tashishlar--tasma.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "bc-toifa/domkrat": {
+  "f": "jx-bc-toifa--domkrat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "bc-toifa/pnevmo": {
+  "f": "jx-bc-toifa--pnevmo.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tashishlar/gps": {
+  "f": "jx-tashishlar--gps.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "badiiy-bezash/gardish": {
+  "f": "jx-badiiy-bezash--gardish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "badiiy-bezash/mulina": {
+  "f": "jx-badiiy-bezash--mulina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tekstil/ip": {
+  "f": "jx-tekstil--ip.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "badiiy-bezash/kashtamashina": {
+  "f": "jx-badiiy-bezash--kashtamashina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "badiiy-bezash/applikatsiya": {
+  "f": "jx-badiiy-bezash--applikatsiya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "badiiy-bezash/munchoq": {
+  "f": "jx-badiiy-bezash--munchoq.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "badiiy-bezash/termopress": {
+  "f": "jx-badiiy-bezash--termopress.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "birinchi-yordam/aed": {
+  "f": "jx-birinchi-yordam--aed.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "birinchi-yordam/maneken": {
+  "f": "jx-birinchi-yordam--maneken.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "birinchi-yordam/jgut": {
+  "f": "jx-birinchi-yordam--jgut.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "birinchi-yordam/shina": {
+  "f": "jx-birinchi-yordam--shina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "birinchi-yordam/zambil": {
+  "f": "jx-birinchi-yordam--zambil.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chqbt/zambil": {
+  "f": "jx-chqbt--zambil.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "biznes-asoslari/kassa": {
+  "f": "jx-biznes-asoslari--kassa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "onlayn kassa (NKM)"
+ },
+ "biznes-asoslari/pos": {
+  "f": "jx-biznes-asoslari--pos.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "POS-terminal"
+ },
+ "biznes-asoslari/skaner": {
+  "f": "jx-biznes-asoslari--skaner.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "shtrix-kod skaneri (lazer chizig'i)"
+ },
+ "biznes-asoslari/kalkulyator": {
+  "f": "jx-biznes-asoslari--kalkulyator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "matematika/kalkulyator": {
+  "f": "jx-matematika--kalkulyator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chilangarlik/egov": {
+  "f": "jx-chilangarlik--egov.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "manikyur/egov": {
+  "f": "jx-manikyur--egov.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": "tirnoq egovi"
+ },
+ "chilangarlik/razmetka": {
+  "f": "jx-chilangarlik--razmetka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "razmetka asboblari: chizg'ich, sirkul"
+ },
+ "chilangarlik/rezba": {
+  "f": "jx-chilangarlik--rezba.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik-cad/qalam": {
+  "f": "jx-chizmachilik-cad--qalam.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik/qalam": {
+  "f": "jx-chizmachilik--qalam.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rasm-grafika/qalam": {
+  "f": "jx-rasm-grafika--qalam.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik-cad/shtangen": {
+  "f": "jx-chizmachilik-cad--shtangen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik/shtangen": {
+  "f": "jx-chizmachilik--shtangen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksion-materiallar/shtangen": {
+  "f": "jx-konstruksion-materiallar--shtangen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik/taxta": {
+  "f": "jx-chizmachilik--taxta.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmachilik/sirkul": {
+  "f": "jx-chizmachilik--sirkul.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "matematika/sirkul": {
+  "f": "jx-matematika--sirkul.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmageometriya/asboblar": {
+  "f": "jx-chizmageometriya--asboblar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmageometriya/gips": {
+  "f": "jx-chizmageometriya--gips.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "matematika/jismlar": {
+  "f": "jx-matematika--jismlar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmageometriya/ramka": {
+  "f": "jx-chizmageometriya--ramka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chizmageometriya/epyur": {
+  "f": "jx-chizmageometriya--epyur.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "chqbt/xarita": {
+  "f": "jx-chqbt--xarita.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fv-muhofaza/evakuatsiya": {
+  "f": "jx-fv-muhofaza--evakuatsiya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "diagnostika-apparatlari/motortester": {
+  "f": "jx-diagnostika-apparatlari--motortester.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "motor-tester (ossillogramma)"
+ },
+ "diagnostika-apparatlari/ossillograf": {
+  "f": "jx-diagnostika-apparatlari--ossillograf.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-olchash/ossillograf": {
+  "f": "jx-elektr-olchash--ossillograf.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "diagnostika-apparatlari/gazanaliz": {
+  "f": "jx-diagnostika-apparatlari--gazanaliz.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "gaz analizator (CO, CH, CO₂, O₂)"
+ },
+ "diagnostika-apparatlari/akbtester": {
+  "f": "jx-diagnostika-apparatlari--akbtester.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "diagnostika-apparatlari/razval": {
+  "f": "jx-diagnostika-apparatlari--razval.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "3D razval stendi (monitor qismi)"
+ },
+ "dvigatel-servis/kallak": {
+  "f": "jx-dvigatel-servis--kallak.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "dvigatel-servis/sovitish": {
+  "f": "jx-dvigatel-servis--sovitish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-mashinalari/megommetr": {
+  "f": "jx-elektr-mashinalari--megommetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-olchash/megommetr": {
+  "f": "jx-elektr-olchash--megommetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-mashinalari/taxometr": {
+  "f": "jx-elektr-mashinalari--taxometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "lazerli taxometr"
+ },
+ "elektr-olchash/klesh": {
+  "f": "jx-elektr-olchash--klesh.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-olchash/vattmetr": {
+  "f": "jx-elektr-olchash--vattmetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-olchash/hisoblagich": {
+  "f": "jx-elektr-olchash--hisoblagich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-stansiya/uzgich": {
+  "f": "jx-elektr-stansiya--uzgich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-stansiya/ajratgich": {
+  "f": "jx-elektr-stansiya--ajratgich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-stansiya/toktr": {
+  "f": "jx-elektr-stansiya--toktr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-stansiya/rele": {
+  "f": "jx-elektr-stansiya--rele.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektr-stansiya/yerga": {
+  "f": "jx-elektr-stansiya--yerga.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektrotexnika/rezistor": {
+  "f": "jx-elektrotexnika--rezistor.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektrotexnika/kondensator": {
+  "f": "jx-elektrotexnika--kondensator.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektrotexnika/diod": {
+  "f": "jx-elektrotexnika--diod.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektrotexnika/tranzistor": {
+  "f": "jx-elektrotexnika--tranzistor.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektrotexnika/maket": {
+  "f": "jx-elektrotexnika--maket.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "elektrotexnika/lehim": {
+  "f": "jx-elektrotexnika--lehim.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fizika-astronomiya/teleskop": {
+  "f": "jx-fizika-astronomiya--teleskop.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fizika-astronomiya/planisfera": {
+  "f": "jx-fizika-astronomiya--planisfera.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fizika/dinamometr": {
+  "f": "jx-fizika--dinamometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fizika/linza": {
+  "f": "jx-fizika--linza.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fizika/kalorimetr": {
+  "f": "jx-fizika--kalorimetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fizika/sekundomer": {
+  "f": "jx-fizika--sekundomer.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fv-muhofaza/shhv": {
+  "f": "jx-fv-muhofaza--shhv.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "shaxsiy himoya vositasi — respirator"
+ },
+ "fv-muhofaza/pana": {
+  "f": "jx-fv-muhofaza--pana.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ingliz-tili/kabina": {
+  "f": "jx-ingliz-tili--kabina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rus-tili/kabina": {
+  "f": "jx-rus-tili--kabina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ingliz-tili/doska": {
+  "f": "jx-ingliz-tili--doska.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rus-tili/doska": {
+  "f": "jx-rus-tili--doska.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ingliz-tili/lugat": {
+  "f": "jx-ingliz-tili--lugat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rus-tili/lugat": {
+  "f": "jx-rus-tili--lugat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ingliz-tili/kolonka": {
+  "f": "jx-ingliz-tili--kolonka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rus-tili/kolonka": {
+  "f": "jx-rus-tili--kolonka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ona-tili/izohli": {
+  "f": "jx-ona-tili--izohli.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ona-tili/imlo": {
+  "f": "jx-ona-tili--imlo.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ona-tili/javon": {
+  "f": "jx-ona-tili--javon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ona-tili/mikrofon": {
+  "f": "jx-ona-tili--mikrofon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "multimedia/mikrofon": {
+  "f": "jx-multimedia--mikrofon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarbiya/konstitutsiya": {
+  "f": "jx-tarbiya--konstitutsiya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "fv-muhofaza/hujjat": {
+  "f": "jx-fv-muhofaza--hujjat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "qonun hujjatlari to'plami"
+ },
+ "jismoniy-tarbiya/basketbol": {
+  "f": "jx-jismoniy-tarbiya--basketbol.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "jismoniy-tarbiya/futbol": {
+  "f": "jx-jismoniy-tarbiya--futbol.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "jismoniy-tarbiya/voleybol": {
+  "f": "jx-jismoniy-tarbiya--voleybol.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "jismoniy-tarbiya/mat": {
+  "f": "jx-jismoniy-tarbiya--mat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "jismoniy-tarbiya/gantel": {
+  "f": "jx-jismoniy-tarbiya--gantel.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "jismoniy-tarbiya/pulsometr": {
+  "f": "jx-jismoniy-tarbiya--pulsometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasbiy-rus-tili/nojnitsy": {
+  "f": "jx-kasbiy-rus-tili--nojnitsy.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh/qaychi": {
+  "f": "jx-sartarosh--qaychi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh/filirovka": {
+  "f": "jx-sartarosh--filirovka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasbiy-rus-tili/raschyoska": {
+  "f": "jx-kasbiy-rus-tili--raschyoska.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh/taroq": {
+  "f": "jx-sartarosh--taroq.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartaroshlik-asoslari/taroq": {
+  "f": "jx-sartaroshlik-asoslari--taroq.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasbiy-rus-tili/fen": {
+  "f": "jx-kasbiy-rus-tili--fen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh/fen": {
+  "f": "jx-sartarosh--fen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasbiy-rus-tili/mashinka": {
+  "f": "jx-kasbiy-rus-tili--mashinka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh/mashinka": {
+  "f": "jx-sartarosh--mashinka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh/ustara": {
+  "f": "jx-sartarosh--ustara.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasbiy-rus-tili/kraska": {
+  "f": "jx-kasbiy-rus-tili--kraska.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "koloristika/boyoq": {
+  "f": "jx-koloristika--boyoq.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasbiy-rus-tili/shampun": {
+  "f": "jx-kasbiy-rus-tili--shampun.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh-asbob/shampun": {
+  "f": "jx-sartarosh-asbob--shampun.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "koloristika/oksidant": {
+  "f": "jx-koloristika--oksidant.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh-asbob/ukladka": {
+  "f": "jx-sartarosh-asbob--ukladka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh-asbob/dezinfeksiya": {
+  "f": "jx-sartarosh-asbob--dezinfeksiya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sanitariya/dezinfeksiya": {
+  "f": "jx-sanitariya--dezinfeksiya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "koloristika/kosa": {
+  "f": "jx-koloristika--kosa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "bo'yoq aralashtirish tarozisi"
+ },
+ "koloristika/palitra": {
+  "f": "jx-koloristika--palitra.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "soch tuslari palitrasi"
+ },
+ "rangtasvir/palitra": {
+  "f": "jx-rangtasvir--palitra.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "koloristika/doira": {
+  "f": "jx-koloristika--doira.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kiyim-dizayn/doira": {
+  "f": "jx-kiyim-dizayn--doira.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompozitsiya/doira": {
+  "f": "jx-kompozitsiya--doira.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "veb-dizayn/palitra": {
+  "f": "jx-veb-dizayn--palitra.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "koloristika/taymer": {
+  "f": "jx-koloristika--taymer.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompozitsiya/eskiz": {
+  "f": "jx-kompozitsiya--eskiz.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kiyim-dizayn/eskiz": {
+  "f": "jx-kiyim-dizayn--eskiz.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompozitsiya/mudbord": {
+  "f": "jx-kompozitsiya--mudbord.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kiyim-dizayn/mudbord": {
+  "f": "jx-kiyim-dizayn--mudbord.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompozitsiya/naqsh": {
+  "f": "jx-kompozitsiya--naqsh.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kompozitsiya/oltinkesim": {
+  "f": "jx-kompozitsiya--oltinkesim.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kiyim-dizayn/matolar": {
+  "f": "jx-kiyim-dizayn--matolar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kiyim-dizayn/manekken": {
+  "f": "jx-kiyim-dizayn--manekken.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksiyalash/manekken": {
+  "f": "jx-konstruksiyalash--manekken.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikuv-jihozlari/manekken": {
+  "f": "jx-tikuv-jihozlari--manekken.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksion-materiallar/uzish": {
+  "f": "jx-konstruksion-materiallar--uzish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksion-materiallar/qattiqlik": {
+  "f": "jx-konstruksion-materiallar--qattiqlik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksion-materiallar/pech": {
+  "f": "jx-konstruksion-materiallar--pech.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "qandolatchilik/pech": {
+  "f": "jx-qandolatchilik--pech.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "oshxona-jihozlari/parokonvekt": {
+  "f": "jx-oshxona-jihozlari--parokonvekt.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksion-materiallar/namunalar": {
+  "f": "jx-konstruksion-materiallar--namunalar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "konstruksiyalash/lenta": {
+  "f": "jx-konstruksiyalash--lenta.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "santimetr lenta bilan o'lchash"
+ },
+ "konstruksiyalash/lekalo": {
+  "f": "jx-konstruksiyalash--lekalo.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "lekalolar va chizg'ichlar"
+ },
+ "konstruksiyalash/qogoz": {
+  "f": "jx-konstruksiyalash--qogoz.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "millimetrovka va kalka"
+ },
+ "konstruksiyalash/kopir": {
+  "f": "jx-konstruksiyalash--kopir.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "manikyur/apparat": {
+  "f": "jx-manikyur--apparat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "manikyur/lampa": {
+  "f": "jx-manikyur--lampa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "manikyur/asboblar": {
+  "f": "jx-manikyur--asboblar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "manikyur qaychisi va asboblari"
+ },
+ "manikyur/gellak": {
+  "f": "jx-manikyur--gellak.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "manikyur/sterilizator": {
+  "f": "jx-manikyur--sterilizator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh-asbob/sterilizator": {
+  "f": "jx-sartarosh-asbob--sterilizator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "matematika/koordinata": {
+  "f": "jx-matematika--koordinata.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "maxsus-tayyorgarlik/arqon": {
+  "f": "jx-maxsus-tayyorgarlik--arqon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "maxsus-tayyorgarlik/kamar": {
+  "f": "jx-maxsus-tayyorgarlik--kamar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "maxsus-tayyorgarlik/gidravlik": {
+  "f": "jx-maxsus-tayyorgarlik--gidravlik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "maxsus-tayyorgarlik/narvon": {
+  "f": "jx-maxsus-tayyorgarlik--narvon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mehnat-muhofazasi/kaska": {
+  "f": "jx-mehnat-muhofazasi--kaska.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mehnat-muhofazasi/kozoynak": {
+  "f": "jx-mehnat-muhofazasi--kozoynak.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mehnat-muhofazasi/respirator": {
+  "f": "jx-mehnat-muhofazasi--respirator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mehnat-muhofazasi/dielektrik": {
+  "f": "jx-mehnat-muhofazasi--dielektrik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "mehnat-muhofazasi/belgilar": {
+  "f": "jx-mehnat-muhofazasi--belgilar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "milliy-pazandachilik/qozon": {
+  "f": "jx-milliy-pazandachilik--qozon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "taom-texnologiyasi/qozon": {
+  "f": "jx-taom-texnologiyasi--qozon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "milliy-pazandachilik/tandir": {
+  "f": "jx-milliy-pazandachilik--tandir.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "milliy-pazandachilik/kapgir": {
+  "f": "jx-milliy-pazandachilik--kapgir.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "milliy-pazandachilik/pichoq": {
+  "f": "jx-milliy-pazandachilik--pichoq.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": "o'zbek oshpichog'i"
+ },
+ "taom-texnologiyasi/pichoqlar": {
+  "f": "jx-taom-texnologiyasi--pichoqlar.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "milliy-pazandachilik/lagan": {
+  "f": "jx-milliy-pazandachilik--lagan.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "milliy-pazandachilik/taxta": {
+  "f": "jx-milliy-pazandachilik--taxta.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sanitariya/taxtalar": {
+  "f": "jx-sanitariya--taxtalar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "multimedia/yoruglik": {
+  "f": "jx-multimedia--yoruglik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "multimedia/xromakey": {
+  "f": "jx-multimedia--xromakey.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "ona-tili/galereya": {
+  "f": "jx-ona-tili--galereya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "oshxona-jihozlari/qiymalagich": {
+  "f": "jx-oshxona-jihozlari--qiymalagich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "oshxona-jihozlari/tozalagich": {
+  "f": "jx-oshxona-jihozlari--tozalagich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "oshxona-jihozlari/mikser": {
+  "f": "jx-oshxona-jihozlari--mikser.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "qandolatchilik/mikser": {
+  "f": "jx-qandolatchilik--mikser.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "taom-texnologiyasi/blender": {
+  "f": "jx-taom-texnologiyasi--blender.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "qandolatchilik/raskatka": {
+  "f": "jx-qandolatchilik--raskatka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "oshxona-jihozlari/sovutgich": {
+  "f": "jx-oshxona-jihozlari--sovutgich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "sovutish shkafi"
+ },
+ "oshxona-jihozlari/fritur": {
+  "f": "jx-oshxona-jihozlari--fritur.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "payvandlash/elektrod": {
+  "f": "jx-payvandlash--elektrod.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "elektrod qadoqlari"
+ },
+ "payvandlash/niqob": {
+  "f": "jx-payvandlash--niqob.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "niqob (xameleon) va kiyim"
+ },
+ "payvandlash/kiyim": {
+  "f": "jx-payvandlash--kiyim.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "payvandlash/tutqich": {
+  "f": "jx-payvandlash--tutqich.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "payvandlash/bolgacha": {
+  "f": "jx-payvandlash--bolgacha.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yongin-taktika/kiyim": {
+  "f": "jx-yongin-taktika--kiyim.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yongin-taktika/apparat": {
+  "f": "jx-yongin-taktika--apparat.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yongin-taktika/yeng": {
+  "f": "jx-yongin-taktika--yeng.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sanitariya/kiyim": {
+  "f": "jx-sanitariya--kiyim.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": "oshpaz sanitar kiyimi"
+ },
+ "plastik-anatomiya/suyak": {
+  "f": "jx-plastik-anatomiya--suyak.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "plastik-anatomiya/mushak": {
+  "f": "jx-plastik-anatomiya--mushak.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "plastik-anatomiya/teri": {
+  "f": "jx-plastik-anatomiya--teri.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "plastik-anatomiya/follikula": {
+  "f": "jx-plastik-anatomiya--follikula.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "plastik-anatomiya/shakllar": {
+  "f": "jx-plastik-anatomiya--shakllar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "plastik-anatomiya/proporsiya": {
+  "f": "jx-plastik-anatomiya--proporsiya.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartaroshlik-asoslari/sochmodel": {
+  "f": "jx-sartaroshlik-asoslari--sochmodel.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "qandolatchilik/qopcha": {
+  "f": "jx-qandolatchilik--qopcha.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "qandolatchilik/qolip": {
+  "f": "jx-qandolatchilik--qolip.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "qandolatchilik/termometr": {
+  "f": "jx-qandolatchilik--termometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "taom-texnologiyasi/shchup": {
+  "f": "jx-taom-texnologiyasi--shchup.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tovarshunoslik/termoshchup": {
+  "f": "jx-tovarshunoslik--termoshchup.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sanitariya/termometr": {
+  "f": "jx-sanitariya--termometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "taom-texnologiyasi/tarozi": {
+  "f": "jx-taom-texnologiyasi--tarozi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tovarshunoslik/tarozi": {
+  "f": "jx-tovarshunoslik--tarozi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kimyo/tarozi": {
+  "f": "jx-kimyo--tarozi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/tarozi": {
+  "f": "jx-zargarlik-materiallari--tarozi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "zargarlik tarozisi"
+ },
+ "tekstil/tarozi": {
+  "f": "jx-tekstil--tarozi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rangtasvir/molbert": {
+  "f": "jx-rangtasvir--molbert.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rangtasvir/akvarel": {
+  "f": "jx-rangtasvir--akvarel.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rangtasvir/guash": {
+  "f": "jx-rangtasvir--guash.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rangtasvir/moyqalam": {
+  "f": "jx-rangtasvir--moyqalam.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rasm-grafika/komir": {
+  "f": "jx-rasm-grafika--komir.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "rasm-grafika/tush": {
+  "f": "jx-rasm-grafika--tush.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sanitariya/qolyuvish": {
+  "f": "jx-sanitariya--qolyuvish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh-asbob/dazmol": {
+  "f": "jx-sartarosh-asbob--dazmol.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartarosh-asbob/bigudi": {
+  "f": "jx-sartarosh-asbob--bigudi.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartaroshlik-asoslari/ishorni": {
+  "f": "jx-sartaroshlik-asoslari--ishorni.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartaroshlik-asoslari/moyka": {
+  "f": "jx-sartaroshlik-asoslari--moyka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartaroshlik-asoslari/pelerin": {
+  "f": "jx-sartaroshlik-asoslari--pelerin.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sartaroshlik-asoslari/pulverizator": {
+  "f": "jx-sartaroshlik-asoslari--pulverizator.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sharq-shirinliklari/misqozon": {
+  "f": "brass_pot_01.glb",
+  "manba": "polyhaven",
+  "asl": "Brass Pot 01",
+  "muallif": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/brass_pot_01",
+  "anim": false,
+  "oxshash": "latun (sariq mis) qozon"
+ },
+ "sharq-shirinliklari/marmar": {
+  "f": "jx-sharq-shirinliklari--marmar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sharq-shirinliklari/parvarda": {
+  "f": "jx-sharq-shirinliklari--parvarda.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sharq-shirinliklari/navvot": {
+  "f": "jx-sharq-shirinliklari--navvot.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sharq-shirinliklari/nishalda": {
+  "f": "jx-sharq-shirinliklari--nishalda.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sharq-shirinliklari/pashmak": {
+  "f": "jx-sharq-shirinliklari--pashmak.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "sharq-shirinliklari/paxlava": {
+  "f": "jx-sharq-shirinliklari--paxlava.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "taom-texnologiyasi/idishlar": {
+  "f": "pot_enamel_01.glb",
+  "manba": "polyhaven",
+  "asl": "Pot Enamel 01",
+  "muallif": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/pot_enamel_01",
+  "anim": false,
+  "oxshash": "emal kastryula"
+ },
+ "tarbiya/bayroq": {
+  "f": "jx-tarbiya--bayroq.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarbiya/gerb": {
+  "f": "jx-tarbiya--gerb.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarix/fayoztepa": {
+  "f": "jx-tarix--fayoztepa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarix/afrosiyob": {
+  "f": "jx-tarix--afrosiyob.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarix/mushaf": {
+  "f": "jx-tarix--mushaf.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarix/rasadxona": {
+  "f": "jx-tarix--rasadxona.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tarix/oqsaroy": {
+  "f": "jx-tarix--oqsaroy.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tekstil/lupa": {
+  "f": "jx-tekstil--lupa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/lupa": {
+  "f": "jx-zargarlik-materiallari--lupa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tekstil/namunalar": {
+  "f": "jx-tekstil--namunalar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tekstil/yondirish": {
+  "f": "jx-tekstil--yondirish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikish-texnologiyasi/qolchok": {
+  "f": "jx-tikish-texnologiyasi--qolchok.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikuv-jihozlari/overlok": {
+  "f": "jx-tikuv-jihozlari--overlok.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikuv-jihozlari/bichish": {
+  "f": "jx-tikuv-jihozlari--bichish.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikuv-jihozlari/diskpichoq": {
+  "f": "jx-tikuv-jihozlari--diskpichoq.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikuv-jihozlari/dazmol": {
+  "f": "jx-tikuv-jihozlari--dazmol.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tikuv-jihozlari/tugma": {
+  "f": "jx-tikuv-jihozlari--tugma.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tovarshunoslik/refraktometr": {
+  "f": "jx-tovarshunoslik--refraktometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tovarshunoslik/laktodensimetr": {
+  "f": "jx-tovarshunoslik--laktodensimetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tovarshunoslik/ovoskop": {
+  "f": "jx-tovarshunoslik--ovoskop.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "tovarshunoslik/phmetr": {
+  "f": "jx-tovarshunoslik--phmetr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kimyo/probirka": {
+  "f": "jx-kimyo--probirka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kimyo/byuretka": {
+  "f": "jx-kimyo--byuretka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kimyo/himoya": {
+  "f": "jx-kimyo--himoya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yhq/belgilar": {
+  "f": "jx-yhq--belgilar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yhq/regulyovshik": {
+  "f": "jx-yhq--regulyovshik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yhq/avariya": {
+  "f": "jx-yhq--avariya.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yhq/kamar": {
+  "f": "jx-yhq--kamar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yonilgi-tizimi/nasos": {
+  "f": "jx-yonilgi-tizimi--nasos.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yonilgi-tizimi/filtr": {
+  "f": "jx-yonilgi-tizimi--filtr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yonilgi-tizimi/forsunka": {
+  "f": "jx-yonilgi-tizimi--forsunka.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yonilgi-tizimi/drossel": {
+  "f": "jx-yonilgi-tizimi--drossel.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "yonilgi-tizimi/manometr": {
+  "f": "jx-yonilgi-tizimi--manometr.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "yonilg'i bosimi manometri"
+ },
+ "yonilgi-tizimi/stend": {
+  "f": "jx-yonilgi-tizimi--stend.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "forsunka tekshirish stendi"
+ },
+ "dvigatel-servis/dinamometrik": {
+  "f": "jx-dvigatel-servis--dinamometrik.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/oltin": {
+  "f": "jx-zargarlik-materiallari--oltin.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/kumush": {
+  "f": "jx-zargarlik-materiallari--kumush.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/platina": {
+  "f": "jx-zargarlik-materiallari--platina.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/toshlar": {
+  "f": "jx-zargarlik-materiallari--toshlar.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "zargarlik-materiallari/sinov": {
+  "f": "jx-zargarlik-materiallari--sinov.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "kasb-etikasi/telefon": {
+  "f": "jx-kasb-etikasi--telefon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "smartfon"
+ },
+ "kasb-etikasi/dresskod": {
+  "f": "jx-kasb-etikasi--dresskod.glb",
+  "manba": "texnikum",
+  "anim": false,
+  "oxshash": null,
+  "izoh": "ish kiyimi (dress-kod)"
+ },
+ "kasb-etikasi/karta": {
+  "f": "jx-kasb-etikasi--karta.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "mijoz kartasi"
+ },
+ "biznes-asoslari/smm": {
+  "f": "jx-biznes-asoslari--smm.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "smartfon — raqamli marketing"
+ },
+ "bc-toifa/shina": {
+  "f": "old_tyre.glb",
+  "manba": "polyhaven",
+  "asl": "Old Tyre",
+  "muallif": "MP",
+  "url": "https://polyhaven.com/a/old_tyre",
+  "anim": false,
+  "oxshash": "shina (diski olingan)"
+ },
+ "axborot-xavfsizligi/antivirus": {
+  "f": "jx-axborot-xavfsizligi--antivirus.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tushuncha — ko'rgazmali obraz"
+ },
+ "axborot-xavfsizligi/fayrvol": {
+  "f": "jx-axborot-xavfsizligi--fayrvol.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tushuncha — ko'rgazmali obraz"
+ },
+ "axborot-xavfsizligi/vpn": {
+  "f": "jx-axborot-xavfsizligi--vpn.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tushuncha — ko'rgazmali obraz"
+ },
+ "axborot-xavfsizligi/2fa": {
+  "f": "jx-axborot-xavfsizligi--2fa.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tushuncha — ko'rgazmali obraz"
+ },
+ "axborot-xavfsizligi/parolmen": {
+  "f": "jx-axborot-xavfsizligi--parolmen.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tushuncha — ko'rgazmali obraz"
+ },
+ "axborot-xavfsizligi/backup": {
+  "f": "jx-axborot-xavfsizligi--backup.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "tushuncha — ko'rgazmali obraz"
+ },
+ "tarix/ipakyoli": {
+  "f": "jx-tarix--ipakyoli.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "3d-modellash/poligon": {
+  "f": "jx-3d-modellash--poligon.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": null
+ },
+ "loyihalash/texrasm": {
+  "f": "jx-loyihalash--texrasm.glb",
+  "manba": "texnikum",
+  "anim": true,
+  "oxshash": null,
+  "izoh": "texnik eskiz varag'i"
  }
 }
