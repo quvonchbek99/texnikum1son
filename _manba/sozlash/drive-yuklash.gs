@@ -64,6 +64,7 @@ function tekshir(token) {
   var baza = 'https://firestore.googleapis.com/v1/projects/' + LOYIHA + '/databases/(default)/documents/';
   var natija;
   if (UrlFetchApp.fetch(baza + 'admins/' + uid, H).getResponseCode() === 200) {
+    // Adminlar faqat Firebase konsolidan qo'lda qo'shiladi; ba'zilari @kuvonch.academy (pochtasiz) akkaunt — email tasdig'i talab qilinmaydi
     natija = { uid: uid, admin: true };
   } else {
     var t = UrlFetchApp.fetch(baza + 't1_oqituvchilar/' + uid, H);
@@ -73,7 +74,7 @@ function tekshir(token) {
     if (!tasdiqEmail) throw new Error('Email tasdiqlanmagan — pochtangizdagi tasdiqlash havolasini bosing');
     natija = { uid: uid, admin: false };
   }
-  kesh.put(kalit, JSON.stringify(natija), 600);
+  kesh.put(kalit, JSON.stringify(natija), 300);   // bloklangan o'qituvchi 5 daqiqada to'xtaydi
   return natija;
 }
 
@@ -199,6 +200,8 @@ function mustaqil(d) {
   if (nGF >= 60 || nJ >= 300) throw new Error('Hozir juda ko‘p ish yuborilmoqda — birozdan keyin urinib ko‘ring');
   var bayt = Utilities.base64Decode(d.b64);
   if (bayt.length > MI_MAX) throw new Error('Fayl 20 MB dan katta');
+  if (!miTurTekshir(nom, bayt)) throw new Error('Fayl mazmuni kengaytmaga mos emas');
+  miLimit(bayt.length, guruh, fan);
   var ext = (nom.match(/\.[a-z0-9]+$/i) || [''])[0].toLowerCase();
   var papka = ichkari(ichkari(miPapka(), guruh), fan);
   var raqam = 'MI-' + Utilities.formatDate(new Date(), 'Asia/Tashkent', 'yyMMdd') + '-' + Math.floor(1000 + Math.random() * 9000);
@@ -207,6 +210,42 @@ function mustaqil(d) {
   fayl.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); // havola faqat kabinetdagi o'qituvchilarga ko'rsatiladi
   kesh.put(k, String(n + 1), 600); kesh.put(kGF, String(nGF + 1), 3600); kesh.put(kJ, String(nJ + 1), 3600);
   return { ok: true, raqam: raqam };
+}
+/* ===== Mustaqil ishlar: doimiy kunlik limitlar (ScriptProperties) va fayl turini mazmunidan tekshirish ===== */
+var MI_KUN_SONI = 300;                // butun sayt bo'yicha kuniga nechta topshiriq
+var MI_GF_KUN = 30;                   // bitta guruh+fan uchun kuniga nechta topshiriq
+var MI_KUN_BAYT = 1024 * 1024 * 1024; // butun sayt bo'yicha kuniga 1 GB
+function miLimit(bayt, guruh, fan) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var p = PropertiesService.getScriptProperties(), kun = Utilities.formatDate(new Date(), 'Asia/Tashkent', 'yyyyMMdd'), J = {};
+    try { J = JSON.parse(p.getProperty('mi_hajm') || '{}'); } catch (e) { J = {}; }
+    if (J.kun !== kun) J = { kun: kun, soni: 0, bayt: 0, gf: {} };
+    var gf = guruh + '|' + fan.toLowerCase();
+    if ((J.gf[gf] || 0) >= MI_GF_KUN) throw new Error('Bu guruh va fan bo‘yicha bugungi topshiriqlar soni tugadi — ertaga urinib ko‘ring');
+    if (J.soni >= MI_KUN_SONI) throw new Error('Bugun uchun topshiriq qabul qilish to‘xtadi — ertaga urinib ko‘ring');
+    if (J.bayt + bayt > MI_KUN_BAYT) throw new Error('Bugungi topshiriqlar hajmi tugadi — ertaga urinib ko‘ring');
+    J.soni++; J.bayt += bayt; J.gf[gf] = (J.gf[gf] || 0) + 1;
+    p.setProperty('mi_hajm', JSON.stringify(J));
+  } finally { lock.releaseLock(); }
+}
+/** .pdf deb yuborilgan HTML/EXE kabi fayllarni rad etadi (Apps Script baytlari ishorali: -128..127, shuning uchun & 0xFF) */
+function miTurTekshir(nom, bayt) {
+  var b = []; for (var i = 0; i < 16 && i < bayt.length; i++) b.push(bayt[i] & 0xFF);
+  var ext = ((nom.match(/\.([a-z0-9]+)$/i) || ['', ''])[1] || '').toLowerCase();
+  var s = function (a, n) { return String.fromCharCode.apply(null, b.slice(a, a + n)); };
+  if (ext === 'pdf') return s(0, 5) === '%PDF-';
+  if (/^(zip|docx|pptx|xlsx|odt|odp|ods)$/.test(ext)) return s(0, 2) === 'PK';
+  if (ext === 'jpg' || ext === 'jpeg') return b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF;
+  if (ext === 'png') return b[0] === 0x89 && s(1, 3) === 'PNG';
+  if (ext === 'webp') return s(0, 4) === 'RIFF' && s(8, 4) === 'WEBP';
+  if (ext === 'mp4') return s(4, 4) === 'ftyp';
+  if (ext === 'mp3') return s(0, 3) === 'ID3' || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0);
+  if (ext === 'rtf') return s(0, 5) === '{\\rtf';
+  if (ext === 'rar') return s(0, 4) === 'Rar!';
+  if (ext === '7z') return b[0] === 0x37 && b[1] === 0x7A && b[2] === 0xBC && b[3] === 0xAF;
+  if (/^(doc|xls|ppt)$/.test(ext)) return b[0] === 0xD0 && b[1] === 0xCF && b[2] === 0x11 && b[3] === 0xE0;
+  return true; // txt, heic — tekshirilmaydi
 }
 /** Saytdagi guruhlar ro'yxati (data/malumot.json), 6 soat keshda */
 function miGuruhlar() {
