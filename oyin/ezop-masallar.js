@@ -2754,5 +2754,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki uning ovozi va xatti-harakati tovuqlarnikidan farq qilar edi", "Chunki hovlida don tugab qolgan edi va tovuqlar ochlikdan g'azablangan edi", "Chunki qarg'a tovuqlarga hujum qilib, ularning donini tortib olgan edi"],
     javob: 0,
     izoh: "Boshqalarga taqlid qilish tashqi ko'rinishni o'zgartirishi mumkin, ammo ovoz va xulq-atvordagi farqni yashira olmaydi. Shuning uchun o'zini boshqacha ko'rsatishdan ko'ra, o'zi bo'lib qolish yaxshiroq."
+  },
+  {
+    id: "ez-336", mavzu: "mas'uliyat", sarlavha: "Bog'bon va it",
+    matn: "Bog'bonning iti kun bo'yi bog'da yotib, hech narsa qilmasdan dam olardi. Bog'bon har kuni unga yengil ishlarni topshirardi: gul sug'orish, darvozani qo'riqlash. It har safar \"Keyinroq qilaman\" deb ishni ertaga qoldirardi. Bir kuni o'g'rilar darvozadan kirib, olmalarni olib ketishdi.",
+    savol: "Bog'bonning iti nima uchun olmalarni o'g'rilardan saqlab qololmadi?",
+    variantlar: ["Chunki u ishni ertaga qoldirib, darvozani qo'riqlamagan edi", "Chunki o'g'rilar bog'bonning o'zidan ruxsat olgan edi", "Chunki bog'da olma yo'q edi va o'g'rilar boshqa bog'ga ketgan edi"],
+    javob: 0,
+    izoh: "Vazifani keyinga qoldirish uni bajarmaslikka olib keladi. Mas'uliyatni o'z vaqtida bajarmagan kishi uning oqibatini ham o'zi ko'radi."
   }
 ];
