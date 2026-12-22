@@ -160,9 +160,12 @@
   /* ================= Panel ================= */
   function panel(yangi) {
     var fio = (PROF && PROF.fio) || USER.displayName || USER.email;
+    // Drive skripti o'qituvchidan tasdiqlangan email talab qiladi (admindan emas); @kuvonch.academy — pochtasiz akkaunt
+    var TASDIQSIZ = !ADMIN && !USER.emailVerified, POCHTASIZ = /@kuvonch\.academy$/i.test(USER.email || "");
     APP.innerHTML =
       '<div class="toolbar"><div><b>' + esc(fio) + '</b> <span class="tag ok">' + (ADMIN ? "admin" : "o‘qituvchi") + "</span>" + (yangi ? ' <span class="small muted">— kabinetingiz ochildi, xush kelibsiz!</span>' : "") + "</div><span class=sp></span>" +
       (ADMIN ? '<a class="btn ghost sm" href="' + ROOT + 'admin/">Admin panel</a>' : "") + '<button class="btn ghost sm" id="chiq">Chiqish</button></div>' +
+      (!TASDIQSIZ ? "" : POCHTASIZ ? '<p class="note bad" style="margin-bottom:18px"><b>' + esc(USER.email) + "</b> akkauntining pochtasi yo‘q, shuning uchun fayllar Drive’ga yuklanmaydi. Chiqib, o‘z Gmail manzilingiz bilan ro‘yxatdan o‘ting — admin uni tasdiqlaydi.</p>" : '<div class="note bad" id="em-b" style="margin-bottom:18px"><p><b>Emailingiz hali tasdiqlanmagan.</b> Tasdiqlanmaguncha fayllar Drive’ga yuklanmaydi. Havola <b>' + esc(USER.email || "") + '</b> manziliga boradi («Spam» papkasini ham tekshiring).</p><div class="toolbar"><button class="btn sm" id="em-y">Tasdiqlash havolasini yuborish</button><button class="btn ghost sm" id="em-t">Tasdiqladim</button></div><div id="em-m"></div></div>') +
       '<section class="card" id="s-sert" style="margin-bottom:18px;border:2px solid #e9a91c"><h2>🏅 Mening sertifikatlarim</h2><div id="sert-list"><p class="muted">Yuklanmoqda…</p></div></section>' +
       '<div class="steps" style="margin-bottom:22px"><div><b>Fanni tanlang</b><p class="small muted">Yo‘nalish, fan va semestr.</p></div><div><b>Hujjatlarni tashlang</b><p class="small muted">ZIP, Word, PDF, PowerPoint, Excel yoki RTR paketi.</p></div><div><b>AI tayyorlaydi</b><p class="small muted">Turini aniqlaydi, TMR tuzadi, yetishmayotgan xaritalarni qoralama qiladi.</p></div><div><b>Tekshirib, joylang</b><p class="small muted">Hammasi fan sahifasida chiqadi.</p></div></div>' +
       '<section class="card" id="s1"><h2>1. Fan</h2><div class="grid g3">' +
@@ -184,6 +187,19 @@
       '<section class="card" id="s5" style="margin-top:16px"><h2>O‘quvchilarning mustaqil ishlari</h2><p class="small muted">O‘quvchilar <a href="' + ROOT + 'oquvchi/">«O‘quvchilar»</a> sahifasidan topshirgan ishlar. Guruh va fanni tanlab ko‘ring, baho qo‘ying.</p>' +
       '<div class="toolbar"><select id="mi-g"><option value="">Barcha guruhlar</option></select><input type="text" id="mi-f" placeholder="Fan nomi (ixtiyoriy)" list="mi-fl" style="min-width:220px"><datalist id="mi-fl"></datalist><button class="btn sm" id="mi-k">Ko‘rsatish</button></div><div id="mi-list" style="margin-top:10px"></div></section>';
     $("#chiq").addEventListener("click", chiqish);
+    if (TASDIQSIZ && !POCHTASIZ) {
+      $("#em-y").addEventListener("click", function () {
+        try { B.auth.languageCode = "uz"; } catch (e) {}
+        B.A.sendEmailVerification(USER, { url: location.origin + location.pathname }).then(function () { msg($("#em-m"), "Havola yuborildi. Uni bosing, keyin «Tasdiqladim»ni bosing.", "ok"); })["catch"](function (er) { msg($("#em-m"), esc(xato(er)), "bad"); });
+      });
+      $("#em-t").addEventListener("click", function () {
+        B.A.reload(USER).then(function () {
+          USER = B.auth.currentUser;
+          if (!USER.emailVerified) { msg($("#em-m"), "Email hali tasdiqlanmagan. Avval pochtangizdagi havolani bosing.", "bad"); return; }
+          return USER.getIdToken(true).then(function () { $("#em-b").remove(); });
+        })["catch"](function (er) { msg($("#em-m"), esc(xato(er)), "bad"); });
+      });
+    }
     sertifikatlar(); tanlov(); dropzona(); mening(); agentBolim(); mustaqilBolim();
   }
 

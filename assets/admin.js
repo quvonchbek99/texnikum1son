@@ -24,7 +24,7 @@
   function sahifa() {
     APP.innerHTML =
       '<div class="toolbar"><b>' + esc(USER.email) + '</b> <span class="tag ok">admin</span><span class=sp></span><a class="btn ghost sm" href="' + ROOT + 'kabinet/">Kabinet</a></div>' +
-      '<section class="card"><h2>O‘qituvchilar</h2><div id="oq"><p class="muted">Yuklanmoqda…</p></div></section>' +
+      '<section class="card"><h2>O‘qituvchilar</h2><p class="small muted">Yangi o‘qituvchi «kutilmoqda» holatida turadi va material joylay olmaydi. Uni tanisangiz «Tasdiqlash»ni bosing — shundan keyin kabineti ochiladi.</p><div id="oq"><p class="muted">Yuklanmoqda…</p></div></section>' +
       '<section class="card" style="margin-top:16px"><h2>Fayllar ombori (Google Drive)</h2><p class="small muted">Apps Script veb-ilovasining manzili (…/exec). O‘qituvchilar yuklagan asl fayllar shu orqali Drive’ingizdagi «texnikum1son — e-baza fayllari» papkasiga tushadi.</p>' +
       '<div class="toolbar"><input type="text" id="durl" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:240px"><button class="btn sm" id="dtek">Tekshirish</button><button class="btn sm" id="dsaq">Saqlash</button></div><div id="dmsg"></div></section>' +
       '<section class="card" style="margin-top:16px"><h2>Joylangan materiallar</h2><div id="mat"><p class="muted">Yuklanmoqda…</p></div></section>';
@@ -51,7 +51,11 @@
       var tar = { kutilmoqda: 0, tasdiqlangan: 1, rad: 2 };
       a.sort(function (p, q) { return (tar[p.holat] || 0) - (tar[q.holat] || 0); });
       if (!a.length) { box.innerHTML = '<p class="muted">Hali o‘qituvchi ro‘yxatdan o‘tmagan.</p>'; return; }
-      box.innerHTML = '<div class="tbl-w"><table><thead><tr><th>F.I.O.</th><th>Aloqa</th><th>Fanlari</th><th>Sana</th><th>Holat</th><th></th></tr></thead><tbody>' + a.map(function (x) {
+      var son = { kutilmoqda: 0, tasdiqlangan: 0, rad: 0 };
+      a.forEach(function (x) { son[x.holat === "tasdiqlangan" || x.holat === "rad" ? x.holat : "kutilmoqda"]++; });
+      box.innerHTML = '<p><span class="tag w">Kutilmoqda: ' + son.kutilmoqda + '</span> <span class="tag ok">Tasdiqlangan: ' + son.tasdiqlangan + '</span> <span class="tag">Rad etilgan: ' + son.rad + "</span></p>" +
+        (son.kutilmoqda ? '<p class="note">' + son.kutilmoqda + " ta o‘qituvchi tasdig‘ingizni kutmoqda.</p>" : "") +
+        '<div class="tbl-w"><table><thead><tr><th>F.I.O.</th><th>Aloqa</th><th>Fanlari</th><th>Sana</th><th>Holat</th><th></th></tr></thead><tbody>' + a.map(function (x) {
         var t = x.holat === "tasdiqlangan" ? '<span class="tag ok">tasdiqlangan</span>' : x.holat === "rad" ? '<span class="tag">rad etilgan</span>' : '<span class="tag w">kutilmoqda</span>';
         return "<tr><td><b>" + esc(x.fio) + "</b></td><td>" + esc(x.email) + (x.telefon ? "<br>" + esc(x.telefon) : "") + "</td><td>" + esc(x.fanlar_izoh || "") + "</td><td>" + vaqt(x.yaratildi) + "</td><td>" + t + '</td><td style="white-space:nowrap">' +
           (x.holat !== "tasdiqlangan" ? '<button class="btn sm" data-h="tasdiqlangan" data-id="' + x.id + '">Tasdiqlash</button> ' : "") +
@@ -59,6 +63,7 @@
       }).join("") + "</tbody></table></div>";
       $$("[data-h]").forEach(function (b) {
         b.addEventListener("click", function () {
+          if (b.getAttribute("data-h") === "rad" && !confirm("«" + b.textContent + "» — davom etilsinmi? O‘qituvchi material joylay olmaydi. (Keyin qayta tasdiqlash mumkin)")) return;
           b.disabled = true;
           F.updateDoc(F.doc(B.db, "t1_oqituvchilar", b.getAttribute("data-id")), { holat: b.getAttribute("data-h"), tekshirdi: USER.uid, tekshirildi: F.serverTimestamp() }).then(oqituvchilar)["catch"](function (e) { alert(xato(e)); b.disabled = false; });
         });
