@@ -64,6 +64,7 @@ Statik sayt (GitHub Pages) + Firebase (login, Firestore) + Google Drive (asl fay
    23 ma'ruza, TMR 30 mavzu/60 soat; 22.12.2026). Yakuniy nazorat variantlari ataylab saytga qo'yilmagan.
    Tarix 1-kurs: `tarix-1kurs-sultonova-2026` (1-semestr, 270 bet, 29 mavzu, 15-mavzu asl faylda yo'q; asos material — Tuhtaboyeva Feruza,
    Izboskan tumani 2-son texnikumi, 2-betda ko'rsatilgan).
+   Diqqat: Cloudflare Pages 25 MB dan katta faylni qabul qilmaydi (butun deploy to'xtaydi) — `fayl/` ga 24 MB gacha PDF qo'ying.
 6. Bosh sahifa `agent/index.json` dagi fanlarni ham «material bor» deb belgilaydi (`fanlar.js`); `build.py` qayta yig'ishda agent
    majmualarining ma'ruza/amaliy mavzularini qidiruvga (`data/qidiruv.json`, havola `?sem=` bilan) qo'shadi.
 
