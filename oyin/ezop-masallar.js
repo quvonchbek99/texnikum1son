@@ -2762,5 +2762,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u ishni ertaga qoldirib, darvozani qo'riqlamagan edi", "Chunki o'g'rilar bog'bonning o'zidan ruxsat olgan edi", "Chunki bog'da olma yo'q edi va o'g'rilar boshqa bog'ga ketgan edi"],
     javob: 0,
     izoh: "Vazifani keyinga qoldirish uni bajarmaslikka olib keladi. Mas'uliyatni o'z vaqtida bajarmagan kishi uning oqibatini ham o'zi ko'radi."
+  },
+  {
+    id: "ez-337", mavzu: "mantiq", sarlavha: "Ikki chelak",
+    matn: "Quduq ustidagi g'ildirakka bir arqon bilan ikkita chelak osilgan edi. Bo'sh chelak yengil bo'lgani uchun o'zini ustun sanardi va har safar yuqoriga ko'tarilganda kibrlanib gapirardi. Bir kuni chelaklardan biri suvga to'lib, og'irlashib pastga tusha boshladi. Shu payt ikkinchi, bo'sh chelak esa arqon bilan birga yuqoriga ko'tarildi.",
+    savol: "Bo'sh chelak nima uchun yuqoriga ko'tarildi?",
+    variantlar: ["Chunki to'la chelak pastga tushib, arqon orqali uni yuqoriga tortdi", "Chunki bo'sh chelak o'z kuchi bilan uchib chiqdi", "Chunki quduqdagi suv uni yuqoriga itarib chiqardi"],
+    javob: 0,
+    izoh: "Ikki chelak bitta arqon bilan bog'langan: biri pastga tushsa, ikkinchisi yuqoriga chiqadi. Bo'sh chelakning ko'tarilishi uning o'z kuchi emas, bog'liqlik natijasi edi."
   }
 ];
