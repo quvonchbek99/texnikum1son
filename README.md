@@ -60,6 +60,8 @@ Statik sayt (GitHub Pages) + Firebase (login, Firestore) + Google Drive (asl fay
    tuzilishi, 1-semestr, Abdullayeva Sh., 170 bet, 59 qism; 27.11.2026) — Paxtaobod 1-son KHM o‘quv amaliyoti materiallari asosida:
    yangi titul va TMR, muallif sahifasi olib tashlangan, internetdan olingan rasm galereyalari o‘rniga har mavzuga Gemini’da chizilgan
    oq-qora texnik chizma (raqamli izohlari bilan) mavzu bayonidan keyin qo‘yilgan; 60 ta test savoli `agent/t/` da.
+   Tarix 2-kurs: `tarix-2kurs-sultonova-2026` (umumta'lim → Tarix, 3-semestr, Sultonova Roza Jumabekovna; 23 texnologik xarita,
+   23 ma'ruza, TMR 30 mavzu/60 soat; 22.12.2026). Yakuniy nazorat variantlari ataylab saytga qo'yilmagan.
 6. Bosh sahifa `agent/index.json` dagi fanlarni ham «material bor» deb belgilaydi (`fanlar.js`); `build.py` qayta yig'ishda agent
    majmualarining ma'ruza/amaliy mavzularini qidiruvga (`data/qidiruv.json`, havola `?sem=` bilan) qo'shadi.
 
