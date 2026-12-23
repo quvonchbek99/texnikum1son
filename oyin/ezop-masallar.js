@@ -2802,5 +2802,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki tosh yo'l o'rtasida turib, odamlarni qoqilib yiqitardi", "Chunki tosh juda qimmatbaho edi va uni sotmoqchi bo'ldi", "Chunki u yo'lda ketayotganlarga tosh otmoqchi edi"],
     javob: 0,
     izoh: "Tosh yo'lni to'sib turardi va hamma uchun xavf edi. Yo'lovchi oz mehnat qilib, boshqalarga yo'lni ochib berdi. Kichik mas'uliyat ham ko'pchilikka foyda keltiradi."
+  },
+  {
+    id: "ez-342", mavzu: "ahloq", sarlavha: "Halol o'tinchi",
+    matn: "Bir o'tinchi daryo bo'yida daraxt kesayotganda boltasi suvga tushib ketdi. Daryodan chiqqan suv parisi unga oltin bolta ko'rsatib, \"Sizniki shumi?\" deb so'radi. O'tinchi \"Yo'q, bu meniki emas\" deb rad etdi, kumush boltani ham olmadi va faqat o'zining eski boltasini so'radi. Halolligidan mamnun bo'lgan suv parisi unga uchala boltani ham in'om qildi.",
+    savol: "Suv parisi nima uchun o'tinchiga uchala boltani ham berdi?",
+    variantlar: ["Chunki suv parisi o'tinchidan oltin uchun pul so'ragan edi", "Chunki o'tinchi halol bo'lib, boshqaning narsasini olishdan bosh tortgan edi", "Chunki o'tinchi daryoda suzishni bilmasdi"],
+    javob: 1,
+    izoh: "O'tinchi o'zining emas narsani olmadi, shuning uchun halolligi mukofotlandi. Masal halollik va o'z narsasini boshqanikidan ajrata olishning qadrini eslatadi."
   }
 ];
