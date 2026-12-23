@@ -522,7 +522,7 @@
       (ex.length ? '<p class="small muted" style="margin:.6em 0 0">' + H('Oxirgi natijalar: ' + ex.map(function (x) { return x.pts + ' ball'; }).join(', ')) + '</p>' : '') + '</div>' +
       '<div class="list">' + ORDER.map(function (id) {
         var e = EX[id], b = best[id];
-        return '<a href="javascript:void 0" data-ex="' + id + '"><div class="t"><b>' + H((e.code === 'P' ? '' : e.code + '. ') + e.name) + '</b><span class="cnt">' + H(b == null ? 'Hali bajarilmagan' : 'Eng yaxshi natija: ' + b + ' ball') + '</span></div><span class="pill ' + (b == null ? '' : b <= 0 ? 'ok' : 'bad') + '">' + H(b == null ? '—' : b + ' b') + '</span></a>';
+        return '<a href="#/avtodrom" data-ex="' + id + '"><div class="t"><b>' + H((e.code === 'P' ? '' : e.code + '. ') + e.name) + '</b><span class="cnt">' + H(b == null ? 'Hali bajarilmagan' : 'Eng yaxshi natija: ' + b + ' ball') + '</span></div><span class="pill ' + (b == null ? '' : b <= 0 ? 'ok' : 'bad') + '">' + H(b == null ? '—' : b + ' b') + '</span></a>';
       }).join('') + '</div>' +
       '<div class="card small muted">' + H('Boshqaruv: klaviaturada ↑ — gaz, ↓ — tormoz, ← → — rul, F / N / R — uzatma (oldinga, neytral, orqaga), Probel — qoʻl tormozi, E — dvigatelni yoqish, C — rulni toʻgʻrilash. Telefonda — ekrandagi rul va pedallar. Gazni bosib turganda u asta-sekin kuchayadi; qoʻl tormozi tortilgan holda kuchli gaz berilsa, dvigatel oʻchadi.') + '</div>';
     el.innerHTML = h;

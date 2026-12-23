@@ -3,7 +3,7 @@
   var L2C = { a: 'а', b: 'б', d: 'д', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', q: 'қ', r: 'р', s: 'с', t: 'т', u: 'у', v: 'в', x: 'х', y: 'й', z: 'з', c: 'с', w: 'в' };
   var APO = /[ʻ‘’'`]/;
   // lotincha qoladigan qisqartmalar: toifalar, raqamli belgilar, xalqaro yozuvlar
-  var KEEP = /^(STOP|TAXI|SOS|LED|GPS|SMS|ID|3D|ECO|EKO|ZONE|ZONA|CUSTOMS|DANGER|RADAR|WC|BMT|YPX|M\d\w*|N\d\w*|O\d|L\d|[ABCDE]|[ABCD]1|[BCD]E|C1E|D1E|E\d+|IP\d*|ABS|ESP)$/;
+  var KEEP = /^(STOP|TAXI|SOS|LED|GPS|SMS|ID|3D|ECO|EKO|ZONE|ZONA|CUSTOMS|DANGER|RADAR|WC|BMT|YPX|M\d\w*|N\d\w*|O\d|L\d|[ABCDE]|[ABCD]1|[BCD]E|C1E|D1E|E\d+|IP\d*|ABS|ESP|PDF|AI|YouTube|AvtoTest24)$/;
   function isV(ch) { return !!ch && 'aeiouAEIOU'.indexOf(ch) >= 0; }
 
   function cyrWord(w) {
@@ -32,7 +32,8 @@
   }
   function toCyr(text) {
     if (!text) return text;
-    return String(text).replace(/[A-Za-z0-9ʻʼ‘’'`]+/g, function (w) {
+    return String(text).replace(/[A-Za-z0-9-]+(?:\.[a-z0-9-]+)*\.uz(?![A-Za-zʻʼ])(?:\/[A-Za-z0-9._\/-]*)?|[A-Za-z0-9ʻʼ‘’'`]+/g, function (w) {
+      if (/\.uz(\/|$)/.test(w)) return w; // sayt manzillari lotinda qoladi
       // so'z boshidagi/oxiridagi tirnoqni qoldiramiz
       var pre = '', post = '';
       while (w.length && /['‘’`]/.test(w[0])) { pre += w[0]; w = w.slice(1); }

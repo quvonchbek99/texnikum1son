@@ -123,8 +123,8 @@
     root.innerHTML = topbar('YHQ viktorina') + '<main class="wrap">' +
       '<div class="hero"><h1>' + tx('Yoʻl harakati qoidalari boʻyicha viktorina') + '</h1><p>' + tx('Belgilar, chiziqlar, qoidalar va jarimalar boʻyicha Kahoot uslubidagi oʻyinlar. Savollar har safar yangidan tuziladi.') + '</p></div>' +
       '<div class="cards">' +
-      card('host', '📺', 'Jonli viktorina', 'Oʻqituvchi ekrani: savollar doskada, oʻquvchilar telefondan kod bilan qoʻshilib javob beradi. Tezlik uchun ball, reyting va shohsupa.') +
-      card('join', '📱', 'Oʻyinga qoʻshilish', 'Oʻquvchilar uchun: oʻqituvchi ekranidagi 5 harfli kodni kiriting.') +
+      (window.YHQ_STORE ? '' : card('host', '📺', 'Jonli viktorina', 'Oʻqituvchi ekrani: savollar doskada, oʻquvchilar telefondan kod bilan qoʻshilib javob beradi. Tezlik uchun ball, reyting va shohsupa.') +
+      card('join', '📱', 'Oʻyinga qoʻshilish', 'Oʻquvchilar uchun: oʻqituvchi ekranidagi 5 harfli kodni kiriting.')) +
       card('team', '👥', 'Jamoaviy oʻyin', 'Bitta ekranda 2–4 jamoa bellashadi. Telefon va internet shart emas.') +
       card('solo', '🎯', 'Yakka oʻyin', 'Oʻzingizni sinang: vaqt, ketma-ket toʻgʻri javoblar uchun bonus, xatolar tahlili.') +
       '</div><p class="note">' + tx('Savollar banki: ' + B.counts.signs + ' ta belgi, ' + B.counts.rules + ' ta qoida savoli, ' + B.counts.marks + ' ta chiziq, ' + B.counts.fines + ' ta jarima. Manba: Yoʻl harakati qoidalari (VM 172-son qarori) va MJtK.') + '</p></main>';

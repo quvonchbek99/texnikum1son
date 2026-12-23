@@ -65,7 +65,7 @@
     var a = A(), S = a.state(), list = [];
     a.COURSE.forEach(function (c) { var s = a.topicStat(c.id); if (s.a) list.push({ id: c.id, n: a.TOP[c.id].n, s: s, l: S.les[c.id] || {} }); });
     var rep = [];
-    for (var id in S.ans) { var r = S.ans[id]; if (r[2] >= 2 || (r[0] === 0 && r[2] >= 1)) rep.push({ q: a.Q[id], w: r[2], last: r[0] }); }
+    for (var id in S.ans) { var r = S.ans[id]; if (a.Q[id] && (r[2] >= 2 || (r[0] === 0 && r[2] >= 1))) rep.push({ q: a.Q[id], w: r[2], last: r[0] }); }
     rep.sort(function (x, y) { return y.w - x.w; });
     var ex = S.hist.filter(function (e) { return e.mode === 'imtihon' || e.mode === 'bilet'; });
     return { list: list, rep: rep, ex: ex, hist: S.hist, ready: a.readiness(), done: a.courseDone(), total: a.COURSE.length };
@@ -121,12 +121,12 @@
     el.innerHTML = '<div class="card ai"><div class="ai-hd">' + a.svg('spark') + '<b>' + H(title) + '</b></div>' +
       '<div class="ai-loc">' + md(localTxt) + '</div>' +
       '<div class="ai-out" id="aiout">' + (prev && saveAs === 'umumiy' ? '<div class="ai-prev"><small>' + H('Oxirgi AI tahlil · ' + a.dstr(prev.d)) + '</small>' + md(prev.t) + '</div>' : '') + '</div>' +
-      '<div class="ai-acts"><button class="btn pri sm" id="aigo">' + a.svg('spark') + H(prev && saveAs === 'umumiy' ? 'Yangi AI tahlil' : 'AI bilan chuqur tahlil') + '</button>' +
+      '<div class="ai-acts">' + (window.YHQ_STORE ? '' : '<button class="btn pri sm" id="aigo">' + a.svg('spark') + H(prev && saveAs === 'umumiy' ? 'Yangi AI tahlil' : 'AI bilan chuqur tahlil') + '</button>') +
       '<button class="btn ghost sm" id="aipdf">' + H('PDF (chop etish)') + '</button>' +
       (S.ai.length ? '<button class="btn ghost sm" id="aihist">' + H('Saqlangan tahlillar (' + S.ai.length + ')') + '</button>' : '') + '</div>' +
-      '<small class="mut">' + H('Natijalaringiz shu qurilmada saqlanadi. AI ga faqat statistika va savollar yuboriladi.') + '</small></div>';
+      '<small class="mut">' + H('Natijalaringiz shu qurilmada saqlanadi.' + (window.YHQ_STORE ? '' : ' AI ga faqat statistika va savollar yuboriladi.')) + '</small></div>';
     bind(el);
-    el.querySelector('#aigo').onclick = function () {
+    if (el.querySelector('#aigo')) el.querySelector('#aigo').onclick = function () {
       var out = el.querySelector('#aiout'), btn = this;
       btn.disabled = true;
       out.innerHTML = '<div class="ai-load"><i></i>' + H('AI tahlil qilmoqda…') + '</div>';
@@ -203,7 +203,8 @@
     overallCard: function (el) { var o = overview(); card(el, 'Shaxsiy tahlil', localSummary(o), function () { return overallPrompt(overview()); }, 'umumiy', overallDoc); },
     resultCard: function (el, R) {
       var a = A(), wr = R.run.ids.filter(function (id, k) { return R.run.ch[k] !== a.Q[id].a; }).length;
-      var loc = wr ? wr + ' ta xato. Pastdagi izohlarni oʻqing va asosiy soʻzlarga eʼtibor bering; keyin «Xatolarni qayta yechish» tugmasini bosing.' : 'Barcha javoblar toʻgʻri — ajoyib!';
+      var sk = R.e.skip || 0, er = wr - sk;
+      var loc = wr ? (er ? er + ' ta xato' : 'Xato yoʻq') + (sk ? ', ' + sk + ' ta savol javobsiz qoldi' : '') + '. Pastdagi izohlarni oʻqing va asosiy soʻzlarga eʼtibor bering; keyin «Xatolarni qayta yechish» tugmasini bosing.' : 'Barcha javoblar toʻgʻri — ajoyib!';
       card(el, 'Test xulosasi', loc, function () { return resultPrompt(R); }, 'test', function () { return resultDoc(R); });
     }
   };

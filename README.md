@@ -196,6 +196,8 @@ Maʼlumot: `avtotest/data/bank.js` (1272 savol), `avtotest/data/data.js` (qoidal
 - Eski avtotest natijalari (localStorage `yhqt1`) birinchi ochilishda avtomatik koʻchiriladi.
 - **Android**: `avtotest/yuklab/YHQ-Test-2026.apk` va `yhq/yuklab/YHQ-2026.apk` — ikkalasi endi bitta ilova (paket `uz.texnikum1son.yhq`, «YHQ + Avtotest»). Internet boʻlsa saytdagi `avtotest/` ochiladi (doim eng yangi, AI ishlaydi), boʻlmasa ilova ichidagi nusxa; ovozli oʻqish (TextToSpeech) va PDF «Yuklab olinganlar» ga saqlanadi. Imzo kaliti repoda yoʻq — egasida.
 
+- **23.12.2026 (baza 1.1.0):** MJtK 125-modda yangi tahriri (OʻRQ-1171, 11.12.2026 dan) kiritildi; marafon natijasi, 3-xatodagi hisob, kirillcha qidiruv, ovozli oʻqish va fayldan tiklash tuzatildi; imtihondan chiqishda soʻraladi. `avtotest/maxfiylik/` — maxfiylik siyosati (Microsoft Store uchun kerak, oʻchirmang). `window.YHQ_STORE=1` — Microsoft Store (Windows, toʻliq oflayn) versiyasi: AI va jonli viktorina yashirin.
+
 ## edu.profedu.uz namunalari (21.12.2026)
 `_manba/profedu.json` — Kasbiy ta’limni rivojlantirish institutining edu.profedu.uz platformasidan (ochiq API) olingan ro‘yxat:
 yo‘nalish kodlari bo‘yicha me’yoriy hujjatlar (malaka talabi, o‘quv reja, o‘quv dastur, dual/xalqaro), fanlar bo‘yicha tasdiqlangan

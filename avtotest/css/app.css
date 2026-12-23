@@ -193,3 +193,9 @@ a.bnd{color:var(--pri);font-weight:700;text-decoration:underline dotted}
 .gears button{width:52px;height:40px;border-radius:10px;background:#2b2f36;border:2px solid #555;color:#fff;font-weight:800}
 .gears button.on{background:#1d4fa0;border-color:#8fb0ff}.gears button.hb.on{background:#c62828;border-color:#ff8a80}
 @media (min-width:900px){.simctl .wheel,.simctl .pedals,.simctl .gears{opacity:.9}}
+
+/* keng ekran (kompyuter): sarlavha foni butun kenglikda, matn oʻqishga qulay */
+.bar{box-shadow:0 0 0 100vmax var(--pri2);clip-path:inset(0 -100vmax)}
+html.dark .bar{box-shadow:0 0 0 100vmax #101b2d}
+@media(min-width:900px){#app{max-width:960px}#view{padding:18px 16px 96px}.rbtns{display:flex;flex-wrap:wrap;gap:8px}.rbtns .btn{flex:1;min-width:220px}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f5a623;outline-offset:2px}

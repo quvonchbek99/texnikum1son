@@ -59,6 +59,21 @@
     var s = defaults();
     try { var o = JSON.parse(raw || 'null'); if (o && o.v) { for (var k in o) s[k] = o[k]; s.set = Object.assign(defaults().set, o.set || {}); } } catch (e) { }
     if (!s.mig) migrate(s);
+    return clean(s);
+  }
+  /* buzilgan yoki eski fayldan kelgan holatni tozalash: bazada yo'q savollar, noto'g'ri turlar */
+  function clean(s) {
+    var d = defaults(), num = function (x) { return typeof x === 'number' && isFinite(x) ? x : 0; }, obj = function (x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
+    var ans = {}, a0 = obj(s.ans);
+    for (var id in a0) if (Q[id] && Array.isArray(a0[id])) ans[id] = [a0[id][0] ? 1 : 0, num(a0[id][1]), num(a0[id][2])];
+    s.ans = ans;
+    s.saved = (Array.isArray(s.saved) ? s.saved : []).filter(function (x) { return Q[x]; });
+    s.hist = (Array.isArray(s.hist) ? s.hist : []).filter(function (e) { return e && typeof e === 'object' && num(e.n) > 0; }).map(function (e) { e.d = num(e.d); e.n = num(e.n); e.ok = num(e.ok); e.sec = num(e.sec); e.title = String(e.title || ''); return e; });
+    s.ai = (Array.isArray(s.ai) ? s.ai : []).filter(function (x) { return x && x.t; });
+    var l0 = obj(s.les), l = {}; for (var k in l0) if (TOP[k] && l0[k]) l[k] = { read: num(l0[k].read), best: num(l0[k].best), done: !!l0[k].done, tries: num(l0[k].tries) };
+    s.les = l;
+    var t0 = obj(s.tk), tk = {}; for (var n in t0) if (typeof t0[n] === 'number' && B.tickets[n - 1]) tk[n] = t0[n];
+    s.tk = tk; s.mar = Math.max(0, Math.floor(num(s.mar))); s.set = Object.assign(d.set, obj(s.set));
     return s;
   }
   function migrate(s) {
@@ -262,7 +277,7 @@
     $$('[data-band]', root).forEach(function (b) { b.onclick = function () { bandSheet(b.getAttribute('data-band')); }; });
   }
   function goBack() {
-    if (run && !run.done) { confirmBox(run.exam ? 'Imtihonni toʻxtatasizmi? Natija saqlanmaydi.' : 'Testni toʻxtatasizmi?', function () { stopRun(); history.back(); }); return; }
+    if (run && !run.done) { confirmBox(run.exam ? 'Imtihonni toʻxtatasizmi? Natija saqlanmaydi.' : 'Testni toʻxtatasizmi?', function () { stopRun(); run = null; history.back(); }); return; }
     if (location.hash.length > 2) history.back(); else location.hash = '#/';
   }
   window.onAndroidBack = function () {
@@ -272,6 +287,7 @@
     return false;
   };
 
+  function dec(s) { try { return decodeURIComponent(s || ''); } catch (e) { return s || ''; } }
   function route() {
     applyTheme();
     var h = (location.hash || '#/').slice(2).split('/');
@@ -292,7 +308,7 @@
     else if (p === 'natija') { if (lastResult) result(); else location.replace('#/'); }
     else if (p === 'tahlil') analysis();
     else if (p === 'sozlama') settings();
-    else if (p === 'qidiruv') search(decodeURIComponent(h.slice(1).join('/') || ''));
+    else if (p === 'qidiruv') search(dec(h.slice(1).join('/')));
     else if (p === 'avtodrom') simPage();
     else home();
   }
@@ -329,7 +345,7 @@
     if (last.length) {
       h += '<div class="h2">' + H('Oxirgi natijalar') + '</div><div class="card list">' + last.map(histRow).join('') + '</div>';
     }
-    h += '<p class="foot">' + H('Manba: lex.uz — VM 172-son qarori (30.10.2026 tahriri), MJtK. BHM: ' + fmt(B.bhm) + ' soʻm.') + '</p>';
+    h += '<p class="foot">' + H('Manba: lex.uz — VM 172-son qarori (30.10.2026 tahriri), MJtK (11.12.2026 holati). BHM: ' + fmt(B.bhm) + ' soʻm.') + '</p>';
     view(h);
     $('#mis').onclick = startMistakes; $('#mar').onclick = startMarathon; $('#sav').onclick = startSaved;
     $('#daily').onclick = startDaily;
@@ -561,6 +577,7 @@
       '<button class="tile" id="daily">' + svg('daily') + '<b>' + H('Kunlik mashq') + '</b><small>' + H('Xatolar + kuchsiz mavzular') + '</small></button>' +
       tile('#/avtodrom', 'wheel', 'Avtodrom simulyatori', 'Amaliy imtihon mashqlari') +
       tile('#/qidiruv', 'search', 'Qidiruv', 'Qoida, belgi, savol') +
+      (window.YHQ_STORE ? '<a class="tile" href="viktorina.html">' + svg('game') + '<b>' + H('Viktorina oʻyinlari') + '</b><small>' + H('Jamoaviy va yakka') + '</small></a>' : '') +
       (WEB ? '<a class="tile" href="../yhq/viktorina.html">' + svg('game') + '<b>' + H('Sinf viktorinasi') + '</b><small>' + H('Jonli, jamoaviy, yakka') + '</small></a>' +
         tile('lan/', 'pc', 'Kompyuter sinfi', 'AvtoTest24 (Windows)') : '') + '</div>';
     view(h);
@@ -643,7 +660,8 @@
   }
 
   /* ---------------- qidiruv ---------------- */
-  function norm(s) { return String(s).toLowerCase().replace(/[ʻʼ'‘’`]/g, "'"); }
+  // lotin/kirill va apostrofdan qat'i nazar: «тезлик» = «tezlik», «yol» = «yoʻl»
+  function norm(s) { return Translit.norm(s); }
   function search(qs) {
     head('Qidiruv', true);
     view('<div class="sbox"><input id="sq" type="search" placeholder="' + esc(T('Masalan: tezlik, quvib oʻtish, 3.24, avtomagistral')) + '" value="' + esc(qs) + '" autocomplete="off"></div><div id="sres"></div>');
@@ -652,14 +670,14 @@
     if (!qs) inp.focus(); doSearch(qs);
   }
   function snip(t, w) {
-    var n = norm(t), i = n.indexOf(w); if (i < 0) return t.slice(0, 160);
-    var a = Math.max(0, i - 60), b = Math.min(t.length, i + w.length + 100);
+    var i = norm(t).indexOf(w); if (i < 0) return t.slice(0, 160);
+    for (var p = 0, k = 0; p < t.length && k < i; p++) if (!/[ʻʼ‘’'`]/.test(t[p])) k++; // norm() apostroflarni olib tashlaydi
+    var a = Math.max(0, p - 60), b = Math.min(t.length, p + w.length + 100);
     return (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
   }
   function doSearch(qs) {
     var out = $('#sres'); if (!out) return;
-    var raw = qs.trim(); if (window.Translit && Translit.toLat && /[а-яёўқғҳ]/i.test(raw)) raw = Translit.toLat(raw);
-    var w = norm(raw);
+    var w = norm(qs.trim());
     if (w.length < 2) { out.innerHTML = '<p class="mut sh">' + H('Kamida 2 ta harf yozing. Qoidalar, belgilar va ' + B.q.length + ' ta savol ichidan qidiriladi.') + '</p>'; return; }
     var bands = [], signs = [], qs2 = [];
     Object.keys(B.bands).forEach(function (k) { var t = B.bands[k].t.join(' '); if (norm(t).indexOf(w) >= 0 || k === w) bands.push({ k: k, t: t }); });
@@ -689,15 +707,18 @@
   }
 
   /* ---------------- ovozli o'qish ---------------- */
-  function speak(text) {
+  function speak(text, again) {
     text = String(text).replace(/[«»“”]/g, '').replace(/\^\{?(\d)\}?/g, '$1');
     if (NAT && NAT.speak) { try { NAT.speak(Translit.toCyr(text)); return; } catch (e) { } }
     var ss = window.speechSynthesis; if (!ss) { toast('Bu qurilmada ovozli oʻqish yoʻq'); return; }
     if (ss.speaking) { ss.cancel(); return; }
-    var vs = ss.getVoices(), pick = function (re) { for (var i = 0; i < vs.length; i++) if (re.test(vs[i].lang)) return vs[i]; return null; };
+    var vs = ss.getVoices();
+    if (!vs.length && !again) { setTimeout(function () { speak(text, true); }, 400); return; } // ovozlar roʻyxati kech yuklanadi
+    var pick = function (re) { for (var i = 0; i < vs.length; i++) if (re.test(vs[i].lang)) return vs[i]; return null; };
     var v = pick(/^uz/i), t = text;
     if (!v) v = pick(/^tr/i);
     if (!v) { v = pick(/^ru/i); if (v) t = Translit.toCyr(text); }
+    if (!v) { toast('Bu qurilmada mos ovoz (oʻzbek, turk yoki rus) oʻrnatilmagan'); return; }
     var u = new SpeechSynthesisUtterance(t); if (v) { u.voice = v; u.lang = v.lang; } u.rate = 0.95;
     ss.speak(u);
   }
@@ -752,7 +773,7 @@
     $('#pv').onclick = function () { go(run.i - 1); };
     if ($('#nx')) $('#nx').onclick = function () { go(nextIdx()); };
     if ($('#end')) $('#end').onclick = finish;
-    if ($('#fin')) $('#fin').onclick = function () { confirmBox('Testni hozir tugatasizmi? Javob berilmaganlar xato hisoblanadi.', finish); };
+    if ($('#fin')) $('#fin').onclick = function () { confirmBox('' + (run.mode === 'marafon' ? 'Marafonni hozircha tugatasizmi? Keyingi safar shu joydan davom etadi.' : 'Testni hozir tugatasizmi? Javob berilmaganlar toʻgʻri hisoblanmaydi.'), finish); };
     $('#say').onclick = function () {
       var t = q.q + '. '; if (q.k !== 'img4') q.o.forEach(function (o, k) { t += KEYS[k] + ': ' + o + '. '; });
       if (answered && !(run.exam && !run.done)) t += (ans === q.a ? 'Toʻgʻri. ' : 'Toʻgʻri javob: ' + KEYS[q.a] + '. ') + q.e;
@@ -773,7 +794,7 @@
     var q = Q[run.ids[run.i]];
     run.ch[run.i] = k; mark(q.id, k === q.a); save();
     if (navigator.vibrate && k !== q.a) try { navigator.vibrate(60); } catch (e) { }
-    if (run.exam && errN() > B.exam.err) { renderRun(); setTimeout(function () { toast('3-xato — imtihon tugadi'); finish(); }, 900); return; }
+    if (run.exam && errN() > B.exam.err) { renderRun(); var me = run; setTimeout(function () { if (run !== me || me.done || location.hash !== '#/run') return; toast('3-xato — imtihon tugadi'); finish(); }, 900); return; }
     renderRun();
   }
   function startTimer() { tick(); timer = setInterval(tick, 1000); }
@@ -786,13 +807,18 @@
   function finish() {
     if (!run || run.done) return;
     run.done = true; if (timer) { clearInterval(timer); timer = null; }
+    if (run.mode === 'marafon') { // faqat javob berilganlari hisoblanadi, qolgani keyingi safar davom etadi
+      if (!Object.keys(run.ch).length) { stopRun(); location.replace('#/toliq'); return; }
+      S.mar = (run.mar + Object.keys(run.ch).length) % B.q.length;
+      var mi = [], mc = {}; run.ids.forEach(function (id, k) { if (run.ch[k] != null) { mc[mi.length] = run.ch[k]; mi.push(id); } });
+      run.ids = mi; run.ch = mc; run.mar = S.mar - mi.length;
+    }
     var n = run.ids.length, ok = okN(), err = n - ok, sec = (Date.now() - run.t0) / 1000;
     var answeredN = Object.keys(run.ch).length;
     var pass = run.exam || run.mode === 'bilet' ? err <= B.exam.err && answeredN === n : pct(ok, n) >= PASS;
     var tops = {};
     run.ids.forEach(function (id, k) { var t = Q[id].t; tops[t] = tops[t] || [0, 0]; tops[t][0]++; if (run.ch[k] === Q[id].a) tops[t][1]++; });
-    var e = { d: Date.now(), mode: run.mode, title: run.title, n: n, ok: ok, sec: Math.round(sec), pass: pass, tp: tops };
-    if (run.mode === 'marafon') { e.n = answeredN; pass = e.pass = pct(ok, answeredN) >= PASS; }
+    var e = { d: Date.now(), mode: run.mode, title: run.title, n: n, ok: ok, sec: Math.round(sec), pass: pass, tp: tops, skip: n - answeredN };
     S.hist.push(e); if (S.hist.length > 200) S.hist = S.hist.slice(-200);
     if (run.mode === 'bilet') { S.tk = S.tk || {}; var prev = S.tk[run.n]; if (prev == null || err < prev) S.tk[run.n] = err; }
     var unlocked = null;
@@ -810,13 +836,13 @@
     head('Natija', true);
     var wrong = r.ids.map(function (id, k) { return { q: Q[id], a: r.ch[k] }; }).filter(function (x) { return x.a !== x.q.a; });
     var msg = r.lesson ? (e.pass ? 'Mavzu tugallandi!' : PASS + '% ga yetmadi — mavzuni yana koʻrib chiqing') : r.exam || r.mode === 'bilet' ? (e.pass ? 'Imtihondan oʻtdingiz!' : 'Imtihondan oʻtolmadingiz') : (e.pass ? 'Yaxshi natija!' : 'Yana mashq qiling');
-    var h = '<div class="card res ' + (e.pass ? 'ok' : 'bad') + '">' + ring(p, e.pass ? 'ok' : 'bad') + '<div><h2>' + H(msg) + '</h2><p>' + H(e.ok + ' / ' + e.n + ' toʻgʻri · ' + (e.n - e.ok) + ' xato · ' + mmss(e.sec)) + '</p></div></div>';
+    var h = '<div class="card res ' + (e.pass ? 'ok' : 'bad') + '">' + ring(p, e.pass ? 'ok' : 'bad') + '<div><h2>' + H(msg) + '</h2><p>' + H(e.ok + ' / ' + e.n + ' toʻgʻri · ' + (e.n - e.ok - (e.skip || 0)) + ' xato · ' + (e.skip ? e.skip + ' javobsiz · ' : '') + mmss(e.sec)) + '</p></div></div>';
     h += '<div class="rbtns">';
     if (r.lesson) {
       if (e.pass && R.unlocked) h += '<a class="btn pri" href="#/dars/' + R.unlocked + '">' + H('Keyingi mavzu: ' + TOP[R.unlocked].n) + '</a>';
       else if (!e.pass) h += '<a class="btn pri" href="#/dars/' + r.lesson + '">' + H('Mavzuni qayta oʻqish') + '</a>';
       h += '<button class="btn ghost" id="again">' + svg('redo') + H('Testni qayta') + '</button>';
-    } else h += '<button class="btn ghost" id="again">' + svg('redo') + H('Qayta') + '</button>';
+    } else h += '<button class="btn ghost" id="again">' + svg('redo') + H(r.mode === 'marafon' ? 'Davom etish' : 'Qayta') + '</button>';
     if (wrong.length) h += '<button class="btn ghost" id="wr">' + H('Xatolarni qayta yechish (' + wrong.length + ')') + '</button>';
     h += '</div>';
     h += '<div id="aires"></div>';
@@ -831,6 +857,7 @@
     if ($('#again')) $('#again').onclick = function () {
       if (r.lesson) startRun({ mode: 'mavzu', lesson: r.lesson, title: r.title, ids: pickLessonQs(r.lesson) });
       else if (r.exam) startRun({ mode: 'imtihon', title: 'Imtihon', ids: makeExam(), limit: r.limit, exam: true });
+      else if (r.mode === 'marafon') startMarathon();
       else startRun({ mode: r.mode, title: r.title, ids: shuffle(r.ids), limit: r.limit, n: r.n });
     };
     if ($('#wr')) $('#wr').onclick = function () { startRun({ mode: 'xato', title: 'Xatolar', ids: wrong.map(function (x) { return x.q.id; }) }); };
@@ -872,12 +899,13 @@
       '<label class="tr"><span class="tr-t"><b>' + H('Yozuv') + '</b></span><select id="scr2"><option value="lat">Lotin</option><option value="kir">Кирилл</option></select></label>' +
       '<label class="tr"><span class="tr-t"><b>' + H('Mavzu (rang)') + '</b></span><select id="thm"><option value="auto">' + H('Avtomatik') + '</option><option value="light">' + H('Yorugʻ') + '</option><option value="dark">' + H('Tungi') + '</option></select></label>' +
       '<label class="tr"><span class="tr-t"><b>' + H('Erkin rejim') + '</b><small>' + H('Barcha mavzular ochiq') + '</small></span><input type="checkbox" id="fr"' + (S.set.free ? ' checked' : '') + '></label></div>' +
-      '<div class="card list set"><button class="tr" id="exp"><span class="tr-t"><b>' + H('Natijalarni faylga saqlash') + '</b><small>' + H('Boshqa telefonga koʻchirish uchun') + '</small></span></button>' +
-      '<label class="tr"><span class="tr-t"><b>' + H('Fayldan tiklash') + '</b></span><input type="file" id="imp" accept=".json,application/json"></label>' +
+      '<div class="card list set"><button class="tr" id="exp"><span class="tr-t"><b>' + H('Natijalarni faylga saqlash') + '</b><small>' + H('Boshqa qurilmaga koʻchirish uchun') + '</small></span></button>' +
+      '<label class="tr" style="cursor:pointer"><span class="tr-t"><b>' + H('Fayldan tiklash') + '</b></span><span class="chip">' + H('Faylni tanlash') + '</span><input type="file" id="imp" accept=".json,application/json" hidden></label>' +
       '<button class="tr" id="rst"><span class="tr-t"><b class="kx">' + H('Barcha natijalarni oʻchirish') + '</b></span></button></div>' +
       (WEB && !NAT ? '<div class="card dl"><b>' + H('Telefonga oʻrnatish (Android)') + '</b><small>' + H('Internetsiz ishlaydi; internet boʻlsa oʻzi yangilanadi va AI tahlil ishlaydi.') + '</small><a class="btn pri" href="yuklab/YHQ-Test-2026.apk" download>' + H('Android ilovani yuklab olish (1 MB)') + '</a>' +
         '<b>' + H('Kompyuter sinfi uchun (Windows)') + '</b><small>' + H('Oʻqituvchi serveri va oʻquvchi kompyuterlari — lokal tarmoqda imtihon.') + '</small><a class="btn ghost" href="lan/">AvtoTest24</a></div>' : '') +
-      '<p class="foot">' + H('YHQ 2026 + Avtotest · savollar bazasi ' + B.v + ' (' + B.built + '). Natijalaringiz faqat shu qurilmada saqlanadi.') + '</p>';
+      '<p class="foot">' + H('YHQ 2026 + Avtotest · savollar bazasi ' + B.v + ' (' + B.built + '). Natijalaringiz faqat shu qurilmada saqlanadi.') + '</p>' +
+      '<p class="foot">' + H('Bu — mustaqil (norasmiy) oʻquv ilova: davlat organi yoki YHXX ilovasi emas. Qoidalar matni ochiq manba — lex.uz dan olingan, savollar mustaqil tuzilgan. Bahsli holatda rasmiy matnga tayaning.') + '</p>';
     view(h);
     $('#scr2').value = S.set.script; $('#thm').value = S.set.theme;
     $('#scr2').onchange = function () { S.set.script = this.value; save(); settings(); };
@@ -890,7 +918,7 @@
     };
     $('#imp').onchange = function () {
       var f = this.files && this.files[0]; if (!f) return;
-      var rd = new FileReader(); rd.onload = function () { try { var o = JSON.parse(rd.result); if (!o.v || !o.ans) throw 0; S = Object.assign(defaults(), o); save(); toast('Natijalar tiklandi'); settings(); } catch (e) { toast('Fayl notoʻgʻri'); } }; rd.readAsText(f);
+      var rd = new FileReader(); rd.onload = function () { try { var o = JSON.parse(rd.result); if (!o || !o.v || !o.ans) throw 0; S = clean(Object.assign(defaults(), o)); save(); applyTheme(); toast('Natijalar tiklandi'); settings(); } catch (e) { toast('Fayl notoʻgʻri'); } }; rd.readAsText(f);
     };
     $('#rst').onclick = function () { confirmBox('Barcha natijalar, kurs holati va AI tahlillari oʻchiriladi. Davom etasizmi?', function () { var set = S.set; S = defaults(); S.set = set; save(); toast('Oʻchirildi'); location.hash = '#/'; }); };
   }
@@ -904,11 +932,21 @@
   document.addEventListener('keydown', function (e) {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === 'Escape' && $('.sheet')) { closeSheet(); return; }
+    if ($('.sheet') || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === 'Enter' && e.target && /BUTTON|^A$/.test(e.target.tagName)) return;
     if (!run || run.done || location.hash !== '#/run' || (window.YHQSim && YHQSim.isOpen())) return;
     if (/^[1-5]$/.test(e.key)) { var k = +e.key - 1; if (k < Q[run.ids[run.i]].o.length) choose(k); }
     else if (e.key === 'ArrowRight' || e.key === 'Enter') go(nextIdx());
     else if (e.key === 'ArrowLeft') go(run.i - 1);
   });
+  // imtihon vaqtida menyu bosilsa — bilmasdan chiqib ketmaslik uchun so'raymiz
+  document.addEventListener('click', function (e) {
+    if (!run || run.done || !run.exam || location.hash !== '#/run' || !e.target.closest) return;
+    var a = e.target.closest('a[href^="#/"], #srch'); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    var to = a.id === 'srch' ? '#/qidiruv' : a.getAttribute('href');
+    confirmBox('Imtihonni toʻxtatasizmi? Natija saqlanmaydi.', function () { stopRun(); run = null; location.hash = to; });
+  }, true);
   var tx0 = null, ty0 = null;
   document.addEventListener('touchstart', function (e) { if (!run || location.hash !== '#/run' || e.touches.length !== 1) return; tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchend', function (e) {
