@@ -2786,5 +2786,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u o'zi ish qilib, ariqni to'sdi va to'g'onlarni mustahkamladi", "Chunki yog'och xudo suvni o'z kuchi bilan to'xtatdi", "Chunki yomg'ir o'z-o'zidan to'xtab qoldi"],
     javob: 0,
     izoh: "Haykal harakat qila olmas edi, yordam esa dehqonning o'z mehnati bilan keldi. Xavf oldidan tayyorgarlik ko'rish va o'z qo'li bilan ish qilish natijani belgilaydi."
+  },
+  {
+    id: "ez-340", mavzu: "mantiq", sarlavha: "Bo'ri va enagi",
+    matn: "Bir enagi yig'layotgan bolani tinchitish uchun: \"Yig'lama, bo'ri kelib seni olib ketadi!\" dedi. Devor orqasida yashiringan bo'ri bu so'zlarni eshitib, bolani kutib turdi. Bola yana yig'lagach, enagi qattiq ovozda: \"Jim bo'lmasang, mana, bo'rini chaqiraman, seni unga beraman!\" dedi. Bo'ri bu va'daga ishonib, eshik oldiga yaqinlashdi. Enagi esa hech narsa bermadi, faqat eshikni qulflab, bolani o'z xonasiga olib kirdi.",
+    savol: "Bo'ri nima uchun bolani ololmadi?",
+    variantlar: ["Chunki enagi bolani unga berish niyatida emas, shunchaki qo'rqitish uchun gapirgan edi", "Chunki bola uni ko'rib qochib ketdi", "Chunki bo'ri o'zi kasal edi"],
+    javob: 0,
+    izoh: "Enagining so'zlari bolani tinchitish uchun aytilgan edi, haqiqiy va'da emas edi. Bo'ri shunchaki gapga ishonib, o'z ovidan ajraldi. Birovning qo'rqituvchi so'zlarini haqiqat deb qabul qilishdan ehtiyot bo'ling."
+  },
+  {
+    id: "ez-341", mavzu: "mas'uliyat", sarlavha: "Yo'l bo'yidagi tosh",
+    matn: "Yo'l bo'yida katta tosh yotardi, va ko'p odamlar unga qoqilib, qo'llarini tirnab olishardi. Har kim o'tib ketar, lekin hech kim toshni olib tashlashga urinmasdi. Bir kuni bir yo'lovchi \"Bu bizning ishimiz emas\", deb o'tib ketmoqchi bo'ldi. Ammo u to'xtab, yelkasini egdi va toshni yo'l chetiga surib qo'ydi.",
+    savol: "Yo'lovchi nima uchun toshni yo'l chetiga surdi?",
+    variantlar: ["Chunki tosh yo'l o'rtasida turib, odamlarni qoqilib yiqitardi", "Chunki tosh juda qimmatbaho edi va uni sotmoqchi bo'ldi", "Chunki u yo'lda ketayotganlarga tosh otmoqchi edi"],
+    javob: 0,
+    izoh: "Tosh yo'lni to'sib turardi va hamma uchun xavf edi. Yo'lovchi oz mehnat qilib, boshqalarga yo'lni ochib berdi. Kichik mas'uliyat ham ko'pchilikka foyda keltiradi."
   }
 ];
