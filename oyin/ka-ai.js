@@ -97,7 +97,7 @@
   function azTTS(text, mood, g, lang) {
     lang = lang || (/[а-яё]/i.test(text) ? "ru" : "uz");
     if (lang === "uz") text = uzOrth(text);
-    var body = JSON.stringify({ text: text, mood: mood || "neutral", g: g === "m" ? "m" : "f", lang: lang || (/[а-яё]/i.test(text) ? "ru" : "uz") });
+    var body = JSON.stringify({ text: text, mood: mood || "neutral", g: g === "m" ? "m" : "f", lang: lang, rate: lang === "uz" ? 15 : 5 }); // jonliroq sur'at
     var key = "https://kuvi-ovoz.local/v1/" + hashS(body);
     var open = window.caches && caches.open ? caches.open("kuvi-ovoz-v1")["catch"](function () { return null; }) : Promise.resolve(null);
     return open.then(function (c) {
@@ -241,7 +241,7 @@
   }
   /* ---- 📢 AI ovozini kuchaytirish: 1× … 3×. Kompressor baland joyda ovoz xirillashiga yo'l qo'ymaydi ---- */
   var KUCH = [1, 1.5, 2, 3], OUTS = [], KBTN = [];
-  function kuch() { var v = +lsGet("ka.ovoz.kuch", 1.5); return v >= 1 && v <= 3 ? v : 1.5; }
+  function kuch() { var v = +lsGet("ka.ovoz.kuch", 2); return v >= 1 && v <= 3 ? v : 2; }
   // shu AudioContext uchun chiqish tuguni (ai-ustoz va kuvi-ai ham shundan foydalanadi)
   function chiqish(ac) {
     for (var i = 0; i < OUTS.length; i++) if (OUTS[i].ac === ac) return OUTS[i].g;

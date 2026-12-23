@@ -959,7 +959,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261217a"></script>
 <script src="ka-oyin-ai.js?v=20261217d"></script>
-<script src="ka-bolimlar.js?v=20261216a"></script>
+<script src="ka-bolimlar.js?v=20261224a"></script>
 <script src="ka-doska.js?v=20261205a"></script>
 <script>
 /*! Kuvonch Academy — Jonli viktorina (Kahoot uslubida): o'qituvchi ekrani + o'quvchi telefoni, PeerJS xona kodi orqali */
@@ -1217,7 +1217,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     if (FAQAT_MAVZU) return [];
     if (!cfg.juice || !cfg.juice.on || !cfg.topics.length || juiceBlocked()) return [];
     var mine = selFans();
-    return FANS.filter(function (f) { return f[2] && !JUICE_SKIP[f[0]] && mine.indexOf(f[0]) < 0 && cfg.juice.off.indexOf(f[0]) < 0; }).map(function (f) { return f[0]; });
+    return FANS.filter(function (f) { return f[2] && !f.ota && !JUICE_SKIP[f[0]] && mine.indexOf(f[0]) < 0 && cfg.juice.off.indexOf(f[0]) < 0; }).map(function (f) { return f[0]; });
   }
   function juiceOn() { return juiceFans().length > 0; }
   // juice o'rinlari: har 10 talikda 4- va 8-savol; birorta ham tushmasa (2–3 savollik test) — oxirgisi
@@ -1247,7 +1247,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     fixCnt();
     var on = !!cfg.juice.on, mine = selFans(), jf = juiceFans();
     $("#jcOn").checked = on; box.classList.toggle("off", !on);
-    $("#jcFans").innerHTML = FANS.filter(function (f) { return f[2] && !JUICE_SKIP[f[0]]; }).map(function (f) {
+    $("#jcFans").innerHTML = FANS.filter(function (f) { return f[2] && !f.ota && !JUICE_SKIP[f[0]]; }).map(function (f) {
       var self = mine.indexOf(f[0]) > -1;
       return '<button type="button" data-jf="' + f[0] + '" aria-pressed="' + (!self && cfg.juice.off.indexOf(f[0]) < 0) + '"' + (self ? ' disabled title="Tanlangan mavzular fani — undan savollar asosiy qismda"' : "") + ">" + f[1] + "</button>";
     }).join("");
@@ -1496,7 +1496,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   /* ================= SOZLASH SAHIFASI ================= */
   /* fan filtri + qidiruv: ikkala ro'yxat (sozlamalar va yakun ekrani) uchun umumiy */
   function rowTitle(t) { return t[2] >= 9 && t[2] !== 12 && t[1].indexOf(" · ") > 0 ? t[1].split(" · ").slice(1).join(" · ") : t[1]; } // fan guruhida "Fizika · " takrorlanmasin
-  function fanHtml(fs) { return (fs || FANS).map(function (f) { return '<button type="button" data-fan="' + f[0] + '" aria-pressed="' + (f[0] === curFan) + '">' + f[1] + "</button>"; }).join(""); }
+  function fanHtml(fs) { return (fs || FANS).filter(function (f) { return !f.ota || f[0] === curFan; }).map(function (f) { return '<button type="button" data-fan="' + f[0] + '" aria-pressed="' + (f[0] === curFan) + '">' + f[1] + "</button>"; }).join(""); }
   function filterList(box, q) {
     if (!box) return;
     var fan = (box.id === "eList" ? roomFans() : FANS).filter(function (f) { return f[0] === curFan; })[0], gs = fan && fan[2];
@@ -1551,7 +1551,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     function aralash(silent) {
       var pickT = [];
       FANS.forEach(function (f) {
-        if (!f[2] || f[0] === "avto") return;
+        if (!f[2] || f.ota || f[0] === "avto") return;
         var c = TOPICS.filter(function (t) { return f[2].indexOf(t[2]) > -1 && t[2] !== 7 && !/^(e[1-6]|r[12])$/.test(t[0]); });
         if (c.length) pickT.push(pick(c)[0]);
       });
@@ -1710,7 +1710,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     // aralashtirish
     if (!cfg.mix || typeof cfg.mix !== "object") cfg.mix = { fans: ["mantiq"], pct: 0 };
     var mf = $("#mixFans"), mp = $("#mixPct");
-    mf.innerHTML = FANS.filter(function (f) { return f[2]; }).map(function (f) { return '<button type="button" data-mf="' + f[0] + '" aria-pressed="' + (cfg.mix.fans.indexOf(f[0]) > -1) + '">' + f[1] + "</button>"; }).join("");
+    mf.innerHTML = FANS.filter(function (f) { return f[2] && !f.ota; }).map(function (f) { return '<button type="button" data-mf="' + f[0] + '" aria-pressed="' + (cfg.mix.fans.indexOf(f[0]) > -1) + '">' + f[1] + "</button>"; }).join("");
     function mixSync() {
       $$("button[data-mf]", mf).forEach(function (b) { b.setAttribute("aria-pressed", cfg.mix.fans.indexOf(b.dataset.mf) > -1 ? "true" : "false"); });
       mp.value = String(cfg.mix.pct || 0);
@@ -3678,7 +3678,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   function edMixDraw() {
     var f = $("#edMixF"), p = $("#edMixP"); if (!f) return;
     if (!cfg.mix || typeof cfg.mix !== "object") cfg.mix = { fans: [], pct: 0 };
-    f.innerHTML = FANS.filter(function (x) { return x[2]; }).map(function (x) { return '<button type="button" data-mf="' + x[0] + '" aria-pressed="' + (cfg.mix.fans.indexOf(x[0]) > -1) + '">' + x[1] + "</button>"; }).join("");
+    f.innerHTML = FANS.filter(function (x) { return x[2] && !x.ota; }).map(function (x) { return '<button type="button" data-mf="' + x[0] + '" aria-pressed="' + (cfg.mix.fans.indexOf(x[0]) > -1) + '">' + x[1] + "</button>"; }).join("");
     p.value = String(cfg.mix.pct || 0); if (p.value !== String(cfg.mix.pct || 0)) p.value = "0";
     edMixNote();
   }

@@ -1176,6 +1176,39 @@
     if (u.created) { var c = dayKey(u.created); if (!(c in o)) o[c] = 0; }
     return o;
   }
+  // Yil yakuni (ka-yillik.js). Hisoblagichlar umumiy saqlanadi, shuning uchun keyingi yillardagi natijalar ayirib tashlanadi.
+  function yilHisob(u, yil) {
+    var D = daysOf(u), y = String(yil), o = { kun: 0, seriya: 0, test: 0, togri: 0, javob: 0, tanga: u.coins || 0, oy: -1, mavzular: [] }, oylar = {}, keyin = 0, run = 0, prev = 0;
+    Object.keys(D).sort().forEach(function (k) {
+      if (k.slice(0, 4) > y) { keyin += D[k]; return; }
+      if (k.slice(0, 4) !== y) return;
+      var p = k.split("-"), v = +new Date(+p[0], p[1] - 1, +p[2], 12);
+      run = prev && Math.round((v - prev) / 864e5) === 1 ? run + 1 : 1; prev = v; if (run > o.seriya) o.seriya = run;
+      o.kun++; o.test += D[k]; oylar[p[1] - 1] = (oylar[p[1] - 1] || 0) + 1 + D[k];
+    });
+    Object.keys(oylar).forEach(function (m) { if (o.oy < 0 || oylar[m] > oylar[o.oy]) o.oy = +m; });
+    o.test = Math.max(o.test, (u.tests || 0) - keyin); o.togri = u.correct || 0; o.javob = u.answered || 0;
+    var mv = {};
+    (u.history || []).forEach(function (r) {
+      var ry = dayKey(r.at).slice(0, 4);
+      if (ry > y) { o.togri -= r.correct | 0; o.javob -= r.answered | 0; } else if (ry === y) mv[r.test] = (mv[r.test] || 0) + 1;
+    });
+    o.togri = Math.max(0, o.togri); o.javob = Math.max(o.togri, o.javob);
+    o.mavzular = Object.keys(mv).sort(function (a, b) { return mv[b] - mv[a]; }).slice(0, 3);
+    return o;
+  }
+  // 🌸 Yillik hisobot va tabrik: akkauntga kirganlarga, 2027-15-yanvargacha
+  var yillikP = null;
+  function yillikVaqti() { return Date.now() < Date.parse("2027-01-15T00:00:00+05:00"); }
+  function yillikYukla() {
+    if (yillikP) return yillikP;
+    yillikP = new Promise(function (ok) {
+      var s = document.createElement("script"); s.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-yillik.js?v=20261223a"); s.async = true;
+      s.onload = function () { ok(window.kaYillik || null); }; s.onerror = function () { yillikP = null; ok(null); };
+      document.head.appendChild(s);
+    });
+    return yillikP;
+  }
   var calAt = null, calSel = "";
   var OYLAR = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
   function calHTML(u) {
@@ -1382,6 +1415,7 @@
     var acc = u.answered ? Math.round((u.correct || 0) / u.answered * 100) : 0;
     card.innerHTML = '<div class="acc-cover"><button class="acc-x" type="button" aria-label="Yopish">✕</button></div>' +
       '<div class="acc-top">' + avatarHTML(u, 110) + '<div class="acc-name"><h3>' + esc(u.name) + '</h3><div class="sub">' + esc(subTxt(u)) + '</div><div class="acc-badges">' + badgesHTML(u) + "</div></div></div>" +
+      (yillikVaqti() ? '<div style="margin:14px 20px 0"><button class="acc-btn primary" type="button" data-a="yillik" style="width:100%;min-height:44px">🌸 2026-yil hisobotim va tabrik</button></div>' : "") +
       '<div class="acc-rolact"></div>' +
       '<div class="acc-body">' +
       '<div class="acc-stats"><div class="acc-stat coin"><b>' + c + '</b><span>🪙 Coin</span></div><div class="acc-stat"><b>' + (u.tests || 0) + '</b><span>Testlar</span></div>' +
@@ -1438,6 +1472,7 @@
     korUlash(card);
     $(".acc-x", card).onclick = close;
     $('[data-a="edit"]', card).onclick = function () { showForm(curId()); };
+    var yb = $('[data-a="yillik"]', card); if (yb) yb.onclick = function () { yillikYukla().then(function (Y) { if (Y) { close(); Y.open(); } else toast("Yuklab bo'lmadi, qayta urinib ko'ring"); }); };
     // Rol va Pro: tugmalar + serverdan yangilash
     (function () {
       var box = $(".acc-rolact", card); if (!box) return;
@@ -1615,6 +1650,7 @@
   window.kaAccount = {
     faol: faolBelgi, me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
     korinish: function () { return korJoriy(); }, korinishSaqla: korSaqla,
+    yil: function (y) { var u = me(); return u ? yilHisob(u, y) : null; },
     status: function (maxAge) { return stRefresh(maxAge); }, isTeacher: function () { return isT(me()); },
     // Sayt egasi (admin): Davomat sayti kabi faqat egasiga tegishli vositalar shu bilan ko'rsatiladi
     isOwner: function () { var u = me(); return !!(u && u.cloud && stOf(u).admin); },
@@ -1639,6 +1675,11 @@
   };
   (function () { var u = me(); if (u && markDay(u, 0)) saveLocal(); })();
   renderChip();
+  // Yillik hisobot tasmasi faqat bosh sahifada; kirish shu yerda bo'lsa ham darhol chiqadi
+  if (document.getElementById("asosiy") && yillikVaqti()) (function () {
+    function yk() { if (me()) { window.removeEventListener("ka-acc", yk); yillikYukla(); } }
+    window.addEventListener("ka-acc", yk); yk();
+  })();
   // Silliq va tez o'tish: havola ustiga borganda (yoki bosilganda) keyingi sahifa oldindan yuklanadi
   try {
     if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules") && !document.querySelector('script[type="speculationrules"]')) {
