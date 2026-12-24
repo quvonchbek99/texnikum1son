@@ -4568,7 +4568,7 @@
       ["ezpb15","Ezop masallari · 281–300-masallar",20],
       ["ezpb16","Ezop masallari · 301–320-masallar",20],
       ["ezpb17","Ezop masallari · 321–340-masallar",20],
-      ["ezpb18","Ezop masallari · 341–360-masallar",6]
+      ["ezpb18","Ezop masallari · 341–360-masallar",7]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],
@@ -4607,8 +4607,8 @@
 
   // asosiy fan kaliti -> shu fanning sinf bo'limlari kalitlari (matematika alohida rejim — bu yerda yo'q)
   var ASOSIY = {
-    ingliz: /^(ingliz[a-z]|grammatika)$/, rus: /^(rustili[a-z]|rusdars)$/, fizika: /^fizika[a-z]$/, kimyo: /^kimyo[a-z]$/, biologiya: /^biologiya[a-z]$/, geografiya: /^geografiya[a-z]$/,
-    tarix: /^(tarix|jahon|uztarix|dinlar)[a-z]$/, informatika: /^informatika[a-z]$/, ona: /^(alifbe|onatili|ozbek)[a-z]$/, adabiyot: /^(adabiyot|oqish)[a-z]$/, huquq: /^(huquq[a-z]|umidahuquq)$/,
+    ingliz: /^(ingliz[a-z]|grammatika)$/, rus: /^(rustili[a-z]|rusdars)$/, fizika: /^fizika[a-z]$/, kimyo: /^kimyo[a-z]$/, biologiya: /^(biologiya[a-z]|ekologiya)$/, mantiq: /^(iq|zakovat)$/, geografiya: /^geografiya[a-z]$/,
+    tarix: /^((tarix|jahon|uztarix|dinlar)[a-z]|ibrohim)$/, informatika: /^informatika[a-z]$/, ona: /^(alifbe|onatili|ozbek)[a-z]$/, adabiyot: /^(adabiyot|oqish)[a-z]$/, huquq: /^(huquq[a-z]|umidahuquq)$/,
     iqtisod: /^(iqtisod|tadbirkorlik)[a-z]$/, astronomiya: /^astronomiya[a-z]$/, chizma: /^chizma[a-z]$/, tarbiya: /^(tarbiya[a-z]|sinftarbiya|odob[a-z]|vatan[a-z])$/, chqbt: /^chaqiruv[a-z]$/, sport: /^jismoniy[a-z]$/,
     tabiiyfan: /^tabiiy[a-z]$/, texnologiya: /^texno[a-z]$/, musiqafan: /^musiqa[a-z]$/, sanat: /^tasviriy[a-z]$/, nemis: /^nemis[a-z]$/, fransuz: /^fransuz[a-z]$/
   };
@@ -4788,5 +4788,27 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tugmalar); else tugmalar();
   }
 
-  window.KA_BOLIM = { norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, mat: mat, matId: matId, img: img, okImg: okImg, conv: conv, count: count };
+  /* ---- bitta fan rejimi: ?fan=geografiya yoki ?mavzu=g1 bilan ochilganda sahifada faqat SHU FAN turadi ----
+   * {k, nom, g:[guruhlar], cur: ochiladigan bo'lim kaliti, sinf:[[kalit, "5-sinf", [guruhlar]]]} yoki null (umumiy sahifa, matematika, aralash havola) */
+  function yakka(FANS, TOPICS) {
+    var s = location.search; if (/[?&](kod|k)=/.test(s)) return null;
+    var P = FANS.filter(function (f) { return f[2] && f[2].length && !/^(all|oz|mat|bz)$/.test(f[0]) && !mat(f[0]); });
+    var mv = (/[?&]mavzu=([a-z0-9,]+)/i.exec(s) || [])[1], fk = ((/[?&]fan=([a-z]+)/i.exec(s) || [])[1] || "").toLowerCase(), f = null, cur = "";
+    function bor(x, gs) { return gs.every(function (g) { return x[2].indexOf(g) > -1; }); }
+    if (mv) {
+      var gs = [], ids = mv.split(",");
+      TOPICS.forEach(function (t) { if (ids.indexOf(t[0]) > -1 && gs.indexOf(t[2]) < 0) gs.push(t[2]); });
+      if (!gs.length || ids.some(function (id) { return !TOPICS.some(function (t) { return t[0] === id; }); })) return null; // aralash havola (masalan matematika + geografiya)
+      f = P.filter(function (x) { return !x.ota && bor(x, gs); })[0]; if (!f) return null;
+      cur = (P.filter(function (x) { return x.ota === f[0] && bor(x, gs); })[0] || f)[0];
+    } else { f = P.filter(function (x) { return x[0] === fk; })[0]; if (!f) return null; cur = f[0]; }
+    function n(x) { return parseInt((/(\d+)-sinf/.exec(x[1]) || [])[1], 10) || 0; }
+    var S = P.filter(function (x) { return x.ota === f[0]; }).sort(function (a, b) { return n(a) - n(b); }), tk = {};
+    S.forEach(function (x) { tk[n(x)] = (tk[n(x)] || 0) + 1; });
+    return { k: f[0], nom: f[1], g: f[2], cur: cur, sinf: S.map(function (x) { return [x[0], tk[n(x)] > 1 ? x[1].replace(/^\S+\s/, "") : n(x) + "-sinf", x[2]]; }) };
+  }
+  // sahifa yangilandi yoki «orqaga» bilan qaytildi — oldingi tanlov saqlanadi; havoladan kirilsa — fan boshidan ochiladi
+  function qayta() { try { return performance.getEntriesByType("navigation")[0].type !== "navigate"; } catch (e) { return false; } }
+
+  window.KA_BOLIM = { yakka: yakka, qayta: qayta, norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, mat: mat, matId: matId, img: img, okImg: okImg, conv: conv, count: count };
 })();

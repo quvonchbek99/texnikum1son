@@ -735,6 +735,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 @media (max-width:560px){.hero .lead{display:none}.hero h1{font-size:30px;margin:6px 0 4px}.hero{padding-top:6px;padding-bottom:4px}}
 .pheir{left:50%;bottom:auto;top:13px;transform:translateX(-62%);padding:3px 8px;font-size:11px;opacity:.9}
 </style>
+<style>.fan-yakka #tFans{flex-wrap:wrap;max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}.fan-yakka #tFans:empty,.fan-yakka #tFansMore{display:none!important}</style>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/logo-48.png" type="image/png">
 <link rel="stylesheet" href="ebaza.css">
@@ -959,7 +960,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261217a"></script>
 <script src="ka-oyin-ai.js?v=20261217d"></script>
-<script src="ka-bolimlar.js?v=20261224a"></script>
+<script src="ka-bolimlar.js?v=20261224d"></script>
 <script src="ka-doska.js?v=20261205a"></script>
 <script>
 /*! Kuvonch Academy — Jonli viktorina (Kahoot uslubida): o'qituvchi ekrani + o'quvchi telefoni, PeerJS xona kodi orqali */
@@ -1160,6 +1161,20 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     var g0 = (TOPICS.filter(function (t) { return t[0] === cfg.topics[0]; })[0] || [])[2];
     curFan = "all"; FANS.forEach(function (f) { if (f[2] && f[2].indexOf(g0) > -1 && curFan === "all") curFan = f[0]; });
   }
+  // 2026-12-24: fan tugmasi (?fan=geografiya) bosilganda faqat SHU FAN ochiladi: oldingi tanlovdagi boshqa fan mavzulari va «+% boshqa fan» ergashib kelmaydi.
+  // Shu fandan oldin tanlangan mavzular bo'lsa — ular saqlanadi; bo'lmasa butun fan tanlanadi.
+  var FANP = null, YK = null; // YK — bitta fan rejimi (ka-bolimlar.js yakka)
+  if (fanParam && !qp && fanParam !== "all" && curFan === fanParam) (function () {
+    var f = FANS.filter(function (x) { return x[0] === fanParam; })[0]; if (!f || !f[2]) return;
+    FANP = f; YK = window.KA_BOLIM && KA_BOLIM.yakka(FANS, TOPICS);
+    if (YK && KA_BOLIM.qayta() && YK.sinf.some(function (x) { return x[0] === cfg.fan; })) curFan = cfg.fan; // sahifa yangilansa — tanlangan sinf turadi
+    if (fanParam === "mat" || fanParam === "bz") return; // matematika rejimining o'z tanlovi bor
+    var ok = KA_BOLIM.qayta() && cfg.topics.length && cfg.topics.every(function (id) { return f[2].indexOf(TG[id]) > -1; });
+    if (!ok) cfg.topics = TOPICS.filter(function (t) { return f[2].indexOf(t[2]) > -1; }).map(function (t) { return t[0]; });
+    if (cfg.mix && fanParam !== "mantiq") cfg.mix.pct = 0;
+  })();
+  // mavzu «📝 Test» tugmasi (?mavzu=g1): shu mavzuning fani va sinfi ochiladi, boshqa fanlar chiqmaydi
+  if (qp && !MAT && window.KA_BOLIM && KA_BOLIM.yakka) { YK = KA_BOLIM.yakka(FANS, TOPICS); if (YK) { curFan = YK.cur; if (cfg.mix && YK.k !== "mantiq") cfg.mix.pct = 0; } }
   function saveCfg() { if ((!H || roomMat() === MAT) && (!cfg.topics.length || cfg.topics.some(inMode))) cfg.byMode[MK] = { t: cfg.topics.filter(inMode), f: cfg.fan };
     // boshqa varaqda ochiq turgan ikkinchi rejim tanlovi ustidan yozilmasin
     try { var o = JSON.parse(localStorage.getItem(LS) || "null"), ok = MAT ? "g" : "m"; if (o && o.byMode && o.byMode[ok]) cfg.byMode[ok] = o.byMode[ok]; } catch (e) {}
@@ -1496,7 +1511,13 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   /* ================= SOZLASH SAHIFASI ================= */
   /* fan filtri + qidiruv: ikkala ro'yxat (sozlamalar va yakun ekrani) uchun umumiy */
   function rowTitle(t) { return t[2] >= 9 && t[2] !== 12 && t[1].indexOf(" · ") > 0 ? t[1].split(" · ").slice(1).join(" · ") : t[1]; } // fan guruhida "Fizika · " takrorlanmasin
-  function fanHtml(fs) { return (fs || FANS).filter(function (f) { return !f.ota || f[0] === curFan; }).map(function (f) { return '<button type="button" data-fan="' + f[0] + '" aria-pressed="' + (f[0] === curFan) + '">' + f[1] + "</button>"; }).join(""); }
+  // alohida fan viktorinasi (?fan=geografiya): faqat shu fan va uning sinflari — boshqa fanlar tugmasi yo'q
+  function fanYakka() { return YK && !MAT && !H ? YK : null; }
+  function yakkaHtml() {
+    if (!YK.sinf.length) return "";
+    return [[YK.k, "Barcha sinflar"]].concat(YK.sinf).map(function (x) { return '<button type="button" data-fan="' + x[0] + '" aria-pressed="' + (x[0] === curFan) + '">' + esc(x[1]) + "</button>"; }).join("");
+  }
+  function fanHtml(fs) { if (!fs && fanYakka()) return yakkaHtml(); return (fs || FANS).filter(function (f) { return !f.ota || f[0] === curFan; }).map(function (f) { return '<button type="button" data-fan="' + f[0] + '" aria-pressed="' + (f[0] === curFan) + '">' + f[1] + "</button>"; }).join(""); }
   function filterList(box, q) {
     if (!box) return;
     var fan = (box.id === "eList" ? roomFans() : FANS).filter(function (f) { return f[0] === curFan; })[0], gs = fan && fan[2];
@@ -1511,11 +1532,17 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   function bindFans(fansEl, box, searchEl, fs) {
     fs = fs || FANS;
     if (!fs.some(function (f) { return f[0] === curFan; })) curFan = "all";
-    fansEl.innerHTML = fanHtml(fs);
+    var yak = fansEl.id === "tFans" && fanYakka();
+    fansEl.innerHTML = yak ? yakkaHtml() : fanHtml(fs);
     var on0 = $('[aria-pressed="true"]', fansEl); if (on0 && on0.offsetLeft > fansEl.clientWidth - 60) fansEl.scrollLeft = on0.offsetLeft - 12; // tanlangan fan ko'rinsin (telefonda)
     fansEl.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-fan]"); if (!b) return;
-      curFan = b.dataset.fan; cfg.fan = curFan; saveCfg();
+      curFan = b.dataset.fan; cfg.fan = curFan;
+      if (yak) { // sinf bosilsa — shu sinf mavzulari tanlanadi
+        var gy = (FANS.filter(function (f) { return f[0] === curFan; })[0] || [])[2] || [];
+        cfg.topics = TOPICS.filter(function (t) { return gy.indexOf(t[2]) > -1; }).map(function (t) { return t[0]; }); syncTopics();
+      }
+      saveCfg();
       $$("button[data-fan]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.fan === curFan ? "true" : "false"); });
       filterList($("#tList"), $("#tSearch") ? $("#tSearch").value : ""); filterList($("#eList"), $("#eSearch") ? $("#eSearch").value : "");
     });
@@ -1577,6 +1604,33 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
       $("#sinfP .sub").textContent = "Sinfni tanlang — shu sinfga mos barcha matematika mavzulari birdan tanlanadi, savollar teng aralashadi va osondan qiyinga tartiblanadi.";
       $("#tSearch").placeholder = "🔎 Mavzu qidirish: logarifm, kasr, uchburchak…";
       var c100 = $('#cntOpts .opt[data-v="100"] span'); if (c100) c100.textContent = "Daraja testi: 1–11-sinf";
+    }
+    // ?mavzu= bilan kelganda — sarlavhada o'sha mavzu yoki bo'lim nomi turadi
+    if (qp && cfg.topics.length && !/[?&]kod=/.test(location.search)) {
+      var g1 = TG[cfg.topics[0]], bir = cfg.topics.every(function (id) { return TG[id] === g1; });
+      var nm1 = cfg.topics.length === 1 ? TITLE[cfg.topics[0]] : bir ? GROUPS[g1] : "";
+      if (nm1) {
+        document.title = nm1.replace(/^[^\wʻʼ‘’'«]+\s/, "") + " — viktorina | Kuvonch Academy";
+        $(".hero h1").innerHTML = '<span style="font-size:.62em;display:inline-block;line-height:1.2">' + esc(nm1) + "</span>";
+        $(".hero .lead").textContent = cfg.topics.length === 1 ? "Shu mavzu tanlangan. Darhol «Xona ochish»ni bosing yoki pastdan yana mavzu qo'shing." : cfg.topics.length + " ta mavzu tanlangan. Darhol «Xona ochish»ni bosing yoki pastdan o'zgartiring.";
+      }
+      var cj1 = $("#cJoin"), st1 = $("#setup"); if (cj1 && st1) st1.parentNode.insertBefore(cj1, st1.nextSibling);
+    }
+    if (FANP && !/[?&]kod=/.test(location.search)) {
+      // sahifa fan nomi bilan ochiladi; o'quvchining «kod bilan kirish» oynasi pastga tushadi
+      if (!MAT) {
+        var fn = FANP[1].replace(/^\S+\s/, ""), fe = FANP[1].split(" ")[0];
+        document.title = fn + " viktorinasi — Kuvonch Academy";
+        $(".hero h1").innerHTML = esc(fe) + " " + esc(fn) + " <span>viktorinasi</span>";
+        $(".hero .lead").innerHTML = "Savollar faqat shu fandan chiqadi. Pastdan mavzularni tanlang yoki darhol «Xona ochish»ni bosing.";
+      }
+      var cj = $("#cJoin"), st0 = $("#setup"); if (cj && st0) st0.parentNode.insertBefore(cj, st0.nextSibling);
+    }
+    if (YK && !MAT && !/[?&]kod=/.test(location.search)) {
+      document.body.classList.add("fan-yakka");
+      ["#selAralash", "#selSinf", "#tFansMore"].forEach(function (x) { var el = $(x); if (el) el.style.display = "none"; });
+      $("#cTopic .sub").textContent = YK.sinf.length ? "Sinfni tanlang yoki pastdagi ro'yxatdan mavzularni belgilang." : "Pastdagi ro'yxatdan mavzularni belgilang.";
+      $("#tSearch").placeholder = "🔎 " + YK.nom.replace(/^\S+\s/, "") + " mavzularidan qidirish…";
     }
     $("#selDaraja").onclick = function () { cfg.topics = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"]; cfg.cmode = "jami"; cfg.count = 100; cfg.lvl = "prog"; syncTopics(); $$("#lvlOpts .opt").forEach(function (b) { b.classList.toggle("on", b.dataset.v === "prog"); }); saveCfg(); toast("Daraja testi: 11 sinf, 100 savol, osondan qiyinga"); };
     /* 🏫 Sinf bo'yicha: sinfni tanlang — shu sinf dasturidagi hamma fanlar mavzulari ulanadi */

@@ -224,6 +224,23 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
     var fb = document.querySelector("[data-bolim-fanlar]"); // ka-bolimlar.js shu belgi bo'yicha sinf kitoblarini qo'shadi
     fb.setAttribute("data-bolim-fanlar", "mat"); fb.innerHTML = '<a class="btn vk" href="viktorina.html?fan=mat">📐 Matematika</a>';
   }
+  // ?fan=geografiya — «Fanlar» sahifasidan kelganda: sarlavha va barcha o'yinlar shu fan bilan ochiladi
+  addEventListener("load", function () {
+    var fm = /[?&]fan=([a-z]+)/i.exec(location.search), k = fm && fm[1].toLowerCase(); if (!k || k === "mat") return;
+    var nm = "", L = (window.KA_BOLIM && KA_BOLIM.MANIFEST) || [];
+    L.forEach(function (m) { if (m.k === k) nm = m.nom; });
+    if (!nm) { var l = document.querySelector('a[href="viktorina.html?fan=' + k + '"]'); if (l) nm = l.textContent.trim(); }
+    if (!nm) return;
+    document.title = "Sinf o'yinlari: " + nm.replace(/^\S+\s/, "") + " | Kuvonch Academy";
+    document.querySelector(".hero h1").innerHTML = "Sinf o'yinlari: <span>" + esc(nm.replace(/^\S+\s/, "")) + "</span>";
+    Array.prototype.forEach.call(document.querySelectorAll("a.game,a.mini"), function (a) {
+      if (/^(arqon|viktorina|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir|omad-gildiragi|kartalar)\.html$/.test(a.getAttribute("href"))) a.setAttribute("href", a.getAttribute("href") + "?fan=" + k);
+      else a.style.display = "none"; // boshqa fanga tegishli kartalar
+    });
+    var bf = document.querySelector("[data-bolim-fanlar]"); if (bf) bf.closest("section").style.display = "none"; // boshqa fanlar viktorinalari ro'yxati
+    Array.prototype.forEach.call(document.querySelectorAll("[data-um]"), function (e) { e.style.display = "none"; });
+    var tt = document.querySelector(".tt-card"); if (tt) tt.style.display = "none";
+  });
   document.getElementById("q").addEventListener("input", function () {
     var q = this.value.trim().toLowerCase().replace(/[ʻʼ‘’`]/g, "'");
     Array.prototype.forEach.call(box.querySelectorAll(".grp"), function (g) {
@@ -246,6 +263,6 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
 </script>
 <script src="akkount.js"></script>
 <script src="ka-til.js"></script>
-<script src="ka-bolimlar.js?v=20261224a" defer></script>
+<script src="ka-bolimlar.js?v=20261224d" defer></script>
 </body>
 </html>

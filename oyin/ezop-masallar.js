@@ -2842,5 +2842,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Tez o'sgan daraxt, chunki u balandroq edi", "Ikkalasi ham qulab tushdi, chunki bo'ron juda kuchli edi", "Sekin o'sgan daraxt, chunki ildizi chuqur va mustahkam edi"],
     javob: 2,
     izoh: "Tashqi ko'rinish yoki tez o'sish mustahkamlikni kafolatlamaydi. Ildiz qanchalik chuqur bo'lsa, tashqi zarbalarga shunchalik chidamli bo'ladi."
+  },
+  {
+    id: "ez-347", mavzu: "ahloq", sarlavha: "Ikki tarozi",
+    matn: "Shahar bozorida bir savdogar bor edi. U tarozining bir pallasini ataylab biroz kichikroq qilib qo'ygan, shuning uchun xaridorlarga har gal ko'proq un berayotgandek tuyulardi. Bir kuni yosh bola tarozini sinchkovlik bilan kuzatib, pallalar turlicha ekanini payqadi. U hech kimga baqirmadi, balki savdogarga yaqinlashib, sekin dedi: \"Men tarozining aldab ishlayotganini bilaman, shuning uchun har gal o'zim ham tekshirib olaman.\" Savdogar qizarib, tarozini tuzatib qo'ydi.",
+    savol: "Savdogar nega tarozini tuzatib qo'ydi?",
+    variantlar: ["Chunki bola uning aldovini bilib qolgani va davom ettirish xavfli bo'lib qolgani uchun", "Chunki u tarozini sotib olmoqchi bo'lgani uchun", "Chunki bozor kuni tugagan edi"],
+    javob: 0,
+    izoh: "Aldov yashirin bo'lganda foyda keltiradi, lekin sir ochilgach obro'yu daromad xavf ostida qoladi. Halol bo'lish esa uzoq muddatda ishonchni saqlaydi."
   }
 ];

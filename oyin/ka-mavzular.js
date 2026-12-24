@@ -222,7 +222,7 @@
     return window.kaAvto ? window.kaAvto.img(r) : "";
   }
 
-  window.KA_MAVZU = { TOPICS: TOPICS, GROUPS: GROUPS, FANS: FANS, TITLE: TITLE, OZ_G: OZ_G, BZ_G: BZ_G, files: files, prep: prep, img: img, refreshOwn: refreshOwn, register: register,
+  window.KA_MAVZU = { YAKKA: window.KA_BOLIM && window.KA_BOLIM.yakka && REJIM !== "mat" ? window.KA_BOLIM.yakka(FANS, TOPICS) : null, TOPICS: TOPICS, GROUPS: GROUPS, FANS: FANS, TITLE: TITLE, OZ_G: OZ_G, BZ_G: BZ_G, files: files, prep: prep, img: img, refreshOwn: refreshOwn, register: register,
     isOpen: isOpen, matmi: matmi, REJIM: REJIM, korinadi: korinadi, yukla: yukla, saqla: saqla, bankQ: bankQ, math: math };
   refreshOwn();
   rejim();

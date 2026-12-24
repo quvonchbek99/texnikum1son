@@ -84,3 +84,9 @@ html[lang=ru] .knav a.new::after,html[lang=en] .knav a.new::after,html[lang=kk] 
 @media (min-width:521px) and (max-width:1100px){.knav{flex-wrap:wrap;row-gap:4px;border-radius:20px}}
 /* 2026-12-23: kompyuter — 9 ta bo'lim bir qatorga sig'adi; sahifa tor bo'lsa ikkinchi qatorga o'tadi (oldin "Bo'limlar" chetga chiqib ketardi) */
 @media (min-width:1101px){.knav-head .knav{gap:0;flex-wrap:wrap;row-gap:4px;border-radius:26px;justify-content:space-between}.knav-head .knav a,.knav-head .knav summary{padding:8px 9px 8px 6px;font-size:13.5px;gap:6px}}
+/* 2026-12-24: ochiladigan oyna — kengroq, surilmasdan sig'adi, uzun nomlar kesilmaydi */
+.kdd-p{padding:16px;scrollbar-width:thin;scrollbar-color:#4a5f9c transparent;overscroll-behavior:contain}
+.kdd-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.knav-head .knav .kdd-g a{min-width:0;min-height:48px;padding:8px 10px;border-radius:14px;font-size:14px;line-height:1.2;white-space:normal;gap:10px}
+.kdd-g a .ni{flex:0 0 30px}
+@media (max-width:560px){.kdd-g{grid-template-columns:1fr 1fr}.knav-head .knav .kdd-g a{font-size:13.5px;padding:6px 8px;gap:8px}}

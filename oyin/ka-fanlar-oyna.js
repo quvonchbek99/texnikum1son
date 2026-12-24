@@ -18,7 +18,7 @@
     ".kfo-g a.all{background:linear-gradient(135deg,rgba(53,240,196,.22),rgba(162,123,255,.22))}" +
     "body.kfo-lock{overflow:hidden}";
   var COL = { bl: "#7c9bff", rs: "#35f0c4", gd: "#ffc23d", pr: "#a27bff", rd: "#ff5e8e" };
-  function ready(fn) { if (window.KA_FANLAR) return fn(); var s = D.createElement("script"); s.src = BASE + "ka-fanlar-royxat.js?v=20261218a"; s.onload = fn; D.head.appendChild(s); }
+  function ready(fn) { if (window.KA_FANLAR) return fn(); var s = D.createElement("script"); s.src = BASE + "ka-fanlar-royxat.js?v=20261224d"; s.onload = fn; D.head.appendChild(s); }
   function build() {
     var st = D.createElement("style"); st.textContent = CSS; D.head.appendChild(st);
     box = D.createElement("div"); box.className = "kfo"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Boshqa fanlar");

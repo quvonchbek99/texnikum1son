@@ -352,8 +352,8 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
 <div class="toast" id="toast"></div>
 
 <script src="ka-savollar.js?v=20261217e"></script>
-<script src="ka-bolimlar.js?v=20261224a"></script>
-<script src="ka-mavzular.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261224d"></script>
+<script src="ka-mavzular.js?v=20261224d"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script src="ka-savollar-2.js"></script>
@@ -414,6 +414,15 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
   var qp = /[?&]mavzu=([a-z0-9,]+)/i.exec(location.search);
   if (qp) cfg.topics = qp[1].split(",").filter(function (id) { return TITLE[id]; });
   cfg.topics = cfg.topics.filter(function (id) { return TITLE[id]; });
+  // ?fan=geografiya — faqat shu fan mavzulari ko'rinadi va tanlanadi (oldingi o'yindan qolgan boshqa fan ergashmaydi)
+  var fq = (/[?&]fan=([a-z]+)/i.exec(location.search) || [])[1], FANG = null, FANN = "";
+  if (MV.YAKKA) { FANG = MV.YAKKA.g; FANN = MV.YAKKA.nom; }
+  if (FANG) {
+    var fIds = TOPICS.filter(function (t) { return FANG.indexOf(t[2]) > -1; }).map(function (t) { return t[0]; });
+    if (!((qp || window.KA_BOLIM.qayta()) && cfg.topics.length && cfg.topics.every(function (id) { return fIds.indexOf(id) > -1; }))) cfg.topics = fIds;
+    document.title = "Arqon tortish: " + FANN.replace(/^\S+\s/, "") + " — Kuvonch Academy";
+    var fh = $("h1"); if (fh) fh.textContent = "Arqon tortish: " + FANN.replace(/^\S+\s/, "");
+  }
   var np = /[?&]n=(\d+)/.exec(location.search); if (np) cfg.n = Math.max(1, Math.min(10, +np[1]));
   if (["mix", "boy", "girl", "vs"].indexOf(cfg.comp) < 0) cfg.comp = "mix";
   if (!Array.isArray(cfg.comps)) cfg.comps = [];
@@ -426,8 +435,8 @@ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-
     var box = $("#tList"), html = "";
     GROUPS.forEach(function (gn, gi) {
       var rows = TOPICS.filter(function (t) { return t[2] === gi; });
-      if (!rows.length) return;
-      html += '<details class="tg" data-g="' + gi + '"' + (rows.some(function (t) { return cfg.topics.indexOf(t[0]) > -1; }) ? " open" : "") + '><summary><span>' + esc(gn) + '</span><span class="cnt"></span><button type="button" class="all">Hammasi</button></summary><div class="trows">' +
+      if (!rows.length || FANG && FANG.indexOf(gi) < 0) return;
+      html += '<details class="tg" data-g="' + gi + '"' + ((!FANG || cfg.topics.length < 25) && rows.some(function (t) { return cfg.topics.indexOf(t[0]) > -1; }) ? " open" : "") + '><summary><span>' + esc(gn) + '</span><span class="cnt"></span><button type="button" class="all">Hammasi</button></summary><div class="trows">' +
         rows.map(function (t) { return '<label class="trow" data-id="' + t[0] + '" data-s="' + esc(t[1].toLowerCase()) + '"><input type="checkbox" value="' + t[0] + '"><span>' + esc(t[1]) + "</span></label>"; }).join("") + "</div></details>";
     });
     box.innerHTML = html;
