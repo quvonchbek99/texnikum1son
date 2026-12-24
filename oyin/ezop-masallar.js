@@ -2826,5 +2826,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u muammoni vaqtida hal qilmay, ishni ertaga qoldirib yurdi", "Chunki turnalar bug'doyni o'zi o'rib ketdi", "Chunki bug'doyzor juda kech ekilgan edi"],
     javob: 0,
     izoh: "Kichik muammo darhol hal qilinmasa, u katta zararga aylanadi. Ishni 'ertaga'ga qoldirish mas'uliyatsizlikdir, muammo paydo bo'lganda zudlik bilan harakat qilish kerak."
+  },
+  {
+    id: "ez-345", mavzu: "tayyorgarlik", sarlavha: "Chumchuq va bulbul",
+    matn: "Bahor kunlarida bog'dagi ikki qush – chumchuq va bulbul – bir daraxtda yashardi. Chumchuq har kuni don topib, uyasiga tashib qo'yar, kelgusi kun uchun ham zaxira yig'ardi. Bulbul esa kun bo'yi kuylab, qish haqida o'ylamasdi. Qish kelib, qor yog'ib, yerdagi hamma oziq yashirindi, bulbul esa ochlikdan kuchsizlanib qoldi.",
+    savol: "Chumchuq qishda nega ochlikdan qutulib qoldi?",
+    variantlar: ["Chunki u kelajakdagi qiyinchilikni oldindan o'ylab, zaxira yig'ib qo'ygan edi", "Chunki qish o'sha yili juda iliq keldi", "Chunki bulbul unga o'z uyasidagi donini bergan edi"],
+    javob: 0,
+    izoh: "Chumchuq hozirgi paytda tayyorgarlik ko'rib, qiyin kunlar kelishini hisobga oldi. Bulbul esa faqat hozirgi zavqqa berilib, kelajakni e'tiborsiz qoldirdi. Qiyinchilik kelishidan oldin tayyorgarlik ko'rish aqlli yo'l."
+  },
+  {
+    id: "ez-346", mavzu: "mustahkamlik", sarlavha: "Ikki daraxt va bo'ron",
+    matn: "Dehqon bog'ida ikki xil daraxt o'sardi. Biri tez bo'y cho'zib, ko'z ilg'amas darajada baland bo'ldi, ammo ildizi sayoz edi. Ikkinchisi juda sekin o'sdi, lekin ildizlari yerni chuqur quchoqlab olgan edi. Bir kuni kuchli bo'ron ko'tarildi: tez o'sgan daraxt tubidan qulab tushdi, sekin o'sgan daraxt esa o'z joyida mustahkam turdi.",
+    savol: "Bo'ron kelganda qaysi daraxt omon qoldi va nega?",
+    variantlar: ["Tez o'sgan daraxt, chunki u balandroq edi", "Ikkalasi ham qulab tushdi, chunki bo'ron juda kuchli edi", "Sekin o'sgan daraxt, chunki ildizi chuqur va mustahkam edi"],
+    javob: 2,
+    izoh: "Tashqi ko'rinish yoki tez o'sish mustahkamlikni kafolatlamaydi. Ildiz qanchalik chuqur bo'lsa, tashqi zarbalarga shunchalik chidamli bo'ladi."
   }
 ];
