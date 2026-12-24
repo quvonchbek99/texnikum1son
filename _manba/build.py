@@ -127,7 +127,7 @@ for _k, _v in STATIK.items():
     RTR_ALL[_fn] = (_k, json.load(open(os.path.join(sys.argv[2], _fn), encoding="utf-8")))
 
 # ---------- Sahifa qolipi ----------
-NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Yo‘l harakati va Avtotest"), ("avtotestonline/", "Avtotest online"), ("onlinekurs/", "Onlayn kurs"), ("oquvchi/", "O‘quvchilar"), ("eski/", "Eski versiya")]
+NAV = [("", "Fanlar"), ("lab/", "Virtual laboratoriya"), ("kasblar/", "Kasblar xaritasi"), ("oyinlar/", "Sinf o‘yinlari"), ("yongin/", "Yong‘in xavfsizligi"), ("avtotest/", "Yo‘l harakati va Avtotest"), ("avtotestonline/", "Avtotest online"), ("onlinekurs/", "Onlayn kurs"), ("oquvchi/", "O‘quvchilar"), ("yoshlar/", "Yoshlar ittifoqi"), ("eski/", "Eski versiya")]
 
 def page(path, title, desc, body, active=None, scripts=(), noindex=False, abs_root=False, body_cls=""):
     depth = path.count("/")
@@ -591,7 +591,7 @@ def bosh():
     extra = (f'<p class="lead">Kasbiy fanlar har bir mutaxassislik bo‘yicha alohida, umumta’lim fanlari esa hammasi uchun bitta. Har bir fan: TMR, texnologik xaritalar, ma’ruzalar va o‘quv-uslubiy majmua.</p>'
              f'<div class="fq"><label for="fq" class="sr">Fanni qidirish</label>'
              f'<input type="search" id="fq" class="q-big" placeholder="Fan, mavzu yoki mutaxassislik nomi…" autocomplete="off"></div>'
-             + (f'<div class="chips" style="margin-top:14px"><a class="chip" href="lab/">🔬 Virtual laboratoriyalar — {len([1 for L in LABS.values() if not L.get("_hub")])} ta</a><a class="chip" href="kasblar/">🌍 Kasblar xaritasi</a><a class="chip" href="viktorina/">🎯 Fan viktorinasi</a><a class="chip" href="oyinlar/">🎮 Sinf o‘yinlari</a><a class="chip" href="yhq/">🚦 Yo‘l harakati qoidalari 2026</a><a class="chip" href="yongin/">🔥 Yong‘in xavfsizligi</a><a class="chip" href="avtotest/">🚗 Avtotest — imtihon biletlari</a></div>' if LABS else ""))
+             + (f'<div class="chips" style="margin-top:14px"><a class="chip" href="lab/">🔬 Virtual laboratoriyalar — {len([1 for L in LABS.values() if not L.get("_hub")])} ta</a><a class="chip" href="kasblar/">🌍 Kasblar xaritasi</a><a class="chip" href="viktorina/">🎯 Fan viktorinasi</a><a class="chip" href="oyinlar/">🎮 Sinf o‘yinlari</a><a class="chip" href="yhq/">🚦 Yo‘l harakati qoidalari 2026</a><a class="chip" href="yongin/">🔥 Yong‘in xavfsizligi</a><a class="chip" href="avtotest/">🚗 Avtotest — imtihon biletlari</a><a class="chip" href="yoshlar/">🇺🇿 Yoshlar ittifoqi lentasi</a></div>' if LABS else ""))
     b = hero("", "Fanlar", "", extra=extra, small=False, fasl=True)
     seg = (f'<button type="button" data-tf="" aria-pressed="true">Hammasi</button>'
            f'<button type="button" data-tf="kasbiy" aria-pressed="false">Kasbiy fanlar <span>{nk}</span></button>'
@@ -800,6 +800,7 @@ def data_files():
             Q.append({"k": "m", "t": f'{j.get("e", "")} {j["nomi"]}'.strip(), "s": "Virtual laboratoriya · " + L["nomi"], "u": f'lab/{lid}/#j-{j["id"]}'})
     Q.append({"k": "m", "t": "Yo‘l harakati qoidalari 2026", "s": "Qoidalar, yo‘l belgilari, chiziqlar, jarimalar (o‘zbekcha, lotin/kirill)", "u": "yhq/"})
     Q.append({"k": "m", "t": "Yong‘in xavfsizligi — ichki tekshiruv", "s": "Vaziyatlar rasmlari, jihozlardan foydalanish, bola va oila, murojaat raqamlari, nazorat varaqasi, jurnal, test, Gemini", "u": "yongin/"})
+    Q.append({"k": "m", "t": "Yoshlar ittifoqi — texnikum yoshlar lentasi", "s": "Tadbirlar, musobaqalar, ko‘rik-tanlovlar, nominatsiyalar", "u": "yoshlar/"})
     Q.append({"k": "m", "t": "Fan viktorinasi", "s": "Har bir fan o‘z savollari bilan: jonli viktorina, arqon tortish, yakka test, test varaqasi", "u": "viktorina/"})
     Q.append({"k": "m", "t": "Yo‘l harakati viktorinasi", "s": "Kahoot uslubidagi jonli, jamoaviy va yakka o‘yinlar", "u": "yhq/viktorina.html"})
     Q.append({"k": "m", "t": "Avtotest online — YHQ 2026 kursi", "s": "31 mavzu: dars va test, 40 bilet, yakuniy imtihon; ustoz natijalarni ko‘rib boradi", "u": "avtotestonline/"})
@@ -811,7 +812,7 @@ def data_files():
             json.dump(_D, open(os.path.join(OUT, "data", "rtr", _fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 def extras():
-    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/", "onlinekurs/", "avtotest20/", "oquvchi/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
+    urls = ["", "lab/", "kasblar/", "oyinlar/", "viktorina/", "yhq/", "yhq/viktorina.html", "yongin/", "avtotest/", "avtotestonline/", "onlinekurs/", "avtotest20/", "oquvchi/", "yoshlar/"] + [f"lab/{k}/" for k in LABS] + [f'yonalish/{y["id"]}/fan/{f["id"]}/' for y in Y for f in y["fanlar"] if f["toifa"] != "umumtalim"] + [f'yonalish/umumtalim/fan/{f["id"]}/' for f in UMF]
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMEN}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /kabinet/\nDisallow: /admin/\nDisallow: /eski/\nDisallow: /oyin/\nSitemap: {DOMEN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("texnikum1son.uz\n")

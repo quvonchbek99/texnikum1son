@@ -101,6 +101,11 @@ sahifalaridan boshlab kerakli JS/CSS/rasm/ovoz fayllarini o'zi topib ko'chiradi;
 `.github/workflows/kuvonch-oyinlar.yml` har ~3 soatda (va qo'lda «Run workflow») ishga tushadi va faqat o'zgarish bo'lsa commit qiladi.
 `oyin/` ni qo'lda tahrirlamang — keyingi sinxronda qayta yoziladi; o'zgartirishni kuvonch.uz'da qiling.
 
+## Yoshlar ittifoqi lentasi (24.12.2026)
+
+`yoshlar/` — quvonchbek99/yoshlar-lenta repo'sining nusxasi (`_manba/yoshlar/sinxron.py`, `.github/workflows/yoshlar-lenta.yml`, har soatda).
+Qo'lda tahrirlamang — lavhalar yoshlar-lenta repo'sidagi `data.json` da o'zgartiriladi. `build.py` bu papkaga tegmaydi.
+
 ## Yo‘l harakati qoidalari 2026 va viktorina (19.11.2026)
 
 `yhq/` — «Yo‘l harakati qoidalari 2026» veb-ilovasi: o‘zbekcha (lotin/kirill), qoidalar, yo‘l belgilari va chiziqlar (vektor rasmlar),

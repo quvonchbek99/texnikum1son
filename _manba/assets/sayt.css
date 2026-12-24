@@ -52,10 +52,10 @@ p { margin: 0 0 1em; }
 .nav a.btn { margin-left: 6px; }
 .burger { display: none; margin-left: auto; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; }
 .burger svg { width: 22px; height: 22px; }
-.top .wrap { width: min(1640px, 100% - 32px); } /* menyu 9 ta band (Yong‘in xavfsizligi): sarlavha qatori kengroq */
-@media (min-width: 1501px) { .brand { flex: none; } }
-@media (min-width: 1501px) { .nav a { padding: 8px 7px; font-size: 13.5px; } }
-@media (max-width: 1500px) { /* menyu 9 ta band — 1500px dan torroq ekranda «burger» menyu */
+.top .wrap { width: min(1728px, 100% - 32px); } /* menyu 9 ta band (Yong‘in xavfsizligi): sarlavha qatori kengroq */
+@media (min-width: 1761px) { .brand { flex: none; } }
+@media (min-width: 1761px) { .nav a { padding: 8px 7px; font-size: 13.5px; } }
+@media (max-width: 1760px) { /* menyu 9 ta band — 1760px dan torroq ekranda «burger» menyu */
   .burger { display: grid; place-items: center; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column; align-items: stretch; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 16px; box-shadow: var(--sh); }
   .nav.open { display: flex; }

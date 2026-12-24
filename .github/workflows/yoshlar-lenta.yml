@@ -1,0 +1,35 @@
+# Yoshlar ittifoqi lentasi — quvonchbek99/yoshlar-lenta dan texnikum1son.uz/yoshlar/ ga avtomatik ko'chiriladi.
+# Qo'lda: Actions → «Yoshlar lentasi (sinxron)» → Run workflow.
+name: Yoshlar lentasi (sinxron)
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yoshlar-lenta
+  cancel-in-progress: false
+
+jobs:
+  sinxron:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lentani olish
+        run: |
+          git clone -q --depth 1 https://github.com/quvonchbek99/yoshlar-lenta "$RUNNER_TEMP/lenta"
+          python3 _manba/yoshlar/sinxron.py "$RUNNER_TEMP/lenta" yoshlar
+      - name: Saytga joylash
+        run: |
+          git config user.name "Yoshlar sinxron"
+          git config user.email "yoshlar-sinxron@users.noreply.github.com"
+          git add -A yoshlar
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -q -m "Yoshlar lentasi: sinxronlandi"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
+          exit 1
