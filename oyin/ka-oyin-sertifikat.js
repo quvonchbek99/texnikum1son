@@ -12,7 +12,7 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec";
   var SERT_SRC = (function () {
     var s = document.querySelector('script[src*="akkount.js"]');
-    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261219s";
+    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261224m";
   })();
   // Sahifa yuklanganda ism so'raladigan o'yin sahifalari (ka-virtual.js va ka-milliy.js sahifalari avtomatik qo'shiladi)
   var GAME_PAGES = ["aqlli-oyin", "daraja-test", "fan-oyin", "funksiya-ovchisi", "iq", "rang-soz", "royale-airdrop", "royale-orol",
@@ -56,10 +56,10 @@
     var u = me(), prev = ls(LS_FULL) || (u && validFull(u.name) ? u.name : ""), pg = ls(LS_GROUP) || (u && u.group) || "";
     var ov = document.createElement("div"); ov.className = "kos-ov";
     ov.innerHTML = '<form class="kos-box" autocomplete="on"><h3>🎓 Sertifikat uchun</h3>' +
-      "<p>O'yin oxirida sizga sertifikat beriladi va natijangiz o'qituvchiga yuboriladi. Ism va familiyangizni <b>to'liq</b> yozing.</p>" +
+      "<p>" + (opts.matn ? esc(opts.matn) : "O'yin oxirida sizga sertifikat beriladi va natijangiz o'qituvchiga yuboriladi.") + " Ism va familiyangizni <b>to'liq</b> yozing.</p>" +
       '<label for="kos-full">Ism va familiya</label><input id="kos-full" name="name" maxlength="70" placeholder="Masalan: Aliyev Sardor" value="' + esc(prev) + '">' +
       '<label for="kos-gr">Guruh yoki sinf (ixtiyoriy)</label><input id="kos-gr" maxlength="20" placeholder="Masalan: 05-25" value="' + esc(pg) + '">' +
-      '<div class="kos-err"></div><div class="kos-row"><button class="kos-b go" type="submit">▶ O\'yinni boshlash</button></div></form>';
+      '<div class="kos-err"></div><div class="kos-row"><button class="kos-b go" type="submit">' + esc(opts.tugma || "▶ O'yinni boshlash") + '</button></div></form>';
     document.body.appendChild(ov);
     var f = ov.querySelector("form"), inp = ov.querySelector("#kos-full"), gr = ov.querySelector("#kos-gr"), err = ov.querySelector(".kos-err");
     setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 60);

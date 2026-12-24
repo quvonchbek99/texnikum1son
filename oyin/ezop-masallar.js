@@ -2850,5 +2850,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki bola uning aldovini bilib qolgani va davom ettirish xavfli bo'lib qolgani uchun", "Chunki u tarozini sotib olmoqchi bo'lgani uchun", "Chunki bozor kuni tugagan edi"],
     javob: 0,
     izoh: "Aldov yashirin bo'lganda foyda keltiradi, lekin sir ochilgach obro'yu daromad xavf ostida qoladi. Halol bo'lish esa uzoq muddatda ishonchni saqlaydi."
+  },
+  {
+    id: "ez-348", mavzu: "mantiq", sarlavha: "Ikki ariq",
+    matn: "Qishloqning ikki chetida ikki dehqon o'z ariqlarini qazidi. Birinchisi avval suv qaysi tomonga oqishini o'lchab, ariqni asta-sekin qiyalatib qazidi. Ikkinchisi esa tezroq tugatish uchun ariqni o'ylamasdan, uy turgan past joy tomon to'g'ri chiziqda qazdi. Bahorda yomg'irdan so'ng ikkinchi ariqning suvi to'xtamay oqib, uylar tomon bostirib keldi.",
+    savol: "Nima uchun ikkinchi ariq suvi uylar tomon bostirib keldi?",
+    variantlar: ["Chunki ikkinchi dehqon ariqni juda chuqur qazigan edi", "Chunki ariq uy turgan past joyga qarab qazilgan, suv esa doim pastga oqadi", "Chunki bahor yomg'iri faqat uylar tomonga yog'gan edi"],
+    javob: 1,
+    izoh: "Suv pastga qarab oqadi. Ariqni yo'nalishini o'ylamasdan qazish suvni o'zi kutmagan joyga olib boradi. Ish boshlashdan oldin yo'nalishni rejalashtirish kerak."
+  },
+  {
+    id: "ez-349", mavzu: "ehtiyotkorlik", sarlavha: "Yolg'iz qo'y va daryo",
+    matn: "Cho'pon qo'ylarini vodiyga olib keldi: bir tomonda daryo bo'yidagi past, yashil o'tloq, ikkinchi tomonda esa baland va qoyali o'tloq bor edi. Yolg'iz qo'y yashil o'tni yaxshi ko'rgani uchun har kuni past tomonga tushib ketardi. Bir kecha qattiq yomg'ir yog'di, daryo toshib, pastlikni suv bosdi. Qo'ylar baland joyda omon qoldi, yolg'iz qo'y esa suvga oqib ketdi.",
+    savol: "Nima uchun yolg'iz qo'y suvga oqib ketdi?",
+    variantlar: ["Chunki u xavfli past joyni tanlab, yomg'ir va daryo toshishini hisobga olmagan edi", "Chunki u baland joyga chiqishdan qo'rqqan edi", "Chunki cho'pon uni boshqa vodiyga olib ketgan edi"],
+    javob: 0,
+    izoh: "Qo'y yashil o'tga ergashib, xavfli past joyni tanladi va yomg'ir ehtimolini o'ylamadi. Qulay va chiroyli ko'ringan yo'l har doim xavfsiz bo'lavermaydi, shuning uchun qaror qilishdan oldin oqibatini o'ylash kerak."
   }
 ];

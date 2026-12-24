@@ -36,7 +36,7 @@
   var MANIFEST = /*MANIFEST*/[
     {"k": "ibrohim", "nom": "📜 Ibrohim tarix", "guruh": "📜 Ibrohim tarix — 5–11-sinf tarix + atamalar + milliy sertifikat", "p": "it", "g": "IT_DATA", "f": ["ibrohim-tarix-1.js", "ibrohim-tarix-2.js", "ibrohim-tarix-3.js", "ibrohim-tarix-4.js", "ibrohim-tarix-5.js", "ibrohim-tarix-6.js", "ibrohim-tarix-7.js", "ibrohim-tarix-atama.js", "ibrohim-tarix-bilim.js"], "img": "it-img/", "sahifa": "ibrohim-tarix.html"},
     {"k": "sinftarbiya", "nom": "🤝 10-sinf tarbiya", "guruh": "🤝 10-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari»", "p": "tv", "g": "T10", "f": ["tarbiya-10-1.js", "tarbiya-10-2.js"], "img": "t10-img/", "sahifa": "tarbiya-10.html"},
-    {"k": "onatilia", "nom": "📖 1-sinf ona tili", "guruh": "📖 1-sinf Ona tili", "p": "ona", "g": "OT1", "f": ["ona-tili-1-1.js", "ona-tili-1-2.js"], "sahifa": "ona-tili-1.html"},
+    {"k": "onatilia", "nom": "📖 1-sinf ona tili", "guruh": "📖 1-sinf Ona tili", "p": "ona", "g": "OT1", "f": ["ona-tili-1-1.js", "ona-tili-1-2.js"], "img": "ot1-img/", "sahifa": "ona-tili-1.html"},
     {"k": "oqisha", "nom": "📚 1-sinf o‘qish", "guruh": "📚 1-sinf O‘qish savodxonligi", "p": "oqi", "g": "OQ1", "f": ["oqish-1-1.js", "oqish-1-2.js"], "sahifa": "oqish-1.html"},
     {"k": "matematikaa", "nom": "🔢 1-sinf matematika", "guruh": "🔢 1-sinf Matematika", "p": "mta", "g": "M1", "f": ["matematika-1-1.js", "matematika-1-2.js"], "sahifa": "matematika-1.html"},
     {"k": "tabiiya", "nom": "🌿 1-sinf tabiiy fanlar", "guruh": "🌿 1-sinf Tabiiy fanlar", "p": "tfa", "g": "TF1", "f": ["tabiiy-fanlar-1-1.js", "tabiiy-fanlar-1-2.js"], "sahifa": "tabiiy-fanlar-1.html"},
@@ -4568,7 +4568,7 @@
       ["ezpb15","Ezop masallari · 281–300-masallar",20],
       ["ezpb16","Ezop masallari · 301–320-masallar",20],
       ["ezpb17","Ezop masallari · 321–340-masallar",20],
-      ["ezpb18","Ezop masallari · 341–360-masallar",7]
+      ["ezpb18","Ezop masallari · 341–360-masallar",9]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],
@@ -4764,6 +4764,11 @@
     else ks = MANIFEST.map(function (m) { return m.k; }).filter(function (k) { return (INDEX[k] || []).length; });
     return Promise.all(ks.map(function (k) { return loadSec(k).then(function () { regSec(k); }); })).catch(function () {});
   }
+  // 📖 fan-dars.html uchun: mavzuning o'zi (aqliy xarita, izohlar, rasm, savollar). Natija: Promise<{m, it}> yoki null (umumiy mavzu)
+  function mavzu(id) {
+    var k = BY_ID[id]; if (!k) return Promise.resolve(null);
+    return prep([id]).then(function () { var m = SEC[k], it = (DATA[k] || []).filter(function (x) { return m.p + x.id === id; })[0]; return it ? { m: m, it: it } : null; });
+  }
   function done() { return MANIFEST.every(function (m) { return !(INDEX[m.k] || []).length || regd[m.k]; }); }
   function has(id) { return !!BY_ID[id]; }
   // matematika bo'limlari (1–11-sinf): matematika/algebra/geometriya + bitta harf
@@ -4810,5 +4815,5 @@
   // sahifa yangilandi yoki «orqaga» bilan qaytildi — oldingi tanlov saqlanadi; havoladan kirilsa — fan boshidan ochiladi
   function qayta() { try { return performance.getEntriesByType("navigation")[0].type !== "navigate"; } catch (e) { return false; } }
 
-  window.KA_BOLIM = { yakka: yakka, qayta: qayta, norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, mat: mat, matId: matId, img: img, okImg: okImg, conv: conv, count: count };
+  window.KA_BOLIM = { yakka: yakka, qayta: qayta, norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, mat: mat, matId: matId, img: img, okImg: okImg, conv: conv, count: count, mavzu: mavzu, imgOf: imgOf };
 })();
