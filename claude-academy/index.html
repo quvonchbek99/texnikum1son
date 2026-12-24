@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Academy kurslari o'zbekcha (norasmiy konspekt) · Toshkent tuman 1-son texnikumi</title>
+<meta name="description" content="Claude Academy kurslarining o'zbekcha norasmiy konspekti: AI Fluency, Claude Code, MCP va boshqalar. Darsni o'zbekcha o'qing, test va nishon — rasmiy academy.claude.com saytida.">
+<link rel="canonical" href="https://texnikum1son.uz/claude-academy/">
+<link rel="icon" href="../assets/logo-48.png">
+<meta property="og:title" content="Claude Academy kurslari o'zbekcha (norasmiy konspekt)">
+<meta property="og:url" content="https://texnikum1son.uz/claude-academy/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#2a2a2a);--red:#e4002b;--side:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;line-height:1.08;margin:0}
+code{background:var(--side);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--side);padding:12px;border-radius:6px;font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header a{color:inherit}.norasmiy{font-size:13px}
+.uy{display:block;padding:9px 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+header{border-top:8px solid var(--red);padding:28px 20px 22px;border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,52px)}
+header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+#prog{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(40px,7vw,72px);line-height:1}
+#prog small{display:block;font:600 14px Archivo;color:var(--mut);font-stretch:100%}
+.wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:0}
+nav{background:var(--side);padding:16px 12px;border-right:1px solid var(--line);min-height:100vh}
+nav h3{font-size:15px;margin:18px 8px 6px}
+nav h3 span{display:block;font:600 12px Archivo;color:var(--mut);font-stretch:100%;margin-top:2px}
+nav button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:6px;font-size:15px;min-height:44px;align-items:center}
+nav button:hover,nav button[aria-current]{background:var(--bg)}
+nav button[aria-current]{box-shadow:inset 3px 0 var(--red)}
+nav .n{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600}
+nav .ok .n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:28px clamp(16px,4vw,48px) 60px}
+main .crs{color:var(--red);font-weight:600;font-size:14px}
+main h2{font-size:clamp(30px,4vw,44px);margin:6px 0 18px}
+main h4{font-size:19px;margin:28px 0 8px}
+main p,main li{max-width:70ch}
+.key{border-left:6px solid var(--red);padding:12px 16px;margin:26px 0;background:var(--side);font-weight:600}
+.task{border:2px solid var(--ink);padding:14px 18px;margin:22px 0;border-radius:4px}
+.task b{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.bar button{border:2px solid var(--ink);background:none;padding:10px 16px;border-radius:4px;min-height:44px;font-weight:600}
+.bar #done{background:var(--ink);color:var(--bg)}
+.bar #done.on{background:var(--red);border-color:var(--red);color:#fff}
+#menu{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{display:none;min-height:0}nav.open{display:block}#menu{display:block;margin:12px 16px 0;border:2px solid var(--ink);background:none;padding:10px 14px;border-radius:4px;min-height:44px;font-weight:600}}
+</style>
+<a class="uy" href="../">← texnikum1son.uz bosh sahifasi</a>
+<header><div class="in">
+<div><h1>Claude Academy o'zbekcha</h1><p>Claude Academy kurslarining o'zbekcha konspekti. Nishon (badge) olish uchun: darsni shu yerda o'qing va belgilang, so'ng testni rasmiy <a href="https://academy.claude.com/" target="_blank" rel="noopener">academy.claude.com</a> saytida yeching.</p><p class="norasmiy">Norasmiy sahifa: Anthropic kompaniyasiga tegishli emas va u tomonidan tasdiqlanmagan. Kurslar va «Claude» nomi — Anthropic mulki.</p></div>
+<div id="prog">0%<small>o'qilgan darslar</small></div>
+</div></header>
+<button id="menu">☰ Kurslar va darslar</button>
+<div class="wrap">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+{
+const C=[
+{t:"Introduction to Claude Tag",s:"11 dars",l:[
+["Claude'ni teg qilib, nima qila olishini ko'ring",`<p><b>Claude Tag</b> — bu jamoangizning Slack ish maydonidagi Claude. Kanalda <code>@Claude</code> deb yozib, nima kerakligini aytasiz, u esa xabaringiz ostidagi tread'da javob beradi. Javobdan oldin kanalda yozilgan narsalarni o'qiydi, shuning uchun fonni tushuntirish shart emas. Kanalga Google Drive, kalendar yoki tiket tizimi ulangan bo'lsa, Claude ulardan ma'lumot oladi va ularda o'zgarish ham kirita oladi. Tread'ni kanaldagi hamma ko'radi va unga qo'shimcha yozib, ishni yo'naltira oladi.</p>
+<p>Claude Tag oddiy chatbotdan farq qiladi: u kanalda yashaydi, shuning uchun hech kim teg qilmasa ham ishlay oladi.</p>
+<ul><li><b>Tegsiz javoblar:</b> IT yordam yoki xatolar kanali kabi joyda Claude'ga bir marta qaysi xabarlarni olishini aytasiz. Keyin u yangilariga o'zi javob beradi, yetishmagan ma'lumotni so'raydi yoki mas'ul odamni teg qiladi.</li>
+<li><b>Doimiy mas'uliyat:</b> masalan, launch checklistini kunlar va haftalar davomida yangilab boradi va nimadir kechiksa xabar beradi.</li>
+<li><b>Rutinalar:</b> "har dushanba 9:00 da kanal xulosasini joyla" kabi vazifani bir marta aytasiz, u jadval bo'yicha takrorlaydi.</li></ul>
+<h4>Oddiy chatdan nimasi farq qiladi</h4>
+<ul><li><b>Jamoa kontekstini biladi:</b> kanal tarixi, fayllar va ulangan vositalarni o'qiydi, vaqt o'tishi bilan fikrlaringizdan o'rganib, ishni yaxshilaydi.</li>
+<li><b>Ko'p ishtirokchili:</b> kanaldagi istalgan kishi kontekst qo'shishi yoki ishni boshqa tomonga burishi mumkin. Yangi hamkasb ham darhol ishga qo'shila oladi.</li>
+<li><b>Siz noutbukni yopgandan keyin ham ishlaydi:</b> u qurilmangizda emas, masofada ishlaydi. Taraqqiyotni tread'ga yozib boradi va qaror kerak bo'lsa o'sha yerda so'raydi.</li></ul>
+<h4>Ishlash jarayoni</h4>
+<p>Bitta xabar bilan butun ishni topshirasiz. Claude 👀 reaktsiyasi bilan boshlaganini bildiradi, tread'da rejasini yozadi va ishlagan sari uni yangilab boradi. Oxirida natija (hujjat, yangilangan tiketlar) chiqadi. Tread'ga yozgan har bir javobingizni u yangi tegsiz ham o'qiydi. Har bir javob ostidagi <b>Configure</b> havolasi kanal sozlamalarini ochadi.</p>
+<h4>Vositalarsiz ham nima qila oladi</h4>
+<ul><li>Kanalni o'qiydi, jumladan u qo'shilishidan oldingi xabarlarni ham.</li><li>Ulashilgan fayllar, rasmlar va ocha oladigan havolalarni o'qiydi.</li><li>Workspace'dagi ochiq kanallarni qidiradi (siz ko'rsatsangiz).</li><li>Internetdan qidiradi.</li><li>Grafik, hujjat va sahifa (artifact) yasaydi va havolasini beradi. Kanaldagi hamma uni ochadi, Claude esa so'ralsa o'sha havolani yangilaydi.</li></ul>
+<h4>Qayerda ishlash mumkin</h4>
+<p><b>DM</b> (2-dars), <b>ochiq kanal</b> (3-dars), <b>yopiq kanal</b> (4-dars). Claude uchala joyda bir xil. Farqi shunda: ishga kim qo'shila oladi, Claude nimaga yetadi va o'rganganini qayerda saqlaydi.</p>`,
+"Bir kanalga Claude'ni qo'shib, javob berishini tekshiring (5 daqiqa): <code>/invite @Claude</code> yozing, kanalning yaqindagi ishi haqida qisqa savol bering. Javob kelmasa, Claude Tag'ni boshqaradigan odamdan uni yoqishni so'rang.",
+"Claude kanalda javob bersin va javobi kanalda yozilgan narsaga tayansin."],
+["Claude DM'da (shaxsiy xabarda)",`<p>Claude o'z akkauntingiz nomidan, o'z vositalaringizda va faqat siz ko'radigan ish ustida ishlashini xohlasangiz, DM'dan boshlang. DM'da Claude sizning davomingizdek ishlaydi, kanalda esa o'z nomidan (3-dars). DM boshqalar ko'rishidan oldin narsalarni sinab ko'rish uchun ham eng qulay joy.</p>
+<h4>DM'da nima qilish mumkin</h4>
+<ul><li><b>Claude siz sifatida ishlaydi:</b> o'z Claude akkauntingiz va connectorlaringiz bilan kalendar, pochta va fayllaringizni o'qiydi.</li>
+<li><b>Hech kim ko'rmasdan sinab ko'rish:</b> qoralamani pishitish yoki kanalga yozishni istamagan savolni berish mumkin.</li>
+<li><b>Ochiq kanalni kuzatish:</b> kanal nomini aytsangiz, Claude u yerga yozmasdan qidirib beradi.</li>
+<li><b>O'zingiz uchun rutinalar:</b> masalan, faqat sizga keladigan ertalabki xulosa.</li></ul>
+<p>Tashkilotda DM o'chirilgan bo'lsa, faqat siz va Claude bor kanaldan foydalaning.</p>
+<p>Boshlash uchun shunday deb so'rang: <code>What do you know about me, and what sorts of things can you do for my work?</code> va <code>What can you access from here?</code></p>
+<h4>DM'da Claude nimadan foydalanadi</h4>
+<ul><li>Shaxsiy connectorlaringiz orqali kalendar, pochta va fayllaringizdan.</li><li>Nomini aytsangiz, workspace'dagi istalgan ochiq kanaldan.</li><li>Siz yuborgan fayl, rasm va matndan.</li></ul>
+<h4>Maxfiylik</h4>
+<ul><li>Claude bu yerda o'rgangani faqat shu DM'da qoladi, workspace eslatmalariga qo'shilmaydi.</li><li>Connectorlaringiz faqat siz so'ragan ish uchun ishlatiladi. Ularni akkauntingiz sozlamalaridan uzib qo'yish mumkin.</li><li>Vositalaringizda Claude qilgan har bir ish sizning nomingizdan bo'ladi, shuning uchun yuborish yoki o'zgartirishdan oldin tekshiring.</li><li>DM hech bir kanalga ko'rinmaydi.</li></ul>
+<h4>Qachon kanal yaxshiroq</h4>
+<ul><li>DM'dagi ishni hech kim ko'rmaydi va davom ettira olmaydi. Natijani keyin kanalga qo'ysangiz, u yerdagi tuzatishlardan Claude o'rganmaydi.</li><li>Jamoa kanaliga ulangan CRM yoki treker kabi tizimlar DM'da mavjud emas.</li><li>DM'da saqlangan afzallik faqat sizning DM'ingizga ta'sir qiladi.</li></ul>`,
+"Ertalabki xulosa sozlang (10 daqiqa): DM oching, siz uchun muhim kanallarni ayting yoki Claude'dan ularni o'zi topishni so'rang. Keyin bitta xabarda qachon, nimani kuzatish va nimani olib kelishni yozing. Birinchi xulosa kelganda tread'da uni qanday yaxshilashni ayting (format, kuzatiladigan narsa, ustuvorlik).",
+"DM sizning nomingizdan, sizning vositalaringiz bilan ishlash joyi. U faqat sizga tegishli savol, vazifa yoki mas'uliyatlar uchun yaxshi."],
+["Claude ochiq (public) kanalda",`<p>Claude jamoa vositalaridan foydalansin, ishni esa boshqalar ko'rib, tuzatib, davom ettira olsin desangiz, ochiq kanalda so'rang. Claude u yerda o'rgangani kanaldagi hammaga foyda beradi. Shuning uchun bir nechta joy mos kelsa, aynan shuni tanlang.</p>
+<h4>Ochiq kanalda Claude nimadan foydalanadi</h4>
+<p>Hamma joyda qila oladigan ishlaridan (1-dars) tashqari, Claude kanalning to'liq tarixini (u qo'shilishidan oldingisini ham) ko'radi va kanalga ulangan vositalardan foydalanadi. Qaysi kanalga qaysi vosita ulanishini Claude Tag'ni sozlovchi hal qiladi. Ulangan vositalar so'ragan har bir kishi uchun bir xil ishlaydi. Odatda kanalda Claude'ni teg qilish uchun Claude akkaunti shart emas, xarajatni tashkilot qoplaydi.</p>
+<h4>Ulanishlar nima beradi</h4>
+<ul><li>Savdo: qo'ng'iroqdan oldin mijoz ma'lumotini CRM'dan olib keladi.</li><li>Ma'lumotlar: tread'dagi savolga javob beradigan so'rovni ombor bazasida ishga tushiradi.</li><li>Yordam xizmati: tiketga javob qoralamasini yozadi.</li><li>Dasturlash: jamoa kelishgan tuzatish uchun pull request ochadi.</li></ul>
+<p>Bu vositalarda Claude o'z akkaunti bilan, kanalga berilgan ruxsat doirasida ishlaydi.</p>
+<h4>Shaxsiy connectorlaringiz</h4>
+<p>Kanalda bergan so'rovingiz uchun kerak bo'lsa, Claude shaxsiy connectorlaringizdan ham foydalanadi (masalan, "Payshanbadagi uchrashuvni kalendarimga qo'sh"). Bunda u sizning nomingizdan ishlaydi. Undan oldin faqat sizga ko'rinadigan so'rov chiqadi:</p>
+<ul><li><b>Allow:</b> javoblarni darhol joylaydi, maxfiy ko'ringanini sizga tekshirishga qoldiradi. Bu tekshiruv xato qilishi mumkin.</li><li><b>Allow with review:</b> har bir javobni joylashdan oldin sizdan tasdiq so'raydi.</li><li><b>Don't allow:</b> connectorlaringiz ishlatilmaydi.</li></ul>
+<h4>Kimning ruxsati ishlatiladi</h4>
+<ul><li>Jamoa ulanishida Claude faqat o'z akkauntiga ruxsat berilgan ishni qiladi va bajargan ishi Claude nomi bilan ko'rinadi.</li><li>Kanaldagi har kim o'sha ruxsat darajasida foydalana oladi: akkaunt tiketni o'zgartira olsa, hamma o'zgartirtira oladi. Faqat o'qiy olsa, faqat o'qiladi.</li><li>Shaxsiy connectorlaringiz faqat sizning so'rovlaringizga xizmat qiladi. Ishni boshqa hech kim boshqara olmaydi, <b>Stop</b> tugmasi bilan esa to'xtatish mumkin.</li><li>Claude bu yerdan boshqa yopiq kanal yoki DM'larni o'qiy olmaydi.</li></ul>
+<p>Tekshirish uchun: <code>@Claude what can you access from here?</code>. Cheklangan ma'lumot uchun yopiq kanaldan (4-dars), faqat o'zingiznikidan DM'dan (2-dars) foydalaning.</p>`,
+"Bitta haqiqiy yozuvni olib keltiring (10 daqiqa): kanalda nimalarga kira olishini so'rang, bitta vositani tanlang va undan haqiqiy yozuvni so'rang. So'ng uni asl manba bilan solishtiring: yangimi, yetishmayotgan narsa yo'qmi, raqamlar qayerdan olingani aytilganmi? Xato bo'lsa, tread'da ayting.",
+"Kanalda ish jamoaniki: boshqalar uni boshqaradi, jamoa vositalari qo'l ostida, Claude o'rgangani esa hammaga foyda beradi."],
+["Claude yopiq (private) kanalda",`<p>Ba'zi ishlarni faqat ma'lum odamlar ko'rishi kerak: xodimlar masalalari, moliya, yuridik ishlar, mijozning maxfiy shikoyati. Bular yopiq kanalda turadi va Claude ham shu chegarani saqlaydi.</p>
+<h4>Imkoniyatlar</h4>
+<ul><li>Ochiq kanaldagi hamma narsa (tread'lar, tarix, vositalar, tegsiz javoblar, rutinalar) bu yerda faqat a'zolar uchun ishlaydi.</li>
+<li>Vositani faqat shu kanalga ulash mumkin. Masalan, moliya kanaliga billing tizimi ulansa, uni faqat a'zolar ishlata oladi. Claude esa o'z akkauntiga berilgan eng kam ruxsat doirasida ishlaydi.</li>
+<li>Kanal ochiq kanallarda saqlangan workspace eslatmalaridan foydalanadi, lekin ularga hech narsa qo'shmaydi.</li></ul>
+<h4>Kanal chegarasi Claude'ning ham chegarasi</h4>
+<ul><li>Bu yerda Claude'ni faqat a'zolar ishlata oladi. Boshqa joydan qaralganda bu kanal, uning vositalari va xotirasi yo'qdek bo'ladi.</li>
+<li>O'rgangan narsa faqat shu kanal eslatmalariga yoziladi, workspace'ga hech qachon yozilmaydi.</li>
+<li>Ulangan vosita o'qiy oladigan hamma narsani har bir a'zo Claude orqali ko'radi. Ya'ni a'zolar ro'yxati kirish ruxsatlari ro'yxatining o'zi, shuning uchun uni tor tuting.</li>
+<li>Har bir harakatni kuzatish mumkin: Claude o'z akkaunti bilan ishlaydi va vosita logida nima qilgani ko'rinadi.</li>
+<li>Mehmonlar bor yoki boshqa kompaniya bilan umumiy kanallarda Claude javob beradimi, buni admin sozlaydi. Javob bersa ham, o'sha kanaldan tashqariga chiqib workspace'ni qidirmaydi.</li></ul>`,
+"Bitta maxfiy vazifani yopiq kanalda bajaring (10 daqiqa): kerak bo'lsa <code>/invite @Claude</code> yozing, <code>@Claude what can you access from this channel?</code> deb so'rang, keyin vazifani bajartiring. Javob faqat shu kanalda ko'rinsin.",
+"Yopiq kanal chegarasi Claude'ning ham chegarasi: ish o'sha, faqat a'zolar doirasida."],
+["Ish uchun to'g'ri joyni tanlash",`<p>Hamkasbdan qayerda so'rasangiz, Claude'dan ham o'sha yerda so'rang. Faqat o'zingizga tegishli bo'lsa DM'da, bir guruhga tegishli bo'lsa o'sha guruhning yopiq kanalida, jamoadagi har kimga kerak bo'lishi mumkin bo'lsa ochiq kanalda.</p>
+<p>Joy kimga foyda tegishini ham belgilaydi: ochiq kanalda javobni hamkasblar o'qiydi va saqlangan tuzatish butun kanalga xizmat qiladi. DM'da esa faqat sizga.</p>
+<h4>Bir nechta joy mos kelsa, ochiq kanal</h4>
+<ul><li>Boshqalar ishga hissa qo'shadi: kontekst qo'shadi, xatoni tuzatadi, siz yo'qligingizda davom ettiradi.</li><li>Claude o'rgangani butun kanalga foyda beradi.</li><li>Sozlash (vositalar, ko'rsatmalar, rutinalar) bir marta qilinib, hammaga xizmat qiladi.</li></ul>
+<h4>Qaror daraxti</h4>
+<table><tr><th>Savol</th><th>Javob</th></tr>
+<tr><td>Ish faqat sizgami va jamoa vositalari kerak emasmi?</td><td><b>DM</b>: kanalga chiqmaydi, faqat sizning vositalaringiz, o'rganilgani shu DM'da qoladi.</td></tr>
+<tr><td>Jamoa vositalari kerak, ishni faqat ma'lum odamlar bilan cheklash shartmi?</td><td>Yo'q → <b>ochiq kanal (tavsiya)</b>: hamma ko'radi va davom ettiradi.<br>Ha → <b>yopiq kanal</b>: faqat a'zolar ko'radi.</td></tr></table>
+<p>Qayerda bo'lsangiz ham <code>what can you access from here?</code> deb tekshirishingiz mumkin. Xotira mavzusi 6-darsda.</p>`,
+"4 ta namunaviy so'rovni DM, yopiq yoki ochiq kanalga joylashtirib, har birining javobi bilan nima bo'lishini ko'ring.",
+"Claude'dan hamkasbdan so'raydigan joyingizda so'rang. Bir nechta joy mos kelsa, ochiq kanalni tanlang."],
+["Xotira va ko'rsatmalar orqali ishni yaxshilash",`<p>Uzoq saqlanadigan narsalar uchun ikki joy bor:</p>
+<table><tr><th></th><th>Xotira</th><th>Kanal ko'rsatmalari</th></tr>
+<tr><td>Nima</td><td>Claude kanal haqida yozib boradigan eslatmalar</td><td>Odam kanal sozlamalariga yozgan qoidalar</td></tr>
+<tr><td>Qanday o'zgartiriladi</td><td>Claude'ga xabar yozib</td><td>Configure sahifasida</td></tr>
+<tr><td>Nima uchun</td><td>Tuzatishlar, afzalliklar, kim nimaga mas'ul</td><td>Maqsad, ohang, qachon javob berish, nima qilmaslik</td></tr></table>
+<p>Eslatma bilan ko'rsatma zid kelsa, <b>ko'rsatma ustun</b>.</p>
+<h4>Xotira</h4>
+<ul><li>Qo'shish: <code>@Claude remember for this channel: …</code></li><li>Kanal eslatmalari faqat o'sha kanalda ishlaydi. DM eslatmalari faqat o'sha DM'da qoladi.</li><li>Workspace eslatmalari hamma kanalda ishlaydi. Ular faqat ochiq kanaldan, hamma bilishi kerak bo'lgan narsalar uchun saqlanadi.</li><li>Ko'rish: <code>@Claude what do you remember about this channel?</code>. Tuzatish uchun yangi <code>remember</code> yozing, eskirganini o'chirish uchun <code>forget the entry about …</code> deng.</li><li>Tashkilot egalari eslatmalarni claude.ai admin sozlamalarida tahrirlay oladi.</li><li>Xabarni o'chirsangiz, saqlangan eslatma o'chmaydi. U kimdir "tuzat" yoki "unut" demaguncha turadi.</li></ul>
+<p>Misol: #analytics'da Claude "faol mijoz"ni login bo'yicha hisoblab 412 dedi. Priya "faol mijoz = o'sha hafta kamida bitta pullik o'rin ishlatgan" deb tuzatdi va 287 chiqdi. Keyin <code>remember for this channel</code> deb saqladi. Ikki hafta o'tib Dana boshqa tread'da so'raganda, Claude shu ta'rifni o'zi ishlatdi.</p>
+<h4>Kanal ko'rsatmalari</h4>
+<ul><li>Claude ularni har bir tread boshida o'qiydi. Bu qat'iy qulf emas: hech qachon sodir bo'lmasligi kerak bo'lgan narsa uchun sozlama yoki kirish cheklovidan foydalaning.</li><li>Har bir Claude javobi ostidagi <b>Configure</b> orqali tahrirlanadi. Admin sahifani qulflashi mumkin.</li><li>O'sha sahifada <i>How Claude participates</i> sozlamasi (7-dars) va ulangan vositalar ro'yxati ham bor.</li><li>O'zgarishlar yangi tread'larda kuchga kiradi.</li></ul>
+<p>Qoidani avval xotirada sinab ko'ring. U o'zini oqlasa, ko'rsatmaga ko'chiring.</p>
+<h4>Natija yomon bo'lsa</h4>
+<table><tr><th>Belgi</th><th>Sabab</th><th>Nima qilish</th></tr>
+<tr><td>Javoblar sayoz</td><td>Kerakli vositalar ulanmagan</td><td>Kanalga ulatish</td></tr>
+<tr><td>Aralashmasligi kerak joyga aralashadi</td><td>Vazifasi aniq emas</td><td>Ko'rsatmada vazifa berish</td></tr>
+<tr><td>Bir tuzatish qayta-qayta kerak</td><td>Faqat tread'da aytilgan</td><td>"remember for this channel"</td></tr>
+<tr><td>Javob bermaydi</td><td>Kanalda yoqilmagan</td><td>Yoqtirish</td></tr></table>`,
+"Bir qonuniyatni saqlang (5 daqiqa): Claude nimani bilishini so'rang, doimiy vazifada u nimani noto'g'ri tushunganini toping, tamoyilni nomlang va <code>remember for this channel</code> bilan saqlang. Yangi tread'da qayta sinang.",
+"Gapni kanalda ayting. Har doim bajarilishi shart bo'lgan narsani ko'rsatmaga ko'chiring."],
+["Proaktivlik: teg qo'yilmasa ham javob berish",`<h4>Har bir kanalda bitta turdagi ish</h4>
+<p>Claude bilimini kanaldan oladi: tarix, ko'rsatmalar, xotira va vositalar. Kanalda bitta ish bo'lsa, Claude o'sha ishning mutaxassisiga aylanadi. Masalan, bir xil savolga ombor bazasi ulangan #fpa-monthly'da to'liq tahlil beradi, #general'da esa "bu yerda ma'lumot ulanmagan, #fpa-monthly'da so'rang" deydi.</p>
+<h4>Tegsiz javob</h4>
+<p>Avtomatik javoblar yoqilgan bo'lsa, Claude har bir xabarni baholab, aralashishni o'zi hal qiladi. Qaysi xabarga javob berish va nimadan chetda turishni aytish mumkin:</p>
+<pre>@Claude remember for this channel: when someone posts an account name or asks about an open item, reply even if nobody tagged you. Stay out of scheduling and social chatter.</pre>
+<p>Qayerda foydali: yordam kanali (bilimlar bazasidan darhol javob), qoidalar kanali, loyiha kanali (qarorlarni topib beradi), incident kanali (qonuniyatni payqab ogohlantiradi).</p>
+<h4>Doimiy mas'uliyat</h4>
+<ul><li><b>Muvofiqlashtirish:</b> launch yoki tadbirda qarorlarni kuzatadi, trekerni yangilaydi, muddatni eslatadi, kechikkanini aytadi.</li><li><b>Natijaga egalik:</b> masalan, "navbat bir kundan eskirmasin". Ta'sir qiladigan narsalarni kuzatadi, qo'lidan kelganini qiladi, qarorni tavsiya bilan sizga olib keladi.</li><li><b>Uzluksizlik:</b> nima va nima uchun qaror qilinganini eslaydi, yangi taklif eski qarorga zid bo'lsa aytadi.</li></ul>
+<p>Avval standart jarayoningizni yozib, Claude'ga bering. Ishlayotganiga ishonch hosil qilgach, uni Configure orqali ko'rsatmaga ko'chiring.</p>
+<h4>O'chirish va sozlash</h4>
+<ul><li>O'chirish: <code>@Claude only respond when someone @-mentions you.</code></li><li>Toraytirish: qaysi savollarga javob berishini aniq yozing.</li><li>Bitta tread'da: <code>!mute</code>, qayta yoqish <code>!unmute</code>.</li></ul>
+<p>Eslatma: avtomatik javob faqat Claude'ning gapirishiga ruxsat beradi, <i>nima</i> deyishini emas. Mazmunini vazifa va ko'rsatma belgilaydi.</p>`,
+"Kanalga nima javob berishga arzishini ayting (10 daqiqa): qaysi xabarlarga tegsiz javob berish va nimadan chetda turishni bitta qatorda yozing. Uni <code>@Claude remember for this channel: …</code> bilan yuboring, keyin ikkita tegsiz xabar bilan sinang.",
+"Bitta vazifali kanal mutaxassis yaratadi, mutaxassis esa tegsiz ham ishga qo'shila oladi."],
+["Takroriy ishni jadvalga qo'yish",`<p>Ba'zi ishlar siz tanlagan jadval bo'yicha, har safar so'ramasdan bajarilishi kerak. <b>Rutina</b> uchun bir marta aytasiz: ish nima va qachon. Claude o'sha vaqtda ishlab, natijani kanalga joylaydi.</p>
+<ul><li>Kunlik yoki haftalik hisobotlar: holat, qarorlar, nima to'xtab turgani.</li><li>Doimiy monitoring: kanal yoki repozitoriydagi o'zgarishlarni kuzatib xabar beradi.</li><li>Muntazam tekshiruvlar: muddati o'tganini yoki xavf ostidagini belgilaydi.</li></ul>
+<h4>Qanday sozlanadi</h4>
+<p>Bitta xabarda yozing: nimani o'qisin, nimani qidirsin, nimani joylasin va qachon.</p>
+<pre>@Claude every weekday at 9am, compare the onboarding tracker with what was said in this channel yesterday, and post only what needs attention… If nothing needs attention, post nothing.</pre>
+<p>Tinch kunda bunday rutina hech narsa joylamaydi, shuning uchun undan xabar kelsa, albatta ko'rish kerak bo'lgan narsa bor. Birinchi natijani qoralama deb qarang: tread'da nimani o'zgartirish kerakligini ayting va kelgusi ishlarga qo'llashni so'rang.</p>
+<h4>Boshqarish</h4>
+<ul><li>Ro'yxat: <code>@Claude !scheduled</code> yoki "what routines do you have set up in this channel?"</li><li>O'zgartirish yoki to'xtatib turish: oddiy so'z bilan ("dushanba xulosasini qaytgunimcha to'xtat").</li><li>Butunlay to'xtatish: rutina nomini aytib.</li><li>Rutina kanalga tegishli. Yaratgan odam ketsa ham ishlayveradi, kanaldagi har kim uni to'xtata oladi.</li></ul>
+<h4>Yaxshi rutina so'rovining 5 qismi</h4>
+<p>Qachon ishlashi · qayerga qarashi · nimani muhim deb hisoblashi · nimani joylashi · chekka holatlarda nima qilishi.</p>`,
+"Kichik ishni jadvalga qo'ying (5 daqiqa): har hafta so'raydigan narsani bitta xabarda yozing (nimani o'qish, nimani joylash, qachon, qanday formatda, hech narsa bo'lmasa nima qilish). Ro'yxat bilan tekshiring, birinchi xabarga bitta tuzatish bering.",
+"Takrorlanadigan ish hech kim so'ramasa ham bajarilishi mumkin."],
+["Claude ishlay oladigan so'rov yozish",`<p>Endi Claude'ga bitta savol emas, katta ishni topshirish mumkin. Buning uchun Claude qachon aralashishni, qachon ish tugaganini va siz yo'qligingizda qanday qaror qilishni tushunishi kerak.</p>
+<h4>1. Ishni tanlang</h4>
+<ul><li>Qadamlar bilan emas, natija bilan o'ylang.</li><li>Claude kerakli vosita va fayllarga kira olishini tekshiring. Kira olmasa, ishni boshqa kanalga o'tkazing yoki vositani ulatib bering (5-dars).</li><li>Maxfiy ish yopiq kanalda bo'lsin (4-dars).</li></ul>
+<h4>2. So'rovni yozing</h4>
+<ul><li><b>Maqsad va jarayon:</b> nima uchun kerak, yaxshi natija qanday ko'rinadi, qayerga boradi.</li><li><b>Manbalar:</b> qayerdan olish, namuna bo'lsa ilova qiling.</li><li><b>Tekshirish usuli:</b> rubrika, manbaga havolalar, "tekshirilgan"ni "taxmin qilingan"dan ajratish.</li><li><b>Ustuvorlik:</b> auditoriya, sayqal darajasi, nimadan qochish, qaysi qarorlar sizga qaytishi.</li><li><b>Shakl:</b> qisqasi tread'da, ko'p ochiladigani sahifa (claude.ai havolasi) bo'lsin.</li></ul>
+<p>Katta ishda avval reja so'rang. Noaniq ishda yo'nalishlar taklif qilishini so'rang. Doimiy ishda <b>north star</b>, ya'ni bitta o'lchanadigan maqsad belgilang.</p>
+<p>Misol: vendorlar taqqoslamasi to'g'ri chiqdi, lekin tavsiya berilmadi. Sababi, so'rovda natija <i>nima uchun</i> kerakligi (tanlov qilish) aytilmagan edi.</p>
+<h4>3. Claude ishlasin</h4>
+<ul><li>Joyida yangilanadigan checklist yuritadi. Tahrirlar bildirishnoma yubormaydi.</li><li>Savol yoki natija bo'lsa, yangi javob yozadi.</li><li>Jim turgan bo'lsa, odatda ishlayapti.</li><li>Yuborilgan xabarni tahrirlash ishni o'zgartirmasligi mumkin, shuning uchun tread'ga yangi javob yozing.</li><li>Har bir yuqori darajadagi xabar yangi vazifa hisoblanadi.</li></ul>
+<h4>4. Natijani tekshiring</h4>
+<ul><li>Manba noto'g'ri bo'lsa: vositani ulang yoki boshqa kanalga o'ting.</li><li>Ish to'liq bo'lmasa: qaysi manbalarni qidirganini so'rang.</li><li>So'rov noaniq bo'lsa: qayta yozing.</li><li>Jamoa qonuniyati e'tibordan qolgan bo'lsa: xotiraga saqlang.</li></ul>
+<p><code>@Claude !help</code> buyruqlar ro'yxatini ko'rsatadi.</p>`,
+"Bitta haqiqiy ishni 4 bosqichdan o'tkazing (15 daqiqa).",
+"Ishni maqsad, manba va tekshirish usuli bilan topshiring. Tread'da boshqaring, ishlatishdan oldin tekshiring."],
+["Claude mas'uliyatini kengaytirish",`<p>Kurs davomida Claude'ga bosqichma-bosqich quyidagilar berildi:</p>
+<ul><li>vositalar (3-dars),</li><li>jamoa fikrlash tarzi, ya'ni xotira va ko'rsatmalar (6-dars),</li><li>o'z tashabbusi bilan harakat (7-dars),</li><li>so'ralmasdan boshlash, ya'ni rutinalar (8-dars).</li></ul>
+<p><b>Configure</b> sahifasida uch bo'lim bor: General (avtomatik javob, kanal ko'rsatmalari), Tools and access, Scheduled tasks.</p>
+<h4>Vazifadan doimiy ishga</h4>
+<p>Bitta odam bitta Claude'ni uch kanalda uch xil ishga qo'yishi mumkin: #call-prep'da qo'ng'iroqqa tayyorgarlik, #proj-atlas'da loyiha sahifasini yuritish, #it-requests'da har juma bajarilmagan so'rovlarni yig'ish. Sizning rolingiz maqsad qo'yish va faqat muhim qarorlarni ko'rib chiqishga o'tadi. Claude'dan savollarini guruhlab, har biriga tavsiyasi bilan kelishini so'rang.</p>
+<table><tr><th>Davomiylik</th><th>Ish turi</th></tr><tr><td>Daqiqalar</td><td>Kanal tarixidan javob (1-dars)</td></tr><tr><td>Soatlar</td><td>Ko'p bosqichli vazifa (9-dars)</td></tr><tr><td>Kunlar</td><td>Rutina (8-dars)</td></tr><tr><td>Haftalar</td><td>Claude egalik qiladigan ish</td></tr></table>
+<p>Misol xabar: "Maqsad: 14-oktabrda ochiq to'siqlarsiz ishga tushirish. Sen bizni to'siqsiz ushlab turishga mas'ulsan. Ma'lumotni o'zing yig'. Ko'lam, muddat va murosa bo'yicha qarorlarni haftada ikki marta guruhlab menga olib kel."</p>`,
+"Bitta doimiy ishni topshiring: alohida kanal oching, kerakli vositalarni ulang, maqsad, Claude egalik qiladigan qism va sizga qaytadigan qarorlarni yozing.",
+"Ishonchni bosqichma-bosqich kengaytiring va qaysi qarorlar odamga qaytishini aniq belgilang."],
+["Jamoa odatlarini ko'rib chiqish",`<p>Claude eng ko'p ish oladigan bitta kanalni tanlab, 9 savolga "ha" yoki "yo'q" deb javob bering. Har bir "yo'q" nimani sinash kerakligini ko'rsatadi.</p>
+<h4>To'g'ri joy</h4><ul><li>So'rov berishda fonni qayta tushuntirmaymiz.</li><li>Vositalar ulangan va natija manba bilan tekshirilgan.</li><li>Jamoaga kerakli ish DM'da emas, kanalda bajariladi.</li></ul>
+<h4>Kanalni o'rgatish</h4><ul><li>Tuzatishlar saqlanadi va xotira vaqti-vaqti bilan ko'rib chiqiladi.</li><li>Kanal bitta ishga bag'ishlangan va Claude'ga bu aytilgan.</li><li>Claude qaysi xabarni tegsiz olishni biladi.</li></ul>
+<h4>Vazifa va egalik</h4><ul><li>Haftalik ish endi o'zi boshlanadi (rutina).</li><li>So'rovda maqsad, manba va tekshirish usuli bor.</li><li>Claude'ning yozilgan maqsadga qaratilgan doimiy mas'uliyati bor.</li></ul>`,
+"Bitta kanal uchun 9 savollik ro'yxatni to'ldiring va birinchi kamchilikni boshlash uchun xabar yuboring.",
+"Odatlar bitta odamniki emas, butun jamoaniki: ularni birga tekshiring va natijani Claude o'qiy oladigan joyga yozing."]
+]},
+{t:"Claude Code 101",s:"12 dars",l:[
+["Claude Code nima?",`<p><b>Claude Code</b> — agent tarzida ishlaydigan dasturlash vositasi. U loyihangiz kodini tushunadi, fayllarni tahrirlaydi, buyruqlarni ishga tushiradi va mavjud dasturchi vositalaringiz bilan ishlaydi. U terminalda, VS Code'da, Claude Desktop ilovasida, vebda va JetBrains IDE'larda mavjud.</p>
+<h4>Claude.ai'dan farqi</h4><p>Claude Code fayllaringizga, terminalga va butun kodga to'g'ridan-to'g'ri kira oladi. Kodni nusxalab o'tkazish o'rniga, ishni o'zi bajaradi. Asosiy farq: u <b>AI agent</b>.</p>
+<h4>Agent nima</h4><p>Agent atrof-muhit bilan ishlaydigan va maqsadga erishish uchun harakat qiladigan dastur. Uning markazida real vaqtda tsiklda ishlaydigan til modeli turadi. Agent vositalar, tashqi xizmatlar va boshqa agentlardan foydalana oladi.</p>
+<h4>Nima qila oladi</h4><ul><li>Kodni o'qib tushunadi: funksiyani tushuntiradi, xatoni kuzatib topadi.</li><li>Loyiha bo'ylab fayllarni tahrirlaydi: funksiyani qayta yozib, unga murojaat qilgan barcha fayllarni yangilaydi.</li><li>Terminal buyruqlarini ishga tushiradi: build, testlar, paket o'rnatish. Natijaga qarab keyingi qadamni tanlaydi.</li><li>Internetdan hujjat va API ma'lumotlarini qidiradi.</li></ul>
+<h4>Samarali ishlatish uchun 3 tushuncha</h4><ul><li><b>Kontekst oynasi</b> — Claude'ning ishchi xotirasi. Ko'p narsani sig'diradi, lekin hammasini birdaniga emas. Agent kerakli joyni topib o'qiydi, butun kodni yuklamaydi.</li><li><b>Ruxsatlarni siz boshqarasiz.</b> U har bir buyruqdan oldin so'rashi yoki <i>auto</i> rejimda ishlashi mumkin. Auto rejimda fon xavfsizlik tekshiruvi harakatlarni nazorat qiladi. Terminal va VS Code standart holatda auto rejimda boshlanadi.</li><li><b>Xato qilishi mumkin:</b> niyatni noto'g'ri tushunishi, xato kiritishi yoki ortiqcha murakkab yechim yozishi mumkin. Jarayonda qatnashib turing.</li></ul>`,
+"","Claude Code — kodni o'qiydigan, fayllarni tahrirlaydigan, buyruq ishga tushiradigan va tashqi vositalarga ulanadigan agent."],
+["Claude Code qanday ishlaydi",`<h4>Agent tsikli</h4><ol><li>Siz prompt kiritasiz.</li><li>Claude kerakli kontekstni yig'adi: model matn yoki bajariladigan vosita chaqiruvini qaytaradi.</li><li>Harakat qiladi: faylni tahrirlaydi yoki buyruq ishga tushiradi.</li><li>Natijani tekshiradi: maqsadga erishildimi?</li><li>Erishilgan bo'lsa, keyingi promptni kutadi. Bo'lmasa, tsiklni qaytadan boshlaydi.</li></ol><p>Tsikl davomida siz kontekst qo'shishingiz, to'xtatishingiz yoki yo'naltirishingiz mumkin.</p>
+<h4>Kontekst</h4><p>Suhbat, fayl mazmuni va buyruq natijalari kontekst oynasini to'ldiradi. Chegaraga yetishdan oldin Claude Code suhbatni <b>siqadi (compact)</b>: keraksizini olib tashlaydi yoki xulosaga aylantiradi.</p>
+<h4>Vositalar</h4><p>Vositalar agentning asosi. Ular orqali Claude faqat matn bilan cheklanmay, kod bajaradi: faylni o'qiydi, internetdan qidiradi va hokazo. Qachon qaysi vositani chaqirishni ma'noga qarab o'zi hal qiladi.</p>
+<h4>Ruxsat rejimlari</h4><ul><li><b>Manual:</b> fayl tahriri va buyruqdan oldin ruxsat so'raydi. <code>ls</code>, <code>git status</code> kabi faqat o'qish buyruqlari bundan mustasno.</li><li><b>Accept edits:</b> fayl tahrirlari va <code>mkdir</code>, <code>mv</code>, <code>rm</code> kabi buyruqlar so'ralmaydi.</li><li><b>Plan mode:</b> fayllarni o'qiydi va tekshiradi, lekin tahrirlamaydi. Avval reja tuzadi.</li><li><b>Auto:</b> fon klassifikatori qaytarib bo'lmaydigan, buzuvchi yoki muhitdan tashqariga qaratilgan harakatlarni to'sadi.</li></ul><p>Hammasi sozlamalar faylida sozlanadi. Ruxsatlarni o'tkazib yuborishda ehtiyot bo'ling.</p>`,
+"","Agent tsikli, boshqariladigan kontekst, vositalar va sozlanadigan ruxsatlar Claude Code'ni oddiy chatdan ajratib turadi."],
+["Claude Code'ni o'rnatish",`<p>Pro, Max, Ultra, Team yoki Enterprise tarifi, Claude Console akkaunti yoki Amazon Bedrock kabi bulut provayderi kerak. Bepul tarifda Claude Code yo'q.</p>
+<h4>Terminal</h4><p>macOS, Linux, WSL:</p><pre>curl -fsSL https://claude.ai/install.sh | bash</pre><p>Windows PowerShell:</p><pre>irm https://claude.ai/install.ps1 | iex</pre><p>CMD:</p><pre>curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd</pre><p><code>brew install --cask claude-code</code> yoki <code>winget install Anthropic.ClaudeCode</code> ham ishlaydi, lekin bu usullarda avtomatik yangilanish o'z-o'zidan yoqilmaydi.</p><p>O'rnatgach, loyiha papkasida <code>claude</code> deb yozing. Rang mavzusini tanlab, tizimga kirasiz. Claude shu papka va uning ichki papkalariga kira oladi.</p>
+<h4>VS Code</h4><p>Extensions bo'limida "Claude Code" ni qidiring (Anthropic, ko'k belgili). Keyin <code>Ctrl/Cmd+Shift+P</code> → "Claude Code: Open in New Tab".</p>
+<h4>JetBrains</h4><p>Avval terminal versiyasini o'rnating, keyin Marketplace'dan plaginni o'rnatib, IDE'ni qayta ishga tushiring.</p>
+<h4>Desktop</h4><p>Claude desktop ilovasida Claude Code bor (yon paneldagi <b>Code</b> bo'limi, pullik tarif kerak). U ma'lum papkada yoki bulut muhitida ishlay oladi.</p>
+<h4>Web</h4><p>claude.ai/code manzilida. Faqat GitHub repozitoriylari bilan ishlaydi.</p>
+<h4>Qaysi birini tanlash</h4><p>Yangi imkoniyatlar avval terminalga chiqadi. IDE versiyasi deyarli bir xil tajriba beradi. Desktop fonda ishlatish uchun qulay, web esa GitHub loyihalari ustida masofadan ishlash uchun.</p>`,
+"","Terminal, IDE, Desktop yoki Web — qaysi biri qulay bo'lsa, o'shani tanlang."],
+["Birinchi prompt",`<p>Claude Code bilan boshqa AI yordamchilar bilan gaplashgandek gaplashasiz.</p>
+<h4>Ruxsat rejimini tanlash</h4><p>Terminal auto rejimda boshlanadi. Rejimlar orasida <code>Shift+Tab</code> bilan almashasiz: Manual, Accept edits, Auto. To'g'ri yoki noto'g'ri tanlov yo'q, qaysi biri o'zingizga qulay bo'lsa.</p>
+<h4>Plan Mode</h4><p>Plan mode'da Claude kodni o'qiydi va tahlil qiladi, lekin fayllarni o'zgartirmaydi. Aniqlashtiruvchi savollar beradi va bajarishga tayyor batafsil reja qaytaradi. Murakkab, ko'p bosqichli o'zgarishlar va xavfsiz kod tekshiruvi uchun juda mos.</p>
+<h4>Misol: qorong'i rejim (dark mode)</h4><p>Loyiha papkasida <code>claude</code> ni ishga tushiring, plan mode'ga o'ting va so'rang: "Butun ilovaga dark mode kerak. Sarlavhaga yorug' va qorong'i rejim o'rtasida almashtiradigan tugma qo'y, mavjud yorug' mavzuga mos kontrast rang tanla." Rejani ko'rib chiqing, ma'qul bo'lsa qabul qiling.</p>`,
+"Yaxshi biladigan loyihangizni oching, plan mode'da kichik o'zgarish so'rang. Qabul qilishdan oldin rejada kutgan fayllaringiz borligini tekshiring.",
+"Promptni iloji boricha batafsil yozing. Kod yozishdan oldin Plan Mode'dan foydalaning."],
+["Explore → Plan → Code → Commit",`<p>Kursdan bitta narsani olib ketsangiz, shu bo'lsin: <b>o'rganish → reja → kod → commit</b>. Bu tartib bo'lmasa, odamlar to'g'ridan-to'g'ri kod so'raydi va keyin ko'p tuzatishga to'g'ri keladi.</p>
+<h4>O'rganish va reja</h4><p>Plan mode'da Claude fayllarni tahrirlay olmaydi, faqat o'qiydi va tekshiradi. Masalan: "Rasm yuklash jarayoniga WebP konvertatsiyasini qo'shish kerak. Qayerga qo'yish, yangi kutubxona kerakmi va qanday yondashishni aniqla." Rejani ko'rib chiqing va kerak bo'lsa qayta ishlating. Yo'nalishni tuzatishning eng yaxshi vaqti shu, chunki hali kod yozilmagan.</p>
+<h4>Kod</h4><p>Rejani "Yes" bilan qabul qilasiz. Tanlagan variantingiz ruxsat rejimini ham belgilaydi. Bu bosqich uchun maslahatlar:</p><ul><li><b>Muvaffaqiyat mezonini aniqlang:</b> "to'g'ri" natija qanday ko'rinishini rejada aniq yozing.</li><li><b>Vosita qo'shing:</b> masalan, veb interfeysni tekshirish uchun Claude in Chrome kengaytmasi.</li><li><b>Test to'plami bering:</b> Claude unga qarab tekshirib boradi. Testlar ishonchli bo'lsin.</li><li>Bir muammo qayta-qayta chiqsa, yechimni CLAUDE.md ga yozdiring.</li></ul>
+<h4>Commit</h4><p>O'zingiz tekshirib ko'rgach, subagent kod tekshiruvchisini ishga tushiring. U toza ko'z bilan qaraydi, chunki asosiy sessiyaning taraflamaligi unda yo'q. Keyin commit xabarini o'z uslubingizda yozdiring.</p>`,
+"","Explore kontekst beradi, Plan muvaffaqiyat o'lchovini, Code — birgalikdagi ishlash, Commit — tekshirib yuborish."],
+["Kontekstni boshqarish",`<p>Kontekst Claude'ning ishchi xotirasi. O'qilgan har bir fayl, har bir buyruq va har bir xabaringiz kontekst oynasida joy egallaydi.</p>
+<h4>To'lganda nima bo'ladi</h4><p>Claude Code avtomatik <b>compaction</b> qiladi: muhim tafsilotlarni xulosaga aylantiradi, keraksiz natijalarni olib tashlaydi. Bunda ba'zi tafsilotlar yo'qolishi mumkin. Qachon boshlanishini <code>/autocompact</code> ko'rsatadi.</p>
+<h4>Buyruqlar</h4><ul><li><code>/compact</code> — shu paytgacha bo'lgan suhbatni qo'lda siqadi.</li><li><code>/clear</code> — hammasini o'chirib, noldan boshlaydi.</li><li><code>/context</code> — kontekst holatini ko'rsatadi: hajmi va eng ko'p joy egallagan qismlar.</li></ul>
+<p>Bir xil ustida ishlayotganda chegaraga yetsangiz, <code>/compact</code> qiling. Yangi ishni boshlasangiz, <code>/clear</code> qiling. Sessiyalar orasida eslanishi kerak bo'lgan narsani CLAUDE.md ga yozing.</p>
+<h4>Joyni tejash</h4><ul><li><b>Aniq bo'ling:</b> noaniq prompt kichik ko'rinsa ham, Claude ko'proq qidirishga majbur bo'ladi va ko'proq joy sarflanadi.</li><li><b>MCP serverlarni boshqaring:</b> har bir ulangan server joy oladi. Keraksizlarini o'chiring.</li><li><b>Subagentlardan foydalaning:</b> ularning konteksti alohida bo'ladi va asosiy kontekstga faqat xulosa qaytadi.</li></ul>`,
+"Uzoq sessiyada <code>/context</code> ni ishga tushiring, nima ko'p joy olayotganini toping, keyin <code>/compact</code> yoki <code>/clear</code> qiling va <code>/context</code> ni qayta ko'ring.",
+"Uzoq sessiyani /compact bilan qisqartiring, yangi ishni /clear bilan boshlang, promptlarni aniq yozing va subagentlardan foydalaning."],
+["Kod tekshiruvi (code review)",`<p>Claude yozgan xulosa to'g'ri bo'lsa ham, unda siz bilishingiz kerak bo'lgan ba'zi o'zgarishlar tushib qolishi mumkin. Kodni yozgan sessiyaning o'zi uni yaxshi baholay olmaydi. Shuning uchun ikki marta tekshiring: avval farqni (diff) o'zingiz o'qing, keyin toza kontekstda Claude'ga tekshirtiring.</p>
+<h4>Diff'ni o'qish</h4><p><code>/diff</code> commit qilinmagan o'zgarishlarni fayl bo'yicha ko'rsatadi. Git'ga qo'shilmagan yangi fayl "untracked" bo'lib ko'rinadi, uni muharrirda oching. Har safar uch narsaga qarang:</p><ul><li>siz so'ramagan o'zgarishlar (config qiymati, qayta yozilgan yordamchi funksiya);</li><li>zaiflashgan testlar (o'tkazib yuborilgan, o'chirilgan yoki o'tishi uchun yumshatilgan);</li><li>yangi paketlar va qattiq yozilgan qiymatlar (kalit kodning ichiga yozilgan bo'lsa).</li></ul>
+<h4>Noto'g'ri o'zgarishni bekor qilish</h4><p><code>/rewind</code> buyrug'i yoki bo'sh promptda ikki marta <code>Esc</code> bosing, keyin "Restore code and conversation" ni tanlang. Bu faqat Claude o'z tahrir vositalari bilan o'zgartirgan fayllarni qaytaradi, paket o'rnatish kabi shell buyruqlari natijasini emas.</p>
+<h4>Ikkinchi fikr</h4><p>Terminalda <code>/code-review</code> toza kontekstda tekshiradi va topganini aytadi, o'zi hech narsani o'zgartirmaydi. Desktop va web'da avval <code>/clear</code>, keyin <code>/code-review</code> qiling.</p>
+<h4>Har bir topilma bilan nima qilish</h4><ul><li><b>Hozir tuzatish:</b> muammo haqiqiy va muhim.</li><li><b>Nima uchun deb so'rash:</b> tasdiqlay olmaysiz yoki g'alati tuyuladi.</li><li><b>Keyinga qoldirish:</b> haqiqiy, lekin kichik.</li></ul><p>Tuzatish so'raganda dalil ham so'rang: "testlarni ishga tushirib, natijasini ko'rsat".</p>
+<h4>Qachon ikkala tekshiruv kerak</h4><p>O'zgarish katta bo'lsa, maxfiy yoki buzuvchi narsaga tegsa, yoki ishni hamkasbga topshirmoqchi bo'lsangiz.</p>`,
+"","Avval /diff, keyin toza kontekstda /code-review. Har bir tuzatish bilan dalil so'rang."],
+["CLAUDE.md fayli",`<p><b>CLAUDE.md</b> Claude Code'ga loyiha haqida doimiy xotira beradi.</p>
+<h4>Qaysi muammoni hal qiladi</h4><p>Yozma ko'rsatma bo'lmasa, Claude har sessiyada loyihani qaytadan o'rganadi va taxmin qiladi. CLAUDE.md — loyiha ildizidagi Markdown fayl. Claude uni har sessiya boshida avtomatik o'qiydi, ya'ni u loyiha uchun "kirish yo'riqnomasi" vazifasini bajaradi. CLAUDE.md yo'q bo'lib, AGENTS.md bo'lsa, o'sha o'qiladi.</p>
+<pre># Project
+Next.js 15, App Router, Tailwind, Drizzle ORM.
+# Commands
+- Dev: pnpm dev
+- Test: pnpm test
+# Code Style
+- 2 bo'sh joy chekinish
+- Named export afzal</pre>
+<h4>Jamoa uchun</h4><ul><li><b>Loyiha darajasi:</b> ildiz papkada turadi, git'ga qo'shiladi va jamoa bilan bo'lishiladi.</li><li><b>Foydalanuvchi darajasi:</b> konfiguratsiya papkangizda turadi, faqat sizniki va barcha loyihalarda ishlaydi.</li></ul>
+<h4>Maslahatlar</h4><ul><li>Bir xil tuzatishni qayta-qayta aytayotgan bo'lsangiz, uni CLAUDE.md ga qo'shtiring.</li><li>Hujjatga <code>@README.md</code> kabi murojaat qiling. Import qilingan fayl har sessiyada yuklanadi, shuning uchun faqat doim kerakligini qo'shing.</li><li>Avval CLAUDE.md'siz ishlab ko'ring va qayerda tuzatish kerak bo'layotganini kuzating. Keyin <code>/init</code> bilan yarattiring.</li></ul>`,
+"CLAUDE.md'si yo'q loyihada <code>/init</code> ni ishga tushiring. Keraksiz qatorlarni o'chiring, tez-tez takrorlaydigan bitta tuzatishni qo'shing va yangi sessiyada sinab ko'ring.",
+"Samarali sessiyaning siri kontekstda. CLAUDE.md shu kontekstni beradi: stek, afzalliklar va buyruqlardan boshlang."],
+["Subagentlar",`<p>Claude vazifalarni <b>subagentlar</b>ga topshira oladi. Ular parallel ishlaydi va har birining konteksti alohida bo'ladi.</p>
+<h4>Qanday ishlaydi</h4><p>Kodni qidirish yoki internetdan izlash kontekstning katta qismini egallaydi. Subagent bu ishni o'zining kontekstida bajaradi va asosiy Claude'ga faqat xulosani qaytaradi. Natijada javob olinadi, unga olib kelgan butun yo'l esa asosiy kontekstni to'ldirmaydi.</p>
+<h4>O'z subagentingizni yaratish</h4><p>Subagent YAML frontmatter'li Markdown fayl ko'rinishida yoziladi. Eng oson yo'li — Claude'ga yozdirish: "<code>.claude/agents/</code> papkasida xatolar va o'qilishni tekshiradigan, faqat o'qiydigan code-reviewer subagent yarat." <code>.claude/agents/</code> joriy loyihada, <code>~/.claude/agents/</code> esa barcha loyihalarda ishlaydi. Yangi papka yaratilgan bo'lsa, Claude Code'ni qayta ishga tushiring.</p>
+<h4>Qo'shimcha sozlash</h4><ul><li><b>Doimiy xotira:</b> subagent suhbatlar orasida eslab qoladi.</li><li><b>Skill'larni oldindan yuklash:</b> <code>skills</code> kaliti orqali. Bunda skill to'liq yuklanadi.</li></ul>`,
+"","Subagent og'ir ishni fonda bajarib, asosiy kontekstga faqat javobni qaytaradi."],
+["Skill'lar",`<p>Jamoangizning kod standartlarini, PR tekshiruv uslubini yoki commit formatini har safar qayta tushuntirasizmi? <b>Skill</b> buni hal qiladi. Skill — Claude'ga biror ishni bir marta o'rgatadigan Markdown fayl. Mos vaziyat bo'lganda Claude uni avtomatik qo'llaydi.</p>
+<p>Claude Code'da bu <code>SKILL.md</code> fayli. Uning <b>description</b> (tavsif) qismi Claude'ga qachon ishlatishni bildiradi: so'rovingizni barcha skill tavsiflari bilan solishtirib, moslarini yoqadi.</p>
+<h4>Qayerda saqlanadi</h4><ul><li><b>Shaxsiy:</b> <code>~/.claude/skills</code>. Barcha loyihalarda ishlaydi: commit uslubingiz, hujjat formatingiz.</li><li><b>Loyiha:</b> repozitoriy ildizidagi <code>.claude/skills</code>. Repozitoriyni klonlagan hamma oladi: brend qoidalari, shriftlar, ranglar.</li></ul>
+<h4>CLAUDE.md'dan farqi</h4><p>CLAUDE.md har suhbatda yuklanadi. Skill esa faqat mos kelganda yuklanadi, oldindan esa faqat nomi va tavsifi kontekstda turadi. Shuning uchun u kontekstni to'ldirmaydi.</p>
+<p><code>/name</code> deb skillni o'zingiz ishga tushirishingiz mumkin, Claude ham vaziyatni tanisa o'zi ishga tushiradi. Bunga yo'l qo'ymaslik uchun frontmatter'ga <code>disable-model-invocation: true</code> qo'shing.</p>`,
+"","Claude'ga bir narsani qayta-qayta tushuntirayotgan bo'lsangiz, demak bu yozilishini kutayotgan skill."],
+["MCP",`<p><b>Model Context Protocol (MCP)</b> — Claude Code'ni tashqi vositalar va ma'lumot manbalariga ulaydigan ochiq standart. Kontekstingizning katta qismi kod tashqarisida turadi: bazalar, ish ilovalari, ochiq repozitoriylar. MCP shu bo'shliqni to'ldiradi.</p>
+<p>Misollar: Linear MCP server loyiha topshiriqlarini olib keladi, Context7 kutubxonalarning yangi hujjatlarini beradi.</p>
+<h4>Server qo'shish</h4><p><code>claude mcp add</code> buyrug'i bilan. Ikki turi bor:</p><ul><li><b>HTTP</b> — masofaviy, provayder tomonidan joylashtirilgan.</li><li><b>Stdio</b> — kompyuteringizda ishlaydigan lokal jarayon.</li></ul><p>Sessiya ichida <code>/mcp</code> ulangan serverlarni ko'rsatadi va keraksizini o'chirishga imkon beradi.</p>
+<h4>Doira (scope)</h4><ul><li><b>Local</b> — faqat shu loyihada, faqat siz uchun.</li><li><b>User</b> — barcha loyihalaringizda.</li><li><b>Project</b> — <code>.mcp.json</code> fayli git'ga qo'shiladi va jamoadagi hamma bir xil serverlarni oladi.</li></ul>
+<h4>Kontekst narxi</h4><p>Ulangan serverlar ishlatilmasa ham tool nomlari va ko'rsatmalari bilan joy oladi. Keraksizlarini o'chiring. CLI muqobili bo'lsa (<code>gh</code>, <code>aws</code>), u kontekst jihatidan tejamliroq. MCP'ni skill bilan birga ishlatish ham foydali. Tool search standart holatda yoqilgan.</p>`,
+"","MCP tashqi vositalarni ulaydi. Jamoa uchun .mcp.json ishlating, ishlatilmayotgan serverlarni o'chiring."],
+["Hook'lar",`<p><b>Hook</b>lar Claude Code ishining ma'lum nuqtalarida buyruq ishga tushiradi. Asosiy farqi: ular <b>deterministik</b>, ya'ni yuklangandan keyin har doim ishlaydi.</p>
+<h4>Nima uchun</h4><p>CLAUDE.md'da "har tahrirdan keyin Prettier ishga tushir" desangiz, ko'pincha bajariladi, lekin har doim emas. Hook esa Claude eslab qolishiga bog'liq emas. Qo'llanish: avtomatik formatlash, buyruqlarni log qilish, xavfli amallarni to'sish, ish tugaganda bildirishnoma yuborish.</p>
+<h4>Qanday ishlaydi</h4><p><code>settings.json</code> faylida hodisa (event), ixtiyoriy matcher va buyruq beriladi. Asosiy hodisalar:</p><ul><li><code>PreToolUse</code> — vosita chaqiruvidan oldin.</li><li><code>PostToolUse</code> — vosita chaqiruvidan keyin.</li><li><code>UserPromptSubmit</code> — prompt yuborilganda.</li><li><code>Stop</code> — Claude javobni tugatganda.</li><li><code>Notification</code> — bildirishnoma yuborilganda.</li></ul><p><code>/hooks</code> sozlangan hook'larni ko'rsatadi, lekin faqat o'qish uchun.</p>
+<h4>Misol: Edit yoki Write'dan keyin Prettier</h4><pre>{"hooks":{"PostToolUse":[{"matcher":"Edit|Write","hooks":[{"type":"command","command":"file=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown -- \\"$file\\""}]}]}}</pre>
+<h4>PreToolUse bilan to'sish</h4><ul><li>Chiqish kodi <b>0</b> — davom etadi.</li><li>Chiqish kodi <b>2</b> — harakat to'siladi, stderr xabari Claude'ga sabab sifatida qaytadi.</li><li>Boshqa kod — sizga xato ko'rsatiladi, lekin harakat to'xtamaydi.</li></ul><p>Bu usul bilan production papkaga yozish, <code>rm -rf</code> yoki main'ga commit qilishni to'sish mumkin.</p>
+<h4>Jamoa bilan</h4><p><code>.claude/settings.json</code> git'ga qo'shiladi. Skriptlarga <code>CLAUDE_PROJECT_DIR</code> orqali murojaat qiling. Sessiyani loyihaning yuqori papkasida boshlang, aks holda hook'lar ishlamay qolishi mumkin.</p>`,
+"","Har safar albatta bajarilishi kerak bo'lgan narsani promptga emas, hook'ga yozing."]
+]},
+{t:"Introduction to Model Context Protocol",s:"10 dars",l:[
+["MCP bilan tanishuv",`<p><b>Model Context Protocol (MCP)</b> — Claude'ga kontekst va vositalarni beradigan aloqa qatlami. Uning yordamida integratsiya kodini qo'lda yozish shart bo'lmaydi: vositalarni ta'riflash va bajarish ishi sizning serveringizdan maxsus <b>MCP serverlar</b>ga o'tadi.</p>
+<p>Arxitektura shunday: <b>MCP Client</b> (sizning serveringiz) bir yoki bir nechta <b>MCP Server</b>ga ulanadi. Har bir server tashqi xizmatga kirish eshigi bo'lib, ichida <b>tools</b> (vositalar), <b>prompts</b> (tayyor promptlar) va <b>resources</b> (resurslar) bor.</p>
+<h4>Qaysi muammoni hal qiladi</h4><p>Masalan, foydalanuvchi "barcha repozitoriylarimdagi ochiq pull requestlar qaysilar?" deb so'raydi. GitHub'ning imkoniyatlari juda ko'p, shuning uchun MCP'siz har biri uchun tool sxemasi va funksiyani o'zingiz yozib, sinab, qo'llab-quvvatlab turishingiz kerak bo'lardi.</p>
+<h4>Qanday hal qiladi</h4><p>GitHub uchun MCP server bu imkoniyatlarni standart vositalar to'plami sifatida taqdim etadi (masalan, <code>get_repos()</code>). Ilovangiz hammasini noldan yozish o'rniga shu serverga ulanadi.</p>
+<h4>Ko'p beriladigan savollar</h4><ul><li><b>MCP serverni kim yozadi?</b> Istalgan kishi. Ko'pincha xizmat egalarining o'zi rasmiy server chiqaradi (masalan, AWS).</li><li><b>API'ni to'g'ridan-to'g'ri chaqirishdan farqi?</b> MCP'da tool sxemalari va funksiyalar oldindan yozilgan bo'ladi.</li><li><b>MCP va tool use bir narsami?</b> Yo'q, ular bir-birini to'ldiradi. MCP vositalarni tayyorlab beradi, tool use esa Claude ularni qanday chaqirishini anglatadi. Farq ishni kim bajarishida: MCP'da vositalarni boshqa birov allaqachon yozib qo'ygan.</li></ul>`,
+"","MCP tashqi xizmatlarga ulanish ishini tayyor serverlarga topshiradi, shuning uchun integratsiyani o'zingiz yozmaysiz."],
+["MCP clientlar",`<p><b>MCP client</b> sizning serveringiz bilan MCP serverlar o'rtasidagi ko'prik. U xabar almashish va protokol tafsilotlarini o'zi boshqaradi.</p>
+<h4>Transportga bog'liq emas</h4><p>Client va server turli protokollar orqali gaplasha oladi. Eng ko'p uchraydigan holat — ikkalasi bitta kompyuterda, standart kirish/chiqish (stdio) orqali ishlaydi. Bundan tashqari HTTP, WebSocket va boshqa protokollar ham bo'lishi mumkin.</p>
+<h4>Xabar turlari</h4><ul><li><code>ListToolsRequest</code> / <code>ListToolsResult</code> — "qanday vositalaring bor?" degan so'rov va javob.</li><li><code>CallToolRequest</code> / <code>CallToolResult</code> — vositani berilgan argumentlar bilan ishga tushirish va natijani olish.</li></ul>
+<h4>To'liq jarayon ("Qanday repozitoriylarim bor?")</h4><ol><li>Foydalanuvchi savol yuboradi.</li><li>Serveringiz client orqali vositalar ro'yxatini so'raydi.</li><li>Client MCP serverdan <code>ListToolsRequest</code> bilan ro'yxatni oladi.</li><li>Savol vositalar ro'yxati bilan birga Claude'ga yuboriladi.</li><li>Claude vosita chaqirish kerak deb qaror qiladi.</li><li>Serveringiz client orqali <code>CallToolRequest</code> yuboradi.</li><li>MCP server GitHub API'ni chaqiradi.</li><li>Natija <code>CallToolResult</code> bo'lib qaytadi.</li><li>Natija Claude'ga beriladi.</li><li>Claude yakuniy javobni yozadi va u foydalanuvchiga yetkaziladi.</li></ol><p>Qadamlar ko'p, lekin har bir qismning vazifasi aniq.</p>`,
+"","Client ilova va MCP server orasidagi ko'prik: List Tools bilan vositalarni so'raydi, Call Tool bilan ishga tushiradi."],
+["MCP bilan vosita (tool) yaratish",`<p>Rasmiy Python SDK'da JSON sxemani qo'lda yozish shart emas: vositalar <b>dekoratorlar</b> bilan ta'riflanadi, SDK qolgan ishni o'zi qiladi. Misolda hujjatlar xotiradagi lug'atda saqlanadi.</p>
+<p>Kurs boshlang'ich loyiha <code>cli_project.zip</code> ustida quriladi (MCP client va serverli buyruq qatori chatboti). <code>.env</code> faylga API kalitini qo'shing va <code>uv</code> yoki <code>pip</code> bilan o'rnating. SDK'ning 1-versiyasi ishlatiladi, shuning uchun o'zingiz o'rnatsangiz <code>"mcp[cli]&lt;2"</code> deb yozing (2-versiyada FastMCP nomi o'zgargan).</p>
+<pre>from mcp.server.fastmcp import FastMCP
+from pydantic import Field
+mcp = FastMCP("DocumentMCP", log_level="ERROR")</pre>
+<h4>Hujjatni o'qish vositasi</h4><pre>@mcp.tool(name="read_doc_contents",
+  description="Read the contents of a document and return it as a string.")
+def read_document(doc_id: str = Field(description="Id of the document to read")):
+    if doc_id not in docs:
+        raise ValueError(f"Doc with id {doc_id} not found")
+    return docs[doc_id]</pre>
+<p>Dekorator vositaning nomi va tavsifini beradi, funksiya parametrlari argumentlarni belgilaydi. <code>Field</code> esa har bir argumentni Claude'ga tushuntiradi.</p>
+<h4>Hujjatni tahrirlash vositasi</h4><p><code>edit_document</code> uchta parametr oladi: <code>doc_id</code>, <code>old_str</code> va <code>new_str</code>. U topib-almashtirish amalini bajaradi va hujjat topilmasa xato qaytaradi.</p>
+<h4>Afzalliklari</h4><ul><li>JSON sxemani qo'lda yozish kerak emas.</li><li>Type hint'lar avtomatik tekshiruv beradi.</li><li>Aniq tavsiflar Claude'ga vositani tushunishga yordam beradi.</li><li>Xatolar oddiy Python istisnolari bilan ishlanadi.</li><li>Vositalar dekorator orqali avtomatik ro'yxatga olinadi.</li></ul>`,
+"","Python SDK'da vosita — bu @mcp.tool dekoratorli oddiy funksiya."],
+["Server inspektori",`<p>Python MCP SDK'da serverni to'liq ilovasiz sinash uchun brauzerda ochiladigan <b>inspektor</b> bor. Unga Node.js 22.19 yoki undan yangi versiya kerak.</p>
+<pre>mcp dev mcp_server.py
+# uv bo'lmasa:
+npx @modelcontextprotocol/inspector mcp run mcp_server.py</pre>
+<p>Buyruq <code>http://127.0.0.1:6274</code> bilan boshlanadigan manzilni chiqaradi. Inspektor o'z-o'zidan ochilmasa, shu manzilni brauzerga qo'ying.</p>
+<h4>Ishlatish</h4><ul><li>Server kartasidagi tugmani yoqing. Holat "Disconnected" dan "Connected" ga o'tadi.</li><li>Tools, Prompts va Resources yorliqlari paydo bo'ladi.</li><li>Tools'da masalan <code>read_doc_contents</code> ni tanlang, <code>deposition.md</code> deb kiriting va <b>Execute Tool</b> ni bosing.</li></ul>
+<p>Inspektor vositalar chaqiruvlari orasida server holatini saqlab turadi. Shuning uchun avval tahrirlab, keyin o'qish orqali o'zgarish saqlanganini tekshirish mumkin.</p>
+<p>Foydasi: vositani tez qayta yozib sinash, chekka holat va xatolarni tekshirish, muammoni real vaqtda topish.</p>`,
+"","Inspektor serverni alohida test skriptlarisiz, darhol sinab ko'rishga imkon beradi."],
+["Client yozish",`<p>Odatda loyihada client <i>yoki</i> server yoziladi. Bu kursda ikkalasi ham yoziladi, toki ular qanday ishlashini ko'ring.</p>
+<p>Client ikki qismdan iborat:</p><ul><li><b>MCP Client</b> — qulaylik uchun yozilgan o'z klassimiz. U ulanishni to'g'ri yopish (resurslarni tozalash) ishini ham bajaradi.</li><li><b>Client Session</b> — SDK'dagi serverga haqiqiy ulanish.</li></ul>
+<h4>Ikki asosiy funksiya</h4><pre>async def list_tools(self) -> list[types.Tool]:
+    result = await self.session().list_tools()
+    return result.tools
+
+async def call_tool(self, tool_name: str, tool_input: dict):
+    return await self.session().call_tool(tool_name, tool_input)</pre>
+<p>Tekshirish uchun <code>uv run mcp_client.py</code> ni ishga tushiring, vositalar ro'yxati chiqishi kerak. Keyin <code>uv run main.py</code> ni ishga tushirib, "report.pdf hujjatida nima bor?" deb so'rang. Ilova vositalarni oladi, Claude <code>read_doc_contents</code> ni tanlaydi va client uni bajaradi.</p>`,
+"","Client ikkita funksiya orqali ishlaydi: list_tools() va call_tool()."],
+["Resurslarni ta'riflash",`<p><b>Resources</b> serverdan ma'lumot berish uchun ishlatiladi, xuddi HTTP serverdagi GET so'rovlari kabi. Ular biror harakat qilish emas, ma'lumot olish uchun mo'ljallangan.</p>
+<p>Misol: <code>@hujjat_nomi</code> deb hujjatni eslatish imkoniyati. Buning uchun hujjatlar ro'yxati (avtomatik to'ldirish uchun) va bitta hujjat mazmuni kerak. Mazmun promptga to'g'ridan-to'g'ri qo'shiladi, shuning uchun Claude'ga vosita chaqirish shart bo'lmaydi.</p>
+<p>Jarayon: <code>ReadResourceRequest</code> URI bilan yuboriladi, javob esa <code>ReadResourceResult</code> bo'lib qaytadi.</p>
+<h4>Ikki turi</h4><ul><li><b>Direct (o'zgarmas URI):</b><pre>@mcp.resource("docs://documents", mime_type="application/json")
+def list_docs() -> list[str]: return list(docs.keys())</pre></li>
+<li><b>Templated (parametrli URI):</b><pre>@mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")
+def fetch_doc(doc_id: str) -> str: ...</pre>SDK parametrni ajratib olib, funksiyaga argument sifatida beradi.</li></ul>
+<p><code>mime_type</code> clientga ma'lumot turini bildiradi (<code>application/json</code>, <code>text/plain</code>, <code>application/pdf</code>). SDK qaytgan qiymatni o'zi JSON'ga aylantiradi. Inspektordagi Resources yorlig'ida <b>URIs</b> (direct) va <b>Templates</b> (templated) bo'limlari bor.</p>`,
+"","Resurs — faqat o'qish uchun ma'lumot. U vosita chaqiruvisiz olinadi."],
+["Resurslarga murojaat",`<p>Client resursni o'qib, uning mazmunini promptga to'g'ridan-to'g'ri qo'shadi. Bu vosita chaqirishdan ko'ra samaraliroq.</p>
+<pre>async def read_resource(self, uri: str) -> Any:
+    result = await self.session().read_resource(AnyUrl(uri))
+    resource = result.contents[0]
+    if isinstance(resource, types.TextResourceContents):
+        if resource.mimeType == "application/json":
+            return json.loads(resource.text)
+    return resource.text</pre>
+<p>Javobda <code>contents</code> ro'yxati keladi, odatda birinchi elementi olinadi. MIME turi <code>application/json</code> bo'lsa, matn JSON sifatida o'qiladi, aks holda oddiy matn qaytariladi.</p>
+<p>Buyruq qatorida <code>@</code> yozsangiz, resurslar ro'yxati chiqadi. Strelka va probel bilan tanlaysiz, tanlangan hujjat mazmuni esa promptga qo'shiladi va AI darhol javob beradi.</p>`,
+"","Resurs mazmuni boshidanoq kontekstga qo'shiladi, shuning uchun qo'shimcha vosita chaqiruvi kerak bo'lmaydi."],
+["Promptlarni ta'riflash",`<p>MCP'dagi <b>prompts</b> — server muallifi oldindan tayyorlab, sinab qo'ygan sifatli ko'rsatma shablonlari. Foydalanuvchi "report.pdf ni markdown'ga o'gir" deb o'zi ham yozishi mumkin, lekin chekka holatlarni hisobga olgan, sinalgan prompt yaxshiroq natija beradi.</p>
+<h4>Misol: /format buyrug'i</h4><pre>@mcp.prompt(name="format",
+  description="Rewrites the contents of the document in Markdown format.")
+def format_document(doc_id: str = Field(...)) -> list[base.Message]:
+    prompt = f"""... reformat ... {doc_id} ... Use the 'edit_document' tool ..."""
+    return [base.UserMessage(prompt)]</pre>
+<p>Funksiya Claude'ga yuboriladigan xabarlar ro'yxatini qaytaradi. Unda bir nechta user va assistant xabarlari ham bo'lishi mumkin. Inspektorda o'zgaruvchilar promptga qanday qo'yilganini ko'rasiz.</p>
+<h4>Afzalliklari</h4><ul><li><b>Barqarorlik:</b> natija har safar ishonchli.</li><li><b>Tajriba:</b> soha bilimi promptga joylanadi.</li><li><b>Qayta ishlatish:</b> bir nechta client foydalana oladi.</li><li><b>Qo'llab-quvvatlash:</b> promptni bir joyda yangilasangiz, hamma clientda yaxshilanadi.</li></ul>`,
+"","Prompt — server muallifi tayyorlagan, foydalanuvchi o'zi yozganidan yaxshiroq ishlaydigan ko'rsatma."],
+["Clientda promptlar",`<pre>async def list_prompts(self) -> list[types.Prompt]:
+    result = await self.session().list_prompts()
+    return result.prompts
+
+async def get_prompt(self, prompt_name, args: dict[str, str]):
+    result = await self.session().get_prompt(prompt_name, args)
+    return result.messages</pre>
+<p><code>get_prompt</code> argumentlarni (masalan <code>{"doc_id": "plan.md"}</code>) prompt funksiyasiga kalit so'zli argument sifatida beradi va ular shablonga qo'yiladi.</p>
+<p>Buyruq qatorida <code>/</code> yozsangiz, promptlar chiqadi. "format" ni strelka bilan tanlab, <b>probel</b>ni bosing (Enter emas), hujjatni tanlang, keyin Enter. Shundan so'ng Claude ko'rsatma va hujjat ID'sini olib, vositalar yordamida ishni bajaradi.</p>
+<p>Ish tartibi: promptni yozib sinaysiz, <code>@mcp.prompt</code> bilan ta'riflaysiz, client uni istalgan vaqtda so'raydi va argumentlar funksiyaga uzatiladi.</p>`,
+"","Clientda list_prompts va get_prompt: parametrli, qayta ishlatiladigan ko'rsatmalar."],
+["MCP xulosa: uch primitiv",`<p>Serverning uchta asosiy primitivini ilovaning turli qismlari boshqaradi:</p>
+<table><tr><th>Primitiv</th><th>Kim boshqaradi</th><th>Qachon</th></tr>
+<tr><td><b>Tools</b></td><td>Model (Claude)</td><td>Claude'ga yangi imkoniyat berish uchun. Masalan, kod ishga tushirib hisoblash.</td></tr>
+<tr><td><b>Resources</b></td><td>Ilova kodi</td><td>UI (avtomatik to'ldirish) yoki kontekstga ma'lumot qo'shish uchun. Masalan, "Add from Google Drive".</td></tr>
+<tr><td><b>Prompts</b></td><td>Foydalanuvchi</td><td>Tugma, menyu yoki slash-buyruq bilan ishga tushadigan tayyor ish oqimlari uchun.</td></tr></table>
+<p>Qisqasi: tools modelga, resources ilovaga, prompts foydalanuvchiga xizmat qiladi.</p>`,
+"","Yangi imkoniyat kerak bo'lsa tools, ma'lumot kerak bo'lsa resources, tayyor ish oqimi kerak bo'lsa prompts."]
+]},
+{t:"Tool use with the Messages API",s:"9 dars",l:[
+["Claude to'g'ri tanlaydigan vositalar yaratish",`<p>Claude noto'g'ri vositani chaqirsa, bitta fakt uchun 3 marta chaqirsa yoki <code>MEG-2026-0142</code> o'rniga <code>0142</code> berib yuborsa, avvalo vositaning <b>ta'rifiga</b> qarang. Claude funksiyangiz kodini ko'rmaydi, faqat siz yuborgan ta'rif va natijalarni ko'radi. Kursdagi misolda Meridian (o'ylab topilgan muhandislik kompaniyasi) ta'riflarni qayta yozib, 30 ta savoldan to'g'ri javoblarni 14 tadan 26 taga chiqargan, model esa o'zgarmagan.</p>
+<h4>Ta'rifning 4 qismi</h4><ul><li><code>name</code> — vosita nomi.</li><li><code>description</code> — Claude o'qiydigan oddiy matn.</li><li><code>input_schema</code> — parametrlar JSON Schema'da, har biri o'z tavsifi bilan. <code>required</code> majburiy parametrlarni ko'rsatadi.</li><li><code>input_examples</code> (ixtiyoriy) — to'g'ri kiritish namunalari. Ular sxemaga mos bo'lishi shart, aks holda API 400 xatosini qaytaradi.</li></ul>
+<h4>Batafsil tavsif yozing (kamida 3–4 gap)</h4><p>Tavsifda quyidagilar bo'lsin:</p><ul><li>vosita nima qiladi;</li><li>qachon ishlatiladi va qachon ishlatilmaydi;</li><li>har bir parametr nimani anglatadi;</li><li>nimani qaytarmaydi (va uning o'rniga qaysi vositani ishlatish kerak).</li></ul>
+<h4>O'xshash vositalarni birlashtiring</h4><p>Meridian'da bittadan fakt qaytaradigan 4 ta vosita bor edi va Claude ulardan qaysi birini tanlashni bilmasdi. Ular <code>fields</code> parametrli bitta <code>lookup_project_status</code> vositasiga birlashtirildi. Natijada 6 ta vosita 3 taga tushdi.</p>
+<h4>Eval bilan o'lchang</h4><p>Eval — javobi ma'lum savollar to'plami. Uni o'zgarishdan oldin va keyin ishga tushirib, ta'rif haqiqatan yaxshilanganini tekshirasiz.</p>`,
+"","Claude faqat ta'rifni ko'radi: tavsifni batafsil yozing, o'xshash vositalarni birlashtiring, natijani eval bilan tekshiring."],
+["Parallel vosita chaqirish",`<p>Bir-biriga bog'liq bo'lmagan vositalarni Claude bitta javobda birga so'rashi mumkin. U buni standart holatda qiladi. Meridian'da bittadan chaqirish 19.9 soniya olgan, parallel chaqirish esa 10.8 soniya.</p>
+<p>Bunda bitta javobda bir nechta <code>tool_use</code> bloki keladi va har birining o'z <code>id</code> si bo'ladi.</p>
+<h4>Hammasini bajaring</h4><pre>calls = [b for b in resp.content if b.type == "tool_use"]
+with ThreadPoolExecutor() as pool:
+    results = list(pool.map(run_tool, calls))</pre><p>Faqat birinchi blokni o'qisangiz, qolganlariga javob bormaydi va API so'rovni rad etadi. Faqat o'qiydigan, mustaqil vositalarni parallel bajarish xavfsiz. Ma'lumotni o'zgartiradigan yoki tartib muhim bo'lgan vositalarni ketma-ket bajaring.</p>
+<h4>Natijalarni bitta xabarda qaytaring</h4><p>Har bir <code>tool_use</code> uchun bitta <code>tool_result</code> yuboriladi, uning <code>tool_use_id</code> si mos chaqiruvning id si bo'ladi. Hammasi keyingi <b>bitta</b> user xabarida ketadi. Agar har birini alohida xabarda yuborsangiz, Claude keyinchalik kamroq parallel chaqiradi.</p>
+<h4>Xato natijasi</h4><p>Bitta vosita yiqilsa ham, butun tsikl to'xtab qolmasin: xatoni <code>is_error: true</code> bilan oddiy <code>tool_result</code> sifatida qaytaring va xabarda nima bo'lgani va keyin nima qilish kerakligini yozing.</p>`,
+"","Har bir chaqiruvni bajaring, mustaqillarini parallel ishga tushiring va barcha natijalarni bitta user xabarida qaytaring."],
+["Kod bajarish (code execution)",`<p><b>Code execution</b> yordamida Claude Python kod yozadi, uni Anthropic tomonidagi konteynerda ishga tushiradi va kod chiqargan natijaga qarab javob beradi. Misolda Meridian'ning 12 ta CSV faylida bir yillik ko'rsatkichlar bor va qaysi stansiya me'yordan oshganini aniqlash kerak.</p>
+<p>Bu <b>server tool</b>: handler yozmaysiz va <code>tool_result</code> qaytarmaysiz. Ulash uchun bitta qator yetarli:</p><pre>TOOLS = [{"type": "code_execution_20260120", "name": "code_execution"}]</pre><p>Versiyani Tool reference'dan nusxalab oling.</p>
+<h4>Fayllarni konteynerga joylash</h4><ol><li>Har bir faylni Files API orqali yuklab, file ID olasiz.</li><li>Shu ID'ni xabardagi <code>container_upload</code> blokiga qo'yasiz.</li></ol>
+<p>Uzoq davom etadigan ishda API <code>pause_turn</code> qaytarishi mumkin. Shunda javob mazmunini assistant xabari sifatida o'sha vositalar bilan qayta yuboring va Claude davom etadi. Natija: 7-stansiya 600 L/s me'yordan aprel va may oylarida oshgan.</p>`,
+"","Code execution — bitta qator bilan ulanadigan server tool. Fayllar Files API va container_upload orqali beriladi."],
+["Ko'p vositali ishlar narxini kamaytirish",`<p>Agent har bir so'rovda hammasini qaytadan yuboradi: vosita ta'riflari, system prompt, savol va shu paytgacha olingan barcha natijalar. Bularning hammasi input token hisoblanadi va pul to'lanadi. Meridian'da bitta savol uchun 42 ta so'rov va 1,1 million token ketib, narxi $2.29 bo'lgan.</p>
+<h4>O'lchang</h4><p>Har bir javobdan keyin <code>resp.usage.input_tokens</code> ni chiqarib ko'ring. Misolda 1-so'rov 606 token bo'lgan, 37-so'rov esa 47 905 token.</p>
+<h4>Programmatic tool calling</h4><p>Bu usulda Claude vositalaringizni chaqiradigan skript yozadi va code execution uni konteynerda ishga tushiradi. Claude'ga faqat skript chiqargan qisqa natija yetib boradi. Yoqish uchun 4 ta o'zgarish kerak:</p><ol><li>tools ro'yxatiga code execution qo'shiladi;</li><li>vositalarga <code>allowed_callers: ["code_execution_20260120"]</code> beriladi;</li><li>har javobdagi <code>container.id</code> keyingi so'rovda qaytarib yuboriladi;</li><li>vosita tavsifida natija qaysi shaklda kelishi yoziladi (skript uni o'qishi kerak).</li></ol><p>Cheklovlar: <code>strict: true</code> va <code>disable_parallel_tool_use</code> bilan ishlamaydi, Claude Haiku 4.5 qo'llab-quvvatlamaydi.</p>
+<h4>Prompt caching</h4><p>Har safar bir xil bo'lib keladigan qismni (vosita ta'riflari, system prompt) keshlang. Shunda u keyingi so'rovlarda ancha arzon hisoblanadi.</p>`,
+"","Avval tokenlarni o'lchang, keyin programmatic tool calling va prompt caching bilan narxni kamaytiring."],
+["Qat'iy vosita ishlatish (strict)",`<p>Odatda Claude sxemaga amal qiladi, lekin buni hech narsa majburlamaydi. Shuning uchun ba'zan <code>2</code> raqami o'rniga <code>"2"</code> matni keladi yoki majburiy maydon tushib qoladi. Bitta bayroq <code>"strict": true</code> bu muammoni hal qiladi. Misolda xatolar 100 tadan 79 ta bo'lgan, yoqilgach 0 ga tushgan.</p>
+<h4>Qanday ishlaydi</h4><p>API sxemani <b>grammatika</b>ga aylantiradi. Claude har bir tokenni tanlaganda faqat grammatika ruxsat bergan tokenni tanlay oladi. Bu grammar-constrained sampling deyiladi.</p>
+<pre>{"name": "queue_stamp_request", "strict": true,
+ "input_schema": {"type": "object",
+   "properties": {"drawing_set_id": {"type": "string"}, "revision": {"type": "integer"}},
+   "required": ["drawing_set_id", "revision"],
+   "additionalProperties": false}}</pre>
+<p><code>strict</code> sxemadan tashqarida, yuqori darajada turadi. Har bir obyektda <code>additionalProperties: false</code> bo'lishi shart.</p>
+<h4>Sxemani validatordan yarating</h4><p>Qo'lda yozilgan sxema validatordan farq qilib ketadi. Masalan, <code>"PE 46196"</code> sxemadan o'tadi, lekin validator <code>PE-</code> va 5 ta raqamni talab qiladi. Qoidalarni bitta joyda, Pydantic (Python) yoki Zod (TypeScript) da yozing va sxemani shundan oling: <code>StampRequest.model_json_schema()</code>. Bunda <code>extra: "forbid"</code> avtomatik <code>additionalProperties: false</code> ga aylanadi.</p>`,
+"","strict: true kiritmani sxemaga majburan moslaydi. Sxemani esa validatordan generatsiya qiling."],
+["Vosita chaqiruvlarini striming qilish",`<p>Striming bo'lmasa, foydalanuvchi javob tayyor bo'lguncha aylanib turgan belgiga qarab o'tiradi. <code>client.messages.create(...)</code> o'rniga <code>client.messages.stream(...)</code> ishlatsangiz, javob server-sent eventlar orqali bo'lak-bo'lak keladi.</p>
+<p>Vosita chaqiruvi shunday keladi: <code>content_block_start</code> (vosita nomi shu yerda), bir nechta <code>content_block_delta</code> (kiritma <code>input_json_delta</code> bo'laklari bilan) va <code>content_block_stop</code>. Bu xuddi telefonda raqam aytishga o'xshaydi: avval "santexnikning raqami" deysiz, keyin raqamni bo'lib-bo'lib aytasiz, oxirida "tamom" deysiz.</p>
+<p><code>content_block_start</code> kelishi bilan holat satrini yangilang. Masalan, <code>STATUS</code> lug'ati orqali <code>lookup_project_status</code> ekranda "Loyiha qidirilmoqda..." bo'lib ko'rinadi. Striming tugagach <code>stream.get_final_message()</code> tayyor javobni beradi, shuning uchun tsiklning qolgan qismi o'zgarmaydi.</p>`,
+"","Striming tanlangan vositani darhol ko'rsatishga imkon beradi, get_final_message() esa tsiklni o'zgarishsiz qoldiradi."],
+["Web search",`<p>Claude o'qitilgan ma'lumotdan keyingi yangiliklarni bilmaydi. <b>Web search</b> server tool'i bilan u o'zi internetdan qidirib, topganiga tayanib javob beradi. Misolda Meridian taklifnomasida keltirilgan 4 ta Kanada standartini tekshirmoqchi.</p>
+<pre>{"type": "web_search_20260209", "name": "web_search",
+ "allowed_domains": ["csagroup.org", "cwbgroup.org", "ontario.ca", "canada.ca"]}</pre>
+<ul><li>Claude 4.6 va undan yangi modellarda <b>dynamic filtering</b> ishlaydi: Claude natijalarni kod bilan saralaydi va kontekstga faqat keraklisi tushadi.</li><li><code>allowed_domains</code> — faqat ishonchli saytlar. <code>https://</code> yozilmaydi, subdomenlar avtomatik qo'shiladi.</li><li>Javob bir nechta text blokda kelishi mumkin, ularni birlashtiring. <code>web_search_tool_result</code> blokida sarlavha va URL bor.</li><li>Har bir qidiruv tokendan tashqari alohida to'lanadi. <code>pause_turn</code> kelsa, javobni qayta yuborib davom ettiring.</li><li>Javobni foydalanuvchiga ko'rsatsangiz, <b>iqtiboslarni ham ko'rsatish shart</b>.</li></ul>
+<p>Natijada 4 ta havoladan 2 tasi to'g'ri chiqdi, 1 tasida faqat bandcha raqami xato edi, 1 tasi esa noto'g'ri.</p>`,
+"","Web search ishonchli saytlar bilan cheklanadi (allowed_domains) va javobda manbalar ko'rsatilishi kerak."],
+["Computer use",`<p>API'si yo'q dasturni (misolda PlotDesk) Claude skrinshotlarga qarab, qayerni bosish va nima yozishni o'zi hal qilib, odam kabi boshqara oladi.</p>
+<p>API orqali ishlaganda Claude ish stoliga ulanmaydi, faqat vosita chaqiruvlarini qaytaradi. Harakatni <b>sizning dasturingiz</b> bajaradi: skrinshot oladi, bosadi, yozadi va natijani yuboradi. Misoldagi eksport 7 ta harakatda bajarilgan: skrinshot → bosish → yozish → bosish → skrinshot → Export PDF → skrinshot.</p>
+<h4>Xavfsizlik</h4><p>Ekrandagi matn ko'rsatmalaringizni chetlab o'tishga urinishi mumkin. Shuning uchun:</p><ul><li>har bir sessiyaga alohida konteyner yoki virtual mashina bering;</li><li>unda parollar va hostdan ulangan papkalar bo'lmasin;</li><li>tarmoq faqat kerakli manzillar bilan cheklansin;</li><li>API kalit va dasturingiz konteyner tashqarisida tursin.</li></ul>
+<h4>SDK</h4><p>Python va TypeScript SDK'larida <b>computer toolset</b> klassi bor (beta, Python'da 1.12.0+). Har bir harakat uchun bitta metod yozasiz (<code>screenshot</code>, <code>left_click</code>, <code>type</code>), yozilmaganlari o'chirilgan hisoblanadi. Tsiklni Tool Runner bajaradi. <code>confirm</code> funksiyasi har bir harakatdan oldin odamdan tasdiq so'raydi.</p>`,
+"","Computer use — API'si yo'q dasturlar uchun. Har doim alohida konteynerda va odam tasdig'i bilan ishlating."],
+["Keyingi qadamlar",`<p>Kurs xulosasi:</p><ul><li><b>Vosita chaqiruvini to'g'ri qilish:</b> qachon chaqirish va qachon chaqirmaslikni yozing, eval bilan tekshiring, <code>strict</code> ni yoqing.</li><li><b>Kutishni qisqartirish:</b> mustaqil chaqiruvlarni parallel bajaring, striming bilan tanlangan vositani ko'rsating.</li><li><b>Anthropic vositalari:</b> code execution va web search Anthropic tomonida ishlaydi. Computer use'ni boshqa yo'li yo'q dasturlar uchun saqlang.</li><li><b>Tejash:</b> tokenlarni o'lchang, ta'riflarni keshlang, programmatic tool calling'dan foydalaning.</li></ul>
+<p>O'z kodingizga qayting va sizni eng ko'p bezovta qilayotgan muammodan boshlang. Qo'shimcha manbalar: Troubleshooting tool use, Tool reference, Claude Cookbook va Introduction to MCP kursi.</p>`,
+"","Muammoga qarab mos usulni tanlang: aniqlik, tezlik, tayyor vositalar yoki tejash."]
+]},
+{t:"AI Fluency: Framework and foundations",s:"14 dars",l:[
+["AI Fluency'ga kirish",`<p>Bu kurs sun'iy intellekt texnologiyasini o'rganish haqida emas, u bilan <b>hamkorlik qilishni</b> o'rganish haqida. Maqsad — vaqtinchalik "fokuslar" emas, uzoq muddat ishlaydigan yondashuvni egallash.</p>
+<p><b>AI Fluency</b> deganda AI bilan <b>samarali, tejamli, axloqiy va xavfsiz</b> ishlash qobiliyati tushuniladi. Kurs asosida "4D" kompetensiyalari turadi: <b>Delegation</b> (topshirish), <b>Description</b> (tasvirlash), <b>Discernment</b> (baholash) va <b>Diligence</b> (mas'uliyat).</p>
+<p>Mashqlar uchun Claude yoki istalgan boshqa til modelidan foydalanishingiz mumkin. claude.ai'dagi bepul akkaunt yetarli.</p>
+<h4>O'ylab ko'ring</h4><ul><li>AI bilan ishlaganda qanday qiyinchiliklarga duch kelgansiz?</li><li>AI bilan hamkorlikning qaysi imkoniyatlari sizni ko'proq qiziqtiradi?</li><li>Bu kursdan nimani olmoqchisiz?</li></ul>`,"","AI Fluency — AI bilan samarali, tejamli, axloqiy va xavfsiz ishlash. Uning asosi 4D."],
+["Nega AI Fluency kerak?",`<p>AI bilan "fluent", ya'ni erkin ishlash amaliy ko'nikma, bilim, tushuncha va qadriyatlarni talab qiladi. Odamlar AI bilan uch xil yo'l bilan ishlaydi:</p>
+<ul><li><b>Automation (avtomatlashtirish):</b> AI ko'rsatmangiz bo'yicha aniq bir vazifani bajaradi.</li><li><b>Augmentation (kuchaytirish):</b> siz va AI birgalikda fikrlaysiz va ishni bajarasiz.</li><li><b>Agency (mustaqil agent):</b> siz AI'ni sozlaysiz, ya'ni uning bilimi va xulq-atvorini belgilaysiz, keyin u siz uchun mustaqil ishlaydi.</li></ul>`,"","AI bilan ishlashning uch yo'li bor: avtomatlashtirish, kuchaytirish va agentlik."],
+["4D freymvorki",`<ul><li><b>Delegation:</b> qaysi ishni AI bilan, qaysinisini o'zingiz qilishni o'ylab hal qilish.</li><li><b>Description:</b> AI bilan aniq muloqot qilish.</li><li><b>Discernment:</b> AI natijasi va xulq-atvorini tanqidiy baholash.</li><li><b>Diligence:</b> AI bilan mas'uliyatli ishlash.</li></ul>
+<p>Bu to'rtta kompetensiya uchala yo'lda ham (avtomatlashtirish, kuchaytirish, agentlik) qo'llanadi va AI qanchalik rivojlansa ham dolzarbligicha qoladi.</p>
+<h4>Mashq</h4><p>Bitta stsenariyni tanlab, unga 4D'ni qo'llab ko'ring. Masalan, marketing uchun xatlar seriyasi, ma'lumotlar tahlili yoki hikoya qahramonlari:</p><ul><li>Qaysi qismni o'zingiz qilasiz, qaysinisini AI bilan?</li><li>Maqsad, ohang va muvaffaqiyat mezonini qanday tushuntirasiz?</li><li>Natijani qaysi mezon bilan baholaysiz?</li><li>Shaffoflik va mas'uliyat nuqtai nazaridan nimalarga e'tibor berasiz?</li></ul>`,"","4D bir-birini to'ldiradi va har qanday AI tizimida ishlaydi."],
+["Generativ AI asoslari",`<ul><li><b>Generativ AI yangi kontent yaratadi.</b> Oddiy AI xatni "spam" deb saralaydi, generativ AI esa yangi xat yozib bera oladi.</li><li>Uni uch narsa mumkin qildi: <b>transformer</b> arxitekturasi, katta hajmdagi raqamli matn va yetarli hisoblash quvvati.</li><li>O'qitish ikki bosqichda bo'ladi. <b>Pre-training</b>da model keyingi so'zni bashorat qilib, qonuniyatlarni o'rganadi. <b>Fine-tuning</b>da esa ko'rsatmaga amal qilishni va foydali bo'lishni o'rganadi.</li><li>Model javobni yozib boradi, u oldindan tayyor javobni qidirmaydi.</li><li><b>Kontekst oynasi</b> modelning ishchi xotirasi. U faqat shu oynaga sig'gan narsadan foydalanadi, agar web search kabi vositasi bo'lmasa.</li></ul>`,"","Model javobni promptingizdan kelib chiqib yaratadi va faqat kontekstidagi narsani biladi."],
+["Imkoniyatlar va cheklovlar",`<h4>Imkoniyatlar</h4><ul><li>Turli til vazifalarida ko'p qirrali.</li><li>Suhbat oqimini ushlab turadi.</li><li>Qo'shimcha o'qitishsiz bir vazifadan boshqasiga o'ta oladi.</li><li>Tashqi vositalarga ulanishi mumkin.</li></ul>
+<h4>Cheklovlar</h4><ul><li><b>Bilim chegarasi (knowledge cutoff):</b> o'qitilgan sanadan keyingi narsalarni bilmaydi.</li><li><b>Gallyutsinatsiya:</b> ishonch bilan noto'g'ri ma'lumot aytishi mumkin.</li><li><b>Kontekst oynasi:</b> sig'imi cheklangan.</li><li><b>Murakkab mulohaza</b> yuritishda qiynalishi mumkin.</li></ul>
+<p>Eng yaxshi natijani odam va AI kuchli tomonlarini birlashtirganda olasiz: odam tanqidiy fikr, mulohaza, ijod va axloqiy nazoratni ta'minlaydi.</p>`,"","AI kuchli, lekin cheklovlari bor. Odamning nazorati va mulohazasi shart."],
+["Delegation'ga yaqindan nazar",`<p><b>Delegation</b> — qaysi ishni o'zingiz qilishingiz, qaysinisini AI bilan birga qilishingiz va qaysinisini AI'ga to'liq topshirishingizni hal qilish. Uning uch qismi bor:</p>
+<ul><li><b>Problem Awareness:</b> maqsadingizni va unga yetish uchun qilinadigan ishni tushunish.</li><li><b>Platform Awareness:</b> turli AI tizimlari nima qila olishini bilish.</li><li><b>Task Delegation:</b> ishni odam va AI o'rtasida o'ylab taqsimlash.</li></ul>
+<p>Bunda ham soha bilimi, ham AI imkoniyatlarini tushunish kerak. Maqsad hammasini avtomatlashtirish emas, balki eng samarali hamkorlikni yaratish.</p>`,
+"Kichik bir vazifani tanlang (xat, taqdimot rejasi, uchrashuv). Claude bilan muhokama qiling: yaxshi natija qanday ko'rinadi, ish qaysi qismlardan iborat, qaysi qismga odam tajribasi, ijodi yoki mulohazasi kerak?","Delegation uch qismdan iborat: muammoni bilish, platformani bilish va ishni taqsimlash."],
+["Loyiha rejalashtirish va Delegation",`<p>Kursning qolgan qismida ustida ishlaydigan o'rta kattalikdagi loyihani tanlang. U bir necha turdagi vazifani o'z ichiga olsin, taxminan 1 soatda bajarilsin va sizni qiziqtirsin. Masalan:</p>
+<ul><li><b>Muloqot:</b> taqdimot, murakkab mavzuni tushuntiruvchi post, taklifnoma, bio.</li><li><b>Tadqiqot:</b> yangi texnologiya sharhi, ma'lumotlar tahlili, mahsulotlarni taqqoslash.</li><li><b>Ijodiy:</b> hikoya rejasi, sayt tuzilmasi, mahsulot g'oyasi.</li><li><b>O'quv:</b> o'quv reja, manbalar to'plami, qo'llanma.</li></ul>
+<h4>Qadamlar</h4><ol><li>Loyihani tanlang.</li><li>Claude bilan uning maqsadi va muvaffaqiyat mezonini aniqlang.</li><li>Vazifalarni ajrating va har biri uchun kerakli ko'nikmani, odamning kuchli tomonini, AI'ning kuchli tomonini va hamkorlik qayerda eng foydali ekanini muhokama qiling.</li></ol>`,"","Loyihani tanlang va uni Delegation nuqtai nazaridan rejalashtiring."],
+["Description'ga yaqindan nazar",`<p><b>Description</b> — AI bilan samarali hamkorlik muhitini yaratadigan muloqot. AI fikringizni o'qiy olmaydi. Uning uch qismi bor:</p>
+<ul><li><b>Product Description:</b> nima kerak — natija, format, auditoriya, uslub.</li><li><b>Process Description:</b> AI vazifaga qanday yondashishi kerak.</li><li><b>Performance Description:</b> hamkorlik davomida AI o'zini qanday tutishi kerak — qisqa yoki batafsil, tanqidiy yoki qo'llab-quvvatlovchi.</li></ul>
+<p>AI ma'lumotlar bazasi yoki avtomat emas, u interaktiv sherik. Boshida aniq tushuntirsangiz, vaqtni tejaysiz.</p>`,
+"\"Yomon prompt\" mashqi: Claude'dan sizga yomon yozilgan promptlar berishini so'rang va ularni uch qism (product, process, performance) bo'yicha yaxshilang. Keyin rollarni almashing.","Uch narsani aniq ayting: nima kerak, qanday qilinsin va qanday hamkorlik qilinsin."],
+["Samarali prompt usullari",`<p><b>Prompt engineering</b> — AI uchun samarali ko'rsatma tuzish. Oltita asosiy usul bor:</p>
+<ol><li><b>Kontekst bering:</b> nima va nima uchun kerakligi, fon ma'lumoti.</li><li><b>Namuna ko'rsating:</b> qanday uslub yoki format kerakligini.</li><li><b>Cheklovlarni ayting:</b> format, hajm va boshqa talablar.</li><li><b>Murakkab vazifani qadamlarga bo'ling.</b></li><li><b>Avval o'ylab olishini so'rang.</b></li><li><b>Rol yoki ohangni belgilang.</b></li></ol>
+<p>"Maxfiy qurol": promptingizni yaxshilashni AI'ning o'zidan so'rang. Prompt yozish takrorlanuvchi jarayon — natijaga qarab promptni sozlab borasiz.</p>`,"","Kontekst, namuna, cheklov, qadamlar, o'ylash va rol — oltita asosiy usul."],
+["Discernment'ga yaqindan nazar",`<p><b>Discernment</b> — Description'ning ikkinchi tomoni: olgan natijangiz ehtiyojingizga javob beradimi, shuni baholash.</p>
+<ul><li><b>Product Discernment:</b> natija sifati — aniqlik, moslik, izchillik, dolzarblik.</li><li><b>Process Discernment:</b> AI qanday xulosaga kelgani — mantiqiy xatolar, e'tibordan chetda qolgan joylar.</li><li><b>Performance Discernment:</b> hamkorlik davomida AI'ning xulq-atvori va muloqot uslubi sizga mosmi.</li></ul>
+<p>Discernment Description bilan uzluksiz tsiklda ishlaydi. Eng zo'r AI'ga ham odam nazorati kerak.</p>`,
+"O'zingiz yaxshi biladigan mavzuda Claude'dan 3 xil tushuntirish so'rang va ularni uch daraja bo'yicha baholang. Bilimingiz baholashga qanday yordam berganini kuzating.","Natijani, jarayonni va xulq-atvorni tanqidiy baholang."],
+["Description–Discernment tsikli",`<p>Endi rejalashtirgan loyihangizni bajarasiz.</p>
+<ol><li>Loyiha rejangizni qayta ko'rib chiqing va kerak bo'lsa yangilang.</li><li>Claude bilan Description yondashuvini kelishib oling: qanday natija, qanday jarayon, qanday hamkorlik.</li><li>Har bir vazifa uchun tsiklni aylantiring: <b>tasvirlang</b> (product, process, performance), <b>baholang</b> (natija, yondashuv, xulq-atvor), <b>aniqlashtiring</b> (fikr bildiring, tavsifni o'zgartiring).</li></ol>`,"","Tasvirlash, baholash va aniqlashtirish — natija yaxshilanguncha takrorlanadi."],
+["Diligence'ga yaqindan nazar",`<p><b>Diligence</b> AI bilan hamkorlikning axloqiy va xavfsizlik tomonini qamrab oladi.</p>
+<ul><li><b>Creation Diligence:</b> qaysi AI tizimini tanlash va u bilan qanday ishlashni o'ylab hal qilish.</li><li><b>Transparency Diligence:</b> bilishi kerak bo'lgan har bir kishiga ishingizda AI'ning rolini ochiq aytish.</li><li><b>Deployment Diligence:</b> boshqalarga beradigan natijani tekshirish va unga kafil bo'lish.</li></ul>
+<p>Shaxsiy, akademik va kasbiy kontekstlarda talablar har xil bo'ladi. Ularni bilish va bajarish har kimning mas'uliyati.</p>`,
+"Loyihangiz uchun <b>diligence statement</b> yozing, ya'ni AI qanday rol o'ynagani va yakuniy natijaga siz javobgar ekaningiz haqida ochiq bayonot.","Mas'uliyat sizda: tizimni o'ylab tanlang, AI rolini ochiq ayting va natijani tekshiring."],
+["Xulosa",`<ul><li>AI Fluency 4D'ni ongli mashq qilish orqali rivojlanadi.</li><li><b>Delegation</b> — tajriba va mulohazangiz hamkorlikning asosi bo'lib qoladi.</li><li><b>Description</b> — niyatingiz bilan AI imkoniyati orasidagi ko'prik.</li><li><b>Discernment</b> — natijani tanqidiy baholash.</li><li><b>Diligence</b> — javobgarlik, shaffoflik va mas'uliyat.</li></ul>
+<p>Eng kuchli natija odam va AI bir-birining kuchli tomonlariga tayanganda chiqadi. AI sehrli yechim emas: u biz qanchalik o'ylab ishlatsak, shunchalik foydali va xavfsiz bo'ladi.</p>`,"","AI Fluency bir kunda emas, mashq bilan rivojlanadi."],
+["Qo'shimcha mashqlar",`<ul><li><b>Shaxsiy AI Fluency rejasi:</b> har bir D bo'yicha darajangizni baholang (boshlovchi, rivojlanayotgan, ishonchli), 1–2 ta ustuvor kompetensiyani tanlang va mashq jadvali tuzing.</li><li><b>Prompt va qolip kutubxonasi:</b> yaxshi ishlagan promptlaringizni yig'ib boring.</li></ul>`,"","Kurs tugagandan keyin ham mashqni davom ettiring."]
+]},
+{t:"Deploying Claude Enterprise with confidence",s:"14 dars",l:[
+["Besh qaror va ramka",`<p>Kurs Claude Enterprise'ni kompaniyada joriy qiluvchi adminlar, aniqrog'i <b>Owner</b> roli uchun mo'ljallangan. U sozlash tugmalarini emas, to'g'ri qaror qabul qilishni o'rgatadi.</p>
+<h4>Besh qaror (shu tartibda qilinadi)</h4><ol><li><b>Structure & Identity</b> (4–5-darslar): nechta tashkilot bo'ladi va ichida qanday guruhlar.</li><li><b>Access</b> (6–7): har bir guruhga qaysi surface'lar va connectorlar beriladi.</li><li><b>Governance</b> (8): customization'larni kim yaratadi va kim bo'lisha oladi.</li><li><b>Spend</b> (9–10): limitlar qayerda turadi va oshirish so'rovini kim hal qiladi.</li><li><b>Visibility</b> (11–12): nimani o'lchaysiz va ma'lumot qancha saqlanadi.</li></ol>
+<p>Har bir qaror o'zidan keyingilarining doirasini belgilaydi.</p>
+<h4>Ortga qaytarish qiyin bo'lgan 4 ta sozlama</h4><ul><li><b>Domain claiming:</b> domeningizdagi shaxsiy akkauntlarni tashkilotga olib kiradi. Yoqilgandan keyin bekor qilib bo'lmaydi.</li><li><b>Tashkilotlar soni:</b> keyin birlashtirish yoki bo'lish har bir a'zoni qayta ulashni talab qiladi.</li><li><b>Guruh tuzilmasi:</b> IdP guruhi bilan rol bog'lanishini o'zgartirsangiz, hamma a'zolarning kirish huquqi o'zgaradi.</li><li><b>Ma'lumot saqlash muddati:</b> qisqa muddat bilan o'chib ketgan suhbatlar qaytmaydi.</li></ul>
+<h4>Har bir qaror uchun ramka</h4><p>1) Qaroringiz nima. 2) Qanday tanlovlar bor. 3) Keyin o'zgartirsangiz nima bo'ladi.</p>`,"","Qarorlar tartib bilan qilinadi. Domen, tashkilotlar soni, guruhlar va saqlash muddatida ayniqsa ehtiyot bo'ling."],
+["Egalar va dastlabki so'rov (intake)",`<p>Har bir qarorning egasi bo'lishi kerak, aks holda joriy qilish to'xtab qoladi. Lavozim nomiga emas, mas'uliyatga qarang:</p>
+<table><tr><th>Qaror</th><th>Kim qaror qiladi</th></tr>
+<tr><td>Structure & Identity</td><td>Owner va IdP'ni (Okta, Entra ID, Google Workspace) boshqaruvchilar, IT operatsiyalar</td></tr>
+<tr><td>Access</td><td>Owner, jamoa rahbarlari va ma'lumot xavfiga javobgar shaxs</td></tr>
+<tr><td>Governance</td><td>Owner, o'zgarishlarni boshqaruvchi (AI Center of Excellence), xavfsizlik rahbari</td></tr>
+<tr><td>Spend</td><td>Owner va byudjetni tasdiqlay oladigan moliya vakili</td></tr>
+<tr><td>Visibility</td><td>Owner, xavfsizlik, yuridik bo'lim yoki compliance</td></tr></table>
+<p>Keyin intake o'tkaziladi: kompaniyangizda qaysi qaror alohida e'tibor talab qilishini aniqlaysiz.</p>`,"","Har bir qarorga ega tayinlang. Egasiz qaror ishni to'xtatadi."],
+["Tayyorgarlik (prerequisites)",`<h4>Qayerda ishlaysiz</h4><ul><li><b>Organization settings:</b> guruh va rollar, connectorlar, boshqaruv, xarajat va kuzatuv. Guruhga nima ruxsat berilishini shu yerda o'zgartirasiz.</li><li><b>Identity provider (IdP):</b> guruhlar va ularning a'zolari. Guruhda kim borligini shu yerda o'zgartirasiz.</li><li><b>Claude Console:</b> API kalitlar, alohida tashkilot sifatida ishlaydi.</li><li>Claude Code managed settings — platforma rahbariniki.</li></ul>
+<p>Ko'p uchraydigan chalkashlik: guruhlar sinxronlansa, <b>a'zolik IdP'da</b>, <b>ruxsatlar Organization settings'da</b> o'zgartiriladi.</p>
+<p>Keyin rollar (kim nimani qila oladi) va 6 bandlik tekshiruv ro'yxati keladi. Undan so'ng ortga qaytarib bo'lmaydigan <b>domain claiming</b> qilinadi.</p>`,"","Uch joyni farqlang: Organization settings, IdP va Console."],
+["Bitta tashkilotmi yoki bir nechta?",`<p><b>Tashkilot</b> — a'zolar, guruhlar, sozlamalar va ma'lumot chegarasi. Tashkilotlar kontentni bo'lishmaydi: loyiha, suhbat, artifact va skill bir tashkilotdan boshqasiga o'tmaydi. Lekin ular parent organization orqali bitta tizimga kirish (IdP, SSO, provisioning) ga ega bo'lishi mumkin. Billing har tashkilotda alohida qoladi.</p>
+<p><b>Pluto misoli:</b> kompaniyada 5 ta bo'linma bor, lekin bitta shartnoma, bitta IdP va ma'lumotni ajratish zarurati yo'q. Shuning uchun bitta tashkilot tanlangan. Qattiqroq nazorat kerak bo'lgan Payments & Trust bo'linmasi alohida tashkilotga emas, alohida guruh va ruxsatlarga ajratilgan.</p>
+<p><b>Qaror:</b> bitta yoki bir nechta tashkilot. Keyin a'zolar qanday kelishi (provisioning) sozlanadi.</p>`,"","Imkon qadar bitta tashkilot qiling, farqlarni guruhlar bilan hal qiling."],
+["Guruhlaringiz",`<p><b>Guruh</b> — a'zolarning nomlangan to'plami. U SCIM orqali IdP'dan avtomatik olinadi. Deyarli barcha sozlamalar guruhga biriktiriladi. Barcha surface'lar uchun bitta guruh tuzilmasi bo'ladi.</p>
+<h4>RBAC (rolga asoslangan kirish)</h4><ul><li><b>Members:</b> xodimlar.</li><li><b>Groups:</b> IdP'dan keladigan yoki qo'lda yaratilgan guruhlar.</li><li><b>Roles:</b> guruhga biriktiriladigan ruxsatlar to'plami.</li></ul>
+<p>Kirish huquqi a'zoga alohida emas, rol orqali beriladi. Rolni o'zgartirsangiz, guruhning barcha a'zolari bir vaqtda o'zgaradi. A'zo bir nechta guruhda bo'lsa, ulardan <b>eng keng ruxsat</b> amal qiladi.</p>
+<p>"Faqat shu 3 kishi" yoki "pudratchilardan boshqa hamma" kabi istisno kerak bo'lib qolsa, bu yangi guruh kerakligining belgisi.</p>`,"","Guruh — deyarli har bir boshqaruvning birligi. Uni o'ylab tuzing."],
+["Har bir guruhga qaysi surface'lar",`<p><b>Surface</b> — Claude ishlatiladigan joy: Claude chat, Cowork, Claude Code, Claude for Microsoft 365 va boshqalar.</p>
+<h4>Kirish ikki qatlamda tekshiriladi</h4><ul><li><b>Tashkilot bo'yicha kalit (ceiling):</b> o'chiq bo'lsa, rolidan qat'i nazar hech kim foydalana olmaydi.</li><li><b>Rol orqali ruxsat:</b> kalit yoqilgandan keyin surface kerakli guruhning roliga beriladi.</li></ul>
+<p>Hammasini birdaniga yoqmang. Surface'ni guruhlarga joriy qilish rejangizga qarab bosqichma-bosqich bering. Pluto misolida chat va Cowork hammaga berilgan, Claude Code esa avval Engineering va Platform jamoalariga.</p>`,"","Surface tashkilot kaliti va rol ruxsati bilan beriladi. Uni bosqichma-bosqich bering."],
+["Connectorlar",`<p><b>Connector</b> Claude'ni disk, wiki yoki tiket tizimi kabi boshqa ilovaga ulaydi. Bu ham foyda, ham xavf. Shuning uchun uchta darvoza bor va uchalasi ochiq bo'lishi shart:</p>
+<table><tr><th>Darvoza</th><th>Nimani boshqaradi</th><th>Kim sozlaydi</th></tr>
+<tr><td>Tashkilot</td><td>Connector umuman mavjudmi</td><td>Owner</td></tr>
+<tr><td>Rol</td><td>Guruh roli connectorni o'z ichiga oladimi</td><td>Owner</td></tr>
+<tr><td>A'zo</td><td>A'zo o'z akkauntini ulaganmi</td><td>A'zoning o'zi</td></tr></table>
+<p>Guruhga birinchi connectorni erta berish joriy qilishdagi eng samarali qadamlardan biri.</p>`,"","Uch darvoza: tashkilot, rol va a'zo. Birinchi connectorni erta bering."],
+["Customization'larni boshqarish",`<p>Bu yerda uch turdagi sozlama bor:</p><ul><li><b>Skill va plugin:</b> skill — Claude kerak bo'lganda yuklaydigan ko'rsatmalar papkasi (masalan, shartnomani tekshirish yoki postmortem shabloni). Plugin bir nechta skill, connector va sub-agentni birga o'rnatadi. Plugin a'zoning guruhida bo'lmagan connectorni bera olmaydi.</li><li><b>Loyihalar va umumiy sozlamalar.</b></li><li><b>Tashkilot ko'rsatmalari:</b> doimiy, hamma uchun amal qiladigan yo'riqnoma.</li></ul>
+<p><b>Posture</b> — kim yarata oladi, kim bo'lisha oladi va qanchalik keng tarqatiladi, degan tashkilot qoidasi. Bitta a'zo sozlagan narsa boshqalarga qanchalik yetib borishini shu belgilaydi.</p>`,"","Bitta odamning sozlamasi qanchalik tarqalishini posture orqali hal qiling."],
+["Xarajat limitlari",`<p>Limitlar uch darajada bo'ladi (kengdan torga):</p><ul><li><b>Tashkilot shifti:</b> oylik umumiy chegara, undan oshib bo'lmaydi.</li><li><b>Guruh limiti:</b> guruhning har bir a'zosi uchun limit.</li><li><b>A'zo uchun alohida limit:</b> guruh limitidan yuqori yoki past.</li></ul>
+<p>Pastda <b>seat default</b> limiti turadi. A'zo ikki guruhda bo'lsa, <b>Member limit from groups</b> sozlamasi qaysi limit amal qilishini belgilaydi: yuqorisimi yoki pastimi. Bu ruxsatlardan farq qiladi (ruxsatlarda har doim eng kengi amal qiladi), shuning uchun buni ongli tanlang.</p>
+<p>Limitga yetgan a'zo nima qilishi va oshirish so'rovini kim ko'rib chiqishini ham oldindan belgilang.</p>`,"","Uch daraja: tashkilot, guruh va a'zo. Ikki guruh limiti to'qnashganda qaysi biri amal qilishini o'zingiz tanlang."],
+["Xarajatni boshqarish",`<p><b>Billing:</b> odatda a'zo uchun platforma to'lovi va token bo'yicha umumiy iste'mol. Uzun prompt va suhbatlar qimmatroq turadi. Cowork yoki Claude Code kabi agent ishlari bitta chat javobidan ko'ra ko'proq sarflaydi. Iste'mol puli butun tashkilot uchun bitta, ya'ni bir guruhning og'ir oyi hammaning hisobidan ketadi.</p>
+<p>Limitlar yuqori chegarani belgilaydi, boshqa sozlamalar esa xarajat qanchalik tez o'sishiga ta'sir qiladi. Muntazam ko'rib chiqish odati qaysi sozlamani o'zgartirish kerakligini ko'rsatadi. Maqsad: limitni oshirish so'rovi avtomatik "ha" emas, <b>vaziyatni ko'rib chiqishga sabab</b> bo'lsin.</p>`,"","Billing'ni tushuning, sozlamalarni kuzating, limit so'rovini tahlil bilan hal qiling."],
+["Visibility: nimani o'lchash mumkin",`<p>Visibility qolgan to'rt qaror ishlayaptimi, shuni ko'rsatadi va keyinchalik "kim, nima, qancha muddat" kabi savollarga dalil beradi. Uni a'zolar ishlay boshlashidan <b>oldin</b> sozlang, chunki keyin yo'qolgan yozuvlarni qayta tiklab bo'lmaydi.</p>
+<ul><li><b>Compliance API:</b> suhbat mazmuni va audit log. Ba'zi yozuvlar (activity feed, Cowork va Claude Code transkriptlari) faqat API yoqilgan paytda saqlanadi.</li><li><b>OpenTelemetry:</b> surface'lar qanday ishlayotgani.</li><li><b>Retention:</b> kontent qancha saqlanadi. Ortga qaytarish qiyin bo'lgan qaror shu.</li></ul>`,"","Visibility'ni a'zolar kelishidan oldin yoqing. Saqlash muddatida ehtiyot bo'ling."],
+["Joriy qilish signallari",`<p>Analitika (dashboard, Analytics chat, Analytics API) a'zolar Claude bilan amalda nima qilayotganini ko'rsatadi. Uni joriy qilish maqsadingiz bilan solishtiring.</p>
+<ul><li><b>Breadth (kenglik):</b> foydalanish guruhlar bo'ylab tarqalganmi.</li><li><b>Depth (chuqurlik):</b> a'zolar Claude'ga qanchalik tayanadi.</li></ul>
+<p>Bu oldindan ogohlantiruvchi ko'rsatkichlar, ular natijani isbotlamaydi. Past raqam qayerga qarash kerakligini ko'rsatadi. Masalan, guruh faol bo'lmasa, unga kirish berilganmi va u to'g'ri o'rgatilganmi, shuni tekshiring.</p>`,"","Signallarni dalil emas, tashxis vositasi sifatida o'qing."],
+["Qarorlar qanday bog'langan",`<p>Pluto'ning maqsadi: chorak oxirigacha har bir bo'linma Claude'dan kundalik foydalansin (har bo'linmada haftalik faol foydalanish) va Payments & Trust'dan birorta ham xavfsizlik muammosi chiqmasin.</p>
+<ul><li><b>Structure:</b> bitta tashkilot, org chart bo'yicha guruhlar va alohida payments-eng guruhi.</li><li><b>Access:</b> chat va Cowork hammaga. Claude Code avval Engineering va Platform'ga, payments-eng'ga esa visibility tayyor bo'lgandan keyin.</li><li>Qolgan qarorlar ham shu maqsadga bog'lab tekshiriladi.</li></ul>
+<p>Qaror yozuvingizni Pluto'niki bilan solishtiring va birini o'zgartirsangiz boshqalarga qanday ta'sir qilishini o'ylab ko'ring.</p>`,"","Har bir qarorni joriy qilish maqsadi bilan bog'lang."],
+["Yangi mahsulot chiqqanda",`<p>Odatda tuzilmaning ko'p qismi o'zgarmay qoladi: tashkilot, guruh va rollar, governance, limitlar va visibility. Baribir har birini yangi mahsulotga nisbatan bir qarab chiqing.</p>
+<h4>Uchta savol</h4><ol><li><b>Kim oladi?</b> Qaysi guruhlarning ishiga kerak va qaysi bosqichda.</li><li><b>U o'zi bilan nima olib keladi?</b> O'z sozlamalari yoki connectorlari bormi.</li><li><b>Xavfni o'zgartiradimi?</b> Yangi turdagi ma'lumotga kirish, yangi darajadagi mustaqillik yoki yangi odamlar oldida ishlash bormi. Agar bo'lsa, xavf egasi bilan maslahatlashing.</li></ol>
+<p>Pluto'ning eng yangi misoli Claude Tag, ya'ni Slack ichidagi Claude.</p>`,"","Yangi mahsulot uchun uch savol: kim oladi, nima olib keladi va xavfni o'zgartiradimi."]
+]},
+{t:"AI Fluency for educators",s:"4 dars",l:[
+["O'qituvchilar uchun AI Fluency'ga kirish",`<p>4D freymvorki (Delegation, Description, Discernment, Diligence) o'qituvchi ishiga qanday qo'llanishi haqida. AI kurs loyihalash, material tayyorlash va baholash vositalarini ishlab chiqishda <b>fikrlash sherigi</b> bo'la oladi, lekin markazda har doim pedagogik qadriyatlar turadi.</p>
+<p>Nega hozir muhim: o'quvchilar AI'ni allaqachon ishlatyapti, ish beruvchilar AI'dan foydalanishni bilishni kutadi va o'qituvchida to'g'ri foydalanishga namuna bo'lish imkoniyati bor.</p>
+<ul><li>Kontekst yaratish muhim: AI vaziyatingiz, qadriyatlaringiz va cheklovlaringizni bilsa, ko'proq foyda beradi.</li><li>AI odamning tajribasini almashtirmaydi, balki kuchaytiradi.</li></ul>`,
+"<b>O'qitish konteksti hujjati</b> (35 daqiqa). 1) O'zingiz o'ylab ko'ring: qadriyatlaringiz, cheklovlar, o'quvchilaringiz, sevimli metodlaringiz. 2) AI bilan suhbatlashib, keyingi hamkorliklarda qayta ishlatiladigan qisqa hujjat tuzing. AI sizdan intervyu olishi ham mumkin.","Pedagogik yaxlitlik asosida AI bilan haqiqiy fikrlash hamkorligini quring."],
+["AI Fluency freymvorkini takrorlash",`<p>4D — AI Fluency asosi. Ta'limda <b>augmentation</b> (ishingizni kuchaytirish) <b>automation</b>dan (ishni AI'ga topshirishdan) muhimroq.</p>
+<ul><li><b>Delegation:</b> muammoni bilish, platformani bilish va ishni taqsimlash.</li><li><b>Description:</b> product, process, performance.</li><li><b>Discernment:</b> uch darajadagi tanqidiy baholash.</li><li><b>Diligence:</b> mas'uliyatli, shaffof va javobgar foydalanish.</li></ul>
+<p>Description va Discernment uzluksiz tsikl hosil qiladi va AI'ni oddiy vositadan fikrlash sherigiga aylantiradi. To'liq tushuntirish "AI Fluency: Framework and foundations" kursida bor.</p>`,"","Kuchaytirish avtomatlashtirishdan muhimroq, Description va Discernment esa tsikl bo'lib ishlaydi."],
+["Kurs loyihalash va o'quv natijalari",`<p>Umumiy kontekst AI'ni oddiy yordamchidan sizning vaziyatingizni tushunadigan sherikka aylantiradi. 4D kurs loyihalashning uchta asosiy vazifasida qo'llanadi: asosiy mazmunni aniqlash, o'quv yo'lini tuzish va o'quv maqsadlarini yozish.</p>
+<ul><li><b>Delegation:</b> avval nima va nima uchun qilinayotganini tushuning.</li><li><b>Description:</b> AI'ni boy kontekst bilan muammongizga olib kiring.</li><li><b>Discernment:</b> takliflarni tajribangiz bilan baholang va o'quvchilaringiz uchun nega mos yoki mos emasligini tushuntiring.</li><li><b>Diligence:</b> mas'uliyatni o'zingizda saqlang va jarayonni hujjatlashtiring.</li></ul>
+<p>Maqsad tezlik emas, ta'lim sifati.</p>`,
+"<b>Kursni to'liq loyihalash</b> (50 daqiqa): 1-darsdagi o'qitish konteksti hujjatini promptga qo'shing, qaysi kurs yoki bo'limni loyihalashingizni aniqlang va AI bilan mazmun, ketma-ketlik hamda maqsadlarni ishlab chiqing.","Kontekst AI'ni sherikka aylantiradi, pedagogik tajriba esa jarayonni boshqaradi."],
+["O'quv materiallari va topshiriqlar",`<p>Endi o'quvchilar bevosita ishlaydigan materiallar tayyorlanadi: slaydlardan baholash topshiriqlarigacha. Avvalgi darslarda tayyorlangan kontekst ishni izchil qiladi.</p>
+<ul><li><b>Delegation:</b> qanday material va nima uchun kerakligini aniqlang. Har xil material uchun topshirish strategiyasi ham har xil bo'ladi.</li><li><b>Description:</b> mavjud kontekstga har bir material uchun alohida talablarni qo'shing.</li><li><b>Description–Discernment tsikli:</b> taklifni shunchaki qabul qilmang yoki rad etmang, balki o'quvchilaringiz uchun nega mos yoki mos emasligini tushuntiring.</li><li><b>Diligence:</b> maxfiy ma'lumotni himoya qiling, aniqlik va xolislikni tekshiring, AI rolini ochiq ayting.</li></ul>
+<p>O'quvchilarda ham AI bor, shuning uchun AI'dan to'g'ri foydalanishni bilish akademik halollikni saqlaydigan, haqiqiy o'rganishga undaydigan topshiriqlar tuzishga yordam beradi.</p>`,
+"<b>O'quv materiali yaratish</b> (50 daqiqa): oldingi suhbatni davom ettirib, slaydlar, topshiriq yoki baholash vositalaridan birini yarating.","Faqat tezlikka emas, izchillik va sifatga e'tibor bering."]
+]},
+{t:"AI Fluency for students",s:"5 dars",l:[
+["Talabalar uchun AI Fluency'ga xush kelibsiz",`<p><b>AI Fluency</b> — AI'dan samarali, tejamli, axloqiy va xavfsiz foydalanish. Kurs vaqtinchalik maslahatlar yoki aniq vositalarni emas, uzoq muddat qadrini yo'qotmaydigan tamoyillarni o'rgatadi.</p>
+<p>Kurs tartibi: avval 4D freymvorki, keyin AI o'quv sherigi sifatida, AI kasb rejalashtirishda va oxirida "jarayondagi inson" bo'lish.</p>
+<ul><li>AI Fluency prompt va vositalardan kengroq tushuncha.</li><li>Fluent bo'lish — nimani avtomatlashtirish va nimani avtomatlashtirmaslikni o'ylab hal qilish.</li><li>Maqsad: AI'ni ishingizni qilib beradigan vositadan, ishingizni yaxshiroq qilishga yordam beradigan sherikka aylantirish.</li></ul>`,"","AI ishingizni qilib bermasin, ishingizni yaxshiroq qilishga yordam bersin."],
+["AI Fluency freymvorki (4D)",`<p>4D — Delegation, Description, Discernment va Diligence. O'qishda <b>augmentation</b> (AI bilan birga ishlash) <b>automation</b>dan (AI siz uchun bajarishidan) qimmatliroq.</p>
+<ul><li><b>Delegation:</b> muammoni bilish, platformani bilish va ishni taqsimlash.</li><li><b>Description:</b> product, process, performance.</li><li><b>Discernment:</b> uch darajadagi tanqidiy baholash.</li><li><b>Diligence:</b> mas'uliyatli, shaffof va javobgar foydalanish.</li></ul>
+<p>Description va Discernment uzluksiz tsikl hosil qiladi.</p>`,
+"<b>O'quv konteksti hujjati:</b> o'qishingiz, maqsadlaringiz va qiyinchiliklaringiz haqida AI'ga beriladigan qisqa hujjat tuzing. Shaxsiy ma'lumotlarni (o'zingizniki va boshqalarniki) ehtiyot qiling.","O'qishda AI ishni siz uchun qilmasligi, balki sizni kuchaytirishi kerak."],
+["AI o'quv sherigi sifatida",`<p>AI ishni siz uchun qilishi bilan AI yordamida <b>haqiqatan o'rganish</b> o'rtasida katta farq bor.</p>
+<ul><li><b>Delegation:</b> nimani o'rganayotganingizni aniq biling va ta'lim uchun mo'ljallangan AI tizimlarini tanlang.</li><li><b>Description:</b> AI'ni tayyor javob beruvchi emas, <b>repetitor yoki murabbiy</b> sifatida yo'naltiring.</li><li><b>Discernment:</b> rostdan o'rganyapsizmi yoki shunchaki kuzatib turibsizmi, o'zingizga halol javob bering.</li><li><b>Diligence:</b> o'quv qoidalariga amal qiling va topshirgan har bir ishingizni tushuntirib bera oladigan bo'ling.</li></ul>
+<p>AI bilan haqiqiy o'rganish yengil yo'ldan qiyinroq, lekin imtihon, suhbat va kasbingizda kerak bo'ladigan bilimni beradi.</p>`,
+"<b>AI o'quv sherigini sozlang</b> (15–30 daqiqa): AI'ga uning vazifasi topshiriqni bajarish emas, o'rganishingizga yordam berish ekanini ayting. Bundan tashqari, o'sishingizni yozib boradigan o'quv kundaligini boshlang.","AI murabbiy bo'lsin, siz o'rningizga o'ynaydigan o'yinchi emas."],
+["AI kasb rejalashtirishda",`<p>AI qaror qabul qiluvchi emas, <b>fikrlash sherigi</b>. Uch soha ko'rib chiqiladi:</p>
+<ul><li><b>Kasb xaritasi:</b> AI ma'lumot beradi, siz o'zingizni bilishingiz va qadriyatlaringizni qo'shasiz.</li><li><b>Ko'nikma rivojlantirish:</b> AI aniq ko'nikmalar bo'yicha murabbiy bo'ladi. Buning uchun aniq maqsad va faol mashq kerak.</li><li><b>Ish qidirish:</b> AI tadqiqot va mashqda yordam beradi, siz esa samimiyligingizni saqlaysiz.</li></ul>
+<p>Ish beruvchilar AI yozgan shablon rezyume va xatlarni darhol taniydi. AI Fluency'ning o'zi ham ko'rsatib qo'yishga arziydigan kasbiy ko'nikma.</p>`,
+"Kasb tanlash mashqi: o'quv yo'nalishingizni AI'ga ayting va o'xshash ko'nikma ishlatiladigan kasblarni hamda kelgusi 5–10 yilda paydo bo'ladigan rollarni o'rganing. Qarorni AI emas, o'zingiz qiling.","Strategiyani siz belgilaysiz, AI esa tadqiqot va mashqda yordam beradi."],
+["Jarayondagi inson bo'lish",`<p><b>"Human in the loop"</b> — AI bilan ishlashni mulohaza, ijod va axloq bilan boshqaradigan qaror qabul qiluvchi. Nima so'rashni siz hal qilasiz, natija mantiqiymi yo'qmi, siz baholaysiz va har bir muloqotga qadriyatlaringizni olib kirasiz.</p>
+<h4>Shaxsiy AI siyosati</h4><ul><li>AI'dan qachon foydalanasiz va qachon foydalanmaysiz ("qizil chiziqlar").</li><li>O'rganish uchun undan qanday foydalanasiz.</li><li>Shaffoflik bo'yicha qanday majburiyat olasiz.</li><li>Ko'nikmalaringizni qanday qilib o'tkir saqlaysiz.</li></ul>
+<p>O'zingizga muntazam savol bering: bu meni o'stiryaptimi? Kerakli ko'nikmalarni rivojlantiryapmanmi? AI'ning rolini halol aytyapmanmi?</p>`,
+"<b>Shaxsiy AI siyosatingizni</b> yozing: qadriyatlaringiz, qizil chiziqlaringiz, AI foydali bo'ladigan sohalar va boshqalarning nuqtai nazari.","Sizning insoniy tushunchangiz, mulohazangiz va g'amxo'rligingiz o'rnini hech narsa bosa olmaydi."]
+]},
+{t:"AI Fluency for builders",s:"9 dars",l:[
+["Builders uchun AI Fluency'ga kirish",`<p>Kurs <b>builders</b>, ya'ni mahsulot yaratuvchilar, dizaynerlar va "maker"lar uchun. Builder mijoz muammosidan tortib tayyor mahsulotgacha butun yo'lga javobgar.</p>
+<p>Kurs tartibi: 4D freymvorki, AI imkoniyatlari va cheklovlari, Delegation va builder asboblari, kod va UX uchun Discernment, mahsulotni ishga tushirish.</p>
+<ul><li><b>Implementatsiyani</b> AI'ga topshirish odatda xavfsiz, <b>mulohazani</b> topshirish esa odatda xavfli.</li><li>AI bilan bog'liq ko'p muvaffaqiyatsizliklar avvalroq description, discernment yoki diligence'da qilingan xatodan kelib chiqadi.</li></ul>`,
+"<b>Builder brief</b> tuzing: har bir loyiha boshida AI'ga beriladigan kontekst hujjati.","Kodni topshiring, mulohazani o'zingizda qoldiring."],
+["4D freymvorki",`<ul><li><b>Ichki halqa (Description + Discernment):</b> kundalik AI bilan ishlashni boshqaradi.</li><li><b>Tashqi halqa (Delegation + Diligence):</b> AI'dan qachon va qanday foydalanish haqidagi katta qarorlarni boshqaradi.</li></ul>
+<ul><li><b>Delegation:</b> AI nimani qiladi, nima sizda qoladi.</li><li><b>Description:</b> nima kerakligini va AI qanday yondashishi kerakligini aniq aytish.</li><li><b>Discernment:</b> AI bergan natijani ishlatishdan oldin baholash.</li><li><b>Diligence:</b> AI'ning roli qanday bo'lmasin, natijaga to'liq javobgar bo'lish.</li></ul>`,"Builder brief'ingizdagi har bir maqsad yoki xavotirni tegishli D bilan belgilang.","Ikki halqa: ichkisi kundalik ish uchun, tashqisi katta qarorlar uchun."],
+["AI imkoniyatlari va cheklovlari",`<ul><li>Generativ AI mavjud ma'lumotni tahlil qilish o'rniga yangi kontent yaratadi.</li><li>Uni uch narsa mumkin qildi: transformer, katta hajmdagi ma'lumot va katta hisoblash quvvati.</li><li>O'qitish ikki bosqichli: pre-training va fine-tuning.</li><li><b>Kuchli tomonlari:</b> ko'p qirralilik, ravon muloqot, vositalardan foydalanish.</li><li><b>Cheklovlari:</b> bilim chegarasi, gallyutsinatsiya, murakkab mulohazada ishonchsizlik.</li></ul>`,
+"<b>Chegaralarni sinash:</b> o'zingiz yaxshi biladigan kod sohasini oling (masalan, rate limiting yoki async holat) va AI'ning javobini tekshiring: muhim joylarni to'g'ri qildimi, nozik joylarni ko'rdimi, so'nggi o'zgarishlarni biladimi?","Eng yaxshi natija: sizning mulohazangiz va AI'ning tezligi birga."],
+["Delegation va builder asboblari",`<p>Savol "bu yerda AI ishlataymi?" emas, balki "mijoz muammosi bor, uni qanday bo'laklarga ajrataman va har bir bosqichda AI qanday rol o'ynaydi?"</p>
+<ul><li>Avval muammoni bo'laklarga ajrating, keyin har bir qadamda AI nima qilishini hal qiling.</li><li>Kod yozishdan oldin <b>acceptance test</b> yozing. Ular siz va AI uchun "tayyor" degani nimani anglatishini belgilaydi.</li><li>AI implementatsiyani tezlashtirgan sari sizning qadringiz muammoni to'g'ri qo'yish va sifat talabini ko'tarishga o'tadi.</li></ul>`,
+"<b>Klinikada navbat kutish loyihasi, 1-qism</b> (kod yozilmaydi): 1) Muammo brifi: foydalanuvchilar kim, aslida nima kerak, yaxshi yechim qanday his qilinadi, qanday cheklovlar bor. 2) Delegation rejasi. 3) Acceptance testlar.","Avval muammoni bo'ling, keyin ishni topshiring. Testlar \"tayyor\"ning ta'rifi bo'ladi."],
+["Description: zo'r narsa yaratish",`<p><b>Description zanjiri:</b> foydalanuvchi ovozi → talab → texnik spetsifikatsiya → AI ko'rsatmasi → testlar. Prompt engineering bu zanjirning faqat bitta bo'g'ini.</p>
+<ul><li>Har bir qadamda tarjimon siz. Foydalanuvchi aytmagan narsani AI eshitmaydi.</li><li>Kod ishlasa-yu, mahsulot ishlamasa, bu description xatosi. Zanjirning qaysi bo'g'ini uzilganini toping.</li><li>Testlar description'ning eng aniq shakli. Test o'tsa-yu, foydalanuvchi norozi bo'lsa, siz noto'g'ri niyatni tasvirlagansiz.</li></ul>`,
+"<b>Klinika loyihasi, 2-qism:</b> mahsulot talabini bitta paragrafda yozing (har bir sifatni o'lchanadigan qiling), keyin yarim sahifalik texnik spetsifikatsiya yozing va testlarni aniqlashtiring.","Zanjir to'liq bo'lsin: foydalanuvchi ovozidan testgacha."],
+["Kod uchun Discernment",`<p>AI bir necha daqiqada ishlaydigan mahsulot yasaganda, "ishlaydi" degani endi yetarli mezon emas.</p>
+<ul><li>Ishlaydigan kod ham muvaffaqiyatsiz bo'lishi mumkin. AI'ning odatdagi natijasi texnik jihatdan to'liq bo'ladi, lekin ko'pincha asosiy maqsadni o'tkazib yuboradi.</li><li>AI'ning oldindan ma'lum zaif joylari bor: parallel ishlash (concurrency), xavfsizlik va faqat katta hajmda chiqadigan muammolar.</li><li><b>Did (taste)</b> builder ko'nikmasi. AI ishlaydigan narsa beradi, uni foydalanishga arziydigan qilish sizning vazifangiz.</li></ul>`,
+"Loyihangizni sherigingizga sinatib ko'ring. U bemor yoki admin rolida bo'lsin, siz esa hech narsa tushuntirmang va yordam bermang. Qayerda chalkashganini kuzating va 3 ta o'zgartirishni yozing.","\"Ishlaydi\" yetarli emas. Did va mulohaza sizdan."],
+["UX uchun Discernment",`<p>Implementatsiya tezlashgan sari foydalanish tajribasi (experience) asosiy farqlovchi omilga aylanadi.</p>
+<ul><li>"Chiroyli qil" degan gap spetsifikatsiya emas, istak. Tajribani xuddi funksiyani tasvirlagandek aniq yozing.</li><li>AI accessibility'ni o'z-o'zidan to'g'ri qilmaydi. Uni aniq talab qiling, keyin natijani tekshiring.</li><li>Hamkasbga beriladigan tanqid bilan AI bajara oladigan tavsif boshqa-boshqa narsa. Birini ikkinchisiga aylantirishni o'rganing.</li></ul>`,
+"<b>Klinika loyihasi, 3-qism:</b> dizayn spetsifikatsiyasi yozing (foydalanuvchi yo'li, ma'lumot ierarxiyasi, interaksiya), AI bilan qayta quring va accessibility tekshiruvini o'tkazing.","Tajribani funksiya kabi aniq tasvirlang. Accessibility'ni alohida talab qiling."],
+["Qurganingizga javob bering",`<p>Builder modelida Diligence to'liq egalikni anglatadi: mahsulot umuman kerakmi, degan savoldan to ishga tushgandan keyin foydalanuvchiga xizmat qilyaptimi, degan savolgacha.</p>
+<ul><li>Siz natijaga javobgarsiz. "AI yozgan" degan gap hech narsani tushuntirmaydi va oqlamaydi.</li><li>Ishga tushirishning o'z texnik atamalari bor: migratsiyalar, versiyalash, rate limit, feature flag. Siz so'ramasangiz, AI ularni eslatmaydi.</li><li>Testlar ishga tushgandan keyingi o'zgarishlarni xavfsiz qiladi.</li><li>Prototipni bemalol qiling, lekin ishga tushirishni tanlab qiling.</li><li>Accessibility dizayn qarori. Taxminlaringiz kimni chetda qoldirayotganini tekshiring.</li></ul>`,
+"<b>Klinika ilovasini ishga tushiring:</b> kod nima qilishini tushuntira olasizmi? Keyin uni 3 ta haqiqiy foydalanuvchiga bering va bitta o'zgartirishni testlari bilan kiriting.","Siz natijaga egasiz, faqat AI yozgan kodga emas."],
+["Kelajakka nazar",`<ul><li>AI asboblar to'plamining o'rta qismida eng kuchli. Implementatsiyani bemalol topshiring, lekin empatiya, mulohaza va ishga tushirishni o'zingizda qoldiring.</li><li>Description zanjiri to'liq bo'lsin. Bitta bo'g'indagi xato pastga qarab tarqaladi.</li><li>Dalillar ishlamayotganini ko'rsatsa, o'zingiz qurgan narsani bekor qilishga tayyor bo'ling.</li><li>AI natijasi ko'pincha "ishlaydimi?" savolidan o'tadi, lekin "bu to'g'ri narsami?" savoliga qoqiladi.</li><li>4D qat'iy ketma-ketlik emas, ular orasida erkin o'tib turish kerak.</li></ul>`,
+"Shu hafta AI bilan bajariladigan bitta haqiqiy vazifani tanlang: kechiktirilgan feature so'rovi yoki tahlil qilinmagan foydalanuvchi fikrlari.","Implementatsiyani topshiring, mulohazani o'zingizda saqlang."]
+]},
+{t:"AI Fluency for creative work",s:"8 dars",l:[
+["Ijodiy ish uchun AI Fluency'ga xush kelibsiz",`<p>Kursning asosiy pozitsiyasi: <b>boshlang'ich nuqta — AI'siz</b>. Kursdagi tahlil vositalari yordamida ijodingizda AI'dan foydalanish-foydalanmaslik va qanday foydalanishni ongli ravishda hal qilasiz.</p>
+<ul><li>"AI'siz ishlash" ham, "AI bilan ishlash" ham to'g'ri natija bo'lishi mumkin. Muhimi, u avtomatik tanlov emas, tahlil natijasi bo'lsin.</li><li>Asosiy ish promptdan oldin qilinadi: prompt yozguningizcha muhim qarorlar allaqachon qabul qilingan bo'ladi.</li></ul>
+<p>Kurs tartibi: ijodiy linzalar → 4D freymvorki → Description–Discernment → Delegation–Diligence → shaxsiy AI siyosati.</p>`,"","AI'siz boshlang. Undan foydalanish tahlil natijasida qaror qilinsin."],
+["4D freymvorki",`<p>AI Fluency — AI tizimlari bilan samarali, tejamli, axloqiy va xavfsiz ishlash. U to'rtta o'zaro bog'langan kompetensiyadan iborat: Delegation, Description, Discernment, Diligence.</p>
+<p><b>Ikki ichma-ich halqa:</b> Description va Discernment ish <b>ichida</b> aylanadi, Delegation va Diligence esa ishni <b>tashqaridan</b> o'rab turadi.</p>`,"","Ichki halqa — ishning o'zi, tashqi halqa — ish haqidagi qarorlar."],
+["Ijodiy qiymat linzasi",`<p>Ijodiy ish uch xil qiymat yaratadi:</p>
+<ul><li><b>Expression (ifoda):</b> asar beradigan tajriba.</li><li><b>Connection (bog'lanish):</b> asar orqali paydo bo'ladigan munosabat.</li><li><b>Distinctiveness (o'ziga xoslik):</b> asarni boshqalardan ajratib turadigan narsa.</li></ul>
+<p><b>Samimiylik (authenticity)</b> ikki qismdan iborat: asardagi qarorlar va auditoriya nimani his qilishi. U eng ko'p Connection bilan bog'liq. Uch o'lcham bir-biriga ta'sir qiladi va AI'ning kirib kelishi ularni o'zgartiradi. Sizning ustuvorliklaringiz bilan auditoriya ustuvorliklari orasidagi nomuvofiqlikni ochiq nomlang.</p>`,
+"O'zingizning 3 ta haqiqiy ishingizni uch o'lcham bo'yicha baholang va bahoni aynan o'sha asarga xos misollar bilan asoslang. Qadriyatingiz bilan auditoriya qadriyati orasidagi bitta nomuvofiqlikni toping.","Ifoda, bog'lanish va o'ziga xoslik — ijodiy ishning uch qiymati."],
+["Ishlab chiqarish linzasi",`<ul><li><b>Production Constraints:</b> ish yaratishning asosiy xarajatlari — vaqt, kuch, resurslar.</li><li><b>Technological Complexity:</b> texnologiya bu xarajatlarga qanday ta'sir qiladi.</li></ul>
+<p>Texnologiya xarajatni kamdan-kam faqat kamaytiradi, ko'pincha uni qayta taqsimlaydi. AI kuchni <b>bajarishdan yo'naltirishga</b> ko'chiradi, yo'naltirish esa nima xohlashingizni bilish va sifatni taniy olishga bog'liq.</p>
+<p>Xarajatlar kamaygan sari qiymat linzasi muhimroq bo'lib boradi. Oddiy natija arzonlashganda farqni ishning maqsadi va o'ziga xosligi yaratadi.</p>`,
+"Bitta haqiqiy loyihani bosqichlarga bo'ling va har biri uchun vaqt, kuch va resursni yozing. Keyin bitta AI vositasi har bir bosqichda nimani kamaytirishi, oshirishi, ko'chirishi va yangi nima qo'shishini aniqlang.","AI xarajatni yo'qotmaydi, uni qayta taqsimlaydi."],
+["Description va Discernment",`<ul><li>O'zingiz tasvirlamagan amaliyotga AI xizmat qila olmaydi. Aniq yozilmagan standart bilan natijani baholab ham bo'lmaydi.</li><li>Amaliyotingizning har bir qatlami — <b>Product</b> (nima yaratasiz), <b>Process</b> (qanday yaratasiz), <b>Performance</b> (qanday ishlaysiz) — o'zining Description–Discernment tsikliga ega.</li><li>Jarayon standartlari qadamlar darajasida yoziladi. Shunda AI har bir qadamda ishga foyda berdimi yoki zarar, shuni baholay olasiz.</li><li>Performance — ijodkor sifatidagi xulq-atvoringiz. AI vaqt o'tishi bilan eng ko'p shu qatlamga ta'sir qiladi.</li></ul>`,
+"<b>Amaliyot daftari:</b> nima, qanday va qanday tarzda ishlashingizni yozing, keyin buni hamkasbingiz boshqa birovning ishiga qo'llay oladigan standartlarga aylantiring. Standartlarni eski ishingizda sinab ko'ring.","Avval amaliyotingizni so'z bilan tasvirlang, keyin standart qo'ying."],
+["Delegation va Diligence",`<ul><li>Avval <b>Problem Awareness</b>: qaysi muammoni hal qilayotganingizni aniqlang. Keyin <b>Platform Awareness</b>: vositani tushunmasangiz, unga ish topshira olmaysiz. Shundan keyingina <b>Task Delegation</b> keladi.</li><li>Creation, Transparency va Deployment Diligence mas'uliyatli topshirishga yordam beradi.</li><li>Tayyor ishni o'z standartlaringiz bilan tekshiring.</li><li>Uzoq muddatli xavflar: <b>bir xillashib qolish</b> (convergence) va <b>ko'nikmaning so'nishi</b>. Darhol paydo bo'ladigan xavf: nima xohlashingizni bilmay turib AI'ga murojaat qilish.</li></ul>`,
+"<b>Qaror memo'si:</b> bitta haqiqiy loyihani AI'siz holatdan boshlab tashqi halqa orqali tahlil qiling va asoslab bera oladigan bir sahifalik qaror yozing.","Ish topshirishni hamkasbingiz oldida asoslab bera oladigan qiling."],
+["Delegation natijasi sifatida AI rollari",`<p>Beshta rol bor:</p>
+<ul><li><b>No AI</b> — AI ishlatilmaydi.</li><li><b>Consultant</b> — maslahatchi.</li><li><b>Tool Builder</b> — vosita yasovchi.</li><li><b>Co-Creator</b> — hammuallif.</li><li><b>Medium</b> — ijod vositasining o'zi.</li></ul>
+<p>Ajratuvchi chiziq: <b>AI yaratgan material auditoriya ko'radigan yakuniy asarda bormi?</b> No AI, Consultant va Tool Builder chiziqning bir tomonida, Co-Creator va Medium esa ikkinchi tomonida turadi. Har bir rolning o'z diligence talablari bor.</p>`,
+"Amaliyotingizda AI aslida qayerda ishlatilayotganini xaritaga tushiring va chegara qanday qilib sezdirmasdan buzilishi mumkinligini o'ylab ko'ring.","Asosiy savol: AI materiali yakuniy asarda bormi?"],
+["Hammasini birlashtirish",`<p>Bitta illyustrator misolida butun tahlil ko'rsatiladi: amaliyotni tasvirlash, linzalar bilan tahlil qilish va Delegation hamda Diligence'ni qo'llash. Natijada turli ishlar uchun turli qarorlar chiqadi.</p>
+<ul><li>AI haqida yagona pozitsiya yo'q. Qaror har bir ish rejimi va vazifa uchun alohida qabul qilinadi.</li><li>Siyosatning uchta tayanch savoli: AI qayerda o'rinli va qayerda emas; kimga nimani oshkor qilasiz; siyosatni qachon qayta ko'rib chiqasiz.</li><li>Qayta ko'rib chiqish sabablari belgilanmagan siyosat sezdirmasdan eskiradi.</li></ul>`,
+"<b>Shaxsiy AI siyosatingizni</b> tuzing: ish rejimlari bo'yicha AI'ning roli, auditoriya bo'yicha oshkor qilish majburiyatlari va qayta ko'rib chiqish sabablari. Uni 3 ta haqiqiy vaziyatda sinab ko'ring va imzolang.","Siyosat jonli hujjat bo'lsin: qachon qayta ko'rib chiqilishini oldindan belgilang."]
+]}
+];
+const nav=document.getElementById('nav'),main=document.getElementById('main'),prog=document.getElementById('prog');
+let done={};try{done=JSON.parse(localStorage.getItem('uzDone')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('uzDone',JSON.stringify(done))}catch(e){}};
+const id=(c,l)=>'k'+c+'-'+(l+1);
+let cur=[0,0];
+function draw(){
+ nav.innerHTML=C.map((c,ci)=>`<h3>${c.t}<span>${c.s}</span></h3>`+c.l.map((l,li)=>`<button data-c="${ci}" data-l="${li}" class="${done[id(ci,li)]?'ok':''}" ${cur[0]==ci&&cur[1]==li?'aria-current="true"':''}><span class="n">${li+1}</span>${l[0]}</button>`).join('')).join('');
+ const all=C.reduce((s,c)=>s+c.l.length,0),n=Object.values(done).filter(Boolean).length;
+ prog.firstChild.nodeValue=Math.round(n/all*100)+'%';
+ const [ci,li]=cur,c=C[ci],l=c.l[li],k=id(ci,li);
+ main.innerHTML=`<div class="crs">${c.t} · ${li+1}-dars</div><h2>${l[0]}</h2>${l[1]}${l[2]?`<div class="task"><b>Amaliy mashq</b>${l[2]}</div>`:''}<div class="key">Asosiy xulosa: ${l[3]}</div><div class="bar"><button id="prev">← Oldingi</button><button id="done" class="${done[k]?'on':''}">${done[k]?'✓ O\'qildi':'O\'qidim deb belgilash'}</button><button id="next">Keyingi →</button></div>`;
+}
+function go(ci,li){cur=[ci,li];location.hash=id(ci,li);draw();main.scrollIntoView({block:'start'});nav.classList.remove('open')}
+function step(d){let [ci,li]=cur;li+=d;if(li<0){ci--;if(ci<0)return;li=C[ci].l.length-1}else if(li>=C[ci].l.length){ci++;if(ci>=C.length)return;li=0}go(ci,li)}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.c,+b.dataset.l)});
+main.addEventListener('click',e=>{if(e.target.id=='prev')step(-1);if(e.target.id=='next')step(1);if(e.target.id=='done'){const k=id(...cur);done[k]=!done[k];save();draw()}});
+document.getElementById('menu').addEventListener('click',()=>nav.classList.toggle('open'));
+function fromHash(){const m=location.hash.match(/^#k(\d+)-(\d+)$/);if(m&&C[+m[1]]&&C[+m[1]].l[m[2]-1])cur=[+m[1],m[2]-1];draw()}
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>

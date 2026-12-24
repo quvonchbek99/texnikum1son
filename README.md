@@ -101,6 +101,11 @@ sahifalaridan boshlab kerakli JS/CSS/rasm/ovoz fayllarini o'zi topib ko'chiradi;
 `.github/workflows/kuvonch-oyinlar.yml` har ~3 soatda (va qo'lda «Run workflow») ishga tushadi va faqat o'zgarish bo'lsa commit qiladi.
 `oyin/` ni qo'lda tahrirlamang — keyingi sinxronda qayta yoziladi; o'zgartirishni kuvonch.uz'da qiling.
 
+## Claude Academy konspekti (24.12.2026)
+
+`claude-academy/` — kuvonch.uz/claude-academy.html nusxasi (`_manba/claude-academy/sinxron.py`, `kuvonch-oyinlar.yml` ichida, har ~3 soatda).
+Qo'lda tahrirlamang — o'zgartirishni kuvonch.uz repo'sida qiling. Norasmiy ekani haqidagi yozuv saqlansin.
+
 ## Yoshlar ittifoqi lentasi (24.12.2026)
 
 `yoshlar/` — quvonchbek99/yoshlar-lenta repo'sining nusxasi (`_manba/yoshlar/sinxron.py`, `.github/workflows/yoshlar-lenta.yml`, har soatda).
