@@ -775,13 +775,26 @@
       return out;
     },
     approvePayment: async function (id, uid, days, plan) {
-      var c = await load(); await window.kaCloud.grantPremium(uid, days || 365, plan || "oquvchi");
-      await c.F.updateDoc(c.F.doc(c.db, "payments", id), { status: "approved", reviewed: c.F.serverTimestamp() });
+      // chek faqat BIR marta tasdiqlanadi: muddat va holat bitta batch'da yoziladi (takror bosilsa muddat qo'shilib ketmasin)
+      var c = await load(), pay = c.F.doc(c.db, "payments", id), ref = c.F.doc(c.db, "premium", uid);
+      var ps = await c.F.getDoc(pay);
+      if (!ps.exists() || ps.data().status !== "pending") throw { code: "bu chek allaqachon ko'rib chiqilgan" };
+      var s = await c.F.getDoc(ref), base = Date.now();
+      if (s.exists() && s.data().until && s.data().until.toMillis() > base) base = s.data().until.toMillis();
+      var b = c.F.writeBatch(c.db);
+      b.set(ref, { until: c.F.Timestamp.fromMillis(base + (days || 365) * 86400000), by: c.auth.currentUser.uid, at: c.F.serverTimestamp(), plan: planOf(plan) });
+      b.update(pay, { status: "approved", reviewed: c.F.serverTimestamp() });
+      await b.commit();
     },
     rejectPayment: async function (id, reason) {
       var c = await load(); await c.F.updateDoc(c.F.doc(c.db, "payments", id), { status: "rejected", reason: String(reason || "").slice(0, 120), reviewed: c.F.serverTimestamp() });
     },
     deletePaymentImage: async function (id) { var c = await load(); await c.F.deleteDoc(c.F.doc(c.db, "payments", id)); },
+    // Muddatni aniq sanaga qo'yish (qo'shmaydi, almashtiradi)
+    setPremiumUntil: async function (uid, ms, plan) {
+      var c = await load();
+      await c.F.setDoc(c.F.doc(c.db, "premium", uid), { until: c.F.Timestamp.fromMillis(ms), by: c.auth.currentUser.uid, at: c.F.serverTimestamp(), plan: planOf(plan) });
+    },
     revokePremium: async function (uid) { var c = await load(); await c.F.deleteDoc(c.F.doc(c.db, "premium", uid)); },
     listPremium: async function () {
       var c = await load(), out = [];

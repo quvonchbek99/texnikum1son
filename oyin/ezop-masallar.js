@@ -2898,5 +2898,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Bug'doy quruq joyga ko'chirildi va zarar ko'rmadi", "Bug'doy ivib ketdi, chunki kerakli vaqtda yig'ishtirilmagan edi", "Yomg'ir hech narsaga ta'sir qilmadi, chunki bug'doy hali pishmagan edi"],
     javob: 1,
     izoh: "Ob-havo xavf tug'dirayotganda ishni vaqtida bajarish kerak. Kechiktirilgan ish esa kutilmagan zararga olib keladi."
+  },
+  {
+    id: "ez-354", mavzu: "mantiq", sarlavha: "Kiyik va shoxlari",
+    matn: "Bir kiyik o'z shoxlariga qarab maqtanar, ingichka oyoqlarini esa mensimasdi. Bir kuni ovchi uni quvib qoldi. Kiyik zich butazor orasiga qarab qochdi, lekin uning chiroyli shoxlari daraxt shoxlariga ilinib, to'xtab qoldi. Ovchi yaqinlashib kelganda, oyoqlari tez harakat qilib, uni qutqarishi mumkin edi, ammo shoxlari bu yo'lni to'sib qo'ydi.",
+    savol: "Kiyik nima uchun ovchidan qocha olmadi?",
+    variantlar: ["Chunki u ovchini ko'rib qo'rqib, yiqilib tushgan edi", "Chunki uning oyoqlari juda sekin harakat qilardi", "Chunki uning shoxlari butalarga ilinib qolgan edi"],
+    javob: 2,
+    izoh: "Kiyik go'zal shoxlarini ko'rib, oyoqlarini kamsitgan edi. Qochish paytida esa shoxlari to'siq bo'ldi. Narsaning go'zalligi uning foydali ekanini anglatmaydi, muhimi uning amaliy vazifasi."
   }
 ];
