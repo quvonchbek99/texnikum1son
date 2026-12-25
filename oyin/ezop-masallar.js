@@ -2866,5 +2866,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u xavfli past joyni tanlab, yomg'ir va daryo toshishini hisobga olmagan edi", "Chunki u baland joyga chiqishdan qo'rqqan edi", "Chunki cho'pon uni boshqa vodiyga olib ketgan edi"],
     javob: 0,
     izoh: "Qo'y yashil o'tga ergashib, xavfli past joyni tanladi va yomg'ir ehtimolini o'ylamadi. Qulay va chiroyli ko'ringan yo'l har doim xavfsiz bo'lavermaydi, shuning uchun qaror qilishdan oldin oqibatini o'ylash kerak."
+  },
+  {
+    id: "ez-350", mavzu: "mantiq", sarlavha: "Kaptar va burgut",
+    matn: "Ochko'z burgut kunduzi osmonda aylanib, kichik kaptarni poylardi. Kaptar esa yashirinish joyini oldindan topib qo'ygan edi: devor ichidagi tor teshikli eski uyaga. Burgut qanotlarini qisib teshikka kirmoqchi bo'ldi, ammo keng qanotlari bilan unga sig'magani uchun bir necha bor orqaga qaytdi. Kaptar uyaning ichida xotirjam o'tirib, burgut ketguncha kutdi.",
+    savol: "Nima uchun burgut kaptarni tuta olmadi?",
+    variantlar: ["Chunki kaptar uchib ketib, burgut ko'zdan g'oyib bo'ldi", "Chunki kaptar kichik teshikli uyaga kirib ketdi, burgut esa u yerga sig'maydi", "Chunki burgut kasal edi va uchishga kuchi yetmadi"],
+    javob: 1,
+    izoh: "Kichik teshik kichik qushga panoh bo'ldi, katta qush esa kira olmadi. Xavf oldida o'zingga mos xavfsiz joyni topish muhim."
+  },
+  {
+    id: "ez-351", mavzu: "tejamkorlik", sarlavha: "Chumoli va sichqon",
+    matn: "Yoz faslida chumoli har kuni ertalabdan kechgacha don tashib, uyiga ozgina-ozgina yig'ardi. Yonidagi sichqon esa yozni quvnoq o'tkazdi: topgan donini darhol yeb tugatardi, zaxira qilishni o'ylamasdi. Kuzga kelib chumolining ombori to'la bo'ldi, sichqonning qo'lida esa hech narsa qolmadi. Qish qattiq kelib, dala qorga ko'milganda sichqon ochlikdan qiynalib qoldi.",
+    savol: "Qish kelganda sichqon nega ochlikdan qiynaldi?",
+    variantlar: ["Chunki chumoli unga ataylab oziq bermadi", "Chunki u yozda oziqni tejamay, tez sarflab yubordi", "Chunki qish o'tgan yildagidan qisqa bo'ldi"],
+    javob: 1,
+    izoh: "Sichqon yozda zaxira qilmadi va topganini darhol sarfladi. Chumoli esa kelajakni o'ylab, oziqni oldindan to'plagan edi. Kelajak uchun rejalashtirish va resursni tejab ishlatish muhim."
   }
 ];
