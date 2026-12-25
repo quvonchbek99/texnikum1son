@@ -2882,5 +2882,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki chumoli unga ataylab oziq bermadi", "Chunki u yozda oziqni tejamay, tez sarflab yubordi", "Chunki qish o'tgan yildagidan qisqa bo'ldi"],
     javob: 1,
     izoh: "Sichqon yozda zaxira qilmadi va topganini darhol sarfladi. Chumoli esa kelajakni o'ylab, oziqni oldindan to'plagan edi. Kelajak uchun rejalashtirish va resursni tejab ishlatish muhim."
+  },
+  {
+    id: "ez-352", mavzu: "ochko'zlik", sarlavha: "Tovuq va dehqon",
+    matn: "Bir dehqonning hovlisida bitta tovuq bor edi, u har kuni bittadan tuxum qo'yardi. Dehqon bir kunda tuxumlarning hammasini olishni xohlab, tovuqning ichida ko'p tuxum yashiringan deb o'yladi. U tovuqni so'yib, ichini ochganda, u yerda hech qanday tuxum topilmadi. Shunda dehqon kundalik foydasini ham yo'qotib, tovuqdan ham ayrilib qoldi.",
+    savol: "Dehqon tovuqni so'yganidan keyin nima yuz berdi?",
+    variantlar: ["Tuxumlar ikki baravar ko'paydi", "Hech narsa topilmadi va endi har kuni tuxum olish imkoniyati ham qolmadi", "Tovuq boshqa joyga ko'chib ketib, yana tuxum qo'ydi"],
+    javob: 1,
+    izoh: "Dehqon tovuqning ichidan ko'p tuxum chiqadi deb o'ylab, uni so'ydi. Natijada kundalik foydani ham yo'qotdi. Bir vaqtning o'zida ko'proq olishga intilish ko'pincha bor narsani ham yo'qotishga olib keladi."
+  },
+  {
+    id: "ez-353", mavzu: "vaqt", sarlavha: "Ertaga deb kechiktirgan yigit",
+    matn: "Bir yigit bug'doyini yetilgach yig'ishtirib olishni rejalashtirgan edi. Kunlarning birida osmonda qora bulutlar paydo bo'ldi, ammo u: \"Ertaga yig'ishtiraman\", deb ishni keyinga qoldirdi. Tunda kuchli yomg'ir yog'di, dala suvga to'lib, bug'doy yotib qoldi va ivib ketdi.",
+    savol: "Yomg'ir yog'ishidan oldin ishni keyinga qoldirgan yigitning bug'doyiga nima bo'ldi?",
+    variantlar: ["Bug'doy quruq joyga ko'chirildi va zarar ko'rmadi", "Bug'doy ivib ketdi, chunki kerakli vaqtda yig'ishtirilmagan edi", "Yomg'ir hech narsaga ta'sir qilmadi, chunki bug'doy hali pishmagan edi"],
+    javob: 1,
+    izoh: "Ob-havo xavf tug'dirayotganda ishni vaqtida bajarish kerak. Kechiktirilgan ish esa kutilmagan zararga olib keladi."
   }
 ];
