@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   if (window.__kaKuviFab) return; window.__kaKuviFab = 1;
-  var path = location.pathname;
+  var path = location.pathname.replace(/\/([\w-]+)$/, "/$1.html");
   if (window.top !== window.self) return;
   if (/ai-ustoz\.html|kuvi-ai\.html|viktorina\.html|iqtidor|jamoa\.html|arqon|kartalar|\/live\/|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir|omad-gildiragi|chempionat\.html|\/playables\/|ezop-reels|google[0-9a-f]+\.html|kirish-ekrani/.test(path)) return;
   var me = document.currentScript && document.currentScript.src, base = me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/";

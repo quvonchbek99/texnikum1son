@@ -289,8 +289,9 @@
   "use strict";
   if (window.kaMavzu) return;
   var D = document, H = D.documentElement, KEY = "ka.mavzu";
-  var STANDART = "q";
+  var STANDART = "k";
   var RO = {
+    k: { nom: "Kuvonch 2.0", izoh: "Tungi indigo, oltin tugmalar", r: ["#0e1424", "#ffb340", "#7c8cff"] },
     q: { nom: "Yorqin quvnoq", izoh: "Binafsha, ko'k va to'q sariq", r: ["#1b0f52", "#ffab2e", "#5aa2ff"] },
     asl: { nom: "Asl tungi", izoh: "Hozirgi neon ranglar", r: ["#060a1a", "#35f0c4", "#a27bff"] },
     a: { nom: "Yumshoq tungi", izoh: "Ko'zga yumshoq, matn tiniq", r: ["#0b1020", "#2dd4bf", "#8b5cf6"] },
@@ -305,6 +306,10 @@
     return o;
   }
   var V = {
+    // «Kuvonch 2.0» (2026-12-27): Gemini, ChatGPT, Qwen va Claude bahosi asosida — binafsha o'rniga tinch tungi-indigo,
+    // asosiy harakat oltin-to'q sariq, faol menyu indigo; neon va soyalar yumshoq, kontrast WCAG AA dan yuqori
+    k: tarqat({ bg: "#0e1424", "bg-soft": "#131a2e", card: "#182037", "panel-2": "#1e2742", line: "#2c3754", text: "#f1f4fb", "text-dim": "#a9b3cc",
+      accent: "#ffb340", "accent-2": "#7c8cff", teal: "#3fd6c4", violet: "#a594ff", rose: "#f472b6", amber: "#ffc24d", gold: "#ffc24d", good: "#4ade80", bad: "#f87171" }),
     q: tarqat({ bg: "#170d47", "bg-soft": "#1f1359", card: "#281b6b", "panel-2": "#30217c", line: "#4a3aa6", text: "#fdfbff", "text-dim": "#c9c3f2",
       accent: "#ffab2e", "accent-2": "#5aa2ff", teal: "#35e0ff", violet: "#b890ff", rose: "#ff5fa8", amber: "#ffcb45", gold: "#ffcb45", good: "#4ade80", bad: "#ff6b7d" }),
     a: tarqat({ bg: "#0b1020", "bg-soft": "#10162b", card: "#141b33", "panel-2": "#18203d", line: "#243056", text: "#eef1fb", "text-dim": "#9aa6c7",
@@ -321,7 +326,36 @@
   function blok(sel, o) { return sel + "{" + Object.keys(o).map(function (k) { return "--" + k + ":" + o[k]; }).join(";") + "}"; }
   var INV = "invert(1) hue-rotate(180deg)";
   var MEDIA = "img,video,canvas,iframe,picture,.ka-kuvi,.ka-ball,.ka-say,.kvtip,.kvfab,.kuvi,.ka-mvm .sw,[data-asl]";
-  /* «Yorqin quvnoq» — standart mavzu: rangli fon, to'q sariq tugmalar, jonli kartalar (umumiy sinflar: knav, tile, brand-badge) */
+  /* «Kuvonch 2.0» — yangi standart: bir xil tungi fon, yagona menyu ko'rinishi (shu jumladan eski header nav), tekis kartalar */
+  var KG = "linear-gradient(135deg,#ffc24d,#ff9a3c)", KI = "linear-gradient(135deg,#7c8cff,#9a7bff)";
+  var KCSS = "html.ka-t-k{color-scheme:dark;background:#0e1424}" +
+    "html.ka-t-k:not(.ka-qish){background:radial-gradient(900px 480px at 92% -10%,rgba(124,140,255,.16),transparent 62%),radial-gradient(700px 420px at -10% 0%,rgba(63,214,196,.07),transparent 60%),linear-gradient(180deg,#111830 0%,#0e1424 40%,#0c1120 100%) fixed,#0e1424!important}html.ka-t-k body{background:transparent!important}" +
+    /* fan muhiti: katakli daftar to'ri + shu fanning xira belgilari (matn va qor ortida, bosilmaydi) — belgilar quyida FANLAR da */
+    "html.ka-t-k::after{content:\"\";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--ka-fan-fon,none) 0 0/600px 540px,linear-gradient(rgba(124,140,255,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(124,140,255,.05) 1px,transparent 1px) 0 0/28px 28px;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,.35) 100%)}" +
+    "html.ka-fan-och::after{content:\"\";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--ka-fan-fon-och,none) 0 0/600px 540px,linear-gradient(rgba(59,74,138,.045) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(59,74,138,.045) 1px,transparent 1px) 0 0/28px 28px}" +
+    "@media print{html.ka-t-k::after,html.ka-fan-och::after{display:none}}" +
+    "html.ka-t-k ::selection{background:rgba(124,140,255,.45);color:#fff}" +
+    "html.ka-t-k .brand-badge,html.ka-t-k .knav-head .brand-badge{background:" + KG + "!important;color:#1a1306!important;box-shadow:0 6px 16px -8px rgba(255,154,60,.8)}" +
+    /* menyu: bitta shisha panel, chiplar bir xil balandlikda; faol band — indigo */
+    "html.ka-t-k .knav,html.ka-t-k body>.wrap>header:not(.knav-head) nav{background:rgba(24,32,55,.72);border:1px solid #2c3754;border-radius:16px;padding:5px!important;gap:4px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}" +
+    "html.ka-t-k .knav a,html.ka-t-k body>.wrap>header:not(.knav-head) nav a{color:#c3cbe0!important;font-weight:600;border-radius:11px!important;padding:8px 12px!important;border:1px solid transparent}" +
+    "html.ka-t-k .knav a:hover,html.ka-t-k body>.wrap>header:not(.knav-head) nav a:hover{background:rgba(124,140,255,.12)!important;border-color:rgba(124,140,255,.28)!important;color:#fff!important}" +
+    "html.ka-t-k .knav a[aria-current=page],html.ka-t-k body>.wrap>header:not(.knav-head) nav a[href='matematika.html'][style]{background:" + KI + "!important;color:#fff!important;box-shadow:0 6px 18px -10px #7c8cff;border-color:transparent!important}" +
+    "html.ka-t-k body>.wrap>header:not(.knav-head){background:rgba(14,20,36,.86)!important;border:1px solid #2c3754!important;border-top:0!important;border-radius:0 0 20px 20px;padding-left:16px!important;padding-right:16px!important}" +
+    "html.ka-t-k .knav-head{border-bottom-color:#2c3754!important}" +
+    /* kartalar va tugmalar */
+    "html.ka-t-k .tile,html.ka-t-k .card{border-radius:18px;border-color:#2c3754;box-shadow:0 10px 26px -20px rgba(0,0,0,.8)}" +
+    "html.ka-t-k .tile:hover{border-color:#7c8cff;box-shadow:0 14px 30px -18px rgba(124,140,255,.5)}" +
+    "html.ka-t-k .tile.hot{background:linear-gradient(160deg,rgba(124,140,255,.16),rgba(255,179,64,.08) 60%,var(--card))}" +
+    "html.ka-t-k .btn.primary,html.ka-t-k .btn.pri,html.ka-t-k .btn-primary,html.ka-t-k .btn.solid{background:" + KG + "!important;color:#1f1404!important;border-color:transparent!important;box-shadow:0 8px 20px -12px #ff9a3c}" +
+    "html.ka-t-k .kicker{color:#aab6ff!important;border-color:rgba(124,140,255,.4)!important;background:rgba(124,140,255,.10)!important}" +
+    "html.ka-t-k .card h2 .num{background:" + KG + "!important;color:#1f1404!important}" +
+    "html.ka-t-k a:focus-visible,html.ka-t-k button:focus-visible{outline-color:#ffc24d!important}" +
+    /* bosh sahifa nur sahnasi — yumshoqroq; fasl zarralari ham sal xira */
+    "html.ka-t-k #nur{opacity:.6}html.ka-t-k .fasl-zarra{opacity:.7}" +
+    "@media (hover:hover){html.ka-t-k ::-webkit-scrollbar-thumb{background:#3a4770!important;background-clip:padding-box!important}html.ka-t-k ::-webkit-scrollbar-thumb:hover{background:#7c8cff!important;background-clip:padding-box!important}}" +
+    "@media print{html.ka-t-k body{background:#fff!important}}";
+  /* «Yorqin quvnoq» — avvalgi standart mavzu: rangli fon, to'q sariq tugmalar, jonli kartalar (umumiy sinflar: knav, tile, brand-badge) */
   var QCSS = "html.ka-t-q{color-scheme:dark;background:#170d47}" +
     "html.ka-t-q body{background:radial-gradient(900px 520px at 88% -8%,rgba(255,95,168,.30),transparent 62%),radial-gradient(820px 520px at -8% 4%,rgba(90,162,255,.34),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(255,171,46,.14),transparent 65%),linear-gradient(180deg,#1d1160 0%,#170d47 46%,#120a3a 100%) no-repeat,#170d47!important;background-attachment:scroll!important}" +
     "html.ka-t-q ::selection{background:rgba(255,171,46,.42);color:#fff}" +
@@ -337,7 +371,7 @@
     "html.ka-t-q a:focus-visible,html.ka-t-q button:focus-visible{outline-color:#ffcb45!important}" +
     "@media (hover:hover){html.ka-t-q ::-webkit-scrollbar-thumb{background:#5b49c4!important;background-clip:padding-box!important}html.ka-t-q ::-webkit-scrollbar-thumb:hover{background:#ff9d3d!important;background-clip:padding-box!important}}" +
     "@media print{html.ka-t-q body{background:#fff!important}}";
-  var css = blok("html.ka-t-q,html.ka-t-q body", V.q) + QCSS + blok("html.ka-t-a,html.ka-t-a body", V.a) + blok("html.ka-t-c,html.ka-t-c body", V.c) +
+  var css = blok("html.ka-t-k,html.ka-t-k body", V.k) + KCSS + blok("html.ka-t-q,html.ka-t-q body", V.q) + QCSS + blok("html.ka-t-a,html.ka-t-a body", V.a) + blok("html.ka-t-c,html.ka-t-c body", V.c) +
     blok("html.ka-t-b.ka-mos,html.ka-t-b.ka-mos body", V.b) + blok("html.ka-t-b.ka-yorug,html.ka-t-b.ka-yorug body", V.bt) +
     "html.ka-t-a,html.ka-t-c{color-scheme:dark}html.ka-t-b.ka-mos{color-scheme:light}" +
     // ag'darish (B, eski sahifalar): rasm, video va o'yin maydonlari o'z rangida qoladi
@@ -346,6 +380,65 @@
     "html.ka-yorug [data-asl] img,html.ka-yorug [data-asl] video,html.ka-yorug [data-asl] canvas,html.ka-yorug [data-asl] iframe,html.ka-yorug [data-asl] picture,html.ka-yorug picture img," +
     "html.ka-yorug .kvfab .kuvi,html.ka-yorug .kvfab img,html.ka-yorug .kvfab canvas,html.ka-yorug .kuvi img{filter:none}" +
     "@media print{html.ka-yorug{filter:none}" + MEDIA.split(",").map(function (s) { return "html.ka-yorug " + s; }).join(",") + "{filter:none}}";
+
+  /* --- Har bir fanga mos fon belgilari («Kuvonch 2.0» mavzusida ko'rinadi) ---
+   *  Fan: ?f= (fan.html, fan-dars.html) yoki sahifa nomi/papkasi bo'yicha. Topilmasa — hamma fanlardan aralash. */
+  var FANLAR = {
+    matematika: ["π", "∑", "√x", "∫", "x²+y²=r²", "sin α", "Δ", "∞", "a/b", "f(x)", "%", "θ"],
+    ingliz: ["Aa", "Hello", "the", "ABC", "I am", "Bb", "?", "IELTS", "a/an", "book", "Yes!", "Cc"],
+    rus: ["Жж", "Привет", "Яя", "мир", "Ёё", "АБВ", "Щщ", "слово", "Ыы", "книга", "Юю", "да"],
+    ona: ["Oʻoʻ", "Gʻgʻ", "Sh", "Ch", "ot", "feʼl", "Aa", "ega", "kesim", "Ng", "soʻz", "gap"],
+    adabiyot: ["✒", "❝", "gʻazal", "¶", "ruboiy", "❞", "doston", "✒", "Navoiy", "§", "sheʼr", "❦"],
+    fizika: ["F=ma", "E=mc²", "v=s/t", "λ", "Ω", "g", "Δt", "P=UI", "ν", "kg", "m/s", "ρ"],
+    kimyo: ["H₂O", "CO₂", "NaCl", "pH", "O₂", "→", "CH₄", "Fe", "H⁺", "Cu", "mol", "Na"],
+    biologiya: ["DNK", "❀", "RNK", "✿", "ATF", "♀", "hujayra", "♂", "☘", "C₆H₁₂O₆", "gen", "❀"],
+    geografiya: ["N", "41°N", "▲", "69°E", "≈", "⊕", "☼", "E", "km", "S", "≈≈", "W"],
+    tarix: ["1991", "XIV", "§", "♜", "✦", "1336", "IX asr", "⚜", "♛", "1370", "XV", "✦"],
+    huquq: ["§", "⚖", "1-modda", "§", "huquq", "⚖", "burch", "§", "qonun", "✦", "⚖", "§"],
+    informatika: ["</>", "{ }", "0101", "if", "for", "#", "=>", "print()", "1100", "[ ]", "&&", "x++"],
+    astronomiya: ["✦", "★", "☾", "☉", "♃", "♄", "AU", "✧", "★", "yorugʻlik yili", "✦", "☾"],
+    musiqa: ["♪", "♫", "♩", "♬", "♭", "♯", "♪", "♫", "do", "re", "mi", "♩"],
+    tasviriy: ["△", "○", "□", "✎", "⌀", "∠", "R10", "1:2", "○", "△", "✎", "□"],
+    nemis: ["Ää", "Hallo", "Öö", "Danke", "ß", "Üü", "ja", "Buch", "Ää", "der", "die", "das"],
+    fransuz: ["Éé", "Bonjour", "çç", "Merci", "èè", "oui", "le", "la", "Àà", "livre", "Ôô", "ami"],
+    iqtisod: ["$", "€", "soʻm", "%", "↑", "YaIM", "↓", "₽", "foiz", "$", "bozor", "%"],
+    jismoniy: ["100 m", "⏱", "★", "1:00", "×10", "↻", "✓", "42 km", "★", "↻", "✓", "3×"],
+    texnologiya: ["⚙", "✂", "⌀", "mm", "⚙", "kg", "✂", "cm", "⚙", "∠90°", "mm", "✂"],
+    mantiq: ["∧", "∨", "¬", "⇒", "∴", "?", "⇔", "∀", "∃", "!", "∧", "?"],
+    avtotest: ["60", "▲", "◯", "P", "→", "40", "⛔", "▲", "90", "←", "◯", "P"]
+  };
+  var FAN_SOZ = [ // [fan, sahifa nomi/yo'lida qidiriladigan bo'laklar]
+    ["ingliz", /(^|\/)(english|ingliz|ielts|en-|playables-en)/], ["rus", /(^|\/)(rus-tili|rus[-_.])/], ["nemis", /nemis/], ["fransuz", /fransuz/],
+    ["ona", /(^|\/)(ona[-_.]|ozbek|oqish|alifbe)/], ["adabiyot", /adabiyot|ezop/], ["fizika", /fizika/], ["kimyo", /kimyo/], ["biologiya", /biologiya|tabiiy/],
+    ["astronomiya", /astronomiya/], ["geografiya", /geografiya|xarita|ozbekiston|dunyo/], ["huquq", /huquq|umida/], ["tarix", /tarix|era[-_.]|jahon|ibrohim|vatan|tarbiya|odobnoma/],
+    ["informatika", /informatika|robot|dron/], ["musiqa", /musiqa/], ["tasviriy", /tasviriy|chizmachilik/], ["iqtisod", /iqtisod/], ["jismoniy", /jismoniy/],
+    ["texnologiya", /texnologiya|chqbt/], ["mantiq", /mantiq|sherlock|eynshteyn/], ["avtotest", /avtotest/],
+    ["matematika", /matematika|mashqlar|algebra|geometriya|^ms-|sat[-_.]|daraja|noldan|pogorelov|puza|teorema|kitob|imo|misollar|rubik|kalkulyator/]
+  ];
+  function fanAniqla() {
+    var f = ""; try { f = (/[?&](?:f|fan)=([a-z]+)/.exec(location.search) || [])[1] || ""; } catch (e) {}
+    if (f === "matem") f = "matematika";
+    if (FANLAR[f]) return f;
+    var yol = String(location.pathname || "").toLowerCase().replace(/^\/+/, "");
+    for (var i = 0; i < FAN_SOZ.length; i++) if (FAN_SOZ[i][1].test(yol)) return FAN_SOZ[i][0];
+    return ""; // umumiy sahifa — aralash
+  }
+  function fanFon(fan, rang, sh) {
+    var b = FANLAR[fan];
+    if (!b) { var k = Object.keys(FANLAR); b = []; for (var i = 0; i < 12; i++) b.push(FANLAR[k[(i * 5) % k.length]][i % 12]); }
+    var J = [[40, 70, 46, -8], [300, 60, 40, 6], [170, 170, 30, -4], [420, 190, 52, 8], [60, 280, 20, -6], [330, 330, 22, 5], [200, 395, 38, -10], [470, 420, 36, 0], [110, 470, 26, 7], [380, 500, 24, -5], [250, 250, 30, 12], [520, 300, 34, -7]];
+    var t = J.map(function (p, i) {
+      var c = String(b[i % b.length]).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      var s = c.length > 6 ? Math.min(p[2], 20) : p[2];
+      return "<text x='" + p[0] + "' y='" + p[1] + "' font-size='" + s + "' transform='rotate(" + p[3] + " " + p[0] + " " + p[1] + ")'>" + c + "</text>";
+    }).join("");
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='540'><g fill='" + (rang || "#aab6ff") + "' fill-opacity='" + (sh || ".075") + "' font-family='Georgia,serif' font-style='italic'>" + t + "</g></svg>";
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+  }
+  var FAN = fanAniqla();
+  H.setAttribute("data-fan", FAN || "umumiy");
+  H.style.setProperty("--ka-fan-fon", fanFon(FAN));
+  H.style.setProperty("--ka-fan-fon-och", fanFon(FAN, "#3b4a8a", ".07")); // asli och sahifalar uchun (ingliz tili va b.)
   var st = D.createElement("style"); st.id = "ka-mavzu-css"; st.textContent = css; (D.head || H).appendChild(st);
 
   function ol() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} if (v === "yorug") return "b"; if (v === "tun") return "asl"; return RO[v] ? v : STANDART; }
@@ -374,10 +467,11 @@
   function qoy(id) {
     joriy = RO[id] ? id : STANDART;
     var M = mos(); if (M) H.classList.add("ka-mos");
-    H.classList.remove("ka-t-q", "ka-t-a", "ka-t-b", "ka-t-c", "ka-yorug");
+    H.classList.remove("ka-fan-och", "ka-t-k", "ka-t-q", "ka-t-a", "ka-t-b", "ka-t-c", "ka-yorug");
     H.setAttribute("data-mavzu", joriy);
-    if (joriy === "asl" || (!M && ochiq())) return;
-    if (joriy === "q" && !M && ochFon()) return; // asli och fonli sahifa (oq varaq, chop etiladigan hujjat) — «Yorqin quvnoq» tegmaydi
+    if (joriy === "asl") return;
+    if (!M && ochiq()) { if (joriy === "k") H.classList.add("ka-fan-och"); return; }
+    if ((joriy === "q" || joriy === "k") && !M && ochFon()) { if (joriy === "k") H.classList.add("ka-fan-och"); return; } // asli och fonli sahifa (oq varaq, chop etiladigan hujjat) — «Yorqin quvnoq» tegmaydi
     H.classList.add("ka-t-" + joriy);
     if (joriy === "b" && !M) H.classList.add("ka-yorug");
   }

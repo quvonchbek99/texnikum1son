@@ -86,6 +86,7 @@
     if (tL >= 0 && tL < .35) return "yorug";
     if (sinfBor("ka-t-c")) return "milliy";
     if (sinfBor("ka-t-q")) return "quvnoq";
+    if (sinfBor("ka-t-k")) return "kuvonch";
     if (sinfBor("ka-t-b")) return "yorug";
     if (ASOS) { var L = yorqinlik(ASOS); if (L < .3) return "tun"; if (L > .55) return "yorug"; }
     return tL > .5 ? "tun" : "yorug"; // fon aniq emas — matn rangiga qaraymiz (och matn = qorong'i sahifa)
@@ -125,6 +126,10 @@
       // «Yorqin quvnoq» mavzu ranglari o'zgarmaydi — binafsha fon ustidan pushti va moviy qishki nur
       o.push(fon("rgba(90,162,255,.36)", "rgba(255,95,168,.30)", "rgba(90,162,255,.22)", "rgba(255,95,168,.18)",
         "linear-gradient(180deg,#1f1263 0%,#170d47 48%,#130a3c 100%)", "#170d47"));
+    } else if (tr === "kuvonch") {
+      // «Kuvonch 2.0» ranglari o'zgarmaydi — tungi-indigo fon ustidan muzdek moviy va indigo qishki nur
+      o.push(fon("rgba(125,190,255,.20)", "rgba(124,140,255,.20)", "rgba(125,190,255,.10)", "rgba(124,140,255,.10)",
+        "linear-gradient(180deg,#121a33 0%,#0e1424 48%,#0c1120 100%)", "#0e1424"));
     } else if (tr === "milliy") {
       // lojuvard mavzu ranglari o'zgarmaydi — faqat fon qishki nur bilan
       o.push(fon("rgba(140,195,255,.12)", "rgba(212,160,23,.15)", "rgba(140,195,255,.06)", "rgba(212,160,23,.05)",

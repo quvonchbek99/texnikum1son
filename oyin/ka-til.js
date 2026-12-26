@@ -104,7 +104,7 @@
   function extraName() {
     var a = document.documentElement.getAttribute("data-til-extra");
     if (a) return a;
-    var f = (location.pathname.split("/").pop() || "index.html");
+    var f = (location.pathname.replace(/\/([\w-]+)$/, "/$1.html").split("/").pop() || "index.html");
     return EXTRA[f] || "";
   }
   var loaded = {};

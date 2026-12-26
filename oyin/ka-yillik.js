@@ -8,7 +8,7 @@
   if (window.kaYillik) return;
   var YIL = 2026, KESH = "ka.yillik26.guruh.", YOP = "ka.yillik26.yop.";
   var OYLAR = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
-  var P = location.pathname, BOSH = P === "/" || /\/index\.html$/.test(P);
+  var P = location.pathname.replace(/\/([\w-]+)$/, "/$1.html"), BOSH = P === "/" || /\/index\.html$/.test(P);
 
   function A() { return window.kaAccount; }
   function me() { return A() && A().me ? A().me() : null; }

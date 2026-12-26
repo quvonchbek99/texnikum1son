@@ -15,7 +15,7 @@
   var now0 = Date.now();
   if (now0 > END) return;
   try { if (window.top !== window.self) return; } catch (e) { return; }
-  var PATH = location.pathname.replace(/\/+$/, "/");
+  var PATH = location.pathname.replace(/\/+$/, "/").replace(/\/([\w-]+)$/, "/$1.html");
   var IS_PAGE = /yangi-yil\.html$/.test(PATH);
   var IS_HOME = PATH === "/" || /\/index\.html$/.test(PATH) || IS_PAGE;
   if (/\/(playables|avtotest|avtotestonline|android)\//.test(PATH)) return;

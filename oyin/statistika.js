@@ -13,7 +13,7 @@
 /* + "Davom ettirish": oxirgi ochilgan sahifa (bosh sahifadan tashqari) faqat shu brauzerda eslab qolinadi */
 (function () {
   try {
-    var p = location.pathname.replace(/\/index\.html$/, "/");
+    var p = location.pathname.replace(/\/([\w-]+)$/, "/$1.html").replace(/\/index\.html$/, "/");
     if (p === "/" || /^\/(donat|premium|maxfiylik|havolalar|404)\.html$/.test(p)) return;
     var t = (document.title || "").replace(/\s*[—|·-]\s*Kuvonch Academy.*$/i, "").trim();
     localStorage.setItem("ka.oxirgi", JSON.stringify({ u: p + location.search, t: t.slice(0, 60), d: Date.now() }));

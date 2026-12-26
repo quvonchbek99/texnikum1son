@@ -2968,5 +2968,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 2,
     izoh: "Kal odam pashshani tutolmay, sabrini yo'qotdi va g'azabini o'ziga qaratdi. Kichik muammoga haddan ortiq jahl qilish ko'pincha o'zimizga zarar keltiradi."
+  },
+  {
+    id: "ez-360", mavzu: "mehnat", sarlavha: "Ikki o'rgimchak",
+    matn: "Ikki o'rgimchak bir devor burchagida to'r to'qishni boshladi. Birinchisi har bir ipni ehtiyotkorlik bilan joylab, sabr bilan ko'p kun ishladi. Ikkinchisi esa tez-tez to'qib, sifatiga e'tibor bermadi, ba'zi iplarni bo'sh qoldirib ketdi. Kech kuz kuchli bo'ron turdi va bo'sh ipli to'r yirtilib ketdi, puxta to'qilgan to'r esa omon qoldi.",
+    savol: "Bo'rondan keyin birinchi o'rgimchakning to'ri nega omon qoldi?",
+    variantlar: [
+      "Chunki u to'rini boshqalardan tezroq to'qib tugatgan edi",
+      "Chunki u to'rini sabr bilan va puxta to'qigan edi",
+      "Chunki bo'ron faqat ikkinchi o'rgimchakning to'riga urilgan edi"
+    ],
+    javob: 1,
+    izoh: "Ish tez tugatilgani emas, puxta bajarilgani uni chidamli qiladi. Shoshqaloqlik va sifatsiz ish ko'pincha sinovda zarar ko'radi."
   }
 ];

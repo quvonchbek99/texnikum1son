@@ -13,7 +13,7 @@
   if (window.kaTushun) return;
   var D = document, H = D.documentElement, W = window;
   try { if (W.top !== W.self) return; } catch (e) { return; }
-  var path = location.pathname;
+  var path = location.pathname.replace(/\/([\w-]+)$/, "/$1.html");
   if (H.hasAttribute("data-tushun-off")) return;
   if (/kuvi-ai\.html|ai-ustoz\.html|viktorina\.html|jamoa\.html|chempionat\.html|kartalar|\/live\/|\/playables\/|ezop-reels|kirish-ekrani|google[0-9a-f]+\.html|maxfiylik|shartlar/.test(path)) return;
   // test, imtihon va o'yin sahifalarida yordamchi chiqmaydi (javobni aytib qo'ymasin, o'yinga xalaqit bermasin)

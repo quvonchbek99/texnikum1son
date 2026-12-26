@@ -218,7 +218,7 @@ OT1.push(
  {t:"m",q:"2, 4, 6, 8 sonlari qanday sonlar?",a:["juft","toq","yirik","kasr"],e:"Juft sonlar."},
  {t:"m",q:"Futbolchilar guruhi nima deyiladi?",a:["jamoa","sinf","oila","poda"],e:"Jamoa."},
  {t:"m",q:"Qaysi ism J harfi bilan boshlanadi?",a:["Javohir","Dilshod","Sardor","Bobur"],e:"Javohir."},
- {t:"tf",q:"J harfi ikki xil talaffuz qilinadi.",a:true,e:"Masalan: juma va jurnal."},
+ {t:"tf",q:"«Jirafa» so‘zi J harfi bilan boshlanadi.",a:true,e:"Birinchi harfi — J."},
  {t:"tf",q:"J ning ikki talaffuzi uchun ikki xil harf yoziladi.",a:false,e:"Yozuvda bitta J harfi."}]},
 
 {id:"m14",img:["g-m14"],n:"16-mavzu",t:"Q va G‘ tovushlari",b:3,

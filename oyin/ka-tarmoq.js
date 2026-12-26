@@ -271,7 +271,7 @@
     "Н": "H", "О": "O", "П": "P", "Р": "P", "С": "C", "Т": "T", "У": "Y", "Ў": "Y", "Ф": "F", "Х": "X", "Ҳ": "X", "Э": "E" };
   function normCode(c) { return String(c || "").toUpperCase().replace(/[А-ЯЁЎҚҒҲ]/g, function (x) { return KYR[x] || ""; }).replace(/[^A-Z0-9]/g, "").slice(0, 5); }
   // xona qaysi sahifada ochilgani (live kirish sahifasi kodni shu sahifaga yo'naltiradi)
-  function pageKind() { return ((location.pathname.match(/([\w-]+)\.html?$/) || [])[1] || "viktorina").toLowerCase(); }
+  function pageKind() { return ((location.pathname.replace(/\/([\w-]+)$/, "/$1.html").match(/([\w-]+)\.html?$/) || [])[1] || "viktorina").toLowerCase(); }
   function rid(n) { var a = "abcdefghijkmnpqrstuvwxyz23456789", s = "", r = new Uint8Array(n); crypto.getRandomValues(r); for (var i = 0; i < n; i++) s += a[r[i] % a.length]; return s; }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
   function b64(u8) { var s = ""; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }

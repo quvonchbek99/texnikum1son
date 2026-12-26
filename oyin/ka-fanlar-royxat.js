@@ -53,7 +53,14 @@
     { k: "mantiq", nom: "Mantiq", i: "🧠", c: "pr", fans: ["mantiq", "zakovat"], bolim: /^iq$/, extra: [["iq.html", "💡 IQ markazi"], ["sherlock.html", "🔍 Sherlok ishlari"], ["eynshteyn.html", "🦓 Eynshteyn jumbog'i"], ["sudoku.html", "🔢 Sudoku"], ["shulte.html", "👀 Shulte jadvali"]],
       o: ["🫧 Fikr pufaklari", "🧠 Aql poygasi", "🧩 Jumboq juftliklari", "🗼 Zakovat minorasi", "⚡ Tezkor fikr blits"], v: ["🧠", "🐢"] }
   ];
-  var BY = {}; L.forEach(function (s) { BY[s.k] = s; });
+  // Alohida katta bo'limi bor tillar: menyudagi fanlar ro'yxatida (L) chiqmaydi, fan.html?f=ingliz / f=rus orqali ochiladi
+  var T = [
+    { k: "ingliz", nom: "Ingliz tili", i: "🇬🇧", c: "bl", fans: ["ingliz", "grammatika"], bolim: /^ingliz[a-z]$/, extra: [["english/", "🇬🇧 Ingliz tili bo'limi"]],
+      o: ["🎈 Word pufaklari", "🚌 Avtobus poygasi", "🔤 Words juftliklari", "🕰️ Big Ben minorasi", "⚡ Quick blits"], v: ["🚌", "🚲"] },
+    { k: "rus", nom: "Rus tili", i: "🇷🇺", c: "rd", fans: ["rus", "rusdars"], bolim: /^rustili[a-z]$/, extra: [["rus-tili/", "🇷🇺 Rus tili bo'limi"]],
+      o: ["🎈 So'z pufaklari", "🚂 Poyezd poygasi", "🔤 Слова juftliklari", "🏰 Minora", "⚡ Tezkor blits"], v: ["🚂", "🛷"] }
+  ];
+  var BY = {}; L.concat(T).forEach(function (s) { BY[s.k] = s; });
   // 5 o'yin mexanikasi (fan-oyin.html?o=...)
   var MEX = [
     ["pufak", "Pufaklar ko'tariladi — to'g'ri javobli pufakni yorib ulguring"],
@@ -73,5 +80,5 @@
     return [first].concat(ids.filter(function (x) { return x !== first; }));
   }
   function oyinNomi(fan, o) { var s = BY[fan], i = MEX.map(function (m) { return m[0]; }).indexOf(o); return s && i > -1 ? s.o[i] : o; }
-  window.KA_FANLAR = { L: L, BY: BY, MEX: MEX, tartib: tartib, oyinNomi: oyinNomi };
+  window.KA_FANLAR = { L: L, T: T, BY: BY, MEX: MEX, tartib: tartib, oyinNomi: oyinNomi };
 })();
