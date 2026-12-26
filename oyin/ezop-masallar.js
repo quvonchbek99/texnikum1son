@@ -2906,5 +2906,28 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u ovchini ko'rib qo'rqib, yiqilib tushgan edi", "Chunki uning oyoqlari juda sekin harakat qilardi", "Chunki uning shoxlari butalarga ilinib qolgan edi"],
     javob: 2,
     izoh: "Kiyik go'zal shoxlarini ko'rib, oyoqlarini kamsitgan edi. Qochish paytida esa shoxlari to'siq bo'ldi. Narsaning go'zalligi uning foydali ekanini anglatmaydi, muhimi uning amaliy vazifasi."
+  },
+  {
+    id: "ez-355", mavzu: "mehnat", sarlavha: "Yong'oq ekkan chol",
+    matn: "Bir chol bog'iga yosh yong'oq ko'chatini ekdi. Qo'shnilari kulib: \"Bu daraxt hosil berguncha o'nlab yil kutasan, senga nima foyda?\" deyishdi. Chol: \"Yong'oqni o'zim yemasam ham, bolalarim yeydi\", deb javob berdi va har kuni daraxtni sug'orib, parvarish qilaverdi. Yillar o'tib, daraxt baquvvat bo'ldi va har kuzda mo'l hosil bera boshladi.",
+    savol: "Chol nima uchun uzoq yillik mehnatga kirishdi?",
+    variantlar: ["Chunki u hosilni shu zahoti olishni xohlardi", "Chunki u kelajakdagi foydani o'ylab, bugun ish boshladi", "Chunki qo'shnilari uni buning uchun majburlagan edi"],
+    javob: 1,
+    izoh: "Chol o'zi hosilni ko'rmasligini bilsa ham, keyingi avlod uchun ekdi. Uzoq muddatli foyda ko'pincha bugungi sabr va mehnat bilan boshlanadi."
+  },
+  {
+    id: "ez-356",
+    mavzu: "ehtiyotkorlik",
+    sarlavha: "Oshpaz va sho'rva",
+    matn: "Oshpaz har bir taomga tuzni ko'z bilan solar edi. Bir kuni u tuzni ikki marta qo'shib yubordi va sho'rva juda sho'r bo'lib qoldi. Hech kim uni ichmadi, mehmonlar ham ortiqcha tuzdan xafa bo'lib ketishdi.",
+    savol: "Sho'rva nima uchun yeb bo'lmas holga keldi?",
+    variantlar: [
+      "Tuz o'lchamasdan, ikki marta solingani uchun",
+      "Tuz juda oz solingani uchun",
+      "Oshpaz uni juda uzoq qaynatgani uchun"
+    ],
+    javob: 0,
+    izoh: "Tuzni aniq o'lchamasdan, ikki marta solgani taomni buzdi. Har qanday ishni shoshmasdan va hisob bilan bajarish kerak."
   }
 ];
+
