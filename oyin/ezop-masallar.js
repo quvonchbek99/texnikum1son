@@ -2928,6 +2928,20 @@ window.EZOP_MASALLAR = [
     ],
     javob: 0,
     izoh: "Tuzni aniq o'lchamasdan, ikki marta solgani taomni buzdi. Har qanday ishni shoshmasdan va hisob bilan bajarish kerak."
+  },
+  {
+    id: "ez-357",
+    mavzu: "ahloq",
+    sarlavha: "Qari ot",
+    matn: "Bir dehqon yosh otini yillar davomida dalada ishlatdi. Ot har kuni og'ir yuk tortib, unga sodiq xizmat qildi. Ot qarib, kuchdan qolgach, dehqon uni ishdan chiqarib, yolg'iz qoldirdi va o'rniga yangi, kuchli ot sotib oldi. Qari ot ochlik va sovuqda qiynalib, o'tgan yillardagi xizmatini eslab qoldi.",
+    savol: "Dehqon qari otni nima uchun tashlab ketdi?",
+    variantlar: [
+      "Chunki ot yillar davomida xizmat qilgani uchun uni mukofotlash kerak edi",
+      "Chunki ot endi kuch talab qiladigan ishga yaramay qolgani uchun, dehqon uni foyda deb hisoblamadi",
+      "Chunki ot kasal bo'lib, dehqonni ogohlantirgani uchun"
+    ],
+    javob: 1,
+    izoh: "Dehqon faqat hozirgi foydasiga qaradi va otning yillik sadoqatini unutdi. Minnatdorchilik va vijdon foyda bilan bir xil o'lchanmaydi."
   }
 ];
 

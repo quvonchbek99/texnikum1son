@@ -639,7 +639,8 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 .pv .sent{font-size:22px;font-weight:900;color:#fff;background:rgba(124,155,255,.14);border:1px solid rgba(124,155,255,.4);border-radius:14px;padding:6px 16px}
 /* rasm va moslashtirish jadvali savolda */
 .qimg{display:block;max-width:100%;max-height:34vh;margin:0 auto .35em;border-radius:12px;object-fit:contain}
-.pq-q .qimg{max-height:18vh}
+.hq-q .qimg{height:20vh;max-height:none}
+.pq-q .qimg{height:18vh;max-height:none}
 .fitq table{margin:.3em auto 0;border-collapse:separate;border-spacing:.6em .15em;text-align:left;font-size:.82em}
 .fitq td{vertical-align:top;padding:.1em .2em}
 .fitq td b{color:#1d3fbf}
@@ -960,7 +961,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261217a"></script>
 <script src="ka-oyin-ai.js?v=20261217d"></script>
-<script src="ka-bolimlar.js?v=20261224d"></script>
+<script src="ka-bolimlar.js?v=20261226a"></script>
 <script src="ka-doska.js?v=20261205a"></script>
 <script>
 /*! Kuvonch Academy — Jonli viktorina (Kahoot uslubida): o'qituvchi ekrani + o'quvchi telefoni, PeerJS xona kodi orqali */
@@ -1018,7 +1019,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
   var TITLE = {}; ALLT.forEach(function (t) { TITLE[t[0]] = t[1]; });
   var TG = {}; ALLT.forEach(function (t) { TG[t[0]] = t[2]; });
   var MATG = {};
-  ALLF.forEach(function (f) { if (f[2] && (f[0] === "mat" || /^(matematika|algebra|geometriya)[a-z]$/.test(f[0]))) f[2].forEach(function (g) { MATG[g] = 1; }); });
+  ALLF.forEach(function (f) { if (f[2] && (f[0] === "mat" || /^((matematika|algebra|geometriya)[a-z]|pogorelov|puza|teorema)$/.test(f[0]))) f[2].forEach(function (g) { MATG[g] = 1; }); });
   function hasT(id) { return Object.prototype.hasOwnProperty.call(TG, id); }
   function isMat(id) { return hasT(id) && MATG[TG[id]] === 1; }
   function fanMat(f) { return f[2].every(function (g) { return MATG[g] === 1; }); }

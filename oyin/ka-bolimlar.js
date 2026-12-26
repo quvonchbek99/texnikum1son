@@ -184,6 +184,7 @@
     {"k": "fizikal", "nom": "⚡ 11-sinf Fizika", "guruh": "⚡ 11-sinf Fizika", "p": "fzl", "g": "FIZ11", "f": ["fizika-11-1.js"], "sahifa": "fizika-11.html"},
     {"k": "geometriyal", "nom": "📐 11-sinf Geometriya", "guruh": "📐 11-sinf Geometriya", "p": "gml", "g": "GMT11", "f": ["geometriya-11-1.js"], "sahifa": "geometriya-11.html"},
     {"k": "pogorelov", "nom": "📘 Pogorelov geometriya", "guruh": "📘 Pogorelov — Geometriya 7–11", "p": "pg", "g": "POG_DATA", "f": ["pogorelov-1.js"], "sahifa": "pogorelov.html"},
+    {"k": "teorema", "nom": "📐 Teoremalar", "guruh": "📐 Teoremalar — ta'rif, chizma va atamalar", "p": "tm", "g": "TEOREMA_Q", "f": ["teorema-savollar.js"], "img": "teorema-img/", "sahifa": "teorema-oyini.html"},
     {"k": "puza", "nom": "📙 Puza geometriya (YÖS)", "guruh": "📙 Puza Yayınları — Geometriya (YÖS uslubi)", "p": "pz", "g": "PUZA_DATA", "f": ["puza-geometriya-1.js"], "sahifa": "puza-geometriya.html"},
     {"k": "huquql", "nom": "⚖️ 11-sinf Huquq", "guruh": "⚖️ 11-sinf Huquq", "p": "hql", "g": "HUQ11", "f": ["huquq-11-1.js"], "sahifa": "huquq-11.html"},
     {"k": "informatikal", "nom": "💻 11-sinf Informatika", "guruh": "💻 11-sinf Informatika", "p": "itl", "g": "INF11", "f": ["informatika-11-1.js"], "sahifa": "informatika-11.html"},
@@ -3356,6 +3357,21 @@
       ["pgp21","Pogorelov geometriya · 21-§ Ko'pyoqlarning hajmlari",14],
       ["pgp22","Pogorelov geometriya · 22-§ Aylanish jismlarining hajmlari va sirtlari",14]
     ],
+    "teorema": [
+      ["tma","Teoremalar · Burchaklar, uchburchaklar, parallel chiziqlar",45],
+      ["tmb","Teoremalar · Aylana, to'rtburchaklar, Pifagor teoremasi",47],
+      ["tmc","Teoremalar · Koordinatalar, harakat, vektorlar",41],
+      ["tmd","Teoremalar · O'xshashlik, uchburchakni yechish, yuzlar",58],
+      ["tme","Teoremalar · Nomdor geometriya teoremalari: Cheva, Menelay, Ptolemey …",26],
+      ["tmf","Teoremalar · Fazoda parallellik va perpendikulyarlik",36],
+      ["tmg","Teoremalar · Ko'pyoqlar, aylanish jismlari, hajmlar",70],
+      ["tmh","Teoremalar · Algebra va sonlar nazariyasi",64],
+      ["tmi","Teoremalar · Matematik analiz",32],
+      ["tmj","Teoremalar · Ehtimollar nazariyasi",13],
+      ["tmk","Teoremalar · Chizmadan tani",23],
+      ["tml","Teoremalar · Atamalar: planimetriya",160],
+      ["tmm","Teoremalar · Atamalar: stereometriya",86]
+    ],
     "puza": [
       ["pzz1","Puza geometriya (YÖS) · 1-mavzu Nuqta, to'g'ri chiziq va burchaklar",20],
       ["pzz2","Puza geometriya (YÖS) · 2-mavzu Parallel to'g'ri chiziqlar",17],
@@ -4568,7 +4584,7 @@
       ["ezpb15","Ezop masallari · 281–300-masallar",20],
       ["ezpb16","Ezop masallari · 301–320-masallar",20],
       ["ezpb17","Ezop masallari · 321–340-masallar",20],
-      ["ezpb18","Ezop masallari · 341–360-masallar",16]
+      ["ezpb18","Ezop masallari · 341–360-masallar",17]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],
@@ -4772,7 +4788,7 @@
   function done() { return MANIFEST.every(function (m) { return !(INDEX[m.k] || []).length || regd[m.k]; }); }
   function has(id) { return !!BY_ID[id]; }
   // matematika bo'limlari (1–11-sinf): matematika/algebra/geometriya + bitta harf
-  function mat(k) { return /^((matematika|algebra|geometriya)[a-z]|pogorelov|puza)$/.test(k); }
+  function mat(k) { return /^((matematika|algebra|geometriya)[a-z]|pogorelov|puza|teorema)$/.test(k); }
   function matId(id) { return mat(BY_ID[id] || ""); }
   // savol rasmi: faqat saytdagi rasm papkalari va bayroqlar (flagcdn)
   function okImg(r) { return typeof r === "string" && /^(https:\/\/flagcdn\.com\/|[a-z0-9-]+-img\/)[\w\/.-]+\.(png|jpe?g|webp|svg)$/i.test(r); }
