@@ -31,6 +31,17 @@
     return P;
   }
 
+  // 🏫 xona hujjati ↔ oddiy obyekt
+  function xonaOf(s) {
+    var x = s.data(), u = x.until && x.until.toDate ? x.until.toDate() : null;
+    return { id: s.id, tur: x.tur, nom: x.nom || "", tashkilot: x.tashkilot || "", ustoz: x.ustoz || "", maktab: x.maktab || "", fanlar: x.fanlar || [], bolimlar: x.bolimlar || [], ustozlar: x.ustozlar || [], until: u, faol: !!x.faol, ochiq: !!x.faol && !!u && u > new Date() };
+  }
+  function xonaDoc(c, x) {
+    return { tur: x.tur === "maktab" ? "maktab" : "ustoz", nom: String(x.nom).slice(0, 80), tashkilot: String(x.tashkilot || "").slice(0, 120), ustoz: String(x.ustoz || "").slice(0, 60), maktab: x.maktab || "",
+      fanlar: x.fanlar || [], bolimlar: x.bolimlar || [], ustozlar: x.ustozlar || [], faol: !!x.faol, until: c.F.Timestamp.fromMillis(+x.until), at: c.F.serverTimestamp() };
+  }
+  function ustozlarOf(list, m) { return list.filter(function (y) { return y.tur === "ustoz" && y.maktab === m; }).slice(0, 100).map(function (y) { return { id: y.id, nom: y.nom, fanlar: y.fanlar }; }); }
+
   function tday(ms) { return Math.floor((ms + 5 * 3600000) / 86400000); } // Toshkent kuni (UTC+5)
   function norm(s) { return String(s || "").replace(/[ʻʼ‘’`]/g, "'").replace(/[−–—]/g, "-").replace(/\s+/g, " ").trim().toLowerCase(); }
 
@@ -292,6 +303,18 @@
       try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return false;
         await c.F.setDoc(c.F.doc(c.db, "sozlama", u.uid), { mavzu: String(o.mavzu || "q").slice(0, 8), bezak: String(o.bezak || "oy").slice(0, 8), at: c.F.serverTimestamp() });
         return true; } catch (e) { return false; }
+    },
+    // Daraja daraxti natijalari: daraja/{uid} — faqat egasi. qosh(eskiMatn) birlashtirilgan matnni qaytaradi; bitta tranzaksiyada,
+    // shuning uchun ikki qurilma bir vaqtda yozsa ham natija yo'qolmaydi. Internet bo'lmasa yoki yozilmasa — null.
+    darajaSinx: async function (qosh) {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return null;
+        var ref = c.F.doc(c.db, "daraja", u.uid);
+        return await c.F.runTransaction(c.db, async function (tx) {
+          var s = await tx.get(ref), eski = s.exists() ? String(s.data().j || "") : "", yangi = qosh(eski);
+          if (!yangi || yangi.length > 400000) return null;
+          if (yangi !== eski) tx.set(ref, { j: yangi, at: c.F.serverTimestamp() });
+          return yangi;
+        }); } catch (e) { return null; }
     },
     ochOquvchi: ochOquvchi,   // {name, group, pw, av, jins} -> {uid, holat: "yangi"|"bor"}
     ballOquvchi: ballOquvchi, // ({name, group, pw}, {coins, correct, answered, total, topic})
@@ -625,12 +648,9 @@
             if ((await c.F.getDoc(c.F.doc(c.db, "admins", me.uid))).exists()) {
               var have = {}; (await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.limit(2000)))).forEach(function (d) { have[d.id] = d.data().coins | 0; });
               var all = await c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.orderBy("coins", "desc"), c.F.limit(1000)));
-              var b = c.F.writeBatch(c.db), k = 0;
-              all.forEach(function (d) {
-                var x = d.data(); if (have[d.id] === (x.coins | 0)) return;
-                b.set(c.F.doc(c.db, "reyting", d.id), { name: String(x.name || ""), group: String(x.group || ""), av: x.av | 0, coins: x.coins | 0 }); k++;
-              });
-              if (k) await b.commit();
+              // Har biri alohida yoziladi: qoidalar bitta paketda ko'p hujjatni tekshira olmaydi (suv/seriya ham users bilan teng bo'lishi shart)
+              var yoq = []; all.forEach(function (d) { if (have[d.id] !== (d.data().coins | 0)) yoq.push(d.id); });
+              for (var k = 0; k < yoq.length; k += 10) await Promise.all(yoq.slice(k, k + 10).map(function (id) { return mirror(c, id, true); }));
             }
           } catch (e) {}
         }
@@ -809,7 +829,7 @@
       return out;
     },
     deleteProfile: async function () {
-      try { var c = await load(), u = c.auth.currentUser; if (u) { try { await c.F.deleteDoc(c.F.doc(c.db, "reyting", u.uid)); } catch (e2) {} await c.F.deleteDoc(c.F.doc(c.db, "users", u.uid)); } } catch (e) {}
+      try { var c = await load(), u = c.auth.currentUser; if (u) { try { await c.F.deleteDoc(c.F.doc(c.db, "reyting", u.uid)); } catch (e2) {} try { await c.F.deleteDoc(c.F.doc(c.db, "daraja", u.uid)); } catch (e3) {} await c.F.deleteDoc(c.F.doc(c.db, "users", u.uid)); } } catch (e) {}
     },
     // O'qituvchi: admins/{uid} hujjati bormi
     isAdmin: async function () {
@@ -835,8 +855,11 @@
     // O'qituvchilik so'rovi uchun aloqa ma'lumotlari: ustozAloqa/{uid} — egasi yozadi, admin o'qiydi (telefon qilib tasdiqlash uchun)
     teacherContact: async function (d) {
       var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) throw { code: "auth/requires-recent-login" };
-      await c.F.setDoc(c.F.doc(c.db, "ustozAloqa", u.uid), { name: String(d.name || "").slice(0, 40), group: String(d.group || "").slice(0, 20),
-        tel: String(d.tel || "").slice(0, 20), tg: String(d.tg || "").slice(0, 40), ish: String(d.ish || "").slice(0, 120), at: c.F.serverTimestamp() });
+      var x = { name: String(d.name || "").slice(0, 40), group: String(d.group || "").slice(0, 20), tash: String(d.tash || "").slice(0, 120),
+        tel: String(d.tel || "").slice(0, 20), tg: String(d.tg || "").slice(0, 40), ish: String(d.ish || "").slice(0, 120), at: c.F.serverTimestamp() }, ref = c.F.doc(c.db, "ustozAloqa", u.uid);
+      try { await c.F.setDoc(ref, x); }
+      catch (e) { // eski qoidalar «tash» maydonini bilmaydi — tashkilotni «ish» ichiga qo'shib yozamiz
+        if (!denied(e)) throw e; x.ish = [x.tash, x.ish].filter(Boolean).join(", ").slice(0, 120); delete x.tash; await c.F.setDoc(ref, x); }
     },
     myTeacherContact: async function () {
       try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return null;
@@ -845,8 +868,71 @@
     teacherContacts: async function () {
       var c = await load(), out = {};
       try { var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "ustozAloqa"), c.F.limit(300)));
-        s.forEach(function (d) { var x = d.data(); out[d.id] = { name: x.name || "", group: x.group || "", tel: x.tel || "", tg: x.tg || "", ish: x.ish || "", at: x.at && x.at.toDate ? x.at.toDate() : null }; }); } catch (e) {}
+        s.forEach(function (d) { var x = d.data(); out[d.id] = { name: x.name || "", group: x.group || "", tel: x.tel || "", tg: x.tg || "", ish: x.ish || "", tash: x.tash || "", at: x.at && x.at.toDate ? x.at.toDate() : null }; }); } catch (e) {}
       return out;
+    },
+    // ---- 🏫 Ustoz va maktab sahifalari: xona/{id} muqova, xonaKalit/{id} kod+egasi, ichki/asosiy — yopiq qism ----
+    xona: async function (id) {
+      var c = await load(); await c.auth.authStateReady();
+      var s = await c.F.getDoc(c.F.doc(c.db, "xona", id)); return s.exists() ? xonaOf(s) : null;
+    },
+    // Joriy foydalanuvchining shu sahifadagi o'rni: {signed, admin, ega, azo, kod}
+    xonaHolat: async function (id) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return { signed: false };
+      var g = function (p) { return c.F.getDoc(c.F.doc.apply(null, [c.db].concat(p))).then(function (s) { return s.exists() ? s.data() : null; }, function (e) { if (denied(e)) return null; throw e; }); };
+      var r = await Promise.all([g(["admins", u.uid]), g(["xonaKalit", id]), g(["xona", id, "azolar", u.uid])]);
+      return { signed: true, uid: u.uid, admin: !!r[0], ega: !!r[1] && r[1].egasi === u.uid, azo: !!r[2], kod: r[1] ? r[1].kod : "" };
+    },
+    xonaQoshil: async function (id, kod) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) throw { code: "auth/requires-recent-login" };
+      var p = await c.F.getDoc(c.F.doc(c.db, "users", u.uid)); if (!p.exists()) throw { code: "profil-yoq" };
+      await c.F.setDoc(c.F.doc(c.db, "xona", id, "azolar", u.uid), { kod: String(kod || "").trim().toUpperCase(), name: p.data().name, group: p.data().group, at: c.F.serverTimestamp() });
+    },
+    xonaIchki: async function (id) {
+      var c = await load(), s = await c.F.getDoc(c.F.doc(c.db, "xona", id, "ichki", "asosiy")), x = s.exists() ? s.data() : {};
+      return { elon: x.elon || "", havolalar: x.havolalar || [] };
+    },
+    xonaIchkiSaqla: async function (id, d) {
+      var c = await load(); await c.F.setDoc(c.F.doc(c.db, "xona", id, "ichki", "asosiy"), { elon: String(d.elon || "").slice(0, 2000),
+        havolalar: (d.havolalar || []).slice(0, 60).map(function (h) { return { t: String(h.t).slice(0, 100), u: String(h.u).slice(0, 500) }; }), at: c.F.serverTimestamp() });
+    },
+    xonaAzolar: async function (id) {
+      var c = await load(), out = [], s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "xona", id, "azolar"), c.F.limit(1000)));
+      s.forEach(function (d) { var x = d.data(); out.push({ uid: d.id, name: x.name || "", group: x.group || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); }); return out;
+    },
+    xonaAzoOchir: async function (id, uid) { var c = await load(); await c.F.deleteDoc(c.F.doc(c.db, "xona", id, "azolar", uid)); },
+    // O'qituvchining o'z sahifalari (egasi)
+    mengaXonalar: async function () {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return [];
+        var out = [], s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "xonaKalit"), c.F.where("egasi", "==", u.uid), c.F.limit(20)));
+        s.forEach(function (d) { out.push({ id: d.id, nom: d.data().nom || d.id, kod: d.data().kod }); }); return out; } catch (e) { return []; }
+    },
+    // faqat admin
+    xonalar: async function () {
+      var c = await load(), out = [], K = {}, r = await Promise.all([c.F.getDocs(c.F.query(c.F.collection(c.db, "xona"), c.F.limit(500))), c.F.getDocs(c.F.query(c.F.collection(c.db, "xonaKalit"), c.F.limit(500)))]);
+      r[1].forEach(function (d) { K[d.id] = d.data(); });
+      r[0].forEach(function (d) { var x = xonaOf(d), k = K[d.id] || {}; x.kod = k.kod || ""; x.egasi = k.egasi || ""; out.push(x); }); return out;
+    },
+    xonaSaqla: async function (x, hammasi) {
+      var c = await load(), b = c.F.writeBatch(c.db), old = null, rest = [];
+      (hammasi || []).forEach(function (y) { if (y.id === x.id) old = y; else rest.push(y); });
+      b.set(c.F.doc(c.db, "xona", x.id), xonaDoc(c, x));
+      b.set(c.F.doc(c.db, "xonaKalit", x.id), { kod: x.kod, egasi: x.egasi || "", nom: String(x.nom).slice(0, 80) });
+      // maktab sahifasidagi ustozlar ro'yxatini yangilash (eski va yangi maktab)
+      [old && old.maktab, x.maktab].filter(function (m, i, a) { return m && a.indexOf(m) === i; }).forEach(function (m) {
+        if (rest.some(function (y) { return y.id === m; })) b.update(c.F.doc(c.db, "xona", m), { ustozlar: ustozlarOf(rest.concat([x]), m) }); });
+      await b.commit();
+    },
+    xonaOchir: async function (x, hammasi) {
+      var c = await load(), rest = (hammasi || []).filter(function (y) { return y.id !== x.id; });
+      var az = await c.F.getDocs(c.F.collection(c.db, "xona", x.id, "azolar")), refs = [];
+      az.forEach(function (d) { refs.push(d.ref); });
+      for (var i = 0; i < refs.length; i += 400) { var p = c.F.writeBatch(c.db); refs.slice(i, i + 400).forEach(function (r) { p.delete(r); }); await p.commit(); }
+      var b = c.F.writeBatch(c.db);
+      b.delete(c.F.doc(c.db, "xona", x.id, "ichki", "asosiy")); b.delete(c.F.doc(c.db, "xonaKalit", x.id)); b.delete(c.F.doc(c.db, "xona", x.id));
+      if (x.maktab && rest.some(function (y) { return y.id === x.maktab; })) b.update(c.F.doc(c.db, "xona", x.maktab), { ustozlar: ustozlarOf(rest, x.maktab) });
+      rest.forEach(function (y) { if (y.maktab === x.id) b.update(c.F.doc(c.db, "xona", y.id), { maktab: "" }); });
+      await b.commit();
     },
     // ---- 🎁 Sovg'a: o'qituvchi/admin o'quvchiga tanga yuboradi (sovgalar/{id}); o'quvchi kirganda oladi ----
     sendGift: async function (to, toName, coins, izoh) {

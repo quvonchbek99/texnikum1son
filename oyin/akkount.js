@@ -117,7 +117,8 @@
       '<div class="acc-tcon"' + (r === "oqituvchi" ? "" : " hidden") + '>' + (ok ? "" : '<div class="acc-rolnote" style="color:#ffd479">📞 Tasdiqlash uchun aloqa ma\'lumotlaringizni yozing — siz bilan telefon orqali bog\'lanib tasdiqlaymiz. Tezroq bo\'lishi uchun o\'zingiz qo\'ng\'iroq qiling: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> yoki Telegram\'da yozing: <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a></div>') +
       '<div class="acc-grid2"><label>Telefon raqam' + (ok ? "" : " *") + '<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67" value="' + esc(c.tel || "") + '"></label>' +
       '<label>Telegram (ixtiyoriy)<input name="tg" maxlength="40" placeholder="@username" value="' + esc(c.tg ? "@" + c.tg : "") + '"></label></div>' +
-      '<label>Ish joyi / fan (ixtiyoriy)<input name="ish" maxlength="120" placeholder="Masalan: 21-maktab, matematika" value="' + esc(c.ish || "") + '"></label></div></div>';
+      '<label>🏫 Korxona yoki tashkilot nomi' + (ok ? "" : " *") + '<input name="tash" maxlength="120" placeholder="Masalan: 21-maktab" value="' + esc(c.tash || "") + '"></label>' +
+      '<label>Fan yoki lavozim (ixtiyoriy)<input name="ish" maxlength="120" placeholder="Masalan: matematika" value="' + esc(c.ish || "") + '"></label></div></div>';
   }
   // «O'qituvchiman» tanlanganda aloqa maydonlarini ko'rsatish
   function tconBind(f) {
@@ -130,14 +131,16 @@
     var tel = f.tel.value.trim(), d = tel.replace(/\D/g, ""), tg = (f.tg ? f.tg.value : "").trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""), ish = (f.ish ? f.ish.value : "").trim();
     if (!d && isT(me())) return null; // tasdiqlangan o'qituvchi uchun ixtiyoriy
     if (d.length < 9 || d.length > 15) return { err: "O'qituvchi profilini tasdiqlash uchun telefon raqamingizni to'liq yozing (masalan: +998 90 123 45 67)." };
+    var tash = (f.tash ? f.tash.value : "").trim();
+    if (!tash && !isT(me())) return { err: "Ishlaydigan korxona yoki tashkilotingiz nomini yozing (masalan: 21-maktab)." };
     if (tg && !/^[A-Za-z0-9_]{4,40}$/.test(tg)) return { err: "Telegram nomi faqat lotin harf, raqam va _ dan iborat bo'lsin (masalan: @ustoz_aziz)." };
-    return { tel: tel.slice(0, 20), tg: tg, ish: ish.slice(0, 120) };
+    return { tel: tel.slice(0, 20), tg: tg, ish: ish.slice(0, 120), tash: tash.slice(0, 120) };
   }
   async function tconSend(c, rec) {
     if (!c || c.err) return true;
     rec.tcon = c;
     if (!rec.cloud) return true;
-    try { var K = await cloud(); if (!K || !K.teacherContact) return false; await K.session(); await K.teacherContact({ name: rec.name, group: rec.group || "", tel: c.tel, tg: c.tg, ish: c.ish }); rec.tcon.sent = Date.now(); return true; }
+    try { var K = await cloud(); if (!K || !K.teacherContact) return false; await K.session(); await K.teacherContact({ name: rec.name, group: rec.group || "", tel: c.tel, tg: c.tg, ish: c.ish, tash: c.tash || "" }); rec.tcon.sent = Date.now(); return true; }
     catch (e) { return false; }
   }
   function rolVal(f) { var x = f.querySelector('input[name="rol"]:checked'); return x && x.value === "oqituvchi" ? "oqituvchi" : "oquvchi"; }
@@ -174,7 +177,7 @@
       // O'qituvchi (tasdiqlangan yoki kutayotgan): boshqa qurilmada yozilgan aloqa ma'lumotlarini olib kelish
       if ((isT(cu) || cu.rol === "oqituvchi") && !(cu.tcon && cu.tcon.tel) && !cu.tconChk) cloud().then(function (K) { return K && K.myTeacherContact ? K.myTeacherContact() : null; }).then(function (x) {
         var cc = me(); if (!cc || cc.cloud !== s.uid) return;
-        cc.tconChk = Date.now(); if (x && x.tel) cc.tcon = { tel: x.tel, tg: x.tg || "", ish: x.ish || "", sent: 1 }; saveLocal();
+        cc.tconChk = Date.now(); if (x && x.tel) cc.tcon = { tel: x.tel, tg: x.tg || "", ish: x.ish || "", tash: x.tash || "", sent: 1 }; saveLocal();
       }, function () {});
       // O'qituvchi/admin holati o'zgardi — sahifadagi boshqa menyular (Tushunmadim?, onlayn kurs, kartalar…) ham bilsin
       if (oldT !== isT(cu) || oldA !== !!cu.st.admin) { try { window.dispatchEvent(new CustomEvent("ka-rol", { detail: { teacher: isT(cu), admin: !!cu.st.admin } })); } catch (e) {} }
@@ -1339,10 +1342,10 @@
       b("ustoz.html", "📊 Natijalar paneli") + b("viktorina.html", "⚡ Live viktorina") + b("sinf-oyinlari.html", "🎯 Sinf o\'yinlari") +
       b("kartalar.html", "🃏 Kuvonch kartalar") + b("uyga-vazifa.html", "📚 Uyga vazifa") + b("onlinekurs/", "🎥 Onlayn dars") +
       b("ai-slayd.html", "🤖 AI slayd va test") + '<button class="acc-btn sm" type="button" data-a="gift">🎁 O\'quvchiga sovg\'a</button><button class="acc-btn sm" type="button" data-a="tcon">📞 Aloqa ma\'lumotlarim</button>' +
-      (s.active && s.plan === "oqituvchi" || s.admin ? "" : b("premium.html#oqituvchi", "💎 O\'qituvchi Pro")) + "</div></div>";
+      (s.active && s.plan === "oqituvchi" || s.admin ? "" : b("premium.html#oqituvchi", "💎 O\'qituvchi Pro")) + '<span data-c="xona" style="display:contents"></span></div></div>';
     if (s.admin) h += '<div class="acc-tools adm"><div class="acc-th">👑 Admin</div><div class="acc-tgrid">' +
       '<a class="acc-btn sm" href="' + R + 'ustoz.html#tc">⏳ O\'qituvchi so\'rovlari <span class="acc-cnt" data-c="tc"></span></a>' +
-      b("ustoz.html#pay", "🧾 To\'lov cheklari") + b("ustoz.html#stat", "📈 Statistika") +
+      b("ustoz.html#xn", "🏫 Ustoz va maktab sahifalari") + b("ustoz.html#pay", "🧾 To\'lov cheklari") + b("ustoz.html#stat", "📈 Statistika") +
       b("https://quvonchbek99.github.io/davomat/", "📋 Davomat sayti") + b("https://analytics.google.com/", "🌐 Google Analytics") + "</div></div>";
     return h;
   }
@@ -1496,6 +1499,9 @@
         var gb = $('[data-a="gift"]', box); if (gb) gb.onclick = function () { showGift(); };
         var tb = $('[data-a="tcon"]', box); if (tb) tb.onclick = function () { showForm(curId()); };
         if (s.admin) admCount(box);
+        // 🏫 o'qituvchining o'z yopiq sahifalari
+        var xb = $('[data-c="xona"]', box); if (xb) cloud().then(function (K) { return K && K.mengaXonalar ? K.mengaXonalar() : []; }).then(function (l) {
+          xb.innerHTML = l.map(function (x) { return '<a class="acc-btn sm" href="' + R + "xona.html?x=" + encodeURIComponent(x.id) + '">🏫 ' + esc(x.nom) + "</a>"; }).join(""); }, function () {});
       }
       paint();
       if (u.cloud) stRefresh(2 * 60000).then(paint);

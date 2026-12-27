@@ -934,16 +934,36 @@
     "informatikac": [
       ["itcm1","3-sinf informatika · 1-modul Kompyuter va uning qismlari",8],
       ["itcm2","3-sinf informatika · 2-modul Xavfsizlik qoidalari",8],
-      ["itcm3","3-sinf informatika · 3-modul Klaviatura bilan ishlash",8],
-      ["itcm4","3-sinf informatika · 4-modul Rasm chizish dasturi",8],
-      ["itcm5","3-sinf informatika · 5-modul Axborot va internet",8]
+      ["itcm6","3-sinf informatika · 3-modul Atrofimizdagi axborot",8],
+      ["itcm7","3-sinf informatika · 4-modul Ma’lumot va axborot",8],
+      ["itcm8","3-sinf informatika · 5-modul Ma’lumotlarni saqlash va saralash",8],
+      ["itcm9","3-sinf informatika · 6-modul Axborot izlash va tanlash",8],
+      ["itcm3","3-sinf informatika · 7-modul Klaviatura bilan ishlash",8],
+      ["itcm4","3-sinf informatika · 8-modul Rasm chizish dasturi",8],
+      ["itcm10","3-sinf informatika · 9-modul So‘rovnoma, anketa va jadval",8],
+      ["itcm11","3-sinf informatika · 10-modul Diagrammalar bilan ishlash",8],
+      ["itcm12","3-sinf informatika · 11-modul Kompyuter tarmoqlari",8],
+      ["itcm13","3-sinf informatika · 12-modul Axborotni kodlash",8],
+      ["itcm5","3-sinf informatika · 13-modul Axborot va internet",8],
+      ["itcm14","3-sinf informatika · 14-modul Axborotni shifrlash",8],
+      ["itcm15","3-sinf informatika · 15-modul Tarmoqda xavfsizlik",8]
     ],
     "informatikad": [
       ["itdm1","4-sinf informatika · 1-modul Fayl va papka",8],
       ["itdm2","4-sinf informatika · 2-modul Matn muharriri",8],
-      ["itdm3","4-sinf informatika · 3-modul Algoritm",8],
-      ["itdm4","4-sinf informatika · 4-modul Scratch dasturida ishlash",8],
-      ["itdm5","4-sinf informatika · 5-modul Taqdimot va xavfsiz internet",8]
+      ["itdm6","4-sinf informatika · 3-modul Masalani bosqichlarga ajratish",8],
+      ["itdm7","4-sinf informatika · 4-modul Ijrochi va uning buyruqlari",8],
+      ["itdm8","4-sinf informatika · 5-modul Takrorlanuvchi algoritmlar (sikl)",8],
+      ["itdm9","4-sinf informatika · 6-modul Algoritmdagi xatolarni tuzatish",8],
+      ["itdm3","4-sinf informatika · 7-modul Algoritm",8],
+      ["itdm4","4-sinf informatika · 8-modul Scratch dasturida ishlash",8],
+      ["itdm10","4-sinf informatika · 9-modul Scratch: skript va buyruq bloklari",8],
+      ["itdm11","4-sinf informatika · 10-modul Scratch: spraytlar va sahna",8],
+      ["itdm12","4-sinf informatika · 11-modul Ma’lumotlarni yig‘ish",8],
+      ["itdm5","4-sinf informatika · 12-modul Taqdimot va xavfsiz internet",8],
+      ["itdm13","4-sinf informatika · 13-modul Ma’lumotlar bazasi",8],
+      ["itdm14","4-sinf informatika · 14-modul Ma’lumotlar jadvali",8],
+      ["itdm15","4-sinf informatika · 15-modul Ma’lumot turlari va ulardan foydalanish",8]
     ],
     "matematikac": [
       ["mtcm1","3-sinf matematika · 1–3-dars Takrorlash: sonlar va uzunlik",8],
@@ -1881,9 +1901,19 @@
     "ozbekg": [
       ["ozgm1","7-sinf o‘zbek tili · 1-modul Oilam va do‘stlarim",8],
       ["ozgm2","7-sinf o‘zbek tili · 2-modul Kelishik qo‘shimchalari",8],
-      ["ozgm3","7-sinf o‘zbek tili · 3-modul Kasblar va orzular",8],
-      ["ozgm4","7-sinf o‘zbek tili · 4-modul Fe’l zamonlari",8],
-      ["ozgm5","7-sinf o‘zbek tili · 5-modul O‘zbekiston bo‘ylab sayohat",8]
+      ["ozgm6","7-sinf o‘zbek tili · 3-modul Sport — mening hayotim",8],
+      ["ozgm7","7-sinf o‘zbek tili · 4-modul Onajonim — tabiat",8],
+      ["ozgm8","7-sinf o‘zbek tili · 5-modul O‘n qo‘ling — o‘n hunar",8],
+      ["ozgm3","7-sinf o‘zbek tili · 6-modul Kasblar va orzular",8],
+      ["ozgm4","7-sinf o‘zbek tili · 7-modul Fe’l zamonlari",8],
+      ["ozgm9","7-sinf o‘zbek tili · 8-modul XXI asr kasblari",8],
+      ["ozgm10","7-sinf o‘zbek tili · 9-modul Texnika va kelajak",8],
+      ["ozgm11","7-sinf o‘zbek tili · 10-modul Mahalla va mehmondo‘stlik",8],
+      ["ozgm12","7-sinf o‘zbek tili · 11-modul Navro‘z va festivallar",8],
+      ["ozgm5","7-sinf o‘zbek tili · 12-modul O‘zbekiston bo‘ylab sayohat",8],
+      ["ozgm13","7-sinf o‘zbek tili · 13-modul Koinot va Yer sayyorasi",8],
+      ["ozgm14","7-sinf o‘zbek tili · 14-modul Dunyo xalqlari va tillari",8],
+      ["ozgm15","7-sinf o‘zbek tili · 15-modul Tabiat hodisalari va ixtirolar",8]
     ],
     "texnof": [
       ["txfm1","6-sinf texnologiya · I bob Zamonaviy texnika va texnologiyalar",8],
@@ -2953,16 +2983,36 @@
     "ozbekk": [
       ["ozkm1","10-sinf o‘zbek tili · 1-modul Til — millat ko‘zgusi",8],
       ["ozkm2","10-sinf o‘zbek tili · 2-modul Ibora va maqollar",8],
-      ["ozkm3","10-sinf o‘zbek tili · 3-modul Rasmiy uslub va ish qog‘ozlari",8],
-      ["ozkm4","10-sinf o‘zbek tili · 4-modul Qo‘shma gaplar",8],
-      ["ozkm5","10-sinf o‘zbek tili · 5-modul Tabiat va ekologiya haqida suhbat",8]
+      ["ozkm6","10-sinf o‘zbek tili · 3-modul Sharq mutafakkirlari va Renessans",8],
+      ["ozkm7","10-sinf o‘zbek tili · 4-modul Me’moriy obidalar va muzeylar",8],
+      ["ozkm8","10-sinf o‘zbek tili · 5-modul Afsona va rivoyatlar",8],
+      ["ozkm3","10-sinf o‘zbek tili · 6-modul Rasmiy uslub va ish qog‘ozlari",8],
+      ["ozkm4","10-sinf o‘zbek tili · 7-modul Qo‘shma gaplar",8],
+      ["ozkm9","10-sinf o‘zbek tili · 8-modul Temperament va ruhiyat",8],
+      ["ozkm10","10-sinf o‘zbek tili · 9-modul Salomatlik va sog‘lom taom",8],
+      ["ozkm11","10-sinf o‘zbek tili · 10-modul Doston, baxshi va san’at",8],
+      ["ozkm12","10-sinf o‘zbek tili · 11-modul Idioma, jargon va lug‘at",8],
+      ["ozkm5","10-sinf o‘zbek tili · 12-modul Tabiat va ekologiya haqida suhbat",8],
+      ["ozkm13","10-sinf o‘zbek tili · 13-modul Sport: ko‘pkari, kurash, paralimpiya",8],
+      ["ozkm14","10-sinf o‘zbek tili · 14-modul Tadbirkorlik va muvaffaqiyat",8],
+      ["ozkm15","10-sinf o‘zbek tili · 15-modul Huquqni bilgan qoqilmas",8]
     ],
     "ozbekl": [
       ["ozlm1","11-sinf o‘zbek tili · 1-modul Vatan va jamiyat",8],
       ["ozlm2","11-sinf o‘zbek tili · 2-modul Nutq uslublari",8],
-      ["ozlm3","11-sinf o‘zbek tili · 3-modul O‘zbek adabiyoti namoyandalari",8],
-      ["ozlm4","11-sinf o‘zbek tili · 4-modul Imlo va tinish belgilari",8],
-      ["ozlm5","11-sinf o‘zbek tili · 5-modul Kelajak, kasb va muloqot",8]
+      ["ozlm6","11-sinf o‘zbek tili · 3-modul So‘z birikmasi va gap turlari",8],
+      ["ozlm7","11-sinf o‘zbek tili · 4-modul Matn va uning turlari",8],
+      ["ozlm8","11-sinf o‘zbek tili · 5-modul Ish qog‘ozlari",8],
+      ["ozlm9","11-sinf o‘zbek tili · 6-modul Navoiy va Bobur ijodi",8],
+      ["ozlm3","11-sinf o‘zbek tili · 7-modul O‘zbek adabiyoti namoyandalari",8],
+      ["ozlm4","11-sinf o‘zbek tili · 8-modul Imlo va tinish belgilari",8],
+      ["ozlm10","11-sinf o‘zbek tili · 9-modul XX asr o‘zbek adiblari",8],
+      ["ozlm11","11-sinf o‘zbek tili · 10-modul So‘z ma’nolari va tasviriy ifoda",8],
+      ["ozlm12","11-sinf o‘zbek tili · 11-modul Jahon adabiyoti namoyandalari",8],
+      ["ozlm13","11-sinf o‘zbek tili · 12-modul Uyushiq va ajratilgan bo‘laklar",8],
+      ["ozlm5","11-sinf o‘zbek tili · 13-modul Kelajak, kasb va muloqot",8],
+      ["ozlm14","11-sinf o‘zbek tili · 14-modul Undalma, kirish so‘z va kiritma",8],
+      ["ozlm15","11-sinf o‘zbek tili · 15-modul Sayohat, savdo va muomala madaniyati",8]
     ],
     "uztarixj": [
       ["utjm1","9-sinf O‘zbekiston tarixi · 1–2-§ Qipchoq dashti va Movarounnahrdagi siyosiy vaziyat",8],
@@ -3597,9 +3647,18 @@
     "fransuzb": [
       ["frbm1","2-sinf fransuz tili · 1-modul Bonjour! — Salomlashish",8],
       ["frbm2","2-sinf fransuz tili · 2-modul Les nombres — Sonlar 1–10",8],
-      ["frbm3","2-sinf fransuz tili · 3-modul Les couleurs — Ranglar",8],
-      ["frbm4","2-sinf fransuz tili · 4-modul Ma famille — Mening oilam",8],
-      ["frbm5","2-sinf fransuz tili · 5-modul Les animaux — Hayvonlar",8]
+      ["frbm6","2-sinf fransuz tili · 3-modul Qui c’est? — Bu kim?",8],
+      ["frbm7","2-sinf fransuz tili · 4-modul Tu as combien de frères et sœurs? — Nechta aka-ukang bor?",8],
+      ["frbm8","2-sinf fransuz tili · 5-modul Tu habites où? — Qayerda yashaysan?",8],
+      ["frbm3","2-sinf fransuz tili · 6-modul Les couleurs — Ranglar",8],
+      ["frbm4","2-sinf fransuz tili · 7-modul Ma famille — Mening oilam",8],
+      ["frbm9","2-sinf fransuz tili · 8-modul Tu as mal où? — Qayering og‘riyapti?",8],
+      ["frbm10","2-sinf fransuz tili · 9-modul Décris ton robot! — Robotingni tasvirla",8],
+      ["frbm11","2-sinf fransuz tili · 10-modul Donne un ordre! — Buyruq beramiz",8],
+      ["frbm5","2-sinf fransuz tili · 11-modul Les animaux — Hayvonlar",8],
+      ["frbm12","2-sinf fransuz tili · 12-modul Tu vas où? — Qayerga borasan?",8],
+      ["frbm13","2-sinf fransuz tili · 13-modul Il fait quel temps? — Ob-havo qanday?",8],
+      ["frbm14","2-sinf fransuz tili · 14-modul Je mets mes vêtements — Kiyinamiz",8]
     ],
     "jismoniya": [
       ["jtam1","1-sinf Jismoniy tarbiya · 1-mavzu Jismoniy tarbiya nima?",8],
@@ -3700,23 +3759,53 @@
     "fransuzd": [
       ["frdm1","4-sinf fransuz tili · 1-modul Les jours et les mois — Kunlar va oylar",8],
       ["frdm2","4-sinf fransuz tili · 2-modul Les vêtements — Kiyimlar",8],
-      ["frdm3","4-sinf fransuz tili · 3-modul La nourriture — Ovqat",8],
-      ["frdm4","4-sinf fransuz tili · 4-modul Ma maison — Mening uyim",8],
-      ["frdm5","4-sinf fransuz tili · 5-modul À l’école — Maktabda",8]
+      ["frdm6","4-sinf fransuz tili · 3-modul Le verbe aller — «Bormoq» fe’li",8],
+      ["frdm7","4-sinf fransuz tili · 4-modul Les adjectifs possessifs — Mening, sening",8],
+      ["frdm8","4-sinf fransuz tili · 5-modul Où est ton ballon? — O‘rin predloglari",8],
+      ["frdm9","4-sinf fransuz tili · 6-modul L’impératif — Buyruq mayli",8],
+      ["frdm3","4-sinf fransuz tili · 7-modul La nourriture — Ovqat",8],
+      ["frdm4","4-sinf fransuz tili · 8-modul Ma maison — Mening uyim",8],
+      ["frdm10","4-sinf fransuz tili · 9-modul Pourquoi? Parce que… — Nega? Chunki…",8],
+      ["frdm11","4-sinf fransuz tili · 10-modul Combien ça coûte? — Bu qancha turadi?",8],
+      ["frdm12","4-sinf fransuz tili · 11-modul Où est la gare? — Yo‘l so‘raymiz",8],
+      ["frdm5","4-sinf fransuz tili · 12-modul À l’école — Maktabda",8],
+      ["frdm13","4-sinf fransuz tili · 13-modul Tu viens avec moi? — Men bilan borasanmi?",8],
+      ["frdm14","4-sinf fransuz tili · 14-modul À la ferme — Fermada",8],
+      ["frdm15","4-sinf fransuz tili · 15-modul Hier, j’ai joué — O‘tgan zamon",8]
     ],
     "fransuze": [
       ["frem1","5-sinf fransuz tili · 1-modul Être et avoir",8],
       ["frem2","5-sinf fransuz tili · 2-modul Les articles — Artikllar",8],
-      ["frem3","5-sinf fransuz tili · 3-modul Ma journée — Kun tartibim",8],
-      ["frem4","5-sinf fransuz tili · 4-modul La ville — Shahar",8],
-      ["frem5","5-sinf fransuz tili · 5-modul Les saisons — Fasllar va ob-havo",8]
+      ["frem6","5-sinf fransuz tili · 3-modul Les nombres de 0 à 100 — Sonlar",8],
+      ["frem7","5-sinf fransuz tili · 4-modul Qu’est-ce que c’est? — O‘quv qurollari",8],
+      ["frem8","5-sinf fransuz tili · 5-modul Mon emploi du temps — Dars jadvali",8],
+      ["frem9","5-sinf fransuz tili · 6-modul Les mois et l’anniversaire — Oylar va tug‘ilgan kun",8],
+      ["frem3","5-sinf fransuz tili · 7-modul Ma journée — Kun tartibim",8],
+      ["frem4","5-sinf fransuz tili · 8-modul La ville — Shahar",8],
+      ["frem10","5-sinf fransuz tili · 9-modul Mes goûts et mon sport préféré — Qiziqishlarim",8],
+      ["frem11","5-sinf fransuz tili · 10-modul Des copains bien différents — Tashqi ko‘rinish",8],
+      ["frem12","5-sinf fransuz tili · 11-modul Les symboles de la France — Fransiya ramzlari",8],
+      ["frem13","5-sinf fransuz tili · 12-modul Les verbes en -er et la négation — -er fe’llari",8],
+      ["frem5","5-sinf fransuz tili · 13-modul Les saisons — Fasllar va ob-havo",8],
+      ["frem14","5-sinf fransuz tili · 14-modul 100 % écolos — Tabiatni asraymiz",8],
+      ["frem15","5-sinf fransuz tili · 15-modul L’arbre généalogique — Oila shajarasi",8]
     ],
     "fransuzf": [
       ["frfm1","6-sinf fransuz tili · 1-modul Le futur proche — Yaqin kelasi zamon",8],
       ["frfm2","6-sinf fransuz tili · 2-modul Les adjectifs — Sifatlar",8],
-      ["frfm3","6-sinf fransuz tili · 3-modul La négation et les questions — Inkor va so‘roq",8],
-      ["frfm4","6-sinf fransuz tili · 4-modul Les loisirs et le sport — Bo‘sh vaqt va sport",8],
-      ["frfm5","6-sinf fransuz tili · 5-modul Les pays — Davlatlar",8]
+      ["frfm6","6-sinf fransuz tili · 3-modul Les grands nombres — Katta sonlar",8],
+      ["frfm7","6-sinf fransuz tili · 4-modul Dans un magasin de vêtements — Kiyim do‘konida",8],
+      ["frfm8","6-sinf fransuz tili · 5-modul Ma journée — Kundalik ishlar va soat",8],
+      ["frfm9","6-sinf fransuz tili · 6-modul Sucré ou salé? — Taomlar va qism artikllari",8],
+      ["frfm3","6-sinf fransuz tili · 7-modul La négation et les questions — Inkor va so‘roq",8],
+      ["frfm4","6-sinf fransuz tili · 8-modul Les loisirs et le sport — Bo‘sh vaqt va sport",8],
+      ["frfm10","6-sinf fransuz tili · 9-modul Portrait et identité — Odamni tasvirlash",8],
+      ["frfm11","6-sinf fransuz tili · 10-modul Villes, pays et nationalités — Mamlakat va millat",8],
+      ["frfm12","6-sinf fransuz tili · 11-modul Santé: j’ai mal — Salomatlik",8],
+      ["frfm13","6-sinf fransuz tili · 12-modul Vive l’Union européenne — Yevropa Ittifoqi",8],
+      ["frfm5","6-sinf fransuz tili · 13-modul Les pays — Davlatlar",8],
+      ["frfm14","6-sinf fransuz tili · 14-modul Se déplacer en ville — Shaharda harakatlanish",8],
+      ["frfm15","6-sinf fransuz tili · 15-modul Les professions — Kasblar",8]
     ],
     "rustilic": [
       ["rucm1","3-sinf Rus tili · Урок 1–2 В школе. Наш класс — Maktab va sinfimiz",8],
@@ -4054,23 +4143,52 @@
     "jismoniyi": [
       ["jtiim1","9-sinf jismoniy tarbiya · 1-modul Xavfsizlik va o‘z-o‘zini nazorat qilish",8],
       ["jtiim2","9-sinf jismoniy tarbiya · 2-modul Yengil atletika",8],
-      ["jtiim3","9-sinf jismoniy tarbiya · 3-modul Voleybol",8],
-      ["jtiim4","9-sinf jismoniy tarbiya · 4-modul Gimnastika va kuch mashqlari",8],
-      ["jtiim5","9-sinf jismoniy tarbiya · 5-modul Sog‘lom turmush tarzi va kun tartibi",8]
+      ["jtiim6","9-sinf jismoniy tarbiya · 3-modul Past start va 60 m ga yugurish",8],
+      ["jtiim7","9-sinf jismoniy tarbiya · 4-modul Uzunlikka va balandlikka sakrash",8],
+      ["jtiim8","9-sinf jismoniy tarbiya · 5-modul To‘p uloqtirish va 1000 m ga yugurish",8],
+      ["jtiim3","9-sinf jismoniy tarbiya · 6-modul Voleybol",8],
+      ["jtiim4","9-sinf jismoniy tarbiya · 7-modul Gimnastika va kuch mashqlari",8],
+      ["jtiim9","9-sinf jismoniy tarbiya · 8-modul Futbol: to‘p olib yurish va uzatish",8],
+      ["jtiim10","9-sinf jismoniy tarbiya · 9-modul Futbol: 11 metrlik zarba va darvozabon",8],
+      ["jtiim11","9-sinf jismoniy tarbiya · 10-modul Gandbol: uzatish, zarba va himoya",8],
+      ["jtiim12","9-sinf jismoniy tarbiya · 11-modul Voleybol: qabul qilish, uzatish va zona",8],
+      ["jtiim13","9-sinf jismoniy tarbiya · 12-modul Basketbol: savatga tashlash va estafeta",8],
+      ["jtiim5","9-sinf jismoniy tarbiya · 13-modul Sog‘lom turmush tarzi va kun tartibi",8],
+      ["jtiim14","9-sinf jismoniy tarbiya · 14-modul Gimnastika: arqon, qo‘shpoya va yakkacho‘p",8],
+      ["jtiim15","9-sinf jismoniy tarbiya · 15-modul Kurash usullari",8]
     ],
     "jismoniyk": [
       ["jtkkm1","10-sinf jismoniy tarbiya · 1-modul Jismoniy sifatlar va mashg‘ulot asoslari",8],
       ["jtkkm2","10-sinf jismoniy tarbiya · 2-modul Basketbol",8],
-      ["jtkkm3","10-sinf jismoniy tarbiya · 3-modul Futbol",8],
-      ["jtkkm4","10-sinf jismoniy tarbiya · 4-modul Milliy va xalqaro kurash",8],
-      ["jtkkm5","10-sinf jismoniy tarbiya · 5-modul Olimpiya harakati",8]
+      ["jtkkm6","10-sinf jismoniy tarbiya · 3-modul 100 m, mokisimon yugurish va estafeta",8],
+      ["jtkkm7","10-sinf jismoniy tarbiya · 4-modul Balandlikka sakrash va granata uloqtirish",8],
+      ["jtkkm3","10-sinf jismoniy tarbiya · 5-modul Futbol",8],
+      ["jtkkm4","10-sinf jismoniy tarbiya · 6-modul Milliy va xalqaro kurash",8],
+      ["jtkkm8","10-sinf jismoniy tarbiya · 7-modul Futbol: bosh bilan o‘ynash va to‘p olib qo‘yish",8],
+      ["jtkkm9","10-sinf jismoniy tarbiya · 8-modul Voleybol: to‘siq, hujum va taktika",8],
+      ["jtkkm10","10-sinf jismoniy tarbiya · 9-modul Gandbol: hujum, fintlar va jarima",8],
+      ["jtkkm11","10-sinf jismoniy tarbiya · 10-modul Tayanib sakrash va arqonga tirmashish",8],
+      ["jtkkm5","10-sinf jismoniy tarbiya · 11-modul Olimpiya harakati",8],
+      ["jtkkm12","10-sinf jismoniy tarbiya · 12-modul Turnik va qo‘shpoyada mashqlar",8],
+      ["jtkkm13","10-sinf jismoniy tarbiya · 13-modul Akrobatika va kuch mashqlari",8],
+      ["jtkkm14","10-sinf jismoniy tarbiya · 14-modul Kurash: «chil», «yonbosh» va himoya",8],
+      ["jtkkm15","10-sinf jismoniy tarbiya · 15-modul Shaxmat: qo‘sh hujum va farzin",8]
     ],
     "jismoniyl": [
       ["jtllm1","11-sinf jismoniy tarbiya · 1-modul Mustaqil mashg‘ulotni rejalashtirish",8],
       ["jtllm2","11-sinf jismoniy tarbiya · 2-modul Birinchi yordam",8],
-      ["jtllm3","11-sinf jismoniy tarbiya · 3-modul Suzish va suvda xavfsizlik",8],
-      ["jtllm4","11-sinf jismoniy tarbiya · 4-modul Sport o‘yinlari qoidalari: takrorlash",8],
-      ["jtllm5","11-sinf jismoniy tarbiya · 5-modul Halol sport va salomatlik",8]
+      ["jtllm6","11-sinf jismoniy tarbiya · 3-modul Sprint natijasini tahlil qilish",8],
+      ["jtllm7","11-sinf jismoniy tarbiya · 4-modul Sakrash texnikasidagi xatolar",8],
+      ["jtllm8","11-sinf jismoniy tarbiya · 5-modul Chidamlilik va jismoniy tayyorgarlik sinovi",8],
+      ["jtllm3","11-sinf jismoniy tarbiya · 6-modul Suzish va suvda xavfsizlik",8],
+      ["jtllm4","11-sinf jismoniy tarbiya · 7-modul Sport o‘yinlari qoidalari: takrorlash",8],
+      ["jtllm9","11-sinf jismoniy tarbiya · 8-modul Futbol: jamoa taktikasi",8],
+      ["jtllm10","11-sinf jismoniy tarbiya · 9-modul Basketbol: ikki tomonlama o‘yin",8],
+      ["jtllm11","11-sinf jismoniy tarbiya · 10-modul Gimnastika: kuch majmuasi tuzish",8],
+      ["jtllm12","11-sinf jismoniy tarbiya · 11-modul Kurash: musobaqa qoidasi va hakamlik",8],
+      ["jtllm5","11-sinf jismoniy tarbiya · 12-modul Halol sport va salomatlik",8],
+      ["jtllm13","11-sinf jismoniy tarbiya · 13-modul Shaxmat: boshlanish, o‘rta va oxirgi o‘yin",8],
+      ["jtllm14","11-sinf jismoniy tarbiya · 14-modul Musobaqa tashkil etish va hakamlik",8]
     ],
     "nemisi": [
       ["neim1","9-sinf Nemis tili · Lektion I (A) Der Staatsaufbau Usbekistans — O‘zbekiston davlat tuzilishi",8],
@@ -4092,9 +4210,19 @@
     "nemisk": [
       ["nekm1","10-sinf nemis tili · 1-modul Jugend und Freizeit — Yoshlar va bo‘sh vaqt",8],
       ["nekm2","10-sinf nemis tili · 2-modul Reisen — Sayohat",8],
-      ["nekm3","10-sinf nemis tili · 3-modul Umwelt — Atrof-muhit",8],
-      ["nekm4","10-sinf nemis tili · 4-modul Beruf und Zukunft — Kasb va kelajak",8],
-      ["nekm5","10-sinf nemis tili · 5-modul Kultur und Grammatik — Madaniyat",8]
+      ["nekm6","10-sinf nemis tili · 3-modul Gelebte Träume — Orzular ro‘yobi",8],
+      ["nekm7","10-sinf nemis tili · 4-modul Über Vergangenes berichten — O‘tmish haqida",8],
+      ["nekm8","10-sinf nemis tili · 5-modul In aller Freundschaft — Do‘stlik",8],
+      ["nekm9","10-sinf nemis tili · 6-modul Heldenhaft — Qahramonlar",8],
+      ["nekm3","10-sinf nemis tili · 7-modul Umwelt — Atrof-muhit",8],
+      ["nekm4","10-sinf nemis tili · 8-modul Beruf und Zukunft — Kasb va kelajak",8],
+      ["nekm10","10-sinf nemis tili · 9-modul Vom Glücklichsein — Baxt va fikr bildirish",8],
+      ["nekm11","10-sinf nemis tili · 10-modul Regeln in Deutschland — Qoidalar",8],
+      ["nekm12","10-sinf nemis tili · 11-modul Wie wohnen wir morgen? — Kelajak uylari",8],
+      ["nekm5","10-sinf nemis tili · 12-modul Kultur und Grammatik — Madaniyat",8],
+      ["nekm13","10-sinf nemis tili · 13-modul Eine süße Versuchung — Taom va isrof",8],
+      ["nekm14","10-sinf nemis tili · 14-modul Bloß kein Stress! — Stress va bioritm",8],
+      ["nekm15","10-sinf nemis tili · 15-modul Lernen und Medien — O‘qish va media",8]
     ],
     "fransuzi": [
       ["frim1","9-sinf Fransuz tili · Unité I, Leçon 1 L’Ouzbékistan, la perle de l’Asie Centrale",8],
@@ -4617,7 +4745,7 @@
       ["ezpb16","Ezop masallari · 301–320-masallar",20],
       ["ezpb17","Ezop masallari · 321–340-masallar",20],
       ["ezpb18","Ezop masallari · 341–360-masallar",20],
-      ["ezpb19","Ezop masallari · 361–380-masallar",2]
+      ["ezpb19","Ezop masallari · 361–380-masallar",3]
     ],
     "iq": [
       ["iqv","IQ va mantiq · 1 IQ va miya haqida viktorina",50],

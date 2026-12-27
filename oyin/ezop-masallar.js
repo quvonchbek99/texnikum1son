@@ -3000,5 +3000,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qora bulut va momaqaldiroq yomg'ir yaqinlashayotganidan darak berdi", "Chunki u pichanni tez tugatib, dam olishni xohlardi", "Chunki kimdir uni shoshirib, majbur qilgan edi"],
     javob: 0,
     izoh: "Chol osmondagi belgilarni (qora bulut va momaqaldiroq) ko'rib, yomg'ir yaqinligini angladi. Mantiqiy xulosa: atrofdagi belgilarni sezish va ularga qarab oldindan harakat qilish zararning oldini oladi."
+  },
+  {
+    id: "ez-363", mavzu: "mantiq", sarlavha: "Qarg'a va qo'y",
+    matn: "Bir kuni qarg'a o'tloq bo'ylab uchib yurib, qo'ylar podasi orasida yirik, oq junli qo'chqorni ko'rdi. U qo'chqorning qalin junini ko'rib, o'zi ham shunday katta bo'lganda bemalol bolani ko'tarib uchib ketaverishini o'yladi. Qarg'a qo'chqorning junidan changallab, uchishga urindi. Ammo junlar uning patlari va panjalariga chigallashib qoldi, qanot qoqqani sayin yanada mahkam o'ralib ketdi. Shu payt cho'pon kelib, qarg'ani qo'liga oldi.",
+    savol: "Qarg'a nega cho'ponning qo'liga tushib qoldi?",
+    variantlar: ["Chunki u o'z kuchiga nisbatan ortiqcha ish qilishga urindi", "Chunki qo'chqor uni o'zi chaqirgan edi", "Chunki cho'pon uni ovlashni oldindan rejalashtirgan edi"],
+    javob: 0,
+    izoh: "Qarg'a qo'chqorni ko'tara olishini tekshirmay, o'z imkoniyatidan katta ish qildi. Mantiqiy xulosa: avval o'z kuchingni va vaziyatni baholab olmasdan, o'zingdan katta ishga kirishma."
   }
 ];
