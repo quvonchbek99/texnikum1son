@@ -537,6 +537,7 @@
   /* ---------- Ishga tushirish ---------- */
   window.kaTabrik27 = { open: open, strip: strip, wheel: function () { open({ to: "wheel" }); }, share: function () { open(); shareStage(); } };
   function boot() {
+    if (/\/premium\.html$/.test(PATH)) return; // narx sahifasini to'smasin; tugma orqali baribir ochiladi
     var first = !lsGet(SEEN_K, 0);
     if (IS_PAGE || FROM || first) setTimeout(function () { open(); }, IS_PAGE ? 200 : 900);
     else if (IS_HOME) strip();

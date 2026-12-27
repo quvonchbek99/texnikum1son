@@ -3008,5 +3008,21 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u o'z kuchiga nisbatan ortiqcha ish qilishga urindi", "Chunki qo'chqor uni o'zi chaqirgan edi", "Chunki cho'pon uni ovlashni oldindan rejalashtirgan edi"],
     javob: 0,
     izoh: "Qarg'a qo'chqorni ko'tara olishini tekshirmay, o'z imkoniyatidan katta ish qildi. Mantiqiy xulosa: avval o'z kuchingni va vaziyatni baholab olmasdan, o'zingdan katta ishga kirishma."
+  },
+  {
+    id: "ez-364", mavzu: "mehnat", sarlavha: "Chol va olma daraxti",
+    matn: "Bir chol yo'l chetiga olma niholini ekayotgan edi. Shu payt qo'shnisi o'tib qolib, kulib dedi: \"Bu nihol meva berguncha yillar o'tadi, sen esa o'zing necha yil yashaysan deb o'ylaysan?\" Chol bel bog'lab ishini davom ettirdi. \"Men bu daraxtni o'zim uchun emas, nevaralarim uchun ekyapman\", dedi u. Yillar o'tib, o'sha nihol salqin soya beradigan katta daraxtga aylandi va uning shirin olmalari yerga to'kildi.",
+    savol: "Chol yillar kerak bo'lishini bilsa ham, nega daraxt ekdi?",
+    variantlar: ["Chunki u olma daraxti tez hosil berishini bilardi", "Chunki u mevasini o'zi emas, keyingi avlod ko'rishini tushunardi", "Chunki qo'shnisi unga bu ish uchun pul berishga va'da bergan edi"],
+    javob: 1,
+    izoh: "Chol daraxtning mevasini o'zi ko'rmasligini bilsa ham, ekishning foydasini keyingi avlod olishini tushundi. Mantiqiy xulosa: ba'zi ishlarning natijasi uzoq vaqtdan keyin bo'ladi, shuning uchun uzoq muddatli foyda uchun bugun harakat qilish kerak."
+  },
+  {
+    id: "ez-365", mavzu: "mehnat", sarlavha: "Ot va cho'chqa",
+    matn: "Bir kuni ot og'ir aravani tortib, dehqonning dalasiga don olib borardi. Yo'lda loyga botib yotgan cho'chqa uni ko'rib, erinchoqlik bilan dedi: \"Sen nega shuncha charchab ishlaysan? Men esa butun kun yotib, to'yib yeyman.\" Ot indamay o'z yo'lida davom etdi. Kuz kelganda dehqon cho'chqani semirtirib bo'lgach, uni so'yishga tayyorladi, otni esa xo'jalik ishi uchun asrab qoldi.",
+    savol: "Nega dehqon cho'chqani so'ydi, otni esa saqlab qoldi?",
+    variantlar: ["Chunki ot ko'p yeydi va ortiqcha xarajat qiladi", "Chunki cho'chqa foydali ish qilmasdi, ot esa xo'jalikka foyda keltirardi", "Chunki dehqon cho'chqadan ko'ra otni yaxshi ko'rmas edi"],
+    javob: 1,
+    izoh: "Dehqon uchun foydani faqat yeb yotgan jonzot emas, mehnat qilgan ot keltirardi. Mantiqiy xulosa: boshqalarga foyda keltirgan mehnat qadrlanadi, dangasalik esa oxir-oqibat zarar beradi."
   }
 ];

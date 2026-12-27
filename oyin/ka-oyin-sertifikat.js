@@ -16,7 +16,7 @@
   })();
   // Sahifa yuklanganda ism so'raladigan o'yin sahifalari (ka-virtual.js va ka-milliy.js sahifalari avtomatik qo'shiladi)
   var GAME_PAGES = ["aqlli-oyin", "daraja-test", "fan-oyin", "funksiya-ovchisi", "iq", "rang-soz", "royale-airdrop", "royale-orol",
-    "sat-english", "savat-oyini", "sherlock", "shulte", "sonlar-qayerda", "tub-sonlar-poygasi", "yashirin-son", "premium"];
+    "sat-english", "savat-oyini", "sherlock", "shulte", "sonlar-qayerda", "tub-sonlar-poygasi", "yashirin-son"];
   // Sertifikat berilmaydigan natijalar (o'yin emas)
   var SKIP = /^AI slayd:/;
 
