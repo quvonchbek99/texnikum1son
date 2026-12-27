@@ -2980,5 +2980,25 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Ish tez tugatilgani emas, puxta bajarilgani uni chidamli qiladi. Shoshqaloqlik va sifatsiz ish ko'pincha sinovda zarar ko'radi."
+  },
+  {
+    id: "ez-361", mavzu: "ahloq", sarlavha: "Ikki xotinli erkak",
+    matn: "Bir erkakning ikki xotini bor edi: biri yosh, ikkinchisi keksa edi. Yosh xotin erining oq sochlarini yulib tashlar, u kishi unga qarimagandek ko'rinsin deb. Keksa xotin esa erini yoshroq ko'rsatish uchun qora sochlarini yulib olardi. Erkak ikkisining orasida necha oy shu tarzda yashadi. Oxiri uning boshida bitta tola soch ham qolmadi va u kal bo'lib qoldi.",
+    savol: "Erkak nega kal bo'lib qoldi?",
+    variantlar: [
+      "Chunki u sochini o'zi qirqtirib tashlagan edi",
+      "Chunki ikki xotini bir-biriga qarshi ishlab, uning sochini ikki tomondan yulib tugatdi",
+      "Chunki kasallik uning boshidagi sochlarni to'kib yuborgan edi"
+    ],
+    javob: 1,
+    izoh: "Ikki xotin bir-birining ishini buzib, har biri o'zicha erkakni o'zgartirmoqchi bo'ldi. Hammani xursand qilishga urinish oxirida hech kimni qanoatlantirmaydi va o'zimizni ham yo'qotishimizga olib keladi."
+  },
+  {
+    id: "ez-362", mavzu: "mantiq", sarlavha: "Pichan yig'ayotgan chol",
+    matn: "Bir chol yaylovda pichan yig'ayotgan edi. Ertalab osmon musaffo, quyosh yaltirab turardi, shuning uchun u ishni keyinga qoldirib, soyada dam olishni ma'qul ko'rdi. Tushga yaqin esa shimoldan qora bulut ko'tarildi va uzoqdan momaqaldiroq guldirab eshitildi. Chol shoshilib, qolgan pichanni omborga tashidi. Shu zahoti yomg'ir quyib yubordi, dalada qolgan pichanlar esa ho'l bo'lib ketdi.",
+    savol: "Chol nima uchun pichanni shoshilib omborga tashidi?",
+    variantlar: ["Chunki qora bulut va momaqaldiroq yomg'ir yaqinlashayotganidan darak berdi", "Chunki u pichanni tez tugatib, dam olishni xohlardi", "Chunki kimdir uni shoshirib, majbur qilgan edi"],
+    javob: 0,
+    izoh: "Chol osmondagi belgilarni (qora bulut va momaqaldiroq) ko'rib, yomg'ir yaqinligini angladi. Mantiqiy xulosa: atrofdagi belgilarni sezish va ularga qarab oldindan harakat qilish zararning oldini oladi."
   }
 ];
