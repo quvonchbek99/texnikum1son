@@ -304,6 +304,15 @@
         await c.F.setDoc(c.F.doc(c.db, "sozlama", u.uid), { mavzu: String(o.mavzu || "q").slice(0, 8), bezak: String(o.bezak || "oy").slice(0, 8), at: c.F.serverTimestamp() });
         return true; } catch (e) { return false; }
     },
+    // Kun masalasi tangasi: kunmasala/{uid} — Toshkent kuniga bir marta. "ok" — olindi, "bor" — bugun olingan,
+    // "yoq" — qoida hali qo'yilmagan yoki bulutga kirilmagan (sayt qurilmadagi belgi bilan ishlaydi), "xato" — internet yo'q.
+    kunMasala: async function () {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return "yoq";
+        var ref = c.F.doc(c.db, "kunmasala", u.uid);
+        try { await c.F.getDoc(ref); } catch (e) { return denied(e) ? "yoq" : "xato"; }
+        try { await c.F.setDoc(ref, { at: c.F.serverTimestamp() }); return "ok"; } catch (e) { return denied(e) ? "bor" : "xato"; }
+      } catch (e) { return "xato"; }
+    },
     // Daraja daraxti natijalari: daraja/{uid} — faqat egasi. qosh(eskiMatn) birlashtirilgan matnni qaytaradi; bitta tranzaksiyada,
     // shuning uchun ikki qurilma bir vaqtda yozsa ham natija yo'qolmaydi. Internet bo'lmasa yoki yozilmasa — null.
     darajaSinx: async function (qosh) {
@@ -786,6 +795,18 @@
         var best = null;
         s.forEach(function (d) { var x = d.data(), t = x.at && x.at.toMillis ? x.at.toMillis() : 0; if (!best || t > best.t) best = { id: d.id, status: x.status, reason: x.reason || "", t: t }; });
         return best;
+      } catch (e) { return null; }
+    },
+    // Shu vaqtda (grantAt) tasdiqlangan pulli O'qituvchi Pro cheki bormi. Sovg'a ([SOVGA:…]) sanalmaydi. Topilsa — chek kodi, yo'q bo'lsa "", xatoda null
+    paidGrant: async function (grantAt) {
+      try {
+        var c = await load(), u = c.auth.currentUser; if (!u) return null;
+        var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "payments"), c.F.where("uid", "==", u.uid), c.F.limit(20))), kod = "";
+        s.forEach(function (d) {
+          var x = d.data(), r = x.reviewed && x.reviewed.toMillis ? x.reviewed.toMillis() : 0;
+          if (x.status === "approved" && planOf(x.plan) === "oqituvchi" && Math.abs(r - grantAt) < 5000 && !/\[SOVGA:/.test(x.note || "")) kod = d.id.split("_").pop();
+        });
+        return kod;
       } catch (e) { return null; }
     },
     listPayments: async function () {

@@ -166,6 +166,7 @@
       var oldT = isT(cu), oldA = !!(cu.st && cu.st.admin);
       cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, free: !!s.free, until: s.until ? +new Date(s.until) : 0, gAt: s.grantAt || 0, gD: s.grantDays || 0, ts: Date.now() };
       cu.rol = cu.st.rol; saveLocal(); renderChip();
+      xaridHodisa(cu);
       // 🎁 Sovg'a O'qituvchi Pro xabari: har qurilmada bir marta, profil oynasini ochib ko'rsatadi
       try {
         var gk = "ka.sovga." + cu.cloud;
@@ -186,6 +187,21 @@
       return cu.st;
     }, function () { stP = null; return null; });
     return stP;
+  }
+  // Analytics «purchase»: admin chekni tasdiqlagach, o'qituvchi saytga birinchi kirganda bir marta. Ism, uid, summa yuborilmaydi.
+  function xaridHodisa(u) {
+    try {
+      var s = u.st, k = "ka.xarid." + s.gAt;
+      if (!s.active || s.admin || s.free || s.plan !== "oqituvchi" || !s.gAt || Date.now() - s.gAt > 30 * 86400000 || localStorage.getItem(k)) return;
+      cloud().then(function (K) { return K && K.paidGrant ? K.paidGrant(s.gAt) : null; }).then(function (kod) {
+        if (kod == null || localStorage.getItem(k)) return;
+        if (kod) {
+          if (typeof window.gtag !== "function") return; // statistika hali yuklanmagan — keyingi safar
+          window.gtag("event", "purchase", { transaction_id: "pro-" + kod, items: [{ item_id: "oqituvchi-pro", item_name: "O'qituvchi Pro" }] });
+        }
+        localStorage.setItem(k, "1");
+      }).catch(function () {});
+    } catch (e) {}
   }
   function badgesHTML(u) {
     var s = stOf(u), r = s.rol || u.rol || "oquvchi", out = [];

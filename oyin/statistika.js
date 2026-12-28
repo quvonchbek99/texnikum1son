@@ -37,7 +37,10 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   gtag("js", new Date());
-  gtag("config", ID, { anonymize_ip: true });
+  var cfg = { anonymize_ip: true };
+  // Bosh sahifa hisobotda ikkiga bo'linmasin: /index.html ham / deb sanaladi (?utm… saqlanadi)
+  if (/\/index\.html$/.test(location.pathname)) cfg.page_location = location.origin + location.pathname.replace(/index\.html$/, "") + location.search;
+  gtag("config", ID, cfg);
   // Sahifa yuklanib bo'lgach, bo'sh vaqtda ulanadi — foydalanuvchini kuttirmaydi
   function go() { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(s); }
   function later() { if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 8000 }); else setTimeout(go, 4000); }
