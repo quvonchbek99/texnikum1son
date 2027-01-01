@@ -125,7 +125,7 @@ manbasidagi `www/` ni `yhq/` ga ko‘chirish; `index.html` va `viktorina.html` d
 `avtotest/` — haydovchilik guvohnomasi nazariy imtihoniga tayyorgarlik ilovasi: 40 ta bilet × 20 savol (jami 1272 savol, 31 mavzu),
 imtihon rejimi (20 savol, 25 daqiqa, ko‘pi bilan 2 xato), mavzular, marafon, xatolar ustida ishlash, statistika, lotin/kirill, tungi rejim,
 avtodrom simulyatori (VM 272-son nizomi jarima ballari). Savollar lex.uz manbalari (VM 172-son, MJtK, VM 272-son) asosida mustaqil tuzilgan.
-`avtotest/yuklab/YHQ-Test-2026.apk` — internetsiz Android ilova (paket `uz.yhq.test`).
+`avtotest/yuklab/YHQ-2026-2.0.0.apk` — saytda havola qilingan internetsiz Android ilova (paket `uz.yhq.app`, 01.01.2027). Eski `YHQ-Test-2026.apk` fayli turibdi, lekin unga havola yoʻq.
 **AI xulosa** (`avtotest/js/ai.js`): natija sahifasida — shu test xatolari bo‘yicha, «Statistika»da — umumiy tayyorgarlik va 7 kunlik reja.
 Miya — `assets/bulut.js` (`t1Bulut.ai`, Kuvi AI bilan bir xil Firebase AI Logic + App Check); modul faqat tugma bosilganda yuklanadi,
 bir qurilmadan kuniga 30 ta so‘rov, AI’ga faqat savollar, tanlangan javoblar va natija raqamlari yuboriladi. AI ishlamasa — sababi va
